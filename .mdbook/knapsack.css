@@ -1,0 +1,237 @@
+#knapsack {
+    --accent: var(--links);
+    --rule: color-mix(in srgb, var(--fg) 25%, transparent);
+    --over-limit: #ac3e22;
+    container-type: inline-size;
+}
+:is(.navy, .coal, .ayu) #knapsack {
+    --accent: color-mix(in srgb, var(--links) 55%, white);
+    --over-limit: #ff9778;
+}
+#knapsack [hidden] { display: none !important; }
+
+/* Keep button typography independent of the heading and footer. */
+#knapsack :where(.languages, #packing) button {
+    background: transparent;
+    border: 0;
+    padding: .5em .9em;
+    color: inherit;
+    font: 400 1.5rem/1.4 "Open Sans", sans-serif;
+    cursor: pointer;
+}
+#knapsack button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+#knapsack button:disabled { cursor: default; opacity: .65; }
+#knapsack .languages {
+    display: flex;
+    border-bottom: 1px solid var(--rule);
+}
+#knapsack .languages button[aria-pressed="true"] {
+    color: var(--accent);
+    box-shadow: inset 0 -3px var(--accent);
+    font-weight: 600;
+}
+#knapsack .reset { margin-left: auto; }
+#knapsack .languages button:hover, #packing .playground-toggle:hover {
+    text-decoration: underline;
+}
+#knapsack .solver-output {
+    box-sizing: border-box;
+    white-space: pre-wrap;
+}
+
+/* Both tabs use mdBook's pre > code styling. Match the editable overlay to it. */
+#knapsack pre > code, #knapsack textarea {
+    padding: 1rem;
+    font: var(--code-font-size) var(--mono-font);
+    tab-size: 4;
+}
+#knapsack .js-editor code { overflow: hidden; }
+#knapsack .js-editor:focus-within .buttons {
+    visibility: visible;
+    opacity: 1;
+}
+#knapsack textarea {
+    position: absolute;
+    inset: 0;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    border: none;
+    white-space: pre;
+    overflow: auto hidden;
+    resize: none;
+    background: transparent;
+    caret-color: var(--fg);
+    color: transparent;
+}
+
+/* The header and footer share one row until the reader opens the demo. */
+#packing { line-height: 1.45; }
+#packing:not(.expanded) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+}
+#packing:not(.expanded) :is(strong, .feedback, .empty) { display: none; }
+#packing.expanded {
+    margin: 1em 0;
+    padding-bottom: 1em;
+    border-bottom: 1px solid var(--rule);
+}
+#packing header, #packing footer, #packing .pack-actions {
+    display: flex;
+    align-items: center;
+    gap: .5em;
+}
+#packing header, #packing footer { flex-wrap: wrap; }
+#packing header strong { font-size: 1.25em; }
+#packing footer { justify-content: flex-end; margin-left: auto; }
+#packing .download:empty { display: none; }
+#packing .playground-toggle {
+    color: var(--accent);
+    margin-left: auto;
+    font-size: 1.4rem;
+    padding-inline: 0;
+}
+#packing .playground-toggle::before {
+    content: "▸";
+    display: inline-block;
+    margin-right: .4em;
+}
+#packing .playground-toggle[aria-expanded=true]::before { transform: rotate(90deg); }
+#packing .pack-actions button {
+    padding: .5em 1em;
+    border: 1px solid var(--accent);
+    border-radius: 5px;
+    font-weight: 600;
+    color: var(--accent);
+}
+#packing .pack-actions .solve {
+    color: var(--bg);
+    background: var(--accent);
+    min-width: 5.2em;
+}
+#packing .pack-actions button:hover {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+}
+#packing .feedback { margin-right: auto; font-weight: 600; color: var(--accent); }
+#packing.over .hiker, #packing.over .feedback { color: var(--over-limit); }
+
+#packing .packing-layout {
+    display: grid;
+    grid-template-columns: 1.24fr 1fr;
+    gap: 6%;
+    align-items: center;
+    margin: 16px 0;
+}
+#packing .items {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 4px;
+}
+#packing .items button {
+    padding: 0;
+    border: 1px solid var(--rule);
+    border-radius: 5px;
+    aspect-ratio: 1;
+    font: 500 13px var(--mono-font);
+    background: color-mix(in srgb, var(--fg) 4%, transparent);
+}
+#packing .items button[aria-pressed=true] {
+    color: var(--bg);
+    background: var(--accent);
+    border-color: var(--accent);
+}
+#packing .items button:hover {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+}
+#packing .item-info {
+    margin-top: 12px;
+    font-size: 13px;
+    text-align: center;
+}
+#packing .hiker {
+    text-align: center;
+    color: var(--accent);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+#packing .pack-art {
+    position: relative;
+    width: 90%;
+    max-width: 250px;
+    margin: 0 auto 14px;
+}
+#packing img { display: block; width: 100%; height: auto; }
+#packing .meter {
+    background: var(--rule);
+    border-radius: 5px;
+    overflow: hidden;
+    height: 8px;
+    margin: 8px 0;
+}
+#packing .meter div {
+    height: 100%;
+    background: currentColor;
+}
+#packing .totals { color: var(--fg); }
+#packing .items button[aria-pressed=false]:is(:hover, :focus-visible) {
+    background: color-mix(in srgb, var(--accent) 18%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+    #packing .meter div { transition: width 350ms ease-out, background-color 200ms; }
+    #packing .items button { transition: transform 120ms ease-out, background-color 120ms; }
+    #packing .items button:is(:hover, :focus-visible) { transform: translateY(-2px); }
+}
+@container (max-width: 580px) {
+    #packing .packing-layout { grid-template-columns: 1fr; gap: 18px; }
+    #packing .hiker { grid-row: 1; display: flex; align-items: center; gap: 4%; }
+    #packing .score { flex: 1; font-size: 13px; }
+    #packing .pack-art { width: 37%; margin: 0; }
+    #packing .items { gap: 2px; }
+    #packing .items button { font-size: 12px; }
+    #packing footer { gap: 6px; }
+    /* Reuse the status row instead of pushing the buttons down during a solve. */
+    #packing.expanded :is(.feedback, .download) { flex-basis: 100%; line-height: 2.4rem; }
+    #packing footer:has(.download:not(:empty)) .feedback,
+    #packing:not(.expanded):has(.download:not(:empty)) header { display: none; }
+    #packing header strong { font-size: 1em; }
+}
+
+@media screen {
+    .knapsack-static { display: none; }
+}
+@media print {
+    #knapsack { display: none; }
+}
+
+/* Follow the open backpack's front seam in the illustration. */
+#packing .drop-zone {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    clip-path: polygon(0 -15%, 100% -15%, 100% 22%, 78% 24%, 70% 26%, 61% 24.5%, 55% 21%, 0 21%);
+}
+#packing .packing-token {
+    position: absolute;
+    left: 68%;
+    top: 28%;
+    translate: -50% 0;
+    width: clamp(20px, 14%, 34px);
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    color: #352609;
+    background: #efc46e;
+    box-shadow: inset 0 0 0 2px #be842f;
+    font: bold clamp(10px, 2cqi, 14px) var(--mono-font);
+}
