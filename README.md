@@ -2913,12 +2913,13 @@ infeasible as it does not end in a final state.
 Sometimes, we need to keep the balance between inflows and outflows of a
 reservoir. The name giving example is a water reservoir, where we need to keep
 the water level between a minimum and a maximum level. The reservoir constraint
-takes a list of time variables, a list of integer level changes, and the minimum
-and maximum level of the reservoir. If the affine expression `times[i]` is
-assigned a value `t`, then the current level changes by `level_changes[i]`. Note
-that at the moment, variable level changes are not supported, which means level
-changes are constant at time `t`. The constraint ensures that the level stays
-between the minimum and maximum level at all time, i.e.
+takes a list of time variables, a list of level changes, and the minimum and
+maximum level of the reservoir. If the affine expression `times[i]` is assigned
+a value `t`, then the current level changes by `level_changes[i]`. The level
+changes are usually integer constants, but since OR-Tools 9.15, they can also be
+affine expressions of variables, as shown
+[below](#04-modelling-reservoir-variable). The constraint ensures that the level
+stays between the minimum and maximum level at all time, i.e.
 `sum(level_changes[i] if times[i] <= t) in [min_level, max_level]`.
 
 There are many other examples apart from water reservoirs, where you need to
@@ -2965,6 +2966,45 @@ model.add_reservoir_constraint_with_active(
     max_level=10,
 )
 ```
+
+<a name="04-modelling-reservoir-variable"></a>
+
+#### Variable Level Changes
+
+Since OR-Tools 9.15, a level change can be an affine expression instead of a
+constant, so the amount that flows in or out can itself be a decision. Earlier
+versions reject such a model as `MODEL_INVALID` (checked for 9.12 to 9.14, also
+with `expand_reservoir_using_circuit`). As an example, consider a batch of 100
+kg produced by two machines: machine A produces `a` kg at time 1, and machine B
+produces the remaining `100 - a` kg at time 3. In between, at time 2, a third
+machine takes 30 kg out of stock. As the stock must never be negative, A has to
+produce at least 30 kg.
+
+<!-- snippet: advanced_modelling/reservoir_variable_level_changes -->
+
+```python
+model = cp_model.CpModel()
+a = model.new_int_var(0, 100, "a")  # kg produced by machine A
+
+model.add_reservoir_constraint(
+    times=[1, 2, 3],  # A produces, the third machine consumes, B produces
+    level_changes=[a, -30, 100 - a],
+    min_level=0,
+    max_level=100,
+)
+model.minimize(a)
+```
+
+Solving this model gives `a = 30`, and fixing `a` to 29 makes it infeasible.
+
+Be careful with changes that happen at the same time. The level is only checked
+after all changes at time `t` have been applied (`times[i] <= t` in the formula
+above), so changes at the same time can compensate each other. If we change
+`times` to `[1, 2, 2]`, letting the consumption happen at the same time as the
+production of B, the minimum is `a = 0`: the 30 kg taken out are covered by B's
+70 kg at time 2, even though the stock was empty before. If a consumption must
+be covered by what is already in stock, give it a strictly earlier time than the
+production it must not rely on.
 
 To illustrate the usage of the reservoir constraint, we look at an example for
 scheduling nurses in a clinic. For the full example, take a look at the
