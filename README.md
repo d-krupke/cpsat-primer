@@ -2848,7 +2848,8 @@ parameters:
 ```python
 solver.parameters.use_energetic_reasoning_in_no_overlap_2d = True
 solver.parameters.use_timetabling_in_no_overlap_2d = True
-solver.parameters.use_pairwise_reasoning_in_no_overlap_2d = True
+# Old versions have `use_pairwise_reasoning_in_no_overlap_2d = True` instead.
+solver.parameters.max_pairs_pairwise_reasoning_in_no_overlap_2d = 5_000
 ```
 
 With the latest version of CP-SAT, I did not notice a significant difference in
@@ -4007,6 +4008,9 @@ even large models can be processed quickly. This function is also available as
 <!-- snippet: parameters/complete_hint -->
 
 ```python
+import logging
+
+
 def complete_hint(
     model: cp_model.CpModel,
     time_limit: float = 10.0,
@@ -4274,9 +4278,7 @@ the rest of the portfolio, boosting overall performance.
 Here is how you can define and add a custom subsolver:
 
 ```python
-from ortools.sat import sat_parameters_pb2
-
-packing_subsolver = sat_parameters_pb2.SatParameters()
+packing_subsolver = cp_model.SatParameters()
 packing_subsolver.name = "MyPackingSubsolver"
 packing_subsolver.use_area_energetic_reasoning_in_no_overlap_2d = True
 packing_subsolver.use_energetic_reasoning_in_no_overlap_2d = True

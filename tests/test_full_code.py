@@ -20,13 +20,6 @@ from book.snippets import Snippet
 
 IMPORT = "from ortools.sat.python import cp_model"
 
-# Mistakes in the chapters that these tests found: (chapter, part of the block).
-# Remove an entry as soon as its chapter is fixed; the test insists on it.
-KNOWN_PROBLEMS = {
-    ("advanced_modelling", "use_pairwise_reasoning_in_no_overlap_2d"): AttributeError,
-    ("parameters", "subsolver_params.append(packing_subsolver)"): TypeError,
-}
-
 
 def _last(*blocks: str, index: dict[str, Snippet] | None = None) -> FullCode:
     """The full code of the last block of a chapter."""
@@ -106,7 +99,7 @@ def test_most_blocks_have_a_full_code():
 
 @pytest.mark.parametrize("name", _runnable())
 def test_full_code_runs(name: str, tmp_path):
-    chapter, full = _book()[name]
+    _, full = _book()[name]
     needed = {
         (node.module or "") if isinstance(node, ast.ImportFrom) else node.names[0].name
         for node in ast.walk(ast.parse(full.text))
@@ -123,8 +116,4 @@ def test_full_code_runs(name: str, tmp_path):
         timeout=60,
         env={**os.environ, "MPLBACKEND": "agg"},
     )
-    for (where, part), error in KNOWN_PROBLEMS.items():
-        if where == chapter and part in full.code:
-            assert error.__name__ in result.stderr, "fixed? then remove the entry"
-            pytest.xfail(f"known problem in the chapter: {part}")
     assert result.returncode == 0, result.stderr

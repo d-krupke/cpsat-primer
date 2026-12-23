@@ -1031,7 +1031,8 @@ parameters:
 ```python
 solver.parameters.use_energetic_reasoning_in_no_overlap_2d = True
 solver.parameters.use_timetabling_in_no_overlap_2d = True
-solver.parameters.use_pairwise_reasoning_in_no_overlap_2d = True
+# Old versions have `use_pairwise_reasoning_in_no_overlap_2d = True` instead.
+solver.parameters.max_pairs_pairwise_reasoning_in_no_overlap_2d = 5_000
 ```
 
 With the latest version of CP-SAT, I did not notice a significant difference in
