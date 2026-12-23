@@ -76,10 +76,7 @@ export const CHART = `
   </div>
   <p class="knapsack-credit">Idea, first version, and platypus animation by
     <a href="https://github.com/d-krupke/cpsat-primer/pull/89">Axel Wickman</a>.
-    Everything runs on your device, with a single solver thread. To use the code
-    in your own project, install
-    <a href="https://github.com/Axelwickm/or-tools-wasm">or-tools-wasm</a> and
-    import from <code>"or-tools-wasm/cp-sat"</code> instead.</p>`;
+    Everything runs on your device, with a single solver thread.</p>`;
 
 export function element(name, className, html) {
   const created = document.createElement(name);
