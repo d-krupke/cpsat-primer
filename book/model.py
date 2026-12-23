@@ -16,6 +16,7 @@ from markdown_it.token import Token
 from .api_notes import load_api_notes
 from .config import ROOT, BookConfig, ChapterInfo
 from .figures import number_figures
+from .full_code import FullCodes
 from .parse import ParseError, parse_markdown
 from .snippets import documented_snippets
 
@@ -110,6 +111,10 @@ def load_book(config: BookConfig, root: Path = ROOT, *, hovers: bool = False) ->
         book.chapters.append(Chapter(info, text, tokens, anchors))
     for number, chapter in enumerate(book.built, start=1):
         book.figures |= number_figures(chapter.tokens, number)
+    for chapter in book.built:
+        codes = FullCodes(documented_snippets())
+        for token in python_blocks(chapter):
+            token.meta["full"] = codes.add(token.content)
     if hovers:
         _add_hovers(book)
     _check(book)
@@ -122,13 +127,20 @@ def _add_hovers(book: Book) -> None:
     from .ty_server import TypeServer
 
     with TypeServer() as server:
-        finder = Hovers(server, load_api_notes(), documented_snippets())
+        finder = Hovers(server, load_api_notes())
         for chapter in book.built:
-            for token in walk(chapter.tokens):
-                if token.type == "fence" and token.info.strip() == "python":
-                    book.cards += finder.add_cards(
-                        token, explain_api=chapter.info.api_notes
-                    )
+            for token in python_blocks(chapter):
+                book.cards += finder.add_cards(
+                    token, token.meta["full"], explain_api=chapter.info.api_notes
+                )
+
+
+def python_blocks(chapter: Chapter) -> list[Token]:
+    return [
+        token
+        for token in walk(chapter.tokens)
+        if token.type == "fence" and token.info.strip() == "python"
+    ]
 
 
 def _check(book: Book) -> None:

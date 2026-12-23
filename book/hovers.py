@@ -7,9 +7,8 @@ which the type checker ty finds out, and below it a description from
 2. the author's note on the line that defines the variable,
 3. the documentation of a function in the snippet, or `types` in `api_notes.toml`.
 
-Many snippets are fragments. The hidden setup and the required snippets of their
-`snippet:` marker are the context in which ty looks at them. Names that stay
-unknown get no card, so nothing has to be done for a fragment without a marker.
+Many snippets are fragments, so ty looks at their `full_code`. Names that stay
+unknown even there get no card.
 """
 
 import ast
@@ -20,10 +19,9 @@ from dataclasses import dataclass
 from markdown_it.token import Token
 
 from .api_notes import OWNERS, ApiNotes, find_api_names
-from .notes import strip_notes
+from .full_code import FullCode
 from .parse import parse_inline
 from .signatures import Signature, read_hover, simplify_type
-from .snippets import Snippet, execution_order
 from .ty_server import TypeServer
 
 _IMPORT = "from ortools.sat.python import cp_model\n"
@@ -40,14 +38,14 @@ class _Name:
 class Hovers:
     """Finds the cards for one snippet after the other."""
 
-    def __init__(self, server: TypeServer, api: ApiNotes, index: dict[str, Snippet]):
+    def __init__(self, server: TypeServer, api: ApiNotes):
         self._server = server
         self._api = api
-        self._index = index
-        self._by_code = {_key(s.code): s for s in index.values()}
         self._signatures = self._api_signatures()
 
-    def add_cards(self, fence: Token, *, explain_api: bool = True) -> int:
+    def add_cards(
+        self, fence: Token, full: FullCode, *, explain_api: bool = True
+    ) -> int:
         """Append `card` tokens to the children of the fence; returns how many.
 
         `meta["places"]` are the ranges in the code that open the card. A card
@@ -60,7 +58,7 @@ class Hovers:
             card = (signature, self._api[section][name], True)
             places.setdefault(card, []).append((start, start + len(name)))
         notes = {n.meta["line"]: n.content for n in fence.children or []}
-        for start, name, signature, text in self._typed_names(fence.content, notes):
+        for start, name, signature, text in self._typed_names(full, notes):
             if start not in api:
                 card = (signature, text, False)
                 places.setdefault(card, []).append((start, start + len(name)))
@@ -93,20 +91,20 @@ class Hovers:
         return found
 
     def _typed_names(
-        self, code: str, notes: dict[int, str]
+        self, full: FullCode, notes: dict[int, str]
     ) -> Iterator[tuple[int, str, str, str]]:
         """Position, name, signature, and description."""
+        code = full.code
         try:
             tree = ast.parse(code)
         except SyntaxError:  # e.g. a fragment with placeholders
             return
-        context = self._context(code)
         names = list(_names(tree))
-        first = context.count("\n")
+        first = full.before.count("\n")
         answers = self._server.hover(
-            context + code, [(name.line + first, name.column) for name in names]
+            full.text, [(name.line + first, name.column) for name in names]
         )
-        own = _definitions(context + code)
+        own = _definitions(full.text)
         described = _described_variables(tree, notes)
         lines = code.splitlines(keepends=True)
         for name, answer in zip(names, answers):
@@ -125,21 +123,9 @@ class Hovers:
                 start = sum(map(len, lines[: name.line - 1])) + len(line)
                 yield start, name.text, signature.text if signature else name.text, text
 
-    def _context(self, code: str) -> str:
-        """What runs before the snippet, without the snippet itself."""
-        snippet = self._by_code.get(_key(code))
-        parts = [_IMPORT]
-        for part in execution_order(self._index, snippet.id) if snippet else []:
-            parts += [part.setup, part.code if part is not snippet else ""]
-        return "".join(f"{part.rstrip()}\n" for part in parts if part)
-
     def _describe_type(self, kind: str) -> str:
         known = (self._api["types"].get(word) for word in re.findall(r"\w+", kind))
         return next(filter(None, known), "")
-
-
-def _key(code: str) -> str:
-    return strip_notes(code).strip()
 
 
 def _without_links(text: str) -> str:

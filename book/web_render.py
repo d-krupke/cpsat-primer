@@ -14,8 +14,9 @@ from markdown_it.renderer import RendererHTML
 from markdown_it.token import Token
 from pygments.formatters.html import HtmlFormatter
 
-from .highlight import MARK_END, MARK_START, highlight_code
 from .config import ROOT
+from .full_code import FullCode
+from .highlight import MARK_END, MARK_START, highlight_code
 from .model import Book, Chapter, is_badge, local_image, plain_text, slugify
 
 MathKey = tuple[str, bool]  # TeX, display mode
@@ -44,6 +45,7 @@ class WebRenderer(RendererHTML):
         self._chapter = chapter
         self._math = math
         self._page = Page()
+        self._parts: dict[str, str] = {}  # code of earlier blocks -> its id
         self._ids: set[str] = set()
         self._link_ends: list[str] = []
         self._sections = _section_sources(book, chapter)
@@ -163,6 +165,10 @@ class WebRenderer(RendererHTML):
         html = re.sub(MARK_START, lambda _: next(tags)[2], html)
         html = html.replace(MARK_END, "</span>")
         lines = html.split("\n")
+        full = token.meta.get("full")
+        shows_full = full is not None and full.is_worth_showing
+        for number in full.dropped if shows_full else ():
+            lines[number] = f'<span class="dropped">{lines[number]}</span>'
         for number, note in enumerate(notes):
             if note.type == "note":
                 lines[note.meta["line"]] += (
@@ -173,8 +179,25 @@ class WebRenderer(RendererHTML):
         if notes:
             items = "".join(self._note(note, options, env) for note in notes)
             html += f'<div class="note-texts" data-pagefind-ignore hidden>{items}</div>'
+        if shows_full:
+            html = self._earlier_code(full) + html
         kind = "" if language else " output"
         return f'<div class="listing{kind}">{html}</div>\n'
+
+    def _earlier_code(self, full: FullCode) -> str:
+        """What `full-code.js` unfolds. Blocks share the parts, each once a page."""
+        html = ""
+        for part in full.parts:
+            if part not in self._parts:
+                self._parts[part] = f"part-{len(self._parts)}"
+                code = highlight_code(part, "python", HtmlFormatter(nowrap=True))
+                html += f'<template data-pagefind-ignore id="{self._parts[part]}">{code}</template>'
+        ids = " ".join(self._parts[part] for part in full.parts)
+        lines = full.before.count("\n")
+        return (
+            f'{html}<button data-pagefind-ignore class="unfold" type="button" data-parts="{ids}"'
+            f' data-lines="{lines}" aria-expanded="false" hidden></button>'
+        )
 
     def _note(self, note: Token, options, env) -> str:
         text = self.renderInline(note.children or [], options, env)

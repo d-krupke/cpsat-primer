@@ -10,7 +10,7 @@
 {% endblock %}
 <link rel="stylesheet" href="static/katex/katex.min.css">
 <link rel="stylesheet" href="static/code.css">
-{% for name in ["base", "chapter", "text", "notes", "home", "search"] %}
+{% for name in ["base", "chapter", "text", "notes", "full-code", "home", "search"] %}
 <link rel="stylesheet" href="static/{{ name }}.css">
 {% endfor %}
 <script>
@@ -19,6 +19,7 @@
     (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
 </script>
 <script type="module" src="static/site.js"></script>
+<script type="module" src="static/full-code.js"></script>
 <script type="module" src="static/notes.js"></script>
 </head>
 <body class="{% block kind %}{% endblock %}">

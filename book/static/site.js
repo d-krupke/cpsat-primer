@@ -29,7 +29,9 @@ for (const listing of document.querySelectorAll(".listing:not(.output)")) {
   button.className = "copy";
   button.textContent = "Copy";
   button.addEventListener("click", async () => {
-    await navigator.clipboard.writeText(listing.querySelector("pre").innerText);
+    // Both parts if the full code is unfolded, see `full-code.js`.
+    const parts = [...listing.querySelectorAll("pre")].map((e) => e.innerText);
+    await navigator.clipboard.writeText(parts.join("\n"));
     button.textContent = "Copied";
     setTimeout(() => (button.textContent = "Copy"), 1500);
   });

@@ -173,6 +173,11 @@ def _generic(node: ast.Subscript) -> ast.expr | None:
     parts = [_simplify(part) for part in inner]
     known = [part for part in parts if part]
     if len(known) < len(parts):  # `list[Unknown]` is still a list
-        return node.value
+        if not (known and name in ("dict", "defaultdict")):
+            return node.value
+        known = [
+            part or (raw if ast.unparse(raw) == "Any" else ast.Constant(...))
+            for part, raw in zip(parts, inner)
+        ]
     index = known[0] if len(known) == 1 else ast.Tuple(known)
     return ast.Subscript(node.value, index)

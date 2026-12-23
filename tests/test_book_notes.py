@@ -12,6 +12,7 @@ from ortools.sat.python import cp_model
 
 from book.api_notes import OWNERS, find_api_names, load_api_notes
 from book.config import ROOT, load_config
+from book.full_code import FullCodes
 from book.hovers import Hovers
 from book.model import load_book, plain_text
 from book.notes import Note, NoteError, split_notes
@@ -34,12 +35,15 @@ def _api(code: str) -> list[str]:
     return [name for _, name in find_api_names(code, api).values()]
 
 
-def _cards(code: str, *before: Snippet) -> dict[str, str]:
+def _cards(code: str, *before: Snippet, earlier: str = "") -> dict[str, str]:
     """All cards of a snippet: the first line and the description."""
     [fence] = parse_markdown(f"```python\n{code}\n```")
     index = {snippet.id: snippet for snippet in before}
     with TypeServer() as server:
-        Hovers(server, load_api_notes(), index).add_cards(fence)
+        codes = FullCodes(index)
+        codes.add(earlier)
+        full = codes.add(fence.content)
+        Hovers(server, load_api_notes()).add_cards(fence, full)
     cards = [child for child in fence.children or [] if child.type == "card"]
     for card in cards:  # every place shows the name that the card is about
         name = re.sub(r"^class |\W.*", "", card.content.split("\n")[0])
@@ -85,7 +89,8 @@ def test_names_of_cp_sat_are_found():
         ("LinearExpr | Literal[0]", "LinearExpr"),
         ("int | signedinteger[_8Bit] | ... omitted 5 union elements", "int"),
         ("list[tuple[int | Unknown, IntVar]]", "list[tuple[int, IntVar]]"),
-        ("dict[str, Unknown]", "dict"),
+        ("dict[str, Unknown]", "dict[str, ...]"),
+        ("dict[Unknown, Unknown]", "dict"),
         ("Unknown & ~None", ""),
         ("Unknown | None", ""),
         ("cp_model.CpModel | None", "CpModel | None"),
@@ -169,7 +174,7 @@ def test_chapters_show_the_same_code_with_notes():
         codes = [t.content for t in tokens if t.type == "fence"]
         html = WebRenderer(book, chapter, {}).render_page(tokens).body
         parts = html.split('<div class="listing')[1:]
-        shown = [part.split("</pre>")[0] for part in parts]
+        shown = [part.split("</pre>")[0].split("<pre")[-1] for part in parts]
         text = [unescape(re.sub(r"<[^>]+>", "", s.split(">", 1)[1])) for s in shown]
         # Fences inside of lists come in the same order, but not at the top level.
         assert [t.strip() for t in text] == [c.strip() for c in codes]
@@ -196,3 +201,15 @@ def test_other_outputs_have_no_notes():
     assert "#: " in (ROOT / "chapters" / "intro.md").read_text(encoding="utf-8")
     assert "#: " not in intro.content
     assert "xs = [model.new_bool_var" in intro.content
+
+
+def test_types_come_from_earlier_blocks():
+    """Most blocks are only a part, and the variables are created before it."""
+    earlier = "m = cp_model.CpModel()\nxs = {n: m.new_bool_var(n) for n in 'ab'}\n"
+    cards = _cards("total = sum(xs.values())", earlier=earlier)
+    assert "xs: dict[str, IntVar]" in cards
+
+
+def test_the_known_half_of_a_dict_is_shown():
+    code = "m = cp_model.CpModel()\nxs = {n: m.new_bool_var('') for n in unknown}\n"
+    assert "xs: dict[..., IntVar]" in _cards(code)
