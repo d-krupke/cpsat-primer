@@ -29,7 +29,7 @@ test("mistakes are explained", { skip }, async () => {
   const model = new CpModel();
   const x = model.newBoolVar("x");
   assert.throws(() => model.add(x), /comparison/);
-  assert.throws(() => x.times(0.5), /whole numbers/);
+  assert.throws(() => model.add(x.times(0.5).le(1)), /whole numbers/);
   assert.throws(() => weightedSum([x], [1, 2]), /one coefficient/);
   model.add(x.ge(2));
   const solver = new CpSolver();

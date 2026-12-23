@@ -20,12 +20,20 @@ build and commit `prebuilt/` as well. Do not edit the files in there by hand.
 
 ```js
 import { solve } from "./cpsat.mjs";
-const response = await solve(model, { max_time_in_seconds: 5 }, console.log);
+const response = await solve(
+  model,
+  { max_time_in_seconds: 5 },
+  { onLog: (line) => console.log(line) },
+);
 ```
 
 `model`, the parameters, and the response are the JSON forms of `CpModelProto`,
-`SatParameters`, and `CpSolverResponse`. See `cpsat.mjs` for an example. Call it
-from a web worker, because it blocks until the solver is done.
+`SatParameters`, and `CpSolverResponse`. `cpsat.mjs` explains how to follow the
+solver's progress, stop it early, and check a model. Call it from a web worker,
+because it blocks until the solver is done.
+
+Nobody has to write models as JSON: `widgets/cpsat/cp_model.js` offers all of
+Python's `cp_model` in JavaScript.
 
 There is only one solver thread. Browsers allow more only on servers that send
 two special headers, which GitHub Pages does not support.
@@ -46,10 +54,10 @@ You still trust the official Emscripten image and the pinned sources themselves.
 ## Related work
 
 Axel Wickman maintains [or-tools-wasm](https://github.com/Axelwickm/or-tools-wasm),
-which brings many more OR-Tools solvers, threads, and a full JavaScript API to
-the browser, and proposed the primer's first interactive example. If you want to
-use OR-Tools in your own web project, start there. This folder does not contain
-code from it: the primer only needs a small CP-SAT that it builds itself.
+which brings many OR-Tools solvers and threads to the browser, and proposed the
+primer's first interactive example. This folder does not contain code from it:
+the primer only needs CP-SAT, and must not depend on or advertise a hosted
+service.
 
 ## Files
 

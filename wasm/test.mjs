@@ -5,7 +5,9 @@ import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
 const file = resolve(process.argv[2] ?? ".", "cpsat.mjs");
-const { solve } = await import(pathToFileURL(file));
+const { describeModel, describeResponse, solve, validate } = await import(
+  pathToFileURL(file)
+);
 
 const boolean = { domain: [0, 1] };
 const range = (n) => [...Array(n).keys()];
@@ -25,7 +27,13 @@ const knapsack = {
   },
 };
 const log = [];
-const response = await solve(knapsack, {}, (line) => log.push(line));
+const response = await solve(
+  knapsack,
+  {},
+  {
+    onLog: (line) => log.push(line),
+  },
+);
 assert.equal(response.status, "OPTIMAL");
 assert.equal(response.objective_value, 11);
 assert.deepEqual(response.solution, ["1", "1", "0", "0"]);
@@ -84,6 +92,40 @@ const limited = await solve(hard, { max_time_in_seconds: 2 });
 const seconds = (performance.now() - start) / 1000;
 assert.equal(limited.status, "FEASIBLE");
 assert.ok(seconds > 1.5 && seconds < 5, `stopped after ${seconds} s`);
+
+// Progress arrives while solving, and a callback can stop the solver.
+const solutions = [];
+const bounds = [];
+const events = {
+  onSolution: ({ objective_value }) => solutions.push(objective_value),
+  onBound: (bound) => bounds.push(bound),
+};
+await solve(hard, { max_time_in_seconds: 1 }, events);
+assert.ok(solutions.length > 1, "several solutions");
+assert.deepEqual(
+  solutions,
+  solutions.toSorted((a, b) => b - a),
+);
+assert.ok(bounds.length > 0 && bounds.every((b) => b <= solutions.at(-1)));
+const early = performance.now();
+const first = await solve(hard, {}, { onSolution: (_, stop) => stop() });
+assert.equal(first.status, "FEASIBLE");
+assert.ok(performance.now() - early < 5000, "stopped early");
+
+// A mistake in a callback reaches the caller, not the solver.
+const broken = () => {
+  throw new Error("my mistake");
+};
+await assert.rejects(
+  solve(hard, {}, { onSolution: broken }),
+  /^Error: my mist/,
+);
+
+// The solver explains models and responses.
+assert.equal(await validate(knapsack), "");
+assert.match(await validate({ variables: [{ domain: [3] }] }), /domain/);
+assert.match(await describeModel(jobs), /kNoOverlap/);
+assert.match(await describeResponse(response), /status: OPTIMAL/);
 
 // Mistakes are reported, and the module still works afterwards.
 await assert.rejects(solve({ variables: [{ domain: [3] }] }), /Model:/);
