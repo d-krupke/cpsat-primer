@@ -309,7 +309,7 @@ def _python_model(code: str) -> cp_model_pb2.CpModelProto:
     return text_format.Parse(str(model.proto), cp_model_pb2.CpModelProto())
 
 
-def _sort_terms(message) -> None:
+def sort_terms(message) -> None:
     """Order the terms of every sum by their variable, in place."""
     names = {field.name for field in message.DESCRIPTOR.fields}
     if {"vars", "coeffs"} <= names:
@@ -319,7 +319,7 @@ def _sort_terms(message) -> None:
     for field, value in message.ListFields():
         if field.message_type:
             for item in value if field.is_repeated else [value]:
-                _sort_terms(item)
+                sort_terms(item)
 
 
 @pytest.mark.parametrize("name", SCENARIOS)
@@ -327,8 +327,8 @@ def test_same_model(name: str):
     expected = _python_model(SCENARIOS[name].python)
     text = _javascript_models()[name]
     actual = json_format.Parse(text, cp_model_pb2.CpModelProto())
-    _sort_terms(expected)
-    _sort_terms(actual)
+    sort_terms(expected)
+    sort_terms(actual)
     assert text_format.MessageToString(actual) == text_format.MessageToString(expected)
 
 

@@ -165,3 +165,26 @@ test("the summary and an empty model", { skip }, async () => {
   assert.equal(solver.objectiveValue, 0);
   assert.match(await solver.responseStats(), /status: OPTIMAL/);
 });
+
+test("a forgotten await is explained", { skip }, async () => {
+  const { CpSolver } = library;
+  const { model, x } = smallModel();
+  const solver = new CpSolver();
+  const status = solver.solve(model);
+  assert.throws(() => solver.value(x), /Write `await`/);
+  assert.equal(await status, "OPTIMAL");
+  assert.ok(solver.value(x) >= 0);
+});
+
+test(
+  "models may be larger than the solver's stack of 8 MB",
+  { skip },
+  async () => {
+    const { CpModel, CpSolver } = library;
+    const model = new CpModel();
+    const name = "a long name ".repeat(20);
+    for (let i = 0; i < 50_000; i++) model.newBoolVar(name);
+    assert.ok(JSON.stringify(model.proto).length > 9e6);
+    assert.equal(await new CpSolver().solve(model), "OPTIMAL");
+  },
+);

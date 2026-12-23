@@ -14,6 +14,8 @@ for (const name of ["log", "info", "debug", "warn", "error"])
 
 onmessage = async ({ data: code }) => {
   let solved;
+  const started = [];
+  hooks.onStarted = (status) => started.push(status);
   hooks.onSolved = ({ status, solution, wall_time }) => {
     solved = { status, solution: solution?.map(Number), wallTime: wall_time };
   };
@@ -23,6 +25,8 @@ onmessage = async ({ data: code }) => {
   );
   try {
     await import(url);
+    // Without `await` in the code, its results would end up in the next run.
+    while (started.length) await started.shift();
     postMessage({ solved });
   } catch (error) {
     postMessage({ error: String(error).replace(/^Error: /, "") });

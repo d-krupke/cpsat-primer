@@ -30,16 +30,25 @@ async function call(name, texts, onEvent = undefined) {
   core ??= createCore();
   const module = await core.catch((error) => {
     core = undefined; // a failed download may be tried again
-    throw error;
+    throw new Error(
+      "CP-SAT could not be loaded. Check your connection and try again.",
+      { cause: error },
+    );
   });
   module.onEvent = onEvent;
   let text;
   try {
-    const types = texts.map(() => "string");
-    text = module.ccall(name, "string", types, texts);
+    // Emscripten's `ccall` would put texts on the stack, which is too small for
+    // large models.
+    const pointers = texts.map((item) => module.stringToNewUTF8(item));
+    text = module.UTF8ToString(module[`_${name}`](...pointers));
+    pointers.forEach((pointer) => module._free(pointer));
   } catch (error) {
     core = undefined; // the memory of a crashed module is not usable
-    throw error;
+    throw new Error(
+      "CP-SAT crashed. The model may be too large for a browser.",
+      { cause: error },
+    );
   }
   if (text.startsWith("!")) throw new Error(text.slice(1));
   return text;

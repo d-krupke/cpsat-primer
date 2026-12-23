@@ -4,13 +4,17 @@ import { LinearExpr } from "./expressions.js";
 import { add, fromJson, multiply } from "./integers.js";
 import { describeModel, describeResponse, solve, validate } from "./cpsat.mjs";
 
-/** `onSolved` learns about every finished solve, used by `worker.js`. */
-export const hooks = { onSolved: undefined };
+/**
+ * For `worker.js`: `onStarted` gets the promise of every solve, `onSolved` the
+ * response once it is finished.
+ */
+export const hooks = { onStarted: undefined, onSolved: undefined };
 
 /** What a solver and a solution callback both know about the last solution. */
 class Answer {
   /** The JSON form of CpSolverResponse. */
   responseProto;
+  isSolving = false;
 
   hasSolution() {
     return ["OPTIMAL", "FEASIBLE"].includes(this.responseProto?.status);
@@ -61,6 +65,8 @@ class Answer {
     return fromJson(this.responseProto?.[name] ?? 0);
   }
   #solved() {
+    if (this.isSolving)
+      throw new Error("Still solving. Write `await` before `solver.solve(…)`.");
     if (!this.hasSolution()) {
       const status = this.responseProto?.status ?? "UNKNOWN";
       throw new Error(`There is no solution, the status is ${status}.`);
@@ -88,7 +94,12 @@ export class CpSolver extends Answer {
   #hasObjective = false;
 
   /** Returns the status, for example "OPTIMAL". */
-  async solve(model, { solutionCallback } = {}) {
+  solve(model, options = {}) {
+    const status = this.#solve(model, options);
+    hooks.onStarted?.(status);
+    return status;
+  }
+  async #solve(model, { solutionCallback }) {
     const { logSearchProgress, ...parameters } = this.parameters;
     // Remembers how to stop, then calls the user's function.
     const listen = (callback) => (value, stop) => {
@@ -109,17 +120,14 @@ export class CpSolver extends Answer {
         }),
     };
     this.responseProto = undefined;
+    this.isSolving = true;
     this.#hasObjective = model.hasObjective();
     try {
       const response = await solve(model.proto, parameters, events);
       // The solver leaves out fields with default values.
       this.responseProto = { status: "UNKNOWN", ...response };
-    } catch (error) {
-      if (!(error instanceof WebAssembly.RuntimeError)) throw error;
-      throw new Error(
-        "CP-SAT could not be loaded or crashed. Check your connection and try again.",
-      );
     } finally {
+      this.isSolving = false;
       this.#stop = undefined;
     }
     hooks.onSolved?.(this.responseProto);
