@@ -17,6 +17,7 @@ from .api_notes import load_api_notes
 from .config import ROOT, BookConfig, ChapterInfo
 from .figures import number_figures
 from .parse import ParseError, parse_markdown
+from .snippets import documented_snippets
 
 _IMAGE_URLS = (
     "https://raw.githubusercontent.com/d-krupke/cpsat-primer/main/",
@@ -38,6 +39,7 @@ class Book:
     chapters: list[Chapter]  # all of them; see `built`
     problems: list[str] = field(default_factory=list)
     figures: dict[str, str] = field(default_factory=dict)  # anchor -> number
+    cards: int = 0  # explanations of names in code
 
     @property
     def built(self) -> list[Chapter]:
@@ -90,9 +92,9 @@ def is_badge(url: str) -> bool:
     return url.startswith("https://img.shields.io/")
 
 
-def load_book(config: BookConfig, root: Path = ROOT) -> Book:
+def load_book(config: BookConfig, root: Path = ROOT, *, hovers: bool = False) -> Book:
+    """`hovers` adds the cards of `hovers.py`, which only the website shows."""
     book = Book(config, [])
-    api = load_api_notes()
     for info in config.chapters:
         text = (root / info.path).read_text(encoding="utf-8")
         for insert in config.inserts:
@@ -101,19 +103,32 @@ def load_book(config: BookConfig, root: Path = ROOT) -> Book:
                     raise ValueError(f"insert does not match once: {insert.before!r}")
                 text = text.replace(insert.before, f"{insert.text}\n\n{insert.before}")
         try:
-            tokens = parse_markdown(
-                text,
-                doubled_backslashes=bool(info.manuscript),
-                api=api if info.api_notes else None,
-            )
+            tokens = parse_markdown(text, doubled_backslashes=bool(info.manuscript))
         except ParseError as error:
             raise ParseError(f"{info.path}: {error}") from error
         anchors = Counter(re.findall(r'<(?:a name|li id)="([^"]+)"', text))
         book.chapters.append(Chapter(info, text, tokens, anchors))
     for number, chapter in enumerate(book.built, start=1):
         book.figures |= number_figures(chapter.tokens, number)
+    if hovers:
+        _add_hovers(book)
     _check(book)
     return book
+
+
+def _add_hovers(book: Book) -> None:
+    # Imported here so that the README and the PDF need no type checker.
+    from .hovers import Hovers
+    from .ty_server import TypeServer
+
+    with TypeServer() as server:
+        finder = Hovers(server, load_api_notes(), documented_snippets())
+        for chapter in book.built:
+            for token in walk(chapter.tokens):
+                if token.type == "fence" and token.info.strip() == "python":
+                    book.cards += finder.add_cards(
+                        token, explain_api=chapter.info.api_notes
+                    )
 
 
 def _check(book: Book) -> None:

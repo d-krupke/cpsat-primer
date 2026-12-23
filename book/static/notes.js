@@ -1,7 +1,8 @@
-// Opens the explanations of code, created in December 2026. `web_render.py`
-// marks the code as `.note` and puts the texts, in the same order, into the
-// hidden `.note-texts` of the listing. They open on pointing, tapping, and
-// keyboard focus; Enter goes on to a link in the text, Escape closes it.
+// Opens the explanations of code, created in December 2026. `web_render.py` puts
+// them into the hidden `.note-texts` of the listing; `data-note` is the number of
+// the one that belongs to a name or to the (i) at the end of a line. They open on
+// pointing, tapping, and keyboard focus; Enter goes on to a link in the text,
+// Escape closes it.
 const GAP = 6;
 const popup = document.createElement("div");
 popup.className = "note-popup";
@@ -13,21 +14,17 @@ document.body.append(popup);
 let current;
 let timer;
 
-function show(note) {
+function show(owner) {
   clearTimeout(timer);
-  if (note === current) return;
+  if (owner === current) return;
   hide();
-  const listing = note.closest(".listing");
-  const index = [...listing.querySelectorAll(".note")].indexOf(note);
-  const text = listing.querySelector(".note-texts").children[index];
-  const code = document.createElement("div");
-  code.className = "code";
-  code.innerHTML = note.innerHTML;
-  popup.replaceChildren(code, text.cloneNode(true));
+  const notes = owner.closest(".listing").querySelector(".note-texts");
+  const note = notes.children[owner.dataset.note].cloneNode(true);
+  popup.replaceChildren(...note.children);
   popup.hidden = false;
-  current = note;
-  note.classList.add("open");
-  note.setAttribute("aria-describedby", popup.id);
+  current = owner;
+  owner.classList.add("open");
+  owner.setAttribute("aria-describedby", popup.id);
   place();
 }
 
@@ -53,30 +50,35 @@ function place() {
   popup.style.top = `${fits ? below : code.top - GAP - height}px`;
 }
 
-const noteAt = (event) => event.target.closest?.(".note");
+const ownerAt = (event) => event.target.closest?.("[data-note]");
 
-for (const note of document.querySelectorAll(".note")) {
-  note.tabIndex = 0;
-  note.setAttribute("role", "button");
+for (const info of document.querySelectorAll(".info")) info.hidden = false;
+// Tab stops only at names of CP-SAT; one at every variable would be in the way.
+for (const name of document.querySelectorAll(".name.main")) {
+  name.tabIndex = 0;
+  name.setAttribute("role", "button");
 }
+for (const code of document.querySelectorAll(".listing:has(.name)"))
+  code.classList.add("explained");
+
 document.addEventListener("pointerover", (event) => {
   if (event.pointerType === "touch") return;
   clearTimeout(timer);
-  const note = noteAt(event);
+  const owner = ownerAt(event);
   // The delays allow to pass over code and to reach a link in the text.
-  if (note) timer = setTimeout(show, 100, note);
+  if (owner) timer = setTimeout(show, current ? 100 : 200, owner);
   else if (current && !popup.contains(event.target))
     timer = setTimeout(hide, 250);
 });
 document.addEventListener("focusin", (event) => {
-  if (noteAt(event)) show(noteAt(event));
+  if (ownerAt(event)) show(ownerAt(event));
   else if (!popup.contains(event.target)) hide();
 });
 document.addEventListener("click", (event) => {
-  if (noteAt(event)) show(noteAt(event));
+  if (ownerAt(event)) show(ownerAt(event));
 });
 document.addEventListener("pointerdown", (event) => {
-  if (!noteAt(event) && !popup.contains(event.target)) hide();
+  if (!ownerAt(event) && !popup.contains(event.target)) hide();
 });
 document.addEventListener("keydown", (event) => {
   if (!current) return;

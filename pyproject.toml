@@ -26,6 +26,8 @@ book = [
     "mdit-py-plugins==0.8.0",
     "pillow",
     "pygments==2.21.1",
+    "ortools", # `ty` looks up the types of its names for the website
+    "ty==1.5.0",
 ]
 
 [tool.uv]

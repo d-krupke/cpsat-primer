@@ -62,15 +62,15 @@ capacity = 2000
 
 # Now we solve the problem
 model = cp_model.CpModel()
-#: xs: One yes-or-no decision per item: **1** if we pack it, **0** if we leave it.
+#: One yes-or-no decision per item: **1** if we pack it, **0** if we leave it.
 xs = [model.new_bool_var(f"x_{i}") for i in range(len(weights))]
 
-#: sum(x * w for x, w in zip(xs, weights)): The solver has not decided anything
-#:   yet, so this is no number. It is an expression for the weight of all packed
-#:   items, because an item that stays here counts 0 times its weight.
+#: The weight of all packed items, because an item that stays here counts 0 times
+#: its weight. The solver has not decided anything yet, so this is no number but
+#: an expression.
 accumulated_weight = sum(x * w for x, w in zip(xs, weights))
-#: accumulated_weight <= capacity: Python compares nothing here. This creates a
-#:   constraint that the solver has to satisfy later.
+#: Python compares nothing here. `<=` creates a constraint that the solver has to
+#: satisfy later.
 model.add(accumulated_weight <= capacity)
 accumulated_value = sum(x * v for x, v in zip(xs, values))
 model.maximize(accumulated_value)
@@ -79,8 +79,7 @@ solver = cp_model.CpSolver()
 solver.parameters.log_search_progress = True  # show what CP-SAT is doing
 solver.solve(model)
 
-#: if solver.value(x): In the solution, `x` is 1 for packed items, which counts as
-#:   true in Python.
+#: In the solution, `x` is 1 for packed items, which counts as true in Python.
 print("Optimal selection:", [i for i, x in enumerate(xs) if solver.value(x)])
 print("Total packed value:", solver.objective_value)
 ```

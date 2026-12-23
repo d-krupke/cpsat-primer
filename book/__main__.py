@@ -18,8 +18,11 @@ def main() -> int:
     dist.mkdir(exist_ok=True)
     start = time.perf_counter()
 
-    book = load_book(load_config())
-    print(f"loaded: {len(book.chapters)} chapters, {len(book.built)} to build")
+    book = load_book(load_config(), hovers=output in ("web", "all"))
+    print(
+        f"loaded: {len(book.chapters)} chapters, {len(book.built)} to build, "
+        f"{book.cards} cards for names in code"
+    )
     try:
         if output in ("readme", "all"):
             text = render_readme(book)

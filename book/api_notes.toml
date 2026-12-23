@@ -43,3 +43,18 @@ log_search_progress = "Prints what the solver is doing. It is the best way to fi
 
 [Constraint]
 only_enforce_if = "The constraint only has to hold if the given Boolean variable is true, or all of them for a list. Otherwise, it may be violated."
+
+# For variables without a description of their own, by the first of these names in
+# their type, so `list[IntVar]` gets the text of `IntVar`
+[types]
+IntVar = "`IntVar` is an integer variable: the solver chooses its value. Boolean variables are integer variables that can only be 0 or 1."
+IntervalVar = "`IntervalVar` is an interval with a start, a size, and an end, for example the time in which a task runs."
+LinearExpr = "`LinearExpr` is a sum of variables, each multiplied by a number. It has no value until the model is solved."
+BoundedLinearExpression = "`BoundedLinearExpression` is a comparison such as `x + y <= 5`. It only has an effect once it is added to a model."
+Literal = "`Literal` is a Boolean variable or its negation."
+Constraint = "`Constraint` is a constraint that already belongs to a model."
+Domain = "`Domain` is a set of whole numbers that a variable may take. It can have gaps."
+CpModel = "`CpModel` contains the variables, constraints, and objective of the problem."
+CpSolver = "`CpSolver` solves models, and holds the parameters of the search and the solution afterwards."
+CpSolverStatus = "`CpSolverStatus` tells how the search ended, for example `OPTIMAL` or `INFEASIBLE`."
+SatParameters = "`SatParameters` are the settings of the solver, such as time limits and logging."

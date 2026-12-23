@@ -78,23 +78,26 @@ prose can get hidden setup lines inside the comment, closed by a line `-->`.
 Every marked block is run automatically; to check what a snippet computes, call
 `run_snippet("modelling/abs_objective")` in a test and assert on the returned
 namespace. When you add or change a snippet, please mark it, or keep its marker
-working. `tests/_snippets.py` documents the format in detail.
+working. `book/snippets.py` documents the format in detail.
 
 ### Explaining Code
 
-A `#:` comment explains a part of the next line. The website shows it when
-readers point at that part; the README and the PDF leave it out, and the code
+A `#:` comment explains the next line. The website shows an (i) at the end of
+the line that opens the text; the README and the PDF leave it out, and the code
 still runs as it is:
 
 ```python
-#: xs: One decision per item, **1** if we pack it.
+#: One decision per item, **1** if we pack it.
 xs = [model.new_bool_var(f"x_{i}") for i in range(n)]
 ```
 
-First comes the code to mark, then the explanation in Markdown. Long
-explanations continue on lines that start with `#:` and at least two spaces.
-Common names of CP-SAT, such as `new_bool_var`, are explained automatically in
-all snippets; you can add more of them to `book/api_notes.toml`.
+The explanation is Markdown and may take several `#:` lines. If the line defines
+a variable, like `xs` here, the text also describes it wherever it is used.
+
+When readers point at a name, the website shows its type or its arguments like
+an editor. This is automatic. If a fragment uses variables from outside, their
+types are only known if its `snippet:` marker says where they come from. The
+texts for names of CP-SAT, such as `new_bool_var`, are in `book/api_notes.toml`.
 
 ## Submitting a Pull Request
 

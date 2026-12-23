@@ -14,7 +14,7 @@ this module adds what is specific to the primer:
 - `<!-- pdf: size=tiny -->` is a layout hint for the next block, see `hints`
 - a table of pictures and captions becomes `figures`, see `figures`
 - `#:` comments in Python code become `note` tokens, the `children` of the
-  `fence`; they are explained in `notes`
+  `fence`; they are explained in `notes`, and `hovers` adds `card` tokens
 - `$...$` and ```` ```math ```` become math tokens with plain TeX
 
 All other comments (e.g. the `snippet:` markers of the tests) are dropped.
@@ -23,6 +23,7 @@ All other comments (e.g. the `snippet:` markers of the tests) are dropped.
 import re
 from collections.abc import Sequence
 from copy import deepcopy
+from functools import cache
 from html.parser import HTMLParser
 
 from markdown_it import MarkdownIt
@@ -30,7 +31,6 @@ from markdown_it.rules_core import StateCore
 from markdown_it.token import Token
 from mdit_py_plugins.dollarmath import dollarmath_plugin
 
-from .api_notes import ApiNotes, add_api_notes
 from .callouts import BY_MARKER
 from .figures import FigureError, group_figures
 from .hints import Hint, HintError, attach_hint, parse_hint
@@ -78,24 +78,31 @@ def normalize_math(tex: str) -> str:
     return re.sub(r"\\\\([{}])", r"\\\1", re.sub(r"\\([\[\]])", r"\1", tex)).strip()
 
 
-def parse_markdown(
-    text: str, *, doubled_backslashes: bool = False, api: ApiNotes | None = None
-) -> list[Token]:
-    """Parse one chapter.
-
-    `doubled_backslashes` is for the chapter generated from LaTeX, which writes
-    every backslash in math twice because mdBook needs it. `api` explains names
-    of CP-SAT in the code.
-    """
+@cache
+def _markdown() -> MarkdownIt:
     md = MarkdownIt("commonmark", {"typographer": True})
     md.enable(["table", "strikethrough", "smartquotes"])
     md.use(dollarmath_plugin, allow_labels=False, double_inline=False)
     md.core.ruler.after("block", "primer_blocks", _blocks_rule)
+    return md
+
+
+def parse_inline(text: str) -> list[Token]:
+    """The tokens of a text without paragraphs."""
+    return _markdown().parseInline(text)[0].children or []
+
+
+def parse_markdown(text: str, *, doubled_backslashes: bool = False) -> list[Token]:
+    """Parse one chapter.
+
+    `doubled_backslashes` is for the chapter generated from LaTeX, which writes
+    every backslash in math twice because mdBook needs it.
+    """
     try:
-        tokens = group_figures(md.parse(text))
+        tokens = group_figures(_markdown().parse(text))
         for token in _walk(tokens):
             if token.type == "fence" and token.info.strip() == "python":
-                _attach_notes(token, md, api or {})
+                _attach_notes(token)
     except (FigureError, HintError, NoteError) as error:
         raise ParseError(str(error)) from error
     for token in _walk(tokens):
@@ -108,17 +115,18 @@ def parse_markdown(
     return tokens
 
 
-def _attach_notes(fence: Token, md: MarkdownIt, api: ApiNotes) -> None:
+def _attach_notes(fence: Token) -> None:
     fence.content, notes = split_notes(fence.content)
     fence.children = [
         Token(
             "note",
             "",
             0,
-            children=md.parseInline(note.text)[0].children,
-            meta={"start": note.start, "end": note.end},
+            content=note.text,
+            children=parse_inline(note.text),
+            meta={"line": note.line},
         )
-        for note in add_api_notes(fence.content, notes, api)
+        for note in notes
     ]
 
 

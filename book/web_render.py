@@ -151,17 +151,38 @@ class WebRenderer(RendererHTML):
         token = tokens[idx]
         language = token.info.strip()
         formatter = HtmlFormatter(cssclass="code", wrapcode=True)
-        notes = token.children or []
-        marks = [(note.meta["start"], note.meta["end"]) for note in notes]
+        notes = token.children or []  # `notes.js` shows them
+        names = sorted(
+            (*place, _name_tag(number, bool(note.meta["main"] and not repeated)))
+            for number, note in enumerate(notes)
+            for repeated, place in enumerate(note.meta.get("places", []))
+        )
+        marks = [(start, end) for start, end, _ in names]
         html = highlight_code(token.content, language, formatter, marks)
-        html = html.replace(MARK_START, '<span class="note">')
+        tags = iter(names)
+        html = re.sub(MARK_START, lambda _: next(tags)[2], html)
         html = html.replace(MARK_END, "</span>")
-        if notes:  # `notes.js` shows them
-            texts = (self.renderInline(n.children or [], options, env) for n in notes)
-            items = "".join(f"<div>{text}</div>" for text in texts)
+        lines = html.split("\n")
+        for number, note in enumerate(notes):
+            if note.type == "note":
+                lines[note.meta["line"]] += (
+                    f'<button class="info" type="button" data-note="{number}"'
+                    ' aria-label="Explain this line" hidden></button>'
+                )
+        html = "\n".join(lines)
+        if notes:
+            items = "".join(self._note(note, options, env) for note in notes)
             html += f'<div class="note-texts" data-pagefind-ignore hidden>{items}</div>'
         kind = "" if language else " output"
         return f'<div class="listing{kind}">{html}</div>\n'
+
+    def _note(self, note: Token, options, env) -> str:
+        text = self.renderInline(note.children or [], options, env)
+        html = f'<div class="text">{text}</div>' if text else ""
+        if note.type == "card":
+            code = highlight_code(note.content, "python", HtmlFormatter(nowrap=True))
+            html = f'<div class="code">{code.strip()}</div>{html}'
+        return f"<div>{html}</div>"
 
     def math_inline(self, tokens, idx, options, env) -> str:
         return self._math.get((tokens[idx].content, False), "")
@@ -215,6 +236,11 @@ class WebRenderer(RendererHTML):
     def html_inline(self, tokens, idx, options, env) -> str:
         self._book.report(self._chapter, f"HTML in text: {tokens[idx].content}")
         return ""
+
+
+def _name_tag(number: int, stands_out: bool) -> str:
+    kind = "name main" if stands_out else "name"
+    return f'<span class="{kind}" data-note="{number}">'
 
 
 def _section_sources(book: Book, chapter: Chapter) -> list[str]:
