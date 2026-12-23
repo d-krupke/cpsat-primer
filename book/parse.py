@@ -1,0 +1,249 @@
+"""Turns the Markdown of one chapter into tokens that every output can render.
+
+Created in December 2026 for the book generator. markdown-it does the parsing;
+this module adds what is specific to the primer:
+
+- `<!-- only: web, pdf -->` ... `<!-- /only -->` limits text to some outputs
+  (the older START/STOP_SKIP_FOR_README markers mean `only: web, pdf`)
+- `<!-- widget: name -->` ... `<!-- /widget -->` wraps the static version of an
+  interactive element
+- `> [!TIP]`, `> :reference:`, ... become `callout` tokens
+- `<a name="x"></a>` becomes the anchor of the heading that follows it
+- `<details><summary>` becomes `details` tokens, a centered `<p>` with an image
+  an `image_block` with link and caption
+- `$...$` and ```` ```math ```` become math tokens with plain TeX
+
+All other comments (e.g. the `snippet:` markers of the tests) are dropped.
+"""
+
+import re
+from collections.abc import Sequence
+from html.parser import HTMLParser
+
+from markdown_it import MarkdownIt
+from markdown_it.rules_core import StateCore
+from markdown_it.token import Token
+from mdit_py_plugins.dollarmath import dollarmath_plugin
+
+OUTPUTS = frozenset({"readme", "web", "pdf"})
+
+# Marker in the Markdown -> (kind of callout, default title)
+CALLOUTS = {
+    "[!TIP]": ("tip", "Tip"),
+    "[!NOTE]": ("info", "Note"),
+    "[!WARNING]": ("warning", "Warning"),
+    ":warning:": ("warning", "Warning"),
+    ":reference:": ("book", "Further reading"),
+    ":log:": ("log", "In the solve log"),
+    ":tune:": ("tune", "Tuning the search"),
+    ":video:": ("video", "Video"),
+}
+
+_COMMENT = re.compile(r"<!--(.*?)-*-->", re.DOTALL)
+_ANCHOR = re.compile(r'<a\s+name="([^"]+)"\s*>(?:\s*</a>)?')
+_DETAILS = re.compile(r"<details>\s*<summary>(.*?)</summary>", re.DOTALL)
+_TITLE = re.compile(r"\*\*(.+?)\*\*")
+
+
+class ParseError(ValueError):
+    """The chapter uses a marker incorrectly."""
+
+
+def parse_marker(comment: str) -> tuple[str, str] | None:
+    """The meaning of an HTML comment, or None if it is just a comment."""
+    text = " ".join(comment.split())
+    if text == "START_SKIP_FOR_README":
+        return "only_open", "web, pdf"
+    if text == "STOP_SKIP_FOR_README" or text == "/only":
+        return "only_close", ""
+    if text == "/widget":
+        return "widget_close", ""
+    if match := re.fullmatch(r"(only|widget):\s*(.+)", text):
+        return f"{match[1]}_open", match[2]
+    return None
+
+
+def parse_outputs(text: str) -> frozenset[str]:
+    outputs = frozenset(name.strip() for name in text.split(","))
+    if unknown := outputs - OUTPUTS:
+        raise ParseError(f"unknown output in `only`: {', '.join(sorted(unknown))}")
+    return outputs
+
+
+def normalize_math(tex: str) -> str:
+    """Undo the extra backslashes GitHub needs around brackets and braces."""
+    return re.sub(r"\\\\([{}])", r"\\\1", re.sub(r"\\([\[\]])", r"\1", tex)).strip()
+
+
+def parse_markdown(text: str, *, doubled_backslashes: bool = False) -> list[Token]:
+    """Parse one chapter.
+
+    `doubled_backslashes` is for the chapter generated from LaTeX, which writes
+    every backslash in math twice because mdBook needs it.
+    """
+    md = MarkdownIt("commonmark", {"typographer": True})
+    md.enable(["table", "strikethrough", "smartquotes"])
+    md.use(dollarmath_plugin, allow_labels=False, double_inline=False)
+    md.core.ruler.after("block", "primer_blocks", _blocks_rule)
+    tokens = md.parse(text)
+    for token in _walk(tokens):
+        if token.type in ("math_inline", "math_block"):
+            if doubled_backslashes:
+                token.content = token.content.replace("\\\\", "\\").strip()
+            elif token.type == "math_inline":
+                token.content = normalize_math(token.content)
+    _check_balance(tokens)
+    return tokens
+
+
+def for_output(tokens: Sequence[Token], output: str) -> list[Token]:
+    """The tokens one output should render, without the `only` markers."""
+    result: list[Token] = []
+    skipping = False
+    for token in tokens:
+        if token.type == "only_open":
+            skipping = output not in token.meta["outputs"]
+        elif token.type == "only_close":
+            skipping = False
+        elif not skipping:
+            result.append(token)
+    return result
+
+
+def _walk(tokens: Sequence[Token]):
+    for token in tokens:
+        yield token
+        yield from _walk(token.children or [])
+
+
+def _blocks_rule(state: StateCore) -> None:
+    """Runs between block and inline parsing, so text can still be adjusted."""
+    result: list[Token] = []
+    pending_anchors: list[str] = []
+    tokens = state.tokens
+    callout_levels: list[int] = []
+    i = 0
+    while i < len(tokens):
+        token = tokens[i]
+        if token.type == "paragraph_open":
+            names = _only_anchors(tokens[i + 1].content)
+            if names:
+                pending_anchors += names
+                i += 3
+                continue
+        if pending_anchors:
+            if token.type == "heading_open":
+                token.meta["anchors"] = pending_anchors
+            else:
+                result.append(
+                    Token("anchors", "", 0, meta={"anchors": pending_anchors})
+                )
+            pending_anchors = []
+
+        if token.type == "html_block":
+            result += _html_block(token)
+        elif token.type == "fence" and token.info.strip() == "math":
+            token.type = "math_block"
+            result.append(token)
+        elif token.type == "code_block":  # indented instead of fenced
+            token.type = "fence"
+            result.append(token)
+        elif token.type == "blockquote_open" and _open_callout(tokens, i):
+            callout_levels.append(token.level)
+            result.append(token)
+            if not tokens[i + 2].content:  # the marker stood alone
+                i += 3
+        elif (
+            token.type == "blockquote_close"
+            and callout_levels
+            and callout_levels[-1] == token.level
+        ):
+            callout_levels.pop()
+            token.type = "callout_close"
+            result.append(token)
+        else:
+            result.append(token)
+        i += 1
+    if pending_anchors:
+        result.append(Token("anchors", "", 0, meta={"anchors": pending_anchors}))
+    state.tokens = result
+
+
+def _only_anchors(text: str) -> list[str]:
+    """Anchor names if the paragraph consists of nothing else."""
+    return [] if _ANCHOR.sub("", text).strip() else _ANCHOR.findall(text)
+
+
+def _open_callout(tokens: list[Token], i: int) -> bool:
+    """Turn the quote at `i` into a callout if it starts with a marker."""
+    if tokens[i + 1].type != "paragraph_open":
+        return False
+    inline = tokens[i + 2]
+    marker, _, rest = inline.content.partition("\n")
+    if marker.strip() not in CALLOUTS:
+        return False
+    kind, title = CALLOUTS[marker.strip()]
+    if match := _TITLE.fullmatch(rest.strip()):
+        title, rest = match[1], ""
+    inline.content = rest
+    tokens[i].type = "callout_open"
+    tokens[i].meta = {"kind": kind, "title": title}
+    return True
+
+
+def _html_block(token: Token) -> list[Token]:
+    result: list[Token] = []
+    for comment in _COMMENT.findall(token.content):
+        marker = parse_marker(comment)
+        if marker is None:
+            continue
+        kind, value = marker
+        meta: dict = {}
+        if kind == "only_open":
+            meta = {"outputs": parse_outputs(value)}
+        elif kind == "widget_open":
+            meta = {"name": value}
+        result.append(Token(kind, "", 0, meta=meta))
+    rest = _COMMENT.sub("", token.content).strip()
+    if rest.startswith("<img") and rest.count("<") == 1:
+        result.append(Token("image_block", "img", 0, meta=_attributes(rest)))
+    elif rest.startswith('<p align="center">') and rest.count("<img") == 1:
+        meta = _attributes(rest)  # including the `href` of the link around it
+        meta["caption"] = " ".join(re.sub(r"<[^>]+>", "", rest).split())
+        result.append(Token("image_block", "img", 0, meta=meta))
+    elif match := _DETAILS.fullmatch(rest):
+        summary = " ".join(match[1].split())
+        result.append(Token("details_open", "", 0, meta={"summary": summary}))
+    elif rest == "</details>":
+        result.append(Token("details_close", "", 0))
+    elif rest:
+        token.content = rest + "\n"
+        result.append(token)
+    return result
+
+
+def _attributes(html: str) -> dict[str, str]:
+    found: dict[str, str] = {}
+
+    class Reader(HTMLParser):
+        def handle_starttag(self, tag, attrs):
+            found.update({key: value or "" for key, value in attrs})
+
+    Reader().feed(html)
+    return found
+
+
+def _check_balance(tokens: Sequence[Token]) -> None:
+    for kind in ("only", "widget", "details"):
+        is_open = False
+        for token in tokens:
+            if token.type == f"{kind}_open":
+                if is_open:
+                    raise ParseError(f"`{kind}` blocks cannot be nested")
+                is_open = True
+            elif token.type == f"{kind}_close":
+                if not is_open:
+                    raise ParseError(f"`/{kind}` without a start")
+                is_open = False
+        if is_open:
+            raise ParseError(f"`{kind}` block is never closed")

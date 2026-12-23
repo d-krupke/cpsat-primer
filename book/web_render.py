@@ -1,0 +1,199 @@
+"""Renders the tokens of one chapter to HTML.
+
+Created in December 2026 for the book generator. No files are written here;
+`web` does that and passes in the finished formulas.
+"""
+
+import re
+from collections.abc import Sequence
+from dataclasses import dataclass, field
+from html import escape
+
+from markdown_it import MarkdownIt
+from markdown_it.renderer import RendererHTML
+from markdown_it.token import Token
+from pygments.formatters.html import HtmlFormatter
+
+from .highlight import highlight_code
+from .config import ROOT
+from .model import Book, Chapter, is_badge, local_image, plain_text, slugify
+
+MathKey = tuple[str, bool]  # TeX, display mode
+
+
+@dataclass
+class Heading:
+    level: int
+    id: str
+    html: str
+
+
+@dataclass
+class Page:
+    title: str = ""
+    body: str = ""
+    headings: list[Heading] = field(default_factory=list)
+
+
+class WebRenderer(RendererHTML):
+    """One instance renders one chapter."""
+
+    def __init__(self, book: Book, chapter: Chapter, math: dict[MathKey, str]):
+        super().__init__()  # registers the methods below by their name
+        self._book = book
+        self._chapter = chapter
+        self._math = math
+        self._page = Page()
+        self._ids: set[str] = set()
+        self._sections = _section_sources(book, chapter)
+
+    def render_page(self, tokens: Sequence[Token]) -> Page:
+        tokens = list(tokens)
+        if tokens and tokens[-1].type == "hr":  # separates chapters in the README
+            tokens.pop()
+        self._page.body = self.render(tokens, MarkdownIt().options, {})
+        return self._page
+
+    # --- headings and links -------------------------------------------------
+
+    def heading_open(self, tokens, idx, options, env) -> str:
+        token, inline = tokens[idx], tokens[idx + 1]
+        slug = unique = slugify(plain_text(inline))
+        number = 1
+        while unique in self._ids:
+            unique = f"{slug}-{number}"
+            number += 1
+        self._ids.add(unique)
+        html = self.renderInline(inline.children or [], options, env)
+        anchors = token.meta.get("anchors", [])
+        spans = "".join(f'<span id="{a}" class="anchor"></span>' for a in anchors)
+        if not self._page.title:
+            token.tag = "h1"
+            self._page.title = plain_text(inline)
+            return f'{spans}<h1 id="{unique}">'
+        level = max(int(token.tag[1]) - 1, 2)  # `###` is the first level below h1
+        tokens[idx + 2].tag = token.tag = f"h{level}"
+        tokens[idx + 2].meta["id"] = (anchors or [unique])[0]
+        tokens[idx + 2].meta["source"] = (
+            self._sections.pop(0) if level == 2 and self._sections else ""
+        )
+        self._page.headings.append(Heading(level, (anchors or [unique])[0], html))
+        return f'{spans}<h{level} id="{unique}">'
+
+    def heading_close(self, tokens, idx, options, env) -> str:
+        token = tokens[idx]
+        if "id" not in token.meta:
+            return "</h1>\n"
+        links = f' <a class="permalink" data-pagefind-ignore href="#{token.meta["id"]}" aria-label="Link to this section">#</a>'
+        if token.meta["source"]:
+            links += f' <a class="edit-section" data-pagefind-ignore href="{token.meta["source"]}">Edit section</a>'
+        return f"{links}</{token.tag}>\n"
+
+    def anchors(self, tokens, idx, options, env) -> str:
+        names = tokens[idx].meta["anchors"]
+        return "".join(f'<span id="{n}" class="anchor"></span>' for n in names) + "\n"
+
+    def link_open(self, tokens, idx, options, env) -> str:
+        href = str(tokens[idx].attrGet("href"))
+        if not href.startswith("#"):
+            return f'<a href="{escape(href)}">'
+        name = href[1:]
+        target = self._book.find_anchor(name)
+        if target is None or target is self._chapter:
+            return f'<a href="#{name}">'
+        if not target.info.in_build:
+            return f'<a href="{self._book.live_link(target.info, name)}">'
+        return f'<a href="{target.info.page}#{name}">'
+
+    # --- images, code, math -------------------------------------------------
+
+    def image(self, tokens, idx, options, env) -> str:
+        src = str(tokens[idx].attrGet("src"))
+        return self._img(src, plain_text(tokens[idx]))
+
+    def image_block(self, tokens, idx, options, env) -> str:
+        meta = tokens[idx].meta
+        img = self._img(meta["src"], meta.get("alt", ""))
+        if "href" not in meta:
+            return f'<div class="figure">{img}</div>\n'
+        link = f'<a href="{escape(meta["href"])}">'
+        caption = f"<figcaption>{link}{escape(meta['caption'])}</a></figcaption>"
+        return f'<figure class="linked">{link}{img}</a>{caption}</figure>\n'
+
+    def _img(self, src: str, alt: str) -> str:
+        if is_badge(src):
+            return escape(alt)
+        path = local_image(src)
+        url = path.relative_to(ROOT).as_posix() if path else src
+        return f'<img src="{escape(url)}" alt="{escape(alt)}">'
+
+    def fence(self, tokens, idx, options, env) -> str:
+        language = tokens[idx].info.strip()
+        formatter = HtmlFormatter(cssclass="code", wrapcode=True)
+        html = highlight_code(tokens[idx].content, language, formatter)
+        kind = "" if language else " output"
+        return f'<div class="listing{kind}">{html}</div>\n'
+
+    def math_inline(self, tokens, idx, options, env) -> str:
+        return self._math.get((tokens[idx].content, False), "")
+
+    def math_block(self, tokens, idx, options, env) -> str:
+        html = self._math.get((tokens[idx].content, True), "")
+        return f'<div class="math" tabindex="0">{html}</div>\n'
+
+    # --- blocks of the primer -----------------------------------------------
+
+    def callout_open(self, tokens, idx, options, env) -> str:
+        meta = tokens[idx].meta
+        title = escape(meta["title"])
+        return (
+            f'<aside class="callout {meta["kind"]}">'
+            f'<img src="static/platypus/{meta["kind"]}.webp" alt="">'
+            f'<div><p class="callout-title">{title}</p>\n'
+        )
+
+    def callout_close(self, tokens, idx, options, env) -> str:
+        return "</div></aside>\n"
+
+    def details_open(self, tokens, idx, options, env) -> str:
+        summary = escape(tokens[idx].meta["summary"])
+        return f"<details><summary>{summary}</summary>\n"
+
+    def details_close(self, tokens, idx, options, env) -> str:
+        return "</details>\n"
+
+    def widget_open(self, tokens, idx, options, env) -> str:
+        return (
+            f'<div class="widget" data-widget="{escape(tokens[idx].meta["name"])}">\n'
+        )
+
+    def widget_close(self, tokens, idx, options, env) -> str:
+        return "</div>\n"
+
+    def table_open(self, tokens, idx, options, env) -> str:
+        return '<div class="table"><table>\n'
+
+    def table_close(self, tokens, idx, options, env) -> str:
+        return "</table></div>\n"
+
+    def html_block(self, tokens, idx, options, env) -> str:
+        html = tokens[idx].content
+        tags = set(re.findall(r"</?([a-zA-Z]+)", html))
+        if unknown := tags - {"ol", "li", "em", "a"}:
+            self._book.report(self._chapter, f"HTML not supported: {sorted(unknown)}")
+        return html
+
+    def html_inline(self, tokens, idx, options, env) -> str:
+        self._book.report(self._chapter, f"HTML in text: {tokens[idx].content}")
+        return ""
+
+
+def _section_sources(book: Book, chapter: Chapter) -> list[str]:
+    """Edit links per section, for a chapter that is maintained in LaTeX."""
+    if chapter.info.manuscript is None:
+        return []
+    folder = chapter.info.manuscript
+    base = f"{book.config.repository}/edit/main/manuscripts/{folder.name}"
+    files = sorted((folder / "sections").glob("*.tex"))
+    # The generated chapter ends with one extra section, the references.
+    return [f"{base}/sections/{f.name}" for f in files] + [f"{base}/references.bib"]

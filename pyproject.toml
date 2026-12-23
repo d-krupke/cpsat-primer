@@ -10,7 +10,23 @@ dependencies = []
 
 [dependency-groups]
 # What the tests in tests/ import; CI installs it (.github/workflows/test.yml).
-dev = ["ortools", "pytest", "pydantic", "pandas", "networkx", "matplotlib"]
+dev = [
+    "ortools",
+    "pytest",
+    "pydantic",
+    "pandas",
+    "networkx",
+    "matplotlib",
+    { include-group = "book" }, # for tests/test_book_*.py and the type checks
+]
+# The book generator (book/__init__.py), a trial since December 2026.
+book = [
+    "jinja2==3.1.6",
+    "markdown-it-py==4.4.0",
+    "mdit-py-plugins==0.8.0",
+    "pillow",
+    "pygments==2.21.1",
+]
 
 [tool.uv]
 package = false
@@ -23,8 +39,12 @@ select = ["E4", "E7", "E9", "F"]
 [tool.ty.src]
 # The examples and evaluations are standalone projects with their own
 # dependencies; only the tests and build scripts are type-checked.
-include = ["tests", ".scripts"]
+include = ["tests", ".scripts", "book"]
 
 [tool.ty.environment]
 # Tests import their helpers (`_snippets`, `_solve`) as top-level modules.
 extra-paths = ["tests"]
+
+[tool.pytest.ini_options]
+# The tests of the book generator import the `book` folder.
+pythonpath = ["."]

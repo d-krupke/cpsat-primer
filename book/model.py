@@ -1,0 +1,129 @@
+"""Joins the parsed chapters into one book and resolves links between them.
+
+Created in December 2026 for the book generator. The outputs only talk to
+`Book`; problems that a reader would notice (dead links, missing images, text
+an output cannot render) are collected in `Book.problems` and fail the build.
+"""
+
+import re
+from collections.abc import Iterator, Sequence
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from markdown_it.token import Token
+
+from .config import ROOT, BookConfig, ChapterInfo
+from .parse import ParseError, parse_markdown
+
+_IMAGE_URLS = (
+    "https://raw.githubusercontent.com/d-krupke/cpsat-primer/main/",
+    "https://github.com/d-krupke/cpsat-primer/blob/main/",
+)
+
+
+@dataclass
+class Chapter:
+    info: ChapterInfo
+    text: str
+    tokens: list[Token]
+    anchors: set[str]
+
+
+@dataclass
+class Book:
+    config: BookConfig
+    chapters: list[Chapter]  # all of them; see `built`
+    problems: list[str] = field(default_factory=list)
+
+    @property
+    def built(self) -> list[Chapter]:
+        return [chapter for chapter in self.chapters if chapter.info.in_build]
+
+    def find_anchor(self, name: str) -> Chapter | None:
+        return next((c for c in self.chapters if name in c.anchors), None)
+
+    def live_link(self, chapter: ChapterInfo, anchor: str = "") -> str:
+        return f"{self.config.live_url}{chapter.page}" + (
+            f"#{anchor}" if anchor else ""
+        )
+
+    def report(self, chapter: Chapter, message: str) -> None:
+        problem = f"{chapter.info.path}: {message}"
+        if problem not in self.problems:
+            self.problems.append(problem)
+
+
+def walk(tokens: Sequence[Token]) -> Iterator[Token]:
+    """All tokens, including those inside of text."""
+    for token in tokens:
+        yield token
+        yield from walk(token.children or [])
+
+
+def plain_text(token: Token) -> str:
+    """The text of a heading or image description without formatting."""
+    kinds = ("text", "code_inline", "math_inline")
+    return "".join(t.content for t in walk([token]) if t.type in kinds)
+
+
+def slugify(text: str) -> str:
+    """Heading ids as mdBook generates them, so existing deep links still work."""
+    kept = re.sub(r"[^\w\s-]", "", text.strip().lower())
+    return re.sub(r"\s", "-", kept)
+
+
+def local_image(url: str) -> Path | None:
+    """The file in the repository behind an image URL, or None if external."""
+    url = url.removesuffix("?raw=true")
+    for prefix in _IMAGE_URLS:
+        if url.startswith(prefix):
+            return ROOT / url.removeprefix(prefix)
+    return None
+
+
+def is_badge(url: str) -> bool:
+    """Badges are links dressed up for GitHub; the book writes their text."""
+    return url.startswith("https://img.shields.io/")
+
+
+def load_book(config: BookConfig, root: Path = ROOT) -> Book:
+    book = Book(config, [])
+    for info in config.chapters:
+        text = (root / info.path).read_text(encoding="utf-8")
+        for insert in config.inserts:
+            if insert.chapter == info.id:
+                if text.count(insert.before) != 1:
+                    raise ValueError(f"insert does not match once: {insert.before!r}")
+                text = text.replace(insert.before, f"{insert.text}\n\n{insert.before}")
+        try:
+            tokens = parse_markdown(text, doubled_backslashes=bool(info.manuscript))
+        except ParseError as error:
+            raise ParseError(f"{info.path}: {error}") from error
+        anchors = set(re.findall(r'<(?:a name|li id)="([^"]+)"', text))
+        book.chapters.append(Chapter(info, text, tokens, anchors))
+    _check(book)
+    return book
+
+
+def _check(book: Book) -> None:
+    owners: dict[str, str] = {}
+    for chapter in book.chapters:
+        for anchor in chapter.anchors:
+            if anchor in owners:
+                book.report(
+                    chapter, f"anchor #{anchor} also exists in {owners[anchor]}"
+                )
+            owners[anchor] = chapter.info.path
+    for chapter in book.built:
+        for token in walk(chapter.tokens):
+            href = str(token.attrGet("href") or "")
+            if href.startswith("#") and book.find_anchor(href[1:]) is None:
+                book.report(chapter, f"link to unknown anchor {href}")
+            if token.type in ("image", "image_block"):
+                src = str(token.attrGet("src") or token.meta.get("src", ""))
+                path = local_image(src)
+                if path is None:
+                    if not src.startswith("https://"):
+                        book.report(chapter, f"image outside the repository: {src}")
+                elif not path.is_file():
+                    book.report(chapter, f"missing image {src}")

@@ -1,0 +1,188 @@
+"""Tests for the README, website, and LaTeX output of the book generator.
+
+Created in December 2026. A tiny book shows the rules; the last tests check
+the real chapters. Nothing here needs Node or LaTeX.
+"""
+
+from pathlib import Path
+
+import pytest
+
+from book.config import ROOT, BookConfig, ChapterInfo, load_config
+from book.latex import a4_cover, read_log
+from book.latex_render import LatexRenderer
+from book.model import Book, load_book
+from book.parse import for_output
+from book.readme import convert, render_readme
+from book.web import template_environment
+from book.web_render import WebRenderer
+
+
+def _book(folder: Path, first: str, second: str = '<a name="b"></a>\n\n## B') -> Book:
+    """Two built chapters, `a` and `b`, and `c`, which is not built."""
+    (folder / "chapters").mkdir()
+    texts = {"a": first, "b": second, "c": '<a name="c"></a>\n\n## C'}
+    for name, text in texts.items():
+        (folder / "chapters" / f"{name}.md").write_text(text, encoding="utf-8")
+    chapters = [ChapterInfo(n, n.upper(), "", in_build=n != "c") for n in texts]
+    config = BookConfig("Book", "", "", "https://live/", "https://repo", chapters, [])
+    return load_book(config, folder)
+
+
+def _web(book: Book, math: dict | None = None) -> str:
+    chapter = book.chapters[0]
+    renderer = WebRenderer(book, chapter, math or {})
+    return renderer.render_page(for_output(chapter.tokens, "web")).body
+
+
+def _latex(book: Book) -> str:
+    chapter = book.chapters[0]
+    return LatexRenderer(book, chapter).render(for_output(chapter.tokens, "pdf"))
+
+
+def test_links_between_chapters(tmp_path: Path):
+    """Pages on the web, numbers in the PDF, the live book for the rest."""
+    book = _book(tmp_path, "## A\n\n[to b](#b) [to c](#c)")
+    web, latex = _web(book), _latex(book)
+    assert '<a href="b.html#b">to b</a>' in web
+    assert '<a href="https://live/c.html#c">to c</a>' in web
+    assert r"\hyperref[web:b]{to b}~\seepage{web:b}" in latex
+    assert r"\weblink{https://live/c.html\#c}{to c}" in latex
+    assert book.problems == []
+
+
+def test_dead_links_and_missing_images_are_problems(tmp_path: Path):
+    """Both would only be noticed by readers otherwise."""
+    url = "https://raw.githubusercontent.com/d-krupke/cpsat-primer/main/images/no.png"
+    book = _book(tmp_path, f"## A\n\n[x](#nowhere)\n\n![x]({url})")
+    assert len(book.problems) == 2
+
+
+def test_heading_ids_match_mdbook(tmp_path: Path):
+    """Deep links into the current book have to keep working."""
+    text = "## A\n\n### Logical Constraints (Propositional Logic)\n\n### X\n\n### X"
+    web = _web(_book(tmp_path, text))
+    assert 'id="logical-constraints-propositional-logic"' in web
+    assert 'id="x"' in web and 'id="x-1"' in web
+
+
+def test_code_is_escaped(tmp_path: Path):
+    """Special characters in code must be shown, not interpreted."""
+    book = _book(tmp_path, "## A\n\n`a_b <c> {d}`\n\n```python\nx < 1\n```")
+    assert "<code>a_b &lt;c&gt; {d}</code>" in _web(book)
+    latex = _latex(book)
+    assert r"\texttt{a\_\allowbreak{}b <c> \{d\}}" in latex
+    assert r"\begin{codelisting}" in latex
+
+
+def test_widget_keeps_its_static_version_everywhere(tmp_path: Path):
+    """Only the website gets the interactive part; the PDF links to it."""
+    text = "## A\n\n<!-- widget: w -->\n\nStatic\n\n<!-- /widget -->\n\nEnd"
+    book = _book(tmp_path, text)
+    assert '<div class="widget" data-widget="w">\n<p>Static</p>' in _web(book)
+    assert "Static\n\n\\webwidget{https://live/a.html}" in _latex(book)
+    assert convert(text) == "## A\n\nStatic\n\nEnd"
+
+
+def test_tables_in_latex(tmp_path: Path):
+    """A one-column table is how the chapters give an image a caption."""
+    book = _book(tmp_path, "## A\n\n| x | y |\n| - | - |\n| 1 | `2` |")
+    assert "x & y \\\\\n\\midrule\n1 & \\texttt{2} \\\\" in _latex(book)
+    image = "https://raw.githubusercontent.com/d-krupke/cpsat-primer/main/images/inverse.png"
+    (tmp_path / "two").mkdir()
+    book = _book(tmp_path / "two", f"## A\n\n| ![x]({image}) |\n| - |\n| Caption |")
+    # The vector version next to the PNG is preferred.
+    assert r"\captionedimage{\bookimage{images/inverse.pdf}}{Caption}" in _latex(book)
+
+
+def test_unsupported_content_is_reported(tmp_path: Path):
+    """Text must never go missing in one output without anyone noticing."""
+    book = _book(tmp_path, "## A\n\n<video></video>\n\nText")
+    _latex(book)
+    _web(book)
+    assert any("PDF" in problem for problem in book.problems)
+    assert any("HTML in text" in problem for problem in book.problems)
+
+
+def test_cover_is_reshaped_from_its_source():
+    """The PDF uses the real cover; a changed page size there must be noticed."""
+    source = (ROOT / "chapters" / "cover" / "cover.tex").read_text(encoding="utf-8")
+    assert "paperwidth=6.3636in,paperheight=9in" in a4_cover(source)
+    with pytest.raises(ValueError, match="page size"):
+        a4_cover("no geometry")
+
+
+def test_templates_compile():
+    """A formatter once broke a condition in one; only a build noticed it."""
+    env = template_environment()
+    names = env.list_templates(extensions=["j2"])
+    assert "chapter.html.j2" in names
+    for name in names:
+        env.get_template(name)
+
+
+def test_long_code_can_break(tmp_path: Path):
+    """Numbers and paths without spaces would run off the page."""
+    book = _book(
+        tmp_path,
+        "## A\n\n`[12345678901234567]` `PiecewiseLinearFunction`\n\n```\n├ a\n```",
+    )
+    latex = _latex(book)
+    assert r"[1234\allowbreak{}5678\allowbreak{}9012\allowbreak{}" in latex
+    assert r"Piecewise\allowbreak{}Linear\allowbreak{}Function" in latex
+    assert r"\codesymbol{├} a" in latex
+
+
+def test_long_tables_can_break(tmp_path: Path):
+    """A page-long table in a callout once made LaTeX add pages forever."""
+    rows = "\n".join(f"> | {i} | text |" for i in range(20))
+    book = _book(tmp_path, f"## A\n\n> [!TIP]\n>\n> | x | y |\n> | - | - |\n{rows}")
+    assert _latex(book).count(r"\begin{tabular}") == 21
+
+
+def test_images_from_other_sites(tmp_path: Path):
+    """Badges become text; the PDF cannot show a picture it does not have."""
+    badge = "[![Open it](https://img.shields.io/x)](https://tool)"
+    book = _book(tmp_path, f"## A\n\n{badge} ![comic](https://xkcd/1.png)")
+    web, latex = _web(book), _latex(book)
+    assert '<a href="https://tool">Open it</a>' in web
+    assert '<img src="https://xkcd/1.png" alt="comic">' in web
+    assert r"\weblink{https://tool}{Open it} [Image: comic]" in latex
+
+
+def test_details_are_folded_on_the_web_only(tmp_path: Path):
+    """The PDF has to show the content, as nobody can open it there."""
+    text = "## A\n\n<details><summary>S</summary>\n\nText\n\n</details>"
+    book = _book(tmp_path, text)
+    assert "<details><summary>S</summary>\n<p>Text</p>\n</details>" in _web(book)
+    assert "\\foldedpart{S}\n\nText" in _latex(book)
+
+
+def test_latex_log_shows_problems():
+    """Missing glyphs and references are only warnings for LaTeX."""
+    log = "Missing character: There is no x\nOverfull \\hbox (12.5pt too wide)\n"
+    problems, overfull = read_log(log + "LaTeX Warning: Reference `a' undefined\n")
+    assert (len(problems), overfull) == (2, 1)
+
+
+def test_all_chapters_are_consistent():
+    """No dead links, duplicate anchors, or missing images in the real book."""
+    assert load_book(load_config()).problems == []
+
+
+def test_config_lists_the_chapters_of_the_live_book():
+    """Until the switch, `book.toml` has to follow `.mdbook/SUMMARY.md`."""
+    summary = (ROOT / ".mdbook" / "SUMMARY.md").read_text(encoding="utf-8")
+    ids = [line.split("./")[1][:-4] for line in summary.splitlines() if "(./" in line]
+    assert [chapter.id for chapter in load_config().chapters] == ids
+
+
+def test_readme_equals_the_current_one():
+    """The generator must reproduce the chapters of README.md to the letter."""
+    current = (ROOT / "README.md").read_text(encoding="utf-8")
+    start = "<!-- This file was generated"
+    header, *chapters = render_readme(load_book(load_config())).split(start)
+    assert current.startswith(header)
+    assert len(chapters) == 17
+    current = current.replace("<!-- chapters/", "<!-- ./chapters/")  # one is odd
+    assert all(start + chapter in current for chapter in chapters)

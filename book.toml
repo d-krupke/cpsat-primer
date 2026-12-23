@@ -1,0 +1,142 @@
+# Structure of the primer: chapter order, parts, titles, and summaries.
+#
+# Created in December 2026 for the new book generator (`book/`), which turns the chapters into the README, the website, and a PDF. The live
+# book is still built by `.scripts/build.py` and does not read this file.
+#
+# To add a chapter: create `chapters/<id>.md` and add a `[[chapters]]` entry at
+# the position where it should appear. `source = "latex"` marks a chapter whose
+# text is maintained in LaTeX; `manuscript` then names its folder.
+
+title = "The CP-SAT Primer"
+subtitle = "Using and Understanding Google OR-Tools’ CP-SAT Solver"
+author = "Dominik Krupke"
+live_url = "https://d-krupke.github.io/cpsat-primer/"
+repository = "https://github.com/d-krupke/cpsat-primer"
+
+# To build only some chapters, e.g. while working on one of them, add
+# `trial = ["intro"]` here; links to all others then go to the live book.
+
+[[chapters]]
+id = "intro"
+title = "Introduction"
+summary = "What CP-SAT can do, whom this book is for, and a first model that packs a knapsack in a few lines."
+
+[[chapters]]
+id = "installation"
+part = "The Basics"
+title = "Installation"
+summary = "Install CP-SAT and check which hardware it benefits from."
+
+[[chapters]]
+id = "example"
+part = "The Basics"
+title = "Example"
+summary = "A short example, from the mathematical notation to running Python code."
+
+[[chapters]]
+id = "modelling"
+part = "The Basics"
+title = "Basic Modeling"
+summary = "Variables, objectives, and the constraints you need for most models."
+
+[[chapters]]
+id = "advanced_modelling"
+part = "The Basics"
+title = "Advanced Modeling"
+summary = "Circuits, intervals, automata, reservoirs, and piecewise linear functions."
+
+[[chapters]]
+id = "parameters"
+part = "The Basics"
+title = "Parameters"
+summary = "Time limits, parallelization, hints, assumptions, and other ways to steer the solver."
+
+[[chapters]]
+id = "understanding_the_log"
+part = "The Basics"
+title = "Understanding the Log"
+summary = "Read the solver log to see how CP-SAT copes with your problem."
+
+[[chapters]]
+id = "search_core"
+part = "The Basics"
+title = "How CP-SAT Reasons: The Search Core"
+summary = "How propagation, clause learning, and linear relaxations work together inside the solver."
+source = "latex"
+manuscript = "manuscripts/cpsat_search_core"
+
+[[chapters]]
+id = "big_picture"
+part = "The Basics"
+title = "Alternatives"
+summary = "Other optimization techniques and tools, and when they fit better than CP-SAT."
+
+[[chapters]]
+id = "mathopt"
+part = "The Basics"
+title = "MathOpt"
+summary = "One modeling layer for CP-SAT and for MIP solvers such as Gurobi or HiGHS."
+
+[[chapters]]
+id = "coding_patterns"
+part = "Advanced Topics"
+title = "Coding Patterns"
+summary = "Design patterns that keep optimization code maintainable."
+
+[[chapters]]
+id = "test_driven_optimization"
+part = "Advanced Topics"
+title = "Test-Driven Development"
+summary = "Develop an optimization algorithm step by step, with tests to rely on."
+
+[[chapters]]
+id = "building_an_optimization_api"
+part = "Advanced Topics"
+title = "Building an Optimization API"
+summary = "Offer long-running optimization jobs as a scalable service."
+
+[[chapters]]
+id = "machine_learning"
+part = "Advanced Topics"
+title = "CP-SAT vs. ML vs. QC"
+summary = "How CP-SAT compares with machine learning and quantum computing."
+
+[[chapters]]
+id = "lns"
+part = "Advanced Topics"
+title = "Large Neighborhood Search"
+summary = "Use CP-SAT inside a heuristic for instances that are too large to solve directly."
+
+[[chapters]]
+id = "benchmarking"
+part = "Advanced Topics"
+title = "Benchmarking your Model"
+summary = "Compare models scientifically and interpret the results."
+
+[[chapters]]
+id = "declarative_modeling"
+part = "Further Material"
+title = "Declarative Modeling with CP-SAT"
+summary = "A separate text on designing models, available as a PDF."
+
+# Temporary: markers that would normally stand in the chapter itself. They are
+# added while loading, so the chapters keep working with `.scripts/build.py`.
+[[insert]]
+chapter = "intro"
+before = "![The CP-SAT Primer — cover]"
+text = "<!-- only: readme -->"  # website and PDF start with the cover
+
+[[insert]]
+chapter = "intro"
+before = "_By [Dominik Krupke]"
+text = "<!-- /only -->"
+
+[[insert]]
+chapter = "intro"
+before = "```python\nfrom ortools.sat.python import cp_model  # pip install"
+text = "<!-- widget: knapsack -->"
+
+[[insert]]
+chapter = "intro"
+before = "How long did CP-SAT take?"
+text = "<!-- /widget -->"
