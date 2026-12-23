@@ -1,0 +1,54 @@
+# CP-SAT for the browser
+
+Created in December 2026 for the interactive examples of the primer.
+
+This folder compiles CP-SAT from the official OR-Tools sources to WebAssembly.
+The website can then ship its own solver and does not have to load one from
+somebody else's server. You only need Docker:
+
+```sh
+wasm/build.sh 16 # number of parallel jobs; writes to dist/wasm/
+```
+
+## How to use the result
+
+```js
+import { solve } from "./cpsat.mjs";
+const response = await solve(model, { max_time_in_seconds: 5 }, console.log);
+```
+
+`model`, the parameters, and the response are the JSON forms of `CpModelProto`,
+`SatParameters`, and `CpSolverResponse`. See `cpsat.mjs` for an example. Call it
+from a web worker, because it blocks until the solver is done.
+
+There is only one solver thread. Browsers allow more only on servers that send
+two special headers, which GitHub Pages does not support.
+
+## Why the result can be trusted
+
+- The compiler image, OR-Tools, and all its dependencies are fixed by checksum
+  or commit (`Dockerfile`, `sources.lock`). Anything else stops the build.
+- After the download, everything is compiled and tested without network access.
+- OR-Tools is not patched except for two build settings: bzip2 is pinned, and
+  the dependencies are linked statically.
+- `SHA256SUMS` lists the checksums of the result, `LICENSES.txt` the licenses.
+
+You still trust the official Emscripten image and the pinned sources themselves.
+
+## Files
+
+| File                             | Purpose                                      |
+| -------------------------------- | -------------------------------------------- |
+| `Dockerfile`, `build.sh`         | the build                                    |
+| `sources.lock`                   | expected commit of every dependency          |
+| `check_sources.sh`, `collect.sh` | steps of the build                           |
+| `cpsat_wasm.cc`, `cpsat.cmake`   | entry point in C++ and how it is linked      |
+| `cpsat.mjs`                      | what websites import                         |
+| `test.mjs`                       | checks the result, runs as part of the build |
+
+## How to update OR-Tools
+
+Change the commit in the `Dockerfile` and run the build. It stops at the first
+dependency that differs and prints its new commit. Check that it is the one
+OR-Tools asks for in `cmake/dependencies/CMakeLists.txt`, then put it into
+`sources.lock`.
