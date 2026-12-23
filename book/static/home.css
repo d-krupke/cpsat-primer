@@ -15,6 +15,9 @@
   gap: 2rem;
   padding-top: 3rem;
 }
+.missing {
+  padding: 5rem 0 3rem;
+}
 /* The book itself, as rendered from chapters/cover/cover.tex. */
 .hero img {
   width: 100%;

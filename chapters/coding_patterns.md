@@ -726,7 +726,7 @@ goods' value. However, after computing and presenting the solution, we might be
 asked to find an alternative solution that does not fill the truck as much, even
 if it means accepting up to a 5% decrease in value.
 
-|                              [![xkcd grapfruit](https://imgs.xkcd.com/comics/fuck_grapefruit.png)](https://xkcd.com/388/)                              |
+|        [![xkcd grapfruit](https://raw.githubusercontent.com/d-krupke/cpsat-primer/main/images/xkcd_fck_grapefruit.png)](https://xkcd.com/388/)         |
 | :----------------------------------------------------------------------------------------------------------------------------------------------------: |
 | Which fruit is the best one? Many problems are multi-objective and there is no clear single objective. By [xkcd](https://xkcd.com/388/) (CC BY-NC 2.5) |
 

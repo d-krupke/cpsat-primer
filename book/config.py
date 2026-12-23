@@ -1,7 +1,7 @@
 """Reads `book.toml`. Created in December 2026 for the book generator."""
 
 import tomllib
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -47,6 +47,8 @@ class BookConfig:
     chapters: list[ChapterInfo]
     inserts: list[Insert]
     pdf_style: Path  # the manuscript whose fonts and callouts the PDF uses
+    redirects: dict[str, str] = field(default_factory=dict)  # old address -> page
+    google_verification: str = ""  # name of the file that Google looks for
 
     def parts(self) -> list[tuple[str | None, list[ChapterInfo]]]:
         """The chapters grouped by part, in reading order."""
@@ -76,9 +78,11 @@ def load_config(path: Path = ROOT / "book.toml") -> BookConfig:
             )
         )
     keys = ("title", "subtitle", "author", "live_url", "repository")
+    keys += ("google_verification",)
     return BookConfig(
         **{key: data[key] for key in keys},
         chapters=chapters,
+        redirects=data["redirects"],
         pdf_style=ROOT / data["pdf_style"],
         inserts=[Insert(**entry) for entry in data.get("insert", [])],
     )

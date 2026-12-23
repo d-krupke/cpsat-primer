@@ -20,6 +20,8 @@ from .config import ROOT
 from .highlight import DarkStyle, LightStyle
 from .model import Book, Chapter, local_image, walk
 from .parse import for_output
+from .web_hosting import write_hosting_files
+from .web_licenses import write_licenses
 from .web_render import MathKey, WebRenderer
 from .web_widgets import copy_widgets
 
@@ -101,6 +103,16 @@ def build_site(book: Book, target: Path) -> dict[str, int]:
         **shared, covers=covers, info=None, first=built[0].info, has_pdf=has_pdf
     )
     (target / "index.html").write_text(html, encoding="utf-8")
+    html = env.get_template("404.html.j2").render(**shared, info=None)
+    (target / "404.html").write_text(html, encoding="utf-8")
+    write_licenses(target, HERE / "node_modules")
+    book.problems += write_hosting_files(
+        target,
+        book.config.live_url,
+        [chapter.info.page for chapter in built],
+        book.config.redirects if len(built) == len(book.chapters) else {},
+        book.config.google_verification,
+    )
     return {"pages": len(built) + 1, "formulas": len(math), "images": images}
 
 

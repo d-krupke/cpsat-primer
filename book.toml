@@ -12,6 +12,8 @@ subtitle = "Using and Understanding Google OR-Tools’ CP-SAT Solver"
 author = "Dominik Krupke"
 live_url = "https://d-krupke.github.io/cpsat-primer/"
 repository = "https://github.com/d-krupke/cpsat-primer"
+# Google finds this file on the website and knows that the site is ours.
+google_verification = "googlef189f87bd09b0f17.html"
 # The PDF takes fonts, math, and callouts from the preamble of this manuscript.
 pdf_style = "manuscripts/cpsat_search_core"
 
@@ -121,6 +123,23 @@ id = "declarative_modeling"
 part = "Further Material"
 title = "Declarative Modeling with CP-SAT"
 summary = "A separate text on designing models, available as a PDF."
+
+# Addresses that the website had in the past, so that old links keep working.
+[redirects]
+"chapters/machine_learning.html" = "machine_learning.html"
+"00_intro.html" = "intro.html"
+"01_installation.html" = "installation.html"
+"02_example.html" = "example.html"
+"03_big_picture.html" = "big_picture.html"
+"04_modelling.html" = "modelling.html"
+"04B_advanced_modelling.html" = "advanced_modelling.html"
+"05_parameters.html" = "parameters.html"
+"06_coding_patterns.html" = "coding_patterns.html"
+"07_under_the_hood.html" = "search_core.html"
+"under_the_hood.html" = "search_core.html"
+"08_benchmarking.html" = "benchmarking.html"
+"09_lns.html" = "lns.html"
+"print.html" = "index.html"
 
 # Temporary: markers that would normally stand in the chapter itself. They are
 # added while loading, so the chapters keep working with `.scripts/build.py`.
