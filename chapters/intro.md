@@ -76,6 +76,12 @@ print("Optimal selection:", [i for i, x in enumerate(xs) if solver.value(x)])
 print("Total packed value:", solver.objective_value)
 ```
 
+<!-- START_SKIP_FOR_README -->
+<div id="knapsack" hidden></div>
+<link rel="stylesheet" href="knapsack.css">
+<script type="module" src="knapsack.js"></script>
+
+<!-- STOP_SKIP_FOR_README -->
 ```
 Optimal selection: [2, 14, 19, 20, 29, 33, 52, 53, 54, 58, 66, 72, 76, 77, 81, 86, 93, 94, 96]
 Total packed value: 1161.0
