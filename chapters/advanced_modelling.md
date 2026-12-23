@@ -408,35 +408,36 @@ pure integer variable, all arguments also accept an affine expression, e.g.,
 ```python
 model = cp_model.CpModel()
 
-start_var = model.new_int_var(0, 100, "start")
+# every interval below gets its own start
+start_vars = [model.new_int_var(0, 100, f"start_{i}") for i in range(4)]
 length_var = model.new_int_var(10, 20, "length")
-end_var = model.new_int_var(0, 100, "end")
+end_vars = [model.new_int_var(0, 100, f"end_{i}") for i in range(2)]
 is_present_var = model.new_bool_var("is_present")
 
 # creating an interval whose length can be influenced by a variable (more expensive)
 flexible_interval = model.new_interval_var(
-    start=start_var, size=length_var, end=end_var, name="flexible_interval"
+    start=start_vars[0], size=length_var, end=end_vars[0], name="flexible_interval"
 )
 
 # creating an interval of fixed length
 fixed_interval = model.new_fixed_size_interval_var(
-    start=start_var,
+    start=start_vars[1],
     size=10,  # needs to be a constant
     name="fixed_interval",
 )
 
 # creating an interval that can be present or not and whose length can be influenced by a variable (most expensive)
 optional_interval = model.new_optional_interval_var(
-    start=start_var,
+    start=start_vars[2],
     size=length_var,
-    end=end_var,
+    end=end_vars[1],
     is_present=is_present_var,
     name="optional_interval",
 )
 
 # creating an interval that can be present or not
 optional_fixed_interval = model.new_optional_fixed_size_interval_var(
-    start=start_var,
+    start=start_vars[3],
     size=10,  # needs to be a constant
     is_present=is_present_var,
     name="optional_fixed_interval",
@@ -463,9 +464,6 @@ and ensures that no two present intervals overlap.
 
 ```python
 # Changed in ortools 9.15: was add_no_overlap(interval_vars=[...])
-#: This only shows the syntax. These intervals share `start_var`, and two of
-#: them are always present, so they always overlap and the model has no
-#: solution.
 model.add_no_overlap(
     intervals=[
         flexible_interval,
@@ -648,7 +646,7 @@ interval_vars = {
     for meeting_name, meeting_info in meetings.items()
 }
 
-# Ensure that now two meetings overlap
+# Ensure that no two meetings overlap
 model.add_no_overlap(list(interval_vars.values()))
 ```
 

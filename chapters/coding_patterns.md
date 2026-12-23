@@ -423,7 +423,10 @@ def solve_knapsack(
             objective=solver.objective_value,
             upper_bound=solver.best_objective_bound,
         )
-    return KnapsackSolution(selected_items=[], objective=0, upper_bound=0)
+    # Nothing found in time: no solution can be better than packing all items
+    return KnapsackSolution(
+        selected_items=[], objective=0, upper_bound=sum(instance.values)
+    )
 ```
 
 You can use the serialization and deserialization capabilities of Pydantic to

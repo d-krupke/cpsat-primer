@@ -818,14 +818,14 @@ def plot_performance_profile(
             areas = {}
             for strat in profile.columns:
                 y = profile[strat].astype(float).values
-                areas[strat] = np.trapz(y, x=log_x)
+                areas[strat] = np.trapezoid(y, x=log_x)
             best_solver = max(areas, key=areas.get)
         else:
             # integrate ρ(Δ) w.r.t. Δ
             areas = {}
             for strat in profile.columns:
                 y = profile[strat].astype(float).values
-                areas[strat] = np.trapz(y, x=all_x)
+                areas[strat] = np.trapezoid(y, x=all_x)
             best_solver = max(areas, key=areas.get)
 
     # 7) Create or use existing Axes

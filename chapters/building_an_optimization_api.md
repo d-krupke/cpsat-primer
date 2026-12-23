@@ -740,7 +740,8 @@ def send_webhook(job_request: TspJobRequest, job_status: TspJobStatus) -> None:
         try:
             # Send a POST request to the webhook URL
             response = httpx.post(
-                url=f"{job_request.webhook_url}", json=job_status.model_dump_json()
+                url=f"{job_request.webhook_url}",
+                json=job_status.model_dump(mode="json"),
             )
             response.raise_for_status()  # Raise an error for bad responses
         except httpx.HTTPStatusError as e:

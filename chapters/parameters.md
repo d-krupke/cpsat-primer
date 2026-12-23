@@ -914,9 +914,8 @@ solver = cp_model.CpSolver()
 -->
 
 ```python
-#: 3 is also the default in current versions, so choose a smaller number to save
-#: time.
-solver.parameters.max_presolve_iterations = 3
+#: The default is 3.
+solver.parameters.max_presolve_iterations = 1
 ```
 
 You can also limit specific presolve techniques. For instance, you can constrain

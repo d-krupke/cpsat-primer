@@ -2240,35 +2240,36 @@ pure integer variable, all arguments also accept an affine expression, e.g.,
 ```python
 model = cp_model.CpModel()
 
-start_var = model.new_int_var(0, 100, "start")
+# every interval below gets its own start
+start_vars = [model.new_int_var(0, 100, f"start_{i}") for i in range(4)]
 length_var = model.new_int_var(10, 20, "length")
-end_var = model.new_int_var(0, 100, "end")
+end_vars = [model.new_int_var(0, 100, f"end_{i}") for i in range(2)]
 is_present_var = model.new_bool_var("is_present")
 
 # creating an interval whose length can be influenced by a variable (more expensive)
 flexible_interval = model.new_interval_var(
-    start=start_var, size=length_var, end=end_var, name="flexible_interval"
+    start=start_vars[0], size=length_var, end=end_vars[0], name="flexible_interval"
 )
 
 # creating an interval of fixed length
 fixed_interval = model.new_fixed_size_interval_var(
-    start=start_var,
+    start=start_vars[1],
     size=10,  # needs to be a constant
     name="fixed_interval",
 )
 
 # creating an interval that can be present or not and whose length can be influenced by a variable (most expensive)
 optional_interval = model.new_optional_interval_var(
-    start=start_var,
+    start=start_vars[2],
     size=length_var,
-    end=end_var,
+    end=end_vars[1],
     is_present=is_present_var,
     name="optional_interval",
 )
 
 # creating an interval that can be present or not
 optional_fixed_interval = model.new_optional_fixed_size_interval_var(
-    start=start_var,
+    start=start_vars[3],
     size=10,  # needs to be a constant
     is_present=is_present_var,
     name="optional_fixed_interval",
@@ -2473,7 +2474,7 @@ interval_vars = {
     for meeting_name, meeting_info in meetings.items()
 }
 
-# Ensure that now two meetings overlap
+# Ensure that no two meetings overlap
 model.add_no_overlap(list(interval_vars.values()))
 ```
 
@@ -4223,7 +4224,7 @@ solver = cp_model.CpSolver()
 -->
 
 ```python
-solver.parameters.max_presolve_iterations = 3
+solver.parameters.max_presolve_iterations = 1
 ```
 
 You can also limit specific presolve techniques. For instance, you can constrain
@@ -5413,7 +5414,10 @@ def solve_knapsack(
             objective=solver.objective_value,
             upper_bound=solver.best_objective_bound,
         )
-    return KnapsackSolution(selected_items=[], objective=0, upper_bound=0)
+    # Nothing found in time: no solution can be better than packing all items
+    return KnapsackSolution(
+        selected_items=[], objective=0, upper_bound=sum(instance.values)
+    )
 ```
 
 You can use the serialization and deserialization capabilities of Pydantic to
@@ -8117,7 +8121,7 @@ def test_fixed_instance():
                 )
             )
 
-    # Total demand: 7*2 (day) + 7*1 (morning) + 7*1 (night) = 28 + 7 + 7 = 42 shifts needed
+    # Total demand: 7*2 (day) + 7*1 (morning) + 7*1 (night) = 14 + 7 + 7 = 28 shifts needed
 
     nurses = [
         Nurse(
@@ -9372,7 +9376,8 @@ def send_webhook(job_request: TspJobRequest, job_status: TspJobStatus) -> None:
         try:
             # Send a POST request to the webhook URL
             response = httpx.post(
-                url=f"{job_request.webhook_url}", json=job_status.model_dump_json()
+                url=f"{job_request.webhook_url}",
+                json=job_status.model_dump(mode="json"),
             )
             response.raise_for_status()  # Raise an error for bad responses
         except httpx.HTTPStatusError as e:
@@ -11088,14 +11093,14 @@ def plot_performance_profile(
             areas = {}
             for strat in profile.columns:
                 y = profile[strat].astype(float).values
-                areas[strat] = np.trapz(y, x=log_x)
+                areas[strat] = np.trapezoid(y, x=log_x)
             best_solver = max(areas, key=areas.get)
         else:
             # integrate ρ(Δ) w.r.t. Δ
             areas = {}
             for strat in profile.columns:
                 y = profile[strat].astype(float).values
-                areas[strat] = np.trapz(y, x=all_x)
+                areas[strat] = np.trapezoid(y, x=all_x)
             best_solver = max(areas, key=areas.get)
 
     # 7) Create or use existing Axes
