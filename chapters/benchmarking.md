@@ -413,6 +413,8 @@ def plot_performance_scatter(
     baseline = baseline.replace([np.inf, -np.inf], np.nan)
     new_values = new_values.replace([np.inf, -np.inf], np.nan)
 
+    #: The upper end of both axes, with a margin of 5% so that no point lies on
+    #: the edge.
     max_val = max(baseline.max(skipna=True), new_values.max(skipna=True)) * 1.05
     min_val = min(baseline.min(skipna=True), new_values.min(skipna=True)) * 0.95
 
@@ -421,6 +423,8 @@ def plot_performance_scatter(
 
     if lower_is_better:
         # replace NA values with max_val
+        #: The values of the old version. An instance without a result moves to
+        #: the worst end of the axis.
         baseline = baseline.fillna(max_val)
         new_values = new_values.fillna(max_val)
     else:
@@ -756,6 +760,8 @@ def plot_performance_profile(
         raise ValueError("`comparison` must be 'relative' or 'absolute'.")
 
     # 1) Compute best value per instance
+    #: The best value for each instance. `direction` is `"min"` or `"max"`,
+    #: which is also the name of the pandas function.
     best_val = data.groupby(instance_column)[metric_column].agg(direction)
 
     # 2) Pivot to get per-instance × per-strategy medians
@@ -797,6 +803,9 @@ def plot_performance_profile(
     profile = pd.DataFrame(index=all_x, columns=comp.columns, dtype=float)
 
     for x in all_x:
+        #: For each strategy, the number of instances that are at most this far
+        #: from the best. A missing result is `NaN` and never counts as `<= x`,
+        #: so it lowers the curve.
         leq = (comp <= x).sum(axis=0)
         profile.loc[x] = leq / n_instances
 

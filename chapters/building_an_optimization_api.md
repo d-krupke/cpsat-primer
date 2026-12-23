@@ -348,6 +348,8 @@ class TspSolver:
                 for edge in tsp_instance.edges
             )
         )
+        #: There are no loops (arcs from a node to itself) for skipping a node,
+        #: so the tour has to visit all of them.
         self.model.add_circuit(
             [(source, target, var) for (source, target), var in self.edge_vars.items()]
         )
@@ -360,6 +362,8 @@ class TspSolver:
             solver.log_callback = log_callback
         status = solver.Solve(self.model)
         if status in (cp_model.OPTIMAL, cp_model.FEASIBLE):
+            #: The next node for each node. This works because a tour leaves
+            #: every node exactly once.
             successor = {
                 source: target
                 for (source, target), var in self.edge_vars.items()
@@ -383,6 +387,8 @@ class TspSolver:
         return TspSolution(
             node_order=None,
             cost=float("inf"),
+            #: Even without a solution, the solver may already have proven a
+            #: bound.
             lower_bound=solver.best_objective_bound,
         )
 ```
@@ -469,6 +475,8 @@ class TspJobStatus(BaseModel):
     A response model for the status of a TSP job.
     """
 
+    #: `default_factory` is called for every new job. With `default=uuid4()`,
+    #: all jobs would share the same ID.
     task_id: UUID = Field(default_factory=uuid4, description="The ID of the task.")
     status: str = Field(default="Submitted", description="The status of the task.")
     submitted_at: datetime = Field(
@@ -571,6 +579,7 @@ def set_solution(self, task_id: UUID, solution: TspSolution) -> None:
     """Set a TSP solution in Redis with an expiration time."""
     try:
         self._redis.set(
+            #: Redis deletes the entry on its own after this many seconds.
             f"solution:{task_id}", solution.model_dump_json(), ex=self._expire_time
         )
     except redis.RedisError as e:
@@ -581,6 +590,8 @@ def register_job(self, request: TspJobRequest) -> TspJobStatus:
     """Register a new TSP job request and status in Redis."""
     job_status = TspJobStatus()
     try:
+        #: Collects the commands and sends them together, so there is never a
+        #: status without its request.
         pipeline = self._redis.pipeline()
         pipeline.set(
             f"status:{job_status.task_id}",
@@ -618,6 +629,8 @@ def update_job_status(self, job_status: TspJobStatus) -> None:
 def list_jobs(self) -> List[TspJobStatus]:
     """List all TSP job statuses."""
     try:
+        #: The keys of all jobs. `KEYS` searches the whole database, which is
+        #: fine here but slow for a large one.
         status_keys = self._redis.keys("status:*")
         data = self._redis.mget(status_keys)
         return [TspJobStatus(**json.loads(status)) for status in data if status]
@@ -682,6 +695,8 @@ def get_db_connection() -> TspJobDbConnection:
 
 def get_task_queue() -> Queue:
     """Provides a Redis Queue instance."""
+    #: The queue uses its own database, so its entries don't mix with the jobs
+    #: in database 0.
     redis_client = redis.Redis(host="optimization_api_redis", port=6379, db=1)
     return Queue(connection=redis_client)
 ```

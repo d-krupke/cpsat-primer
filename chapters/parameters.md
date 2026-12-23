@@ -223,7 +223,11 @@ class MySolutionCallback(cp_model.CpSolverSolutionCallback):
     def on_solution_callback(self):
         obj = self.objective_value  # Best solution value
         bound = self.best_objective_bound  # Best bound
+        #: Inside a callback, the callback itself knows the values of the new
+        #: solution. The solver object can't be asked before the search is over.
         print(f"The current value of x is {self.Value(x)}")
+        #: The optimum lies between `obj` and `bound`, so this solution is less
+        #: than 10 away from it.
         if abs(obj - bound) < 10:
             self.StopSearch()  # Stop search for a better solution
         # ...
@@ -271,6 +275,8 @@ solver = cp_model.CpSolver()
 
 def bound_callback(bound):
     print(f"New bound: {bound}")
+    #: When minimizing, the bound rises during the search: no solution can cost
+    #: less than this.
     if bound > 100:
         solver.stop_search()
 
@@ -289,6 +295,8 @@ class BoundCallback:
     def __init__(self, solver) -> None:
         self.solver = solver
 
+    #: This lets you use an object like a function: `solver.best_bound_callback
+    #: = BoundCallback(solver)`.
     def __call__(self, bound):
         print(f"New bound: {bound}")
         if bound > 200:
@@ -628,6 +636,8 @@ solver = cp_model.CpSolver()
 ```python
 solver.parameters.fix_variables_to_their_hinted_value = True
 status = solver.solve(model)
+#: You get the same status if the model has no solution even without the hints.
+#: So check that first.
 if status == cp_model.INFEASIBLE:
     print("Hints are conflicting or infeasible!")
 ```
@@ -701,7 +711,11 @@ def complete_hint(
         )
         return False
 
+    #: Two hints for the same variable would make the model invalid, so the old
+    #: ones have to go first.
     model.clear_hints()
+    #: Goes through all variables by their number in the model, so you don't
+    #: have to collect them yourself.
     for i in range(len(model.proto.variables)):
         var = model.get_int_var_from_proto_index(i)
         model.add_hint(var, solver.value(var))
@@ -758,6 +772,8 @@ in your model.
 ```python
 # Example after solving the model
 for i, v in enumerate(self.model.proto.variables):
+    #: A domain is a flat list of ranges: `[0, 3, 7, 9]` stands for 0 to 3 and 7
+    #: to 9.
     print(f"Tightened domain for variable {i} '{v.name}' is {solver.response_proto.tightened_variables[i].domain}")
 ```
 
@@ -823,6 +839,7 @@ y = model.new_int_var(0, 100, 'y')
 z = model.new_int_var(0, 100, 'z')
 
 # Constraints
+#: A switch for the constraint below, which only has to hold if this is 1.
 indicator_1 = model.new_bool_var('Indicator 1: x + y <= 4')
 model.add(x + y <= 4).only_enforce_if(indicator_1)
 indicator_2 = model.new_bool_var('Indicator 2: x + z <= 2')
@@ -831,6 +848,8 @@ indicator_3 = model.new_bool_var('Indicator 3: z >= 4')
 model.add(z >= 4).only_enforce_if(indicator_3)
 
 # Assumptions
+#: Turns all three switches on. Because these are assumptions and not
+#: constraints, the solver can tell which of them don't work together.
 model.add_assumptions([indicator_1, indicator_2, indicator_3])
 
 # Solve
@@ -840,6 +859,8 @@ status = solver.solve(model)
 assert status == cp_model.INFEASIBLE
 
 print("Minimal unsat core:")
+#: Returns the numbers of the variables, so their names have to be looked up in
+#: the model. CP-SAT doesn't guarantee that the set is as small as possible.
 for var_index in solver.sufficient_assumptions_for_infeasibility():
     print(f"{var_index}: '{model.proto.variables[var_index].name}'")
 ```
@@ -893,6 +914,8 @@ solver = cp_model.CpSolver()
 -->
 
 ```python
+#: 3 is also the default in current versions, so choose a smaller number to save
+#: time.
 solver.parameters.max_presolve_iterations = 3
 ```
 
@@ -906,6 +929,7 @@ solver = cp_model.CpSolver()
 -->
 
 ```python
+#: The default is 2, and 0 turns probing off.
 solver.parameters.cp_model_probing_level = 1
 solver.parameters.presolve_probing_deterministic_time_limit = 5
 ```

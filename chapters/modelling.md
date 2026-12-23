@@ -161,6 +161,8 @@ bs = model.new_bool_var_series("b", df.index)  # noqa: F841
 
 # Using the dot product on the pandas DataFrame is actually a pretty
 # convenient way to create common linear expressions.
+#: Multiplies every variable by the weight with the same label and adds
+#: everything up. This only works if both use the same index.
 model.add(bs @ df["weight"] <= 100)
 model.maximize(bs @ df["value"])
 ```
@@ -285,6 +287,7 @@ model = cp_model.CpModel()
 domain = cp_model.Domain.from_values([2, 5, 8, 10, 20, 50, 90])
 
 # Can also be done via intervals
+#: The values from 8 to 12 and from 14 to 20. The 13 is missing.
 domain_2 = cp_model.Domain.from_intervals([[8, 12], [14, 20]])
 
 # There are also some operations available
@@ -336,6 +339,8 @@ variables and generators.
 ```python
 model = cp_model.CpModel()
 x_vars = [model.new_bool_var(f"x{i}") for i in range(10)]
+#: `~x` is 1 if `x` is 0. An odd `i` therefore costs something if its variable
+#: is 0, and an even `i` if its variable is 1.
 model.minimize(sum(i * x_vars[i] if i % 2 == 0 else i * ~x_vars[i] for i in range(10)))
 ```
 
@@ -369,6 +374,8 @@ solver = cp_model.CpSolver()
 solver.solve(model)
 
 # Fix the first objective and optimize for the second
+#: The solver returns the objective value as a `float`, but constraints need
+#: whole numbers.
 model.add(first_objective == int(solver.objective_value))  # fix previous objective
 model.minimize(second_objective)  # optimize for second objective
 solver.solve(model)
@@ -393,6 +400,8 @@ x = model.new_int_var(-100, 100, "x")
 
 ```python
 # Assuming x is already defined in your model
+#: The absolute value of `x`. As `x` lies between −100 and 100, this can't be
+#: more than 100.
 abs_x = model.new_int_var(
     0, 100, "|x|"
 )  # Create a variable to represent the absolute value of x
@@ -473,6 +482,8 @@ x = model.new_int_var(-100, 100, "x")
 y = model.new_int_var(-100, 100, "y")
 
 model.add(x - y == 0)
+#: The first constraint makes `x` and `y` equal, so this one becomes $3x = 4$.
+#: No whole number solves that.
 model.add(4 - x == 2 * y)
 
 solver = cp_model.CpSolver()
@@ -819,6 +830,7 @@ truck_c = model.new_bool_var("truck_c")
 model.add_exactly_one([truck_a, truck_b, truck_c])
 
 # Depending on which truck is rented, the load value is limited
+#: If `truck_a` is 0, this constraint is simply ignored.
 model.add(load_value <= 50).only_enforce_if(truck_a)
 model.add(load_value <= 80).only_enforce_if(truck_b)
 model.add(load_value <= 100).only_enforce_if(truck_c)
@@ -891,6 +903,7 @@ y = model.new_int_var(-100, 100, "y")
 z = model.new_int_var(-100, 100, "z")
 
 # Create an auxiliary variable for the absolute value of x+z
+#: The absolute value of `x + z`. Both can reach 100, so this can go up to 200.
 abs_xz = model.new_int_var(0, 200, "|x+z|")
 model.add_abs_equality(target=abs_xz, expr=x + z)
 
@@ -899,6 +912,8 @@ max_xyz = model.new_int_var(-100, 100, "max(x, y-1, z)")
 # Changed in ortools 9.15: was add_max_equality(target=max_xyz, exprs=[x, y - 1, z])
 model.add_max_equality(max_xyz, x, y - 1, z)
 
+#: The smallest of the three values. `y - 1` can go down to −101, so the lower
+#: bound has to allow this.
 min_xyz = model.new_int_var(-101, 100, "min(x, y-1, z)")
 # Changed in ortools 9.15: was add_min_equality(target=min_xyz, exprs=[x, y - 1, z])
 model.add_min_equality(min_xyz, x, y - 1, z)
@@ -927,6 +942,8 @@ model.add(max_xyz >= y)
 model.add(max_xyz >= z)
 
 # Minimizing max_xyz to ensure it accurately reflects the maximum value
+#: If you maximized instead, `max_xyz` would just go up to 100, whatever `x`,
+#: `y`, and `z` are.
 model.minimize(max_xyz)
 ```
 
@@ -958,10 +975,14 @@ to represent the result of the operation.
 model = cp_model.CpModel()
 x = model.new_int_var(-100, 100, "x")
 y = model.new_int_var(-100, 100, "y")
+#: The divisor below. It must never be 0, so 0 is cut out of its domain.
+#: Otherwise, CP-SAT rejects the model as invalid.
 z = model.new_int_var_from_domain(
     cp_model.Domain.from_intervals([[-100, -1], [1, 100]]), "z"
 )
 
+#: The product of the three variables. The bounds are the smallest and largest
+#: value it can have.
 xyz = model.new_int_var(-(100**3), 100**3, "x*y*z")
 model.add_multiplication_equality(xyz, [x, y, z])  # xyz = x*y*z
 
@@ -1016,6 +1037,8 @@ model = cp_model.CpModel()
 b1 = model.new_bool_var("b1")
 b2 = model.new_bool_var("b2")
 
+#: The product of `b1` and `b2`. It has to be 1 if both are 1, and 0 in all
+#: other cases.
 b1b2 = model.new_bool_var("b1b2")
 model.add_implication(~b1, ~b1b2)
 model.add_implication(~b2, ~b1b2)
@@ -1060,6 +1083,8 @@ model.add_all_different([x, y, z])
 
 # Advanced usage with transformations
 vars = [model.new_int_var(0, 10, f"v_{i}") for i in range(10)]
+#: Not the variables have to be different here but the sums $v_i + i$. In the
+#: N-queens problem, this keeps two queens off the same diagonal.
 model.add_all_different([x + i for i, x in enumerate(vars)])
 ```
 
@@ -1121,6 +1146,8 @@ x_employee_3 = model.new_bool_var("x_employee_3")
 x_employee_4 = model.new_bool_var("x_employee_4")
 
 # Define the allowed assignments
+#: One allowed combination per row, in the same order as the variables below.
+#: Here, one of the first two employees works together with one of the last two.
 allowed_assignments = [
     [1, 0, 1, 0],
     [0, 1, 1, 0],
@@ -1145,6 +1172,8 @@ x_employee_4 = model.new_bool_var("x_employee_4")
 -->
 
 ```python
+#: One forbidden combination per row. Everything that isn't listed stays
+#: allowed.
 prohibit_assignments = [
     [1, 0, 1, 0],
     [0, 1, 1, 0],
@@ -1245,6 +1274,7 @@ z = model.new_int_var(-100, 100, "z")
 var_array = [x, y, z]
 
 # Create a variable for the index and a variable for the value at that index.
+#: A position in `var_array`. As in Python, counting starts at 0.
 index_var = model.new_int_var(0, len(var_array) - 1, "index")
 value_at_index_var = model.new_int_var(-100, 100, "value_at_index")
 
@@ -1275,6 +1305,7 @@ model = cp_model.CpModel()
 v = [model.new_int_var(0, 5, f"v_{i}") for i in range(6)]
 w = [model.new_int_var(0, 5, f"w_{i}") for i in range(6)]
 
+#: If `v[2]` is 4, then `w[4]` has to be 2, and the other way around.
 model.add_inverse(v, w)
 ```
 
