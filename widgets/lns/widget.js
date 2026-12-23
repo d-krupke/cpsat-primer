@@ -1,0 +1,217 @@
+// A large neighborhood search that readers do by hand, created in December 2026.
+//
+// `move.js` is the code that CP-SAT runs for every click. `search.js` knows the
+// tour, `map.js` draws it, `tour.js` calculates; this file connects them.
+import { CodeRunner } from "../cpsat/client.js";
+import { createEditor } from "../cpsat/editor.js";
+import { duration, element } from "../cpsat/html.js";
+import { loadStyle } from "../cpsat/style.js";
+import { createMap } from "./map.js";
+import { Search } from "./search.js";
+import {
+  cityTowards,
+  nearestCities,
+  randomCities,
+  randomNumbers,
+  randomTour,
+} from "./tour.js";
+import { format, SIZES, VIEW } from "./view.js";
+
+const CITIES = 80;
+const SEED = 7; // everybody starts with the same map
+const PAUSE = 160; // milliseconds to see what the next automatic move changes
+
+const pause = (time) => new Promise((resolve) => setTimeout(resolve, time));
+
+export async function mount(root) {
+  const [response, editor] = await Promise.all([
+    fetch(new URL("move.js", import.meta.url)),
+    createEditor("Code of a move", () => {}),
+    loadStyle(new URL("widget.css", import.meta.url)),
+  ]);
+  if (!response.ok) throw new Error("move.js is missing");
+  const original = (await response.text()).trimEnd();
+  const view = element("div", "lns", VIEW);
+  const find = (selector) => view.querySelector(selector);
+  const button = (name) => find(`button[name=${name}]`);
+  const [svg, slider] = [find("svg"), find("input")];
+  const [status, output] = [find(".lns-status"), find(".lns-output")];
+  find(".lns-code > p").after(editor.element);
+  editor.code = original;
+  root.append(view);
+
+  const map = createMap(svg);
+  const runner = new CodeRunner();
+  let search;
+  let seed = SEED;
+  let isBusy = false;
+  let isAutomatic = false;
+  let isLoaded = false;
+  let pointed; // the city whose neighborhood is marked
+  let waiting; // the city of a click during a move
+
+  function restart() {
+    stop();
+    const random = randomNumbers(seed);
+    const cities = randomCities(CITIES, random);
+    const tour = randomTour(CITIES, random);
+    search = new Search(runner, cities, tour, slider.valueAsNumber);
+    map.reset(cities, tour);
+    point(undefined);
+    status.textContent = "";
+    showNumbers();
+  }
+
+  /** Nothing of a stopped move may arrive later. */
+  function stop() {
+    setAutomatic(false);
+    waiting = undefined;
+    if (isBusy) runner.stop();
+    isBusy = false;
+  }
+
+  function setAutomatic(value) {
+    isAutomatic = value;
+    button("auto").textContent = value ? "Pause" : "Run automatically";
+    // Nobody wants to hear about several moves a second.
+    status.setAttribute("aria-live", value ? "off" : "polite");
+  }
+
+  function showNumbers() {
+    const { start, length, moves } = search;
+    const share = Math.round(100 * (1 - length / start));
+    const numbers = { length: format(length), saved: `${share} %`, moves };
+    for (const [name, value] of Object.entries(numbers))
+      find(`[data-number=${name}]`).textContent = value;
+    find("output").textContent = search.size;
+  }
+
+  function point(city) {
+    pointed = city;
+    map.mark(city === undefined ? [] : search.neighborhood(city), city);
+  }
+
+  function describe({ saved, isBest, seconds }) {
+    if (saved > 0) {
+      const time = `CP-SAT needed ${duration(seconds)}.`;
+      return `${format(saved)} shorter. ${time}`;
+    }
+    if (saved < 0) return `${format(-saved)} longer, because of your changes.`;
+    if (!search.isStuck)
+      return isBest
+        ? "These cities are already connected in the best way. Try others."
+        : "CP-SAT found nothing shorter in time. Try fewer cities per move.";
+    const stuck = `With ${search.size} cities per move, there is nothing shorter around
+      any city. The tour is a local optimum.`;
+    return search.size < SIZES.max
+      ? `${stuck} More cities per move may help.`
+      : stuck;
+  }
+
+  /** One move around a city; returns whether it worked. */
+  async function improve(city) {
+    const current = search;
+    isBusy = true;
+    point(city);
+    if (!isLoaded) status.textContent = "Loading the solver…";
+    try {
+      const result = await current.improve(city, editor.code);
+      if (current !== search) return false;
+      isLoaded = true;
+      output.textContent = result.printed.join("\n");
+      output.hidden = !output.textContent;
+      status.textContent = describe(result);
+      showNumbers();
+      isBusy = false; // the next click need not wait for the animation
+      const change = map.change(search.tour);
+      point(pointed);
+      await change;
+      return true;
+    } catch (error) {
+      if (current === search) {
+        isBusy = false;
+        const isStopped = error.name === "AbortError";
+        status.textContent = isStopped
+          ? ""
+          : `The move did not work: ${error.message}`;
+      }
+      return false;
+    } finally {
+      if (current === search && !isBusy) next();
+    }
+  }
+
+  function next() {
+    const city = waiting;
+    waiting = undefined;
+    if (city !== undefined) improve(city);
+  }
+
+  /** What a reader asks for. While a move is calculated, the last one waits. */
+  function choose(city) {
+    setAutomatic(false);
+    if (isBusy) waiting = city;
+    else improve(city);
+  }
+
+  async function runAutomatically() {
+    setAutomatic(true);
+    const current = search;
+    while (isAutomatic && current === search && !search.isStuck) {
+      const city = search.suggest();
+      if (isBusy) await pause(PAUSE);
+      else {
+        point(city);
+        await pause(PAUSE);
+        if (!isAutomatic || current !== search) return;
+        if (!(await improve(city))) break;
+      }
+    }
+    if (current === search && isAutomatic) {
+      setAutomatic(false);
+      point(undefined);
+    }
+  }
+
+  const cityAt = (event) =>
+    nearestCities(search.cities, map.locate(event), 1)[0];
+  svg.addEventListener("pointermove", (event) => {
+    if (!isAutomatic && event.pointerType !== "touch") point(cityAt(event));
+  });
+  svg.addEventListener("pointerleave", () => {
+    if (!isAutomatic) point(undefined);
+  });
+  svg.addEventListener("click", (event) => choose(cityAt(event)));
+  svg.addEventListener("keydown", (event) => {
+    if (event.ctrlKey || event.altKey || event.metaKey) return;
+    if (event.key.startsWith("Arrow")) {
+      setAutomatic(false);
+      const from = pointed ?? 0;
+      point(cityTowards(search.cities, from, event.key));
+    } else if (event.key === " " || event.key === "Enter") {
+      choose(pointed ?? 0);
+    } else return;
+    event.preventDefault(); // scrolling
+  });
+  svg.addEventListener("blur", () => {
+    if (!isAutomatic) point(undefined);
+  });
+
+  button("auto").addEventListener("click", () => {
+    if (isAutomatic) setAutomatic(false);
+    else if (search.isStuck) status.textContent = describe({ saved: 0 });
+    else runAutomatically();
+  });
+  button("restart").addEventListener("click", restart);
+  button("random").addEventListener("click", () => {
+    seed = Math.floor(Math.random() * 1e9);
+    restart();
+  });
+  button("reset").addEventListener("click", () => (editor.code = original));
+  slider.addEventListener("input", () => {
+    search.resize(slider.valueAsNumber);
+    point(pointed);
+    showNumbers();
+  });
+  restart();
+}

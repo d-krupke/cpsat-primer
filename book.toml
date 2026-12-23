@@ -203,3 +203,9 @@ text = "<!-- widget: example/assumptions -->"
 chapter = "parameters"
 before = "This produces the following output:"
 text = "<!-- /widget -->"
+
+# Readers click on a tour, see `widgets/lns/widget.js`.
+[[insert]]
+chapter = "lns"
+before = "For the Euclidean TSP, as opposed to a mesh"
+text = "<!-- widget: lns -->\n\n<!-- /widget -->"

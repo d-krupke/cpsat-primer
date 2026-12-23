@@ -1,0 +1,162 @@
+/* Look of the neighborhood search, created in December 2026.
+   Colors and typefaces are the website's, see `book/static/base.css`. */
+.lns {
+  margin: 0 0 1.8rem;
+  padding: 1rem 0 0.8rem;
+  border-block: 1px solid var(--line);
+  font: 0.88rem/1.45 var(--sans);
+}
+.lns [hidden] {
+  display: none;
+}
+.lns p {
+  margin: 0 0 0.8rem;
+}
+.lns .lns-title {
+  margin-bottom: 0.2rem;
+  font: 700 1.1rem var(--serif);
+}
+
+.lns svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.lns svg:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+.lns line {
+  stroke: var(--link);
+  stroke-width: 2.4px;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.lns line.free,
+.lns line.moving {
+  stroke: var(--warning);
+}
+.lns circle {
+  r: 6px;
+  fill: var(--paper);
+  stroke: var(--slate);
+  stroke-width: 1.4px;
+  vector-effect: non-scaling-stroke;
+}
+.lns circle.free {
+  r: 8px;
+  fill: var(--warning);
+  stroke: var(--paper);
+}
+.lns circle.center {
+  r: 11px;
+}
+
+.lns-numbers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 2.2rem;
+  margin: 0 0 0.6rem;
+}
+.lns-numbers dt {
+  color: var(--slate);
+  font-size: 0.8rem;
+}
+.lns-numbers dd {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+/* Room for the longest text, so that nothing below it jumps. */
+.lns .lns-status {
+  min-height: 2.9em;
+}
+.lns-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 0.9rem;
+  align-items: center;
+  margin-bottom: 0.6rem;
+}
+.lns button {
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.lns button:hover {
+  border-color: var(--link);
+}
+.lns button[name="auto"] {
+  min-width: 10.5rem;
+  border-color: var(--petrol);
+  background: var(--petrol);
+  color: #fff;
+}
+.lns label {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+}
+.lns input {
+  width: 8rem;
+  accent-color: var(--link);
+}
+.lns output {
+  min-width: 1.5em;
+  font-variant-numeric: tabular-nums;
+}
+
+.lns summary {
+  padding: 0.25rem 0;
+  color: var(--link);
+  cursor: pointer;
+}
+.lns .editor {
+  margin-bottom: 0.8rem;
+}
+.lns-output {
+  max-height: 14rem;
+  margin: 0 0 0.8rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--line);
+  overflow: auto;
+  font: 0.75rem/1.45 var(--mono);
+}
+
+@media (max-width: 30rem) {
+  .lns circle {
+    r: 9px;
+  }
+  .lns circle.free {
+    r: 13px;
+  }
+  .lns circle.center {
+    r: 17px;
+  }
+  .lns line {
+    stroke-width: 1.7px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lns line {
+    transition: stroke 0.35s;
+  }
+  .lns circle {
+    transition:
+      r 0.15s,
+      fill 0.15s;
+  }
+}
+@media print {
+  .lns {
+    display: none;
+  }
+}
