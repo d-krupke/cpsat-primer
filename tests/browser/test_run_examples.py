@@ -8,7 +8,7 @@ import json
 
 from book.config import ROOT
 
-SOURCES = sorted((ROOT / "tests" / "chapter_examples").glob("*.js"))
+SOURCES = sorted((ROOT / "widgets" / "example" / "code").glob("*.js"))
 NO_SOLUTION = {"assumptions", "integer_infeasibility"}
 RUN = """async (codes) => {
   const { CodeRunner } = await import("/widgets/cpsat/client.js");

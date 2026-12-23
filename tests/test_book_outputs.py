@@ -108,6 +108,14 @@ def test_widget_keeps_its_static_version_everywhere(tmp_path: Path):
     assert convert(text) == "## A\n\nStatic\n\nEnd"
 
 
+def test_widget_can_have_an_argument(tmp_path: Path):
+    """It reaches the widget's code; the part may be empty in the chapter."""
+    text = "## A\n\n<!-- widget: w/x -->\n\n<!-- /widget -->\n\nEnd"
+    html = _web(_book(tmp_path, text))
+    assert '<div class="widget" data-widget="w" data-argument="x">' in html
+    assert convert(text) == "## A\n\nEnd"
+
+
 def test_tables_in_latex(tmp_path: Path):
     """A small table without hints keeps its natural width."""
     book = _book(tmp_path, "## A\n\n| x | y |\n| - | - |\n| 1 | `2` |")

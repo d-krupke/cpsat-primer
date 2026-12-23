@@ -1,4 +1,4 @@
-"""Uses the knapsack example like a reader would, created in December 2026.
+"""Uses the interactive examples like a reader would, created in December 2026.
 
 Optional, because it needs a browser and the finished website:
 
@@ -6,7 +6,7 @@ Optional, because it needs a browser and the finished website:
     uv run --no-sync --with playwright playwright install chromium firefox
     uv run --no-sync --with playwright pytest tests/browser
 
-`_knapsack_page.py` has the steps that the tests are made of.
+`_knapsack_page.py` has the steps that the tests of the knapsack are made of.
 """
 
 import threading

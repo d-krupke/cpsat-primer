@@ -39,6 +39,19 @@ def test_missing_parts_are_problems(tmp_path: Path):
     assert "wasm/build.sh" in found[1]
 
 
+def test_argument_chooses_a_file(tmp_path: Path):
+    """One widget runs many examples; a name without code is found when building."""
+    code = _write(tmp_path / "widgets/w/code", "a.js")
+    _write(tmp_path / "widgets/cpsat", "client.js")
+    (code.parent / "widget.js").write_text("w", encoding="utf-8")
+    solver = _write(tmp_path / "wasm", "cpsat.mjs")
+    target = tmp_path / "site"
+    names = ["w/a", "w/b"]
+    found = copy_widgets(names, tmp_path / "widgets", solver, target)
+    assert found == ["no widgets/w/code/b.js"]
+    assert (target / "w/code/a.js").is_file()
+
+
 def test_nothing_is_copied_without_widgets(tmp_path: Path):
     """Books without widgets do not need the solver, so nothing is missing."""
     target = tmp_path / "site"

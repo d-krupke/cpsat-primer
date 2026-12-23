@@ -1,0 +1,110 @@
+"""The examples that `widgets/example` makes runnable, created in December 2026.
+
+`test_run_examples.py` already runs the code of all of them; this is about what
+readers see and do on the pages.
+"""
+
+from contextlib import contextmanager
+
+import pytest
+
+LISTED = [
+    ("example", "first_model", "x=0,  y=30"),
+    ("advanced_modelling", "circuit", "Tour"),
+    ("parameters", "assumptions", "Minimal unsat core"),
+]
+FOLDED = [
+    ("advanced_modelling", "meetings", "meeting_a starts"),
+    ("advanced_modelling", "packing_with_rotations", "is at ("),
+]
+
+
+@contextmanager
+def widget(browser, url: str, chapter: str, name: str, **options):
+    """The example in view and ready; errors on the page fail the test."""
+    page = browser.new_page(**options)
+    page.set_default_timeout(15_000)
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.goto(f"{url}/{chapter}.html")
+    root = page.locator(f"[data-argument={name}]")
+    # An empty part of the page has no size until its widget is loaded.
+    root.evaluate("e => e.scrollIntoView({ block: 'center' })")
+    root.locator(".cpsat-cell").wait_for(state="attached")
+    yield root
+    assert errors == []
+    page.close()
+
+
+def run(root) -> str:
+    root.get_by_role("button", name="Run", exact=True).click()
+    root.locator(".cpsat-run:not(.busy)").wait_for()
+    root.get_by_text("Finished in").wait_for()
+    return root.locator(".cpsat-output").inner_text()
+
+
+@pytest.mark.parametrize(("chapter", "name", "expected"), LISTED)
+def test_runs_below_the_python_code(browser, url, chapter, name, expected):
+    """Readers see the chapter's Python code and can run it where it is."""
+    with widget(browser, url, chapter, name) as root:
+        python = root.locator(".listing").first
+        assert "from ortools.sat.python import cp_model" in python.inner_text()
+        assert expected in run(root)
+        assert python.is_visible()
+
+
+@pytest.mark.parametrize(("chapter", "name", "expected"), FOLDED)
+def test_code_from_several_blocks_is_folded(browser, url, chapter, name, expected):
+    """The chapter shows only parts of it, so the complete code can be opened."""
+    with widget(browser, url, chapter, name) as root:
+        assert not root.locator(".cpsat-cell").is_visible()
+        root.locator("summary").click()
+        assert root.get_by_label("Editable JavaScript").is_visible()
+        assert not root.get_by_role("button", name="Python").is_visible()
+        assert expected in run(root)
+
+
+def test_change_and_reset(browser, url):
+    """Changed code runs instead of the original until it is reset."""
+    with widget(browser, url, "example", "first_model") as root:
+        before = run(root)
+        root.get_by_role("button", name="JavaScript, editable").click()
+        code = root.get_by_label("Editable JavaScript")
+        original = code.input_value()
+        code.fill(original + '\nconsole.log("changed");\n')
+        assert root.get_by_text("Run the code to see the result.").is_visible()
+        assert run(root).replace("changed", "").strip() == before.strip()
+        root.get_by_role("button", name="Reset").click()
+        assert code.input_value() == original
+
+
+def test_examples_of_a_page_are_independent(browser, url):
+    """Running one must neither change nor clear another one."""
+    with widget(browser, url, "advanced_modelling", "circuit") as circuit:
+        output = run(circuit)
+        meetings = circuit.page.locator("[data-argument=meetings]")
+        meetings.evaluate("e => e.scrollIntoView({ block: 'center' })")
+        meetings.locator("summary").click()
+        assert "meeting_a starts" in run(meetings)
+        assert circuit.locator(".cpsat-output").inner_text() == output
+
+
+def test_prints_like_a_page_without_widgets(browser, url):
+    """On paper there is nothing to click, only the Python code."""
+    with widget(browser, url, "advanced_modelling", "circuit") as root:
+        root.get_by_role("button", name="JavaScript, editable").click()
+        root.page.emulate_media(media="print")
+        assert root.locator(".listing").first.is_visible()
+        for hidden in ("console", "hint", "tabs", "live"):
+            assert not root.locator(f".cpsat-{hidden}").is_visible()
+        folded = root.page.locator(".example-folded")
+        assert not any(each.is_visible() for each in folded.all())
+
+
+def test_fits_on_a_phone(browser, url):
+    """Long lines scroll inside the code instead of widening the page."""
+    size = {"width": 375, "height": 700}
+    with widget(browser, url, "parameters", "assumptions", viewport=size) as root:
+        run(root)
+        wide = "document.documentElement.scrollWidth > innerWidth"
+        assert not root.page.evaluate(wide)

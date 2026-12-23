@@ -213,9 +213,9 @@ class WebRenderer(RendererHTML):
         return "</details>\n"
 
     def widget_open(self, tokens, idx, options, env) -> str:
-        return (
-            f'<div class="widget" data-widget="{escape(tokens[idx].meta["name"])}">\n'
-        )
+        name, _, argument = tokens[idx].meta["name"].partition("/")
+        extra = f' data-argument="{escape(argument)}"' if argument else ""
+        return f'<div class="widget" data-widget="{escape(name)}"{extra}>\n'
 
     def widget_close(self, tokens, idx, options, env) -> str:
         return "</div>\n"

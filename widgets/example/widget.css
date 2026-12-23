@@ -1,0 +1,16 @@
+/* Examples without Python code are folded, created in December 2026. */
+.example-folded {
+  margin-bottom: 1.8rem;
+}
+.example-folded summary {
+  color: var(--link);
+  cursor: pointer;
+}
+.example-folded[open] summary {
+  margin-bottom: 0.8rem;
+}
+@media print {
+  .example-folded {
+    display: none;
+  }
+}

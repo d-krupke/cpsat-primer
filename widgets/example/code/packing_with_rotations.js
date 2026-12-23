@@ -1,4 +1,4 @@
-import { CpModel, Domain, weightedSum } from "cpsat";
+import { CpModel, CpSolver, Domain, weightedSum } from "cpsat";
 
 const rectangles = [
   { width: 2, height: 3, value: 1 },
@@ -59,3 +59,13 @@ model.addNoOverlap2D(xIntervals, yIntervals);
 // Maximize the number of packed rectangles
 const values = rectangles.map(({ value }) => value);
 model.maximize(weightedSum(packed, values));
+
+// Solve the model and print where the rectangles are
+const solver = new CpSolver();
+await solver.solve(model);
+rectangles.forEach((_, i) => {
+  if (!solver.value(packed[i])) return console.log(`${i} is not packed`);
+  const corner = `(${solver.value(left[i])}, ${solver.value(bottom[i])})`;
+  const size = `${solver.value(widths[i])} x ${solver.value(heights[i])}`;
+  console.log(`${i} is at ${corner} with size ${size}`);
+});

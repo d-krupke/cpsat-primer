@@ -162,3 +162,44 @@ text = "<!-- widget: knapsack -->"
 chapter = "intro"
 before = "How long did CP-SAT take?"
 text = "<!-- /widget -->"
+
+# Examples that readers can run and change, see `widgets/example/widget.js`.
+[[insert]]
+chapter = "example"
+before = "```python\nfrom ortools.sat.python import cp_model"
+text = "<!-- widget: example/first_model -->"
+
+[[insert]]
+chapter = "example"
+before = "Pretty easy, right?"
+text = "<!-- /widget -->"
+
+[[insert]]
+chapter = "advanced_modelling"
+before = "```python\nfrom ortools.sat.python import cp_model\n\n# Directed graph with weighted edges"
+text = "<!-- widget: example/circuit -->"
+
+[[insert]]
+chapter = "advanced_modelling"
+before = "This constraint can be adapted for paths by adding"
+text = "<!-- /widget -->"
+
+[[insert]]
+chapter = "advanced_modelling"
+before = "Doing some quick magic with matplotlib, we can visualize"
+text = "<!-- widget: example/meetings -->\n\n<!-- /widget -->"
+
+[[insert]]
+chapter = "advanced_modelling"
+before = "|                       ![./images/dense_packing.png]"
+text = "<!-- widget: example/packing_with_rotations -->\n\n<!-- /widget -->"
+
+[[insert]]
+chapter = "parameters"
+before = "```python\nfrom ortools.sat.python import cp_model\n\nmodel = cp_model.CpModel()\n\n# Integer variables"
+text = "<!-- widget: example/assumptions -->"
+
+[[insert]]
+chapter = "parameters"
+before = "This produces the following output:"
+text = "<!-- /widget -->"

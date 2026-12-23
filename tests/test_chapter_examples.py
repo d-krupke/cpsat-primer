@@ -1,6 +1,6 @@
 """Examples of the chapters in JavaScript, created in December 2026.
 
-`chapter_examples/*.js` are translations as a reader could edit them on the
+`widgets/example/code/*.js` are translations as a reader could edit them on the
 website. The Python side is taken from the chapters, so a change there that is
 not repeated in JavaScript fails. Both have to build the same model and get the
 same status and objective, and Python has to accept JavaScript's solution.
@@ -25,7 +25,7 @@ from test_cpsat_javascript import sort_terms
 from book.config import ROOT
 from book.web_widgets import copy_widgets
 
-SOURCES = ROOT / "tests" / "chapter_examples"
+SOURCES = ROOT / "widgets" / "example" / "code"
 EDGES = """(1, 2): 16, (2, 1): 19, (0, 2): 22, (2, 0): 14, (3, 0): 15,
     (3, 1): 28, (3, 2): 25, (0, 3): 24, (1, 3): 11, (2, 3): 27}"""
 
