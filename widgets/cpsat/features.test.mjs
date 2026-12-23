@@ -37,6 +37,16 @@ test("callbacks get every solution and all bounds", { skip }, async () => {
   );
 });
 
+test("a maximum of zero is no negative zero", { skip }, async () => {
+  const { CpModel, CpSolver } = library;
+  const model = new CpModel();
+  model.maximize(model.newIntVar(-5, 0, "x"));
+  const solver = new CpSolver();
+  assert.equal(await solver.solve(model), "OPTIMAL");
+  assert.ok(Object.is(solver.objectiveValue, 0));
+  assert.ok(Object.is(solver.bestObjectiveBound, 0));
+});
+
 test("all solutions can be enumerated or stopped", { skip }, async () => {
   // Two different numbers out of 0 to 3 have 4 * 3 = 12 solutions.
   const { CpModel, CpSolver, CpSolverSolutionCallback } = library;

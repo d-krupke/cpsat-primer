@@ -20,7 +20,8 @@
 // solve with the best solution so far. They must not be async.
 //
 // The solver blocks while it runs, so call this from a web worker and terminate
-// the worker to stop from outside. There is always just one solver thread.
+// the worker to stop from outside. There is always just one solver thread, in which
+// all search strategies take turns unless `interleave_search` is false.
 import createCore from "./cpsat_core.mjs";
 
 let core;

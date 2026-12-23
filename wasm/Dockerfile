@@ -39,6 +39,17 @@ RUN ./check_sources.sh
 
 # --- Compile (offline) -------------------------------------------------------
 
+# For browsers, OR-Tools leaves out all search strategies but one, because the
+# others usually run in threads. They can also take turns, see cpsat_wasm.cc. A
+# turn takes one unit of time (seconds here), too long for solves of few seconds.
+RUN --network=none file=or-tools/ortools/port/os.h \
+  && sed -i '/defined(__EMSCRIPTEN__)/,/#endif/d' $file \
+  && ! grep -q __EMSCRIPTEN__ $file \
+  && grep -q 'SUPPORTS_THREADS 1' $file
+RUN --network=none file=or-tools/ortools/sat/cp_model_solver.cc \
+  && old='params->set_max_deterministic_time(1);' \
+  && test "$(grep -cF "$old" $file)" = 1 \
+  && sed -i 's/params->set_max_deterministic_time(1);/params->set_max_deterministic_time(0.1);/' $file
 RUN --network=none \
   cmake out -DOR_TOOLS_PROTOC_EXECUTABLE=/build/out/host_tools/bin/protoc \
   && cmake --build out --target ortools

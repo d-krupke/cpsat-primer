@@ -36,15 +36,23 @@ Nobody has to write models as JSON: `widgets/cpsat/cp_model.js` offers all of
 Python's `cp_model` in JavaScript.
 
 There is only one solver thread. Browsers allow more only on servers that send
-two special headers, which GitHub Pages does not support.
+two special headers, which GitHub Pages does not support. Usually, one thread
+means one search strategy, which may be a bad one for your model. Here, all
+strategies and neighborhood searches take turns instead (`interleave_search`), as
+if they had many slow threads. This proves much better bounds and costs small
+models about a millisecond. Pass `interleave_search: false` to only use the first
+one; enumerating all solutions and assumptions do that by themselves, because
+they need it.
 
 ## Why the result can be trusted
 
 - The compiler image, OR-Tools, and all its dependencies are fixed by checksum
   or commit (`Dockerfile`, `sources.lock`). Anything else stops the build.
 - After the download, everything is compiled and tested without network access.
-- OR-Tools is not patched except for two build settings: bzip2 is pinned, and
-  the dependencies are linked statically.
+- OR-Tools is changed in four places, all in the `Dockerfile`. Two are build
+  settings: bzip2 is pinned, and the dependencies are linked statically. The
+  others allow strategies to take turns in a browser, and make a turn ten times
+  shorter, because solves in a browser only take seconds.
 - A repeated build gave exactly the same module, so you can check the committed
   one by building it yourself.
 - `SHA256SUMS` lists the checksums of the result, `LICENSES.txt` the licenses.

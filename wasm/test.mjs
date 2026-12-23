@@ -97,7 +97,8 @@ assert.ok(seconds > 1.5 && seconds < 5, `stopped after ${seconds} s`);
 const solutions = [];
 const bounds = [];
 const events = {
-  onSolution: ({ objective_value }) => solutions.push(objective_value),
+  // Messages leave out zeros, such as the value of an empty knapsack.
+  onSolution: ({ objective_value = 0 }) => solutions.push(objective_value),
   onBound: (bound) => bounds.push(bound),
 };
 await solve(hard, { max_time_in_seconds: 1 }, events);
@@ -111,6 +112,24 @@ const early = performance.now();
 const first = await solve(hard, {}, { onSolution: (_, stop) => stop() });
 assert.equal(first.status, "FEASIBLE");
 assert.ok(performance.now() - early < 5000, "stopped early");
+
+// The strategies that other builds run at the same time take turns.
+const lines = [];
+const listen = { onLog: (line) => lines.push(line) };
+await solve(hard, { max_time_in_seconds: 1 }, listen);
+assert.match(lines.join("\n"), /interleaved.*subsolvers: \[.*core/s);
+
+// Two features need a single strategy and switch the others off.
+const free = { variables: range(3).map(() => boolean) };
+let count = 0;
+const every = { onSolution: () => void count++ };
+await solve(free, { enumerate_all_solutions: true }, every);
+assert.equal(count, 8);
+const assuming = { ...free, assumptions: [0, 1] };
+assuming.constraints = [{ bool_or: { literals: [-1] } }];
+const { sufficient_assumptions_for_infeasibility: core } =
+  await solve(assuming);
+assert.deepEqual(core, [0]);
 
 // A mistake in a callback reaches the caller, not the solver.
 const broken = () => {

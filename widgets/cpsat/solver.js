@@ -32,10 +32,11 @@ class Answer {
     return typeof literal === "boolean" ? literal : this.value(literal) !== 0;
   }
   get objectiveValue() {
-    return this.#solved().objective_value ?? 0;
+    // Not `??`: the solver writes -0 for the value 0 if it maximizes.
+    return this.#solved().objective_value || 0;
   }
   get bestObjectiveBound() {
-    return this.responseProto?.best_objective_bound ?? 0;
+    return this.responseProto?.best_objective_bound || 0;
   }
   get wallTime() {
     return this.responseProto?.wall_time ?? 0;

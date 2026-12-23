@@ -73,7 +73,18 @@ extern "C" EMSCRIPTEN_KEEPALIVE const char* cpsat_solve(
   if (!error.empty()) return Error(error);
   error = sat::ValidateCpModel(model_proto);
   if (!error.empty()) return Error(absl::StrCat("Model: ", error));
-  parameters.set_num_workers(1);  // this build has no threads
+  // This build has no threads, so the strategies that other builds run at the
+  // same time take turns. A batch size of 1 keeps the solver from creating
+  // threads for them. Two features only work with a single strategy.
+  parameters.set_num_workers(1);
+  parameters.set_interleave_batch_size(1);
+  parameters.set_catch_sigint_signal(false);
+  if (parameters.enumerate_all_solutions() ||
+      !model_proto.assumptions().empty()) {
+    parameters.set_interleave_search(false);
+  } else if (!parameters.has_interleave_search()) {
+    parameters.set_interleave_search(true);
+  }
   parameters.set_log_to_stdout(false);
 
   sat::Model model;
