@@ -1,49 +1,8 @@
 // Tests of the modelling interface with the real solver, created in December
-// 2026. They need `dist/wasm/`; like the website build, they put it next to
-// `cp_model.js`, but in a temporary folder.
+// 2026. They need `dist/wasm/`, see `testing.mjs`.
 import assert from "node:assert/strict";
-import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
-import { after, test } from "node:test";
-import { fileURLToPath, pathToFileURL } from "node:url";
-import { codeFor, readPython } from "../knapsack/code.js";
-import { highlight } from "./editor.js";
-
-const root = fileURLToPath(new URL("../../", import.meta.url));
-const wasm = join(root, "dist", "wasm");
-const skip = !existsSync(join(wasm, "cpsat.mjs")) && "dist/wasm is not built";
-const folder = mkdtempSync(join(tmpdir(), "cpsat-widget-"));
-after(() => rmSync(folder, { recursive: true }));
-let library;
-if (!skip) {
-  cpSync(wasm, folder, { recursive: true });
-  const target = join(folder, "cp_model.mjs");
-  cpSync(join(root, "widgets", "cpsat", "cp_model.js"), target);
-  library = await import(pathToFileURL(target));
-}
-
-test(
-  "the example's code gives the result printed in the chapter",
-  { skip },
-  async () => {
-    const chapter = readFileSync(join(root, "chapters", "intro.md"), "utf8");
-    const code = codeFor(readPython(chapter))
-      .replace(/^import .*$/m, "")
-      .replaceAll("console.log", "print");
-    const names = ["CpModel", "CpSolver", "weightedSum", "print"];
-    const AsyncFunction = (async () => {}).constructor;
-    const lines = [];
-    const print = (...parts) => lines.push(parts);
-    const { CpModel, CpSolver, weightedSum } = library;
-    class QuietSolver extends CpSolver {
-      logCallback = () => {};
-    }
-    const run = new AsyncFunction(...names, code);
-    await run(CpModel, QuietSolver, weightedSum, print);
-    assert.deepEqual(lines.at(-1), ["Total packed value:", 1161]);
-  },
-);
+import { test } from "node:test";
+import { library, skip } from "./testing.mjs";
 
 test("expressions, all comparisons, and constants", { skip }, async () => {
   // 2x + 3 <= 12, x >= y + 1, y == 2 leaves 3 <= x <= 4; the objective has an
@@ -105,18 +64,4 @@ test("a solve without any answer has a status as well", { skip }, async () => {
   assert.equal(await solver.solve(model), "UNKNOWN");
   hooks.onSolved = undefined;
   assert.equal(solved.status, "UNKNOWN");
-});
-
-test("highlighting changes nothing but colors", () => {
-  // Any other difference would shift the visible code against the cursor.
-  const code = 'const a = "<b>"; // 1 & "2"\nfor (x of [1, 2e3]) `const ${a}`';
-  const html = highlight(code);
-  const text = html
-    .replace(/<\/?span[^>]*>/g, "")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&amp;/g, "&");
-  assert.equal(text, code);
-  assert.match(html, /<span class="k">const<\/span> a/);
-  assert.match(html, /<span class="c1">\/\/ 1 &amp; "2"<\/span>/);
 });

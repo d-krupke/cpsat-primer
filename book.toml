@@ -12,6 +12,8 @@ subtitle = "Using and Understanding Google OR-Tools’ CP-SAT Solver"
 author = "Dominik Krupke"
 live_url = "https://d-krupke.github.io/cpsat-primer/"
 repository = "https://github.com/d-krupke/cpsat-primer"
+# The PDF takes fonts, math, and callouts from the preamble of this manuscript.
+pdf_style = "manuscripts/cpsat_search_core"
 
 # To build only some chapters, e.g. while working on one of them, add
 # `trial = ["intro"]` here; links to all others then go to the live book.

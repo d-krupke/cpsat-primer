@@ -45,6 +45,7 @@ class BookConfig:
     repository: str
     chapters: list[ChapterInfo]
     inserts: list[Insert]
+    pdf_style: Path  # the manuscript whose fonts and callouts the PDF uses
 
     def parts(self) -> list[tuple[str | None, list[ChapterInfo]]]:
         """The chapters grouped by part, in reading order."""
@@ -76,5 +77,6 @@ def load_config(path: Path = ROOT / "book.toml") -> BookConfig:
     return BookConfig(
         **{key: data[key] for key in keys},
         chapters=chapters,
+        pdf_style=ROOT / data["pdf_style"],
         inserts=[Insert(**entry) for entry in data.get("insert", [])],
     )

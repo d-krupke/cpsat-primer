@@ -1,5 +1,7 @@
 // A small JavaScript editor in the style of the book's listings, created in
 // December 2026: a transparent text field exactly above the highlighted code.
+import { loadStyle } from "./style.js";
+
 const PARTS =
   /(?<c1>\/\/.*|\/\*[^]*?\*\/)|(?<s2>"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|`(?:\\.|[^`\\])*`)|\b(?<k>as|async|await|break|catch|class|const|continue|else|export|false|finally|for|from|function|if|import|in|let|new|null|of|return|throw|true|try|undefined|var|while)\b|\b(?<mi>\d[\d_.]*(?:e\d+)?)\b/g;
 
@@ -23,7 +25,8 @@ export function highlight(code) {
 }
 
 /** `onInput()` is only called for changes by the reader. */
-export function createEditor(label, onInput) {
+export async function createEditor(label, onInput) {
+  await loadStyle(new URL("editor.css", import.meta.url));
   const element = document.createElement("div");
   element.className = "listing code editor";
   element.innerHTML = `<div><pre aria-hidden="true"></pre><textarea

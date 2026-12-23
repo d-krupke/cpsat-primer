@@ -1,5 +1,6 @@
 """Tests for the interactive examples of the website, created in December 2026."""
 
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -20,7 +21,7 @@ def _write(folder: Path, *names: str) -> Path:
 def test_widgets_are_copied_with_the_solver(tmp_path: Path):
     """The page loads both from the site itself; tests are of no use there."""
     _write(tmp_path / "widgets/w", "widget.js", "w.test.mjs")
-    _write(tmp_path / "widgets/cpsat", "client.js")
+    _write(tmp_path / "widgets/cpsat", "client.js", "testing.mjs")
     solver = _write(tmp_path / "wasm", "cpsat.mjs", "LICENSES.txt")
     target = tmp_path / "site"
     assert copy_widgets(["w"], tmp_path / "widgets", solver, target) == []
@@ -43,6 +44,16 @@ def test_nothing_is_copied_without_widgets(tmp_path: Path):
     target = tmp_path / "site"
     assert copy_widgets([], tmp_path, tmp_path, target) == []
     assert not target.exists()
+
+
+def test_shared_code_knows_no_widget():
+    """Otherwise, no widget could be changed or removed on its own."""
+    widgets = [path for path in (ROOT / "widgets").iterdir() if path.is_dir()]
+    names = {path.name for path in widgets}
+    for widget in widgets:
+        text = "".join(path.read_text("utf-8") for path in widget.glob("*.*js"))
+        used = set(re.findall(r"[\"']\.\./([\w-]+)/", text))
+        assert used & names <= {"cpsat"}, widget.name
 
 
 @pytest.mark.skipif(not shutil.which("node"), reason="needs Node")

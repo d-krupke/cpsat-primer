@@ -28,22 +28,11 @@ from markdown_it.rules_core import StateCore
 from markdown_it.token import Token
 from mdit_py_plugins.dollarmath import dollarmath_plugin
 
+from .callouts import BY_MARKER
 from .figures import FigureError, group_figures
 from .hints import Hint, HintError, attach_hint, parse_hint
 
 OUTPUTS = frozenset({"readme", "web", "pdf"})
-
-# Marker in the Markdown -> (kind of callout, default title)
-CALLOUTS = {
-    "[!TIP]": ("tip", "Tip"),
-    "[!NOTE]": ("info", "Note"),
-    "[!WARNING]": ("warning", "Warning"),
-    ":warning:": ("warning", "Warning"),
-    ":reference:": ("book", "Further reading"),
-    ":log:": ("log", "In the solve log"),
-    ":tune:": ("tune", "Tuning the search"),
-    ":video:": ("video", "Video"),
-}
 
 _COMMENT = re.compile(r"<!--(.*?)-*-->", re.DOTALL)
 _ANCHOR = re.compile(r'<a\s+name="([^"]+)"\s*>(?:\s*</a>)?')
@@ -123,6 +112,8 @@ def for_output(tokens: Sequence[Token], output: str) -> list[Token]:
             skipping = False
         elif not skipping:
             result.append(deepcopy(token))
+    if result and result[-1].type == "hr":  # separates chapters in the README
+        result.pop()
     return result
 
 
@@ -209,9 +200,9 @@ def _open_callout(tokens: list[Token], i: int) -> bool:
     match = _MARKER.match(inline.content)
     if not match:
         return False
-    if match[1] not in CALLOUTS:
+    if match[1] not in BY_MARKER:
         raise ParseError(f"unknown callout {match[1]}")
-    kind, title = CALLOUTS[match[1]]
+    kind, title = BY_MARKER[match[1]].kind, BY_MARKER[match[1]].title
     rest = inline.content[match.end() :]
     if match := _TITLE.fullmatch(rest.strip()):
         title, rest = match[1], ""

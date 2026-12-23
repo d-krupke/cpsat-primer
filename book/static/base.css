@@ -1,0 +1,134 @@
+/* Colors, typefaces, and basic elements of the primer's website, created in
+   December 2026. `chapter.css` has the frame of a chapter page, `text.css` its
+   text, `home.css` the overview, and `search.css` the search window.
+   Palette and typeface come from the book cover (chapters/cover/cover.tex):
+   petrol band, Libertinus, engravings on near-white paper. */
+
+@font-face {
+  font-family: Libertinus;
+  src: url(fonts/LibertinusSerif-Regular.woff2);
+  font-display: swap;
+}
+@font-face {
+  font-family: Libertinus;
+  font-style: italic;
+  src: url(fonts/LibertinusSerif-Italic.woff2);
+  font-display: swap;
+}
+@font-face {
+  font-family: Libertinus;
+  font-weight: 700;
+  src: url(fonts/LibertinusSerif-Bold.woff2);
+  font-display: swap;
+}
+@font-face {
+  font-family: Libertinus;
+  font-weight: 700;
+  font-style: italic;
+  src: url(fonts/LibertinusSerif-BoldItalic.woff2);
+  font-display: swap;
+}
+@font-face {
+  font-family: "Libertinus Sans";
+  src: url(fonts/LibertinusSans-Regular.woff2);
+  font-display: swap;
+}
+@font-face {
+  font-family: "Libertinus Sans";
+  font-weight: 700;
+  src: url(fonts/LibertinusSans-Bold.woff2);
+  font-display: swap;
+}
+
+:root {
+  --paper: #fdfdfd;
+  --ink: #1b1b1d;
+  --slate: #3f4a52;
+  --line: #ccd7de;
+  --petrol: #1d4b66;
+  --link: #24597a;
+  --code: #f4f7f9;
+  --tip: #33803a;
+  --info: #3c4fc0;
+  --warning: #b05a00;
+  --book: #7a3fa0;
+  --log: #30688e;
+  --tune: #0b6e6e;
+  --video: #8a3b3b;
+  --serif: Libertinus, "Times New Roman", serif;
+  --sans: "Libertinus Sans", "Segoe UI", sans-serif;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas,
+    "DejaVu Sans Mono", monospace;
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --paper: #0f1c25;
+  --ink: #dfe6ea;
+  --slate: #a9b8c2;
+  --line: #2b4150;
+  --petrol: #143447;
+  --link: #8fc1de;
+  --code: #12222d;
+  --tip: #7cc284;
+  --info: #9aa8f5;
+  --warning: #eaa65a;
+  --book: #c79be6;
+  --log: #7fb6da;
+  --tune: #62bdbd;
+  --video: #dc9292;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+html {
+  font-size: 118.75%;
+  scroll-padding-top: 1.5rem;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.55 var(--serif);
+}
+a {
+  color: var(--link);
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 0.06em;
+}
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 2px solid var(--warning);
+  outline-offset: 3px;
+}
+.skip {
+  position: absolute;
+  left: -99rem;
+}
+.skip:focus {
+  left: 1rem;
+  top: 1rem;
+  background: var(--paper);
+  padding: 0.5rem;
+  z-index: 9;
+}
+
+footer {
+  font: 0.82rem/1.5 var(--sans);
+  color: var(--slate);
+  margin-top: 2.5rem;
+}
+
+@media (max-width: 52rem) {
+  html {
+    font-size: 106.25%;
+  }
+}

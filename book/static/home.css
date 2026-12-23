@@ -1,0 +1,134 @@
+/* The overview with the book cover and all chapters. Created in December 2026, see `base.css`. */
+
+.home {
+  border-top: 0.5rem solid var(--petrol);
+}
+.home main {
+  max-width: 66rem;
+  margin: 0 auto;
+  padding: 0 2rem 2rem;
+}
+.hero {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
+  gap: 2rem;
+  padding-top: 3rem;
+}
+/* The book itself, as rendered from chapters/cover/cover.tex. */
+.hero img {
+  width: 100%;
+  max-width: 21rem;
+  justify-self: end;
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 0.8rem 2rem rgb(13 30 42 / 0.25);
+}
+.hero h1 {
+  font-size: clamp(2.6rem, 6vw, 4.2rem);
+  line-height: 1;
+  margin: 0 0 1rem;
+}
+.subtitle {
+  font-size: 1.35rem;
+  font-style: italic;
+  line-height: 1.3;
+  color: var(--slate);
+  margin: 0 0 1rem;
+}
+.byline {
+  margin: 0 0 1.8rem;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.4rem;
+  font-family: var(--sans);
+  margin: 0;
+}
+.actions > * {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 0.06em;
+}
+.actions .primary {
+  background: var(--petrol);
+  color: #fff;
+  text-decoration: none;
+  padding: 0.55rem 1.2rem;
+  border-radius: 3px;
+}
+.contents h2 {
+  font-size: 1.7rem;
+  border-top: 0.35rem solid var(--petrol);
+  padding-top: 0.7rem;
+  margin: 2.6rem 0 1.4rem;
+}
+.contents ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.8rem 2.5rem;
+}
+.contents li {
+  display: grid;
+  grid-template-columns: 1fr 9.5rem;
+  gap: 1rem;
+  align-items: start;
+}
+.contents li.plain {
+  grid-template-columns: 1fr;
+}
+/* The artwork comes in different shapes and paper tones: same frame for all. */
+.contents img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.contents h3 {
+  font-size: 1.12rem;
+  margin: 0 0 0.25rem;
+}
+.contents h3 a {
+  text-decoration: none;
+}
+.contents h3 a:hover {
+  text-decoration: underline;
+}
+.contents p {
+  margin: 0;
+  line-height: 1.4;
+  font-size: 0.95rem;
+}
+.contents .elsewhere-note {
+  font: 0.8rem var(--sans);
+  color: var(--slate);
+  margin-top: 0.25rem;
+}
+
+@media (max-width: 52rem) {
+  .home main {
+    padding: 0 1.1rem 1.5rem;
+  }
+  .hero {
+    grid-template-columns: 1fr;
+    padding-top: 1.8rem;
+    margin-bottom: 2.5rem;
+  }
+  .hero img {
+    max-width: 17rem;
+    justify-self: center;
+  }
+  .contents ul {
+    grid-template-columns: 1fr;
+  }
+  .contents li {
+    grid-template-columns: 1fr 7rem;
+  }
+}

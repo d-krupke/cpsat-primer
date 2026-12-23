@@ -1,8 +1,8 @@
 """Renders the tokens of one Markdown chapter to LaTeX.
 
 Created in December 2026 for the book generator. The commands and environments
-used here are defined in `templates/book.tex` and in the preamble of the search
-core manuscript, whose callouts it shares.
+used here are defined in `templates/book.tex` and in the preamble of the
+manuscript that `pdf_style` in `book.toml` names.
 """
 
 import re
@@ -12,6 +12,7 @@ from pathlib import Path
 from markdown_it.token import Token
 from pygments.formatters.latex import LatexFormatter
 
+from .callouts import BY_KIND
 from .highlight import LightStyle, highlight_code
 from .hints import NO_HINT, SIZES, Hint
 from .latex_text import (
@@ -25,9 +26,6 @@ from .latex_text import (
 )
 from .model import Book, Chapter, is_badge, local_image, plain_text
 
-# Callout -> environment of the manuscript preamble; `video` is in book.tex.
-_CALLOUTS = {"tip": "tip", "info": "info", "warning": "warning", "book": "book"}
-_CALLOUTS |= {"log": "log", "tune": "param", "video": "video"}
 _LEVELS = {3: "section", 4: "subsection", 5: "subsubsection"}
 PYGMENTS_OPTIONS = "breaklines,breakanywhere,breaksymbolleft={},fontsize=\\"
 
@@ -43,12 +41,9 @@ class LatexRenderer:
         self._in_heading = False
         self._list_ends: list[str] = []  # the same for lists
         self._callout = ""  # environment of the open callout
-        self.images: set[Path] = set()
+        self.images: dict[Path, str] = {}  # -> name in the folder `images`
 
     def render(self, tokens: Sequence[Token]) -> str:
-        tokens = list(tokens)
-        if tokens and tokens[-1].type == "hr":  # separates chapters in the README
-            tokens.pop()
         return self._render(tokens)
 
     def _render(self, tokens: Sequence[Token]) -> str:
@@ -199,9 +194,9 @@ class LatexRenderer:
 
     def _callout_open(self, token, tokens, i) -> str:
         # The empty first option keeps the box where it is instead of floating.
-        kind, title = token.meta["kind"], escape_tex(token.meta["title"])
-        options = "[]" if kind in ("log", "tune") else f"[][{title}]"
-        self._callout = f"platypus{_CALLOUTS[kind]}"
+        callout, title = BY_KIND[token.meta["kind"]], escape_tex(token.meta["title"])
+        options = f"[][{title}]" if callout.latex_title else "[]"
+        self._callout = f"platypus{callout.latex}"
         return f"\\begin{{{self._callout}}}{options}\n"
 
     def _callout_close(self, token, tokens, i) -> str:
@@ -263,8 +258,8 @@ class LatexRenderer:
             return escape_tex(alt if is_badge(src) else f"[Image: {alt}]")
         if path.with_suffix(".pdf").is_file():
             path = path.with_suffix(".pdf")
-        self.images.add(path)
         name = path.name if path.suffix == ".pdf" else f"{path.stem}.png"
+        self.images[path] = name
         return f"\\bookimage{{images/{name}}}"
 
     def _table_open(self, token, tokens, i) -> str:

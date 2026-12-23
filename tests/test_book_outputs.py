@@ -4,17 +4,19 @@ Created in December 2026. A tiny book shows the rules; the last tests check
 the real chapters. Nothing here needs Node or LaTeX.
 """
 
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
 
+from book.callouts import CALLOUTS, Callout
 from book.config import ROOT, BookConfig, ChapterInfo, load_config
-from book.latex import a4_cover, read_log
+from book.latex import a4_cover, read_log, write_sources
 from book.latex_render import LatexRenderer
 from book.model import Book, load_book
 from book.parse import for_output
 from book.readme import convert, render_readme
-from book.web import template_environment
+from book.web import HERE, template_environment
 from book.web_render import WebRenderer
 
 
@@ -25,7 +27,9 @@ def _book(folder: Path, first: str, second: str = '<a name="b"></a>\n\n## B') ->
     for name, text in texts.items():
         (folder / "chapters" / f"{name}.md").write_text(text, encoding="utf-8")
     chapters = [ChapterInfo(n, n.upper(), "", in_build=n != "c") for n in texts]
-    config = BookConfig("Book", "", "", "https://live/", "https://repo", chapters, [])
+    config = BookConfig(
+        "Book", "", "", "https://live/", "https://repo", chapters, [], folder
+    )
     return load_book(config, folder)
 
 
@@ -125,6 +129,33 @@ def test_unsupported_content_is_reported(tmp_path: Path):
     _web(book)
     assert any("PDF" in problem for problem in book.problems)
     assert any("HTML in text" in problem for problem in book.problems)
+
+
+@pytest.mark.parametrize("callout", CALLOUTS, ids=lambda callout: callout.kind)
+def test_every_output_knows_every_callout(callout: Callout, tmp_path: Path):
+    """A forgotten one would only be noticed in the finished book."""
+    book = _book(tmp_path, f"## A\n\n> {callout.markers[0]}\n> Text")
+    assert f'<aside class="callout {callout.kind}">' in _web(book)
+    assert (ROOT / "images" / f"{callout.icon}_platypus.webp").is_file()
+    css = "".join(f.read_text("utf-8") for f in (HERE / "static").glob("*.css"))
+    assert css.count(f"--{callout.kind}: #") == 2, "a light and a dark colour"
+    assert f"var(--{callout.kind})" in css
+    environment = f"platypus{callout.latex}"
+    assert f"\\begin{{{environment}}}" in _latex(book)
+    manuscript = load_config().pdf_style
+    sources = [HERE / "templates" / "book.tex", manuscript / f"{manuscript.name}.tex"]
+    defined = "".join(path.read_text("utf-8") for path in sources)
+    assert f"\\NewDocumentEnvironment{{{environment}}}" in defined
+
+
+def test_pdf_without_the_manuscript_chapter(tmp_path: Path):
+    """Fonts and callouts come from there, but `trial` may leave it out."""
+    config = load_config()
+    chapters = [replace(c, in_build=c.id == "intro") for c in config.chapters]
+    write_sources(load_book(replace(config, chapters=chapters)), tmp_path)
+    preamble = (tmp_path / "manuscript_preamble.tex").read_text(encoding="utf-8")
+    assert r"\NewDocumentEnvironment{platypustip}" in preamble
+    assert (tmp_path / "images" / "platypus_tip.png").is_file()
 
 
 def test_cover_is_reshaped_from_its_source():

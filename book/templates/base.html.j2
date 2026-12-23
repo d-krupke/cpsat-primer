@@ -8,7 +8,9 @@
 <link rel="canonical" href="{{ live_link(info) if info else config.live_url }}">
 <link rel="stylesheet" href="static/katex/katex.min.css">
 <link rel="stylesheet" href="static/code.css">
-<link rel="stylesheet" href="static/site.css">
+{% for name in ["base", "chapter", "text", "home", "search"] %}
+<link rel="stylesheet" href="static/{{ name }}.css">
+{% endfor %}
 <script>
   document.documentElement.dataset.theme =
     localStorage.getItem("theme") ||

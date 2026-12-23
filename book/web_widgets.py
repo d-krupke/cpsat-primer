@@ -2,7 +2,8 @@
 
 Created in December 2026. A widget is a folder `widgets/<name>/` whose
 `widget.js` exports `mount(element)`. `widgets/cpsat/` is not a widget: it runs
-CP-SAT for all of them and gets the solver built by `wasm/build.sh`.
+CP-SAT for all of them and gets the solver built by `wasm/build.sh`. Widgets may
+use it, but it must not know any of them; the tests check that.
 """
 
 import shutil
@@ -32,5 +33,5 @@ def copy_widgets(
 
 
 def _copy(source: Path, target: Path) -> None:
-    ignore = shutil.ignore_patterns("*.test.mjs")
+    ignore = shutil.ignore_patterns("*.test.mjs", "testing.mjs")
     shutil.copytree(source, target, ignore=ignore, dirs_exist_ok=True)

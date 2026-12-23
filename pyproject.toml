@@ -43,7 +43,7 @@ include = ["tests", ".scripts", "book"]
 
 [tool.ty.environment]
 # Tests import their helpers (`_snippets`, `_solve`) as top-level modules.
-extra-paths = ["tests"]
+extra-paths = ["tests", "tests/browser"]
 
 [tool.pytest.ini_options]
 # The tests of the book generator import the `book` folder.

@@ -36,6 +36,12 @@ def _between(text: str, start: str, end: str) -> str:
     return text[text.index(start) : text.index(end)]
 
 
+def _read_manuscript(manuscript: Path) -> tuple[str, str]:
+    """Its main file, and its folder as seen from `dist/latex/`."""
+    source = (manuscript / f"{manuscript.name}.tex").read_text(encoding="utf-8")
+    return source, f"../../{manuscript.relative_to(ROOT)}"
+
+
 def manuscript_preamble(source: str, folder: str) -> str:
     """The packages and macros of a manuscript, usable from another folder."""
     preamble = _between(source, _PREAMBLE_START, _PREAMBLE_END)
@@ -64,29 +70,22 @@ def manuscript_chapter(info: ChapterInfo, source: str, folder: str, anchor: str)
 
 def write_sources(book: Book, target: Path) -> int:
     """Write everything xelatex needs and return the number of images."""
-    images: dict[Path, str] = {}
+    style = book.config.pdf_style
+    images = {icon: icon.name for icon in (style / "figures").glob("platypus_*.png")}
     body = []
-    preamble = folder = ""
     part = None
     for chapter in book.built:
         if chapter.info.part != part:
             part = chapter.info.part
             body.append(rf"\part{{{escape_tex(part or '')}}}")
         if chapter.info.manuscript:
-            manuscript = chapter.info.manuscript
-            folder = f"../../{manuscript.relative_to(ROOT)}"
-            path = manuscript / f"{manuscript.name}.tex"
-            source = path.read_text(encoding="utf-8")
-            preamble = manuscript_preamble(source, folder)
+            source, folder = _read_manuscript(chapter.info.manuscript)
             anchor = _first_anchor(chapter)
             text = manuscript_chapter(chapter.info, source, folder, anchor)
-            for icon in (manuscript / "figures").glob("platypus_*.png"):
-                images[icon] = icon.name
         else:
             renderer = LatexRenderer(book, chapter)
             text = renderer.render(for_output(chapter.tokens, "pdf"))
-            for path in renderer.images:
-                name = path.name if path.suffix == ".pdf" else f"{path.stem}.png"
+            for path, name in renderer.images.items():
                 if name in images.values() and path not in images:
                     raise ValueError(f"two images would be called {name} in the PDF")
                 images[path] = name
@@ -95,6 +94,8 @@ def write_sources(book: Book, target: Path) -> int:
     images[ROOT / "images" / "tv_platypus.webp"] = "platypus_video.png"
     _write_images(images, target / "images")
 
+    source, folder = _read_manuscript(style)
+    preamble = manuscript_preamble(source, folder)
     frame = (HERE / "templates" / "book.tex").read_text(encoding="utf-8")
     values = {
         "title": escape_tex(book.config.title),

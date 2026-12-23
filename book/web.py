@@ -1,8 +1,8 @@
 """Writes the website: one page per chapter plus an overview.
 
 Created in December 2026 for the book generator. The result is a folder of
-static files without any external dependency. Looks live in `static/site.css`
-and `templates/`, behaviour in `static/site.js`.
+static files without any external dependency. Looks live in `static/*.css` and
+`templates/`, behaviour in `static/site.js`.
 """
 
 import json
@@ -15,6 +15,7 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined
 from PIL import Image
 from pygments.formatters.html import HtmlFormatter
 
+from .callouts import CALLOUTS
 from .config import ROOT
 from .highlight import DarkStyle, LightStyle
 from .model import Book, Chapter, local_image, walk
@@ -23,7 +24,6 @@ from .web_render import MathKey, WebRenderer
 from .web_widgets import copy_widgets
 
 HERE = Path(__file__).parent
-_ICONS = {"tip": "idea", "video": "tv"}  # kind of callout -> file name if different
 
 
 def render_math(book: Book) -> dict[MathKey, str]:
@@ -98,7 +98,7 @@ def build_site(book: Book, target: Path) -> dict[str, int]:
         (target / chapter.info.page).write_text(html, encoding="utf-8")
     has_pdf = _copy_pdf(target)
     html = env.get_template("index.html.j2").render(
-        **shared, covers=covers, info=None, has_pdf=has_pdf
+        **shared, covers=covers, info=None, first=built[0].info, has_pdf=has_pdf
     )
     (target / "index.html").write_text(html, encoding="utf-8")
     return {"pages": len(built) + 1, "formulas": len(math), "images": images}
@@ -168,9 +168,9 @@ def _copy_images(book: Book, target: Path) -> int:
         shutil.copy(path, destination)
     icons = target / "static" / "platypus"
     icons.mkdir()
-    for kind in ("tip", "info", "warning", "book", "log", "tune", "video"):
-        source = ROOT / "images" / f"{_ICONS.get(kind, kind)}_platypus.webp"
-        shutil.copy(source, icons / f"{kind}.webp")
+    for callout in CALLOUTS:
+        source = ROOT / "images" / f"{callout.icon}_platypus.webp"
+        shutil.copy(source, icons / f"{callout.kind}.webp")
     return len(paths)
 
 

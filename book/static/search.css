@@ -1,0 +1,35 @@
+/* The search window. Created in December 2026, see `base.css`. */
+
+dialog {
+  width: min(42rem, 94vw);
+  max-height: 84vh;
+  margin-top: 7vh;
+  border: 0;
+  border-top: 0.4rem solid var(--petrol);
+  background: var(--paper);
+  color: var(--ink);
+  padding: 1.2rem;
+  font-family: var(--sans);
+}
+dialog::backdrop {
+  background: rgb(13 30 42 / 0.6);
+}
+dialog form {
+  text-align: right;
+  margin-bottom: 0.5rem;
+}
+dialog form button {
+  color: var(--link);
+  text-decoration: underline;
+}
+#search-ui {
+  --pagefind-ui-scale: 0.8;
+  --pagefind-ui-primary: var(--link);
+  --pagefind-ui-text: var(--ink);
+  --pagefind-ui-background: var(--paper);
+  --pagefind-ui-border: var(--line);
+  --pagefind-ui-tag: var(--code);
+  --pagefind-ui-border-width: 1px;
+  --pagefind-ui-border-radius: 3px;
+  --pagefind-ui-font: var(--sans);
+}

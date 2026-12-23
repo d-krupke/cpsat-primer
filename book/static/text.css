@@ -1,0 +1,272 @@
+/* The text of the chapters: headings, code, math, tables, figures, callouts. Created in December 2026, see `base.css`. */
+
+h1,
+h2,
+h3,
+h4 {
+  line-height: 1.2;
+  text-wrap: balance;
+}
+article {
+  overflow-wrap: break-word;
+}
+article h1 {
+  font-size: 2.3rem;
+  margin: 0.3rem 0 1.4rem;
+}
+article h2 {
+  font-size: 1.6rem;
+  margin: 2.8rem 0 0.8rem;
+}
+article h3 {
+  font-size: 1.25rem;
+  margin: 2.2rem 0 0.6rem;
+}
+article h4 {
+  font-size: 1.05rem;
+  margin: 1.8rem 0 0.5rem;
+}
+article p,
+article ul,
+article ol {
+  margin: 0 0 1rem;
+}
+article ul,
+article ol {
+  padding-left: 1.6rem;
+}
+article li {
+  margin-bottom: 0.3rem;
+}
+article li > p {
+  margin-bottom: 0.5rem;
+}
+article hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 2.5rem 0;
+}
+article img {
+  max-width: 100%;
+  max-height: 30rem;
+}
+.anchor {
+  display: block;
+}
+.permalink,
+.edit-section {
+  font: 400 0.8rem var(--sans);
+  opacity: 0;
+  margin-left: 0.3rem;
+}
+.permalink {
+  text-decoration: none;
+}
+:is(h2, h3, h4):hover :is(.permalink, .edit-section),
+.permalink:focus,
+.edit-section:focus {
+  opacity: 1;
+}
+
+:not(pre) > code {
+  font: 0.8em var(--mono);
+  background: var(--code);
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+  overflow-wrap: break-word;
+}
+.listing {
+  position: relative;
+  margin: 0 0 1.2rem;
+}
+.listing pre {
+  margin: 0;
+  padding: 0.9rem 1rem;
+  overflow-x: auto;
+  font: 0.75rem/1.55 var(--mono);
+}
+.listing .code {
+  background: var(--code);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.listing.output .code {
+  background: none;
+  border-width: 0 0 0 3px;
+  border-radius: 0;
+}
+.copy {
+  position: absolute;
+  top: 0.35rem;
+  right: 0.45rem;
+  font: 0.78rem var(--sans);
+  color: var(--slate);
+  background: var(--code);
+  padding: 0.15rem 0.5rem;
+  border-radius: 3px;
+  opacity: 0;
+}
+.listing:hover .copy,
+.copy:focus {
+  opacity: 1;
+}
+
+.math {
+  overflow-x: auto;
+  overflow-y: hidden;
+  margin: 0 0 1rem;
+  padding: 0.15rem 0;
+}
+.katex {
+  font-size: 1.04em;
+}
+.katex.wide {
+  display: inline-block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  vertical-align: bottom;
+}
+.katex-display {
+  margin: 0.4rem 0;
+}
+
+.table {
+  overflow-x: auto;
+  margin: 0 0 1.3rem;
+}
+table {
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  margin: 0 auto;
+}
+th {
+  border-bottom: 1.5px solid var(--slate);
+  text-align: left;
+}
+th,
+td {
+  padding: 0.32rem 0.8rem;
+}
+td {
+  border-bottom: 1px solid var(--line);
+}
+
+/* A picture with its caption and number; several share a line if they fit. */
+.captioned {
+  margin: 1.6rem auto;
+  text-align: center;
+}
+.captioned figcaption {
+  font-size: 0.9rem;
+  margin-top: 0.4rem;
+}
+.figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+  gap: 0 1.5rem;
+}
+
+.figure {
+  margin: 1.6rem 0 0.8rem;
+}
+.figure img {
+  display: block;
+  width: 100%;
+  max-height: none;
+}
+[data-theme="dark"] .figure img {
+  background: #fff;
+  padding: 0.5rem;
+  border-radius: 3px;
+}
+
+.linked {
+  margin: 1.6rem auto;
+  max-width: 20rem;
+  text-align: center;
+}
+.linked img {
+  border: 1px solid var(--line);
+}
+details {
+  border-left: 3px solid var(--line);
+  padding-left: 1rem;
+  margin: 0 0 1.4rem;
+}
+summary {
+  cursor: pointer;
+  color: var(--link);
+}
+details[open] > summary {
+  margin-bottom: 0.8rem;
+}
+
+.callout {
+  --accent: var(--info);
+  display: grid;
+  grid-template-columns: 4.8rem minmax(0, 1fr);
+  gap: 1.1rem;
+  border-left: 3px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 6%, var(--paper));
+  padding: 1rem 1.2rem 0.2rem 1rem;
+  margin: 0 0 1.4rem;
+}
+/* Some drawings are square, others tall: the limit makes them equally heavy. */
+.callout > img {
+  width: 100%;
+  max-height: 6.2rem;
+  object-fit: contain;
+}
+.callout-title {
+  font: 700 1rem var(--sans);
+  color: var(--accent);
+  margin-bottom: 0.3rem !important;
+}
+.callout.tip {
+  --accent: var(--tip);
+}
+.callout.warning {
+  --accent: var(--warning);
+}
+.callout.book {
+  --accent: var(--book);
+}
+.callout.log {
+  --accent: var(--log);
+}
+.callout.tune {
+  --accent: var(--tune);
+}
+.callout.video {
+  --accent: var(--video);
+}
+blockquote {
+  margin: 0 0 1.2rem;
+  padding-left: 1.1rem;
+  border-left: 3px solid var(--line);
+}
+
+@media (max-width: 52rem) {
+  .callout {
+    grid-template-columns: 3.6rem minmax(0, 1fr);
+    gap: 0.8rem;
+  }
+  .callout > img {
+    max-height: 4.8rem;
+  }
+}
+@media (hover: none) {
+  .copy,
+  .permalink,
+  .edit-section {
+    opacity: 1;
+  }
+}
+@media print {
+  .copy,
+  .permalink,
+  .edit-section {
+    display: none;
+  }
+}

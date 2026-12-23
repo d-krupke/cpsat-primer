@@ -49,9 +49,6 @@ class WebRenderer(RendererHTML):
         self._sections = _section_sources(book, chapter)
 
     def render_page(self, tokens: Sequence[Token]) -> Page:
-        tokens = list(tokens)
-        if tokens and tokens[-1].type == "hr":  # separates chapters in the README
-            tokens.pop()
         self._page.body = self.render(tokens, MarkdownIt().options, {})
         return self._page
 

@@ -92,14 +92,3 @@ export const duration = (seconds) =>
   seconds < 1
     ? `${Math.max(1, Math.round(seconds * 1000))} ms`
     : `${seconds.toFixed(1)} s`;
-
-export function loadStyle() {
-  return new Promise((resolve, reject) => {
-    const link = document.createElement("link");
-    link.rel = "stylesheet";
-    link.href = new URL("widget.css", import.meta.url).href;
-    link.onload = resolve;
-    link.onerror = () => reject(new Error("widget.css is missing"));
-    document.head.append(link);
-  });
-}

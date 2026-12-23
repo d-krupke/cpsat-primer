@@ -9,6 +9,7 @@
 // Idea, first version, and the animated platypus by Axel Wickman.
 import { CodeRunner } from "../cpsat/client.js";
 import { createEditor } from "../cpsat/editor.js";
+import { loadStyle } from "../cpsat/style.js";
 import { createChart } from "./chart.js";
 import {
   codeFor,
@@ -17,7 +18,7 @@ import {
   readPython,
   writeInputs,
 } from "./code.js";
-import { CHART, CONSOLE, TABS, duration, element, loadStyle } from "./view.js";
+import { CHART, CONSOLE, TABS, duration, element } from "./view.js";
 
 const HINTS = {
   python: `Solve runs this model right here, using the JavaScript version of the
@@ -30,7 +31,10 @@ const HINTS = {
 
 export async function mount(root) {
   const example = readPython(root.querySelector("pre").textContent);
-  await loadStyle();
+  const [editor] = await Promise.all([
+    createEditor("Editable JavaScript", update),
+    loadStyle(new URL("widget.css", import.meta.url)),
+  ]);
   const [python, printed] = root.querySelectorAll(":scope > .listing");
   const tabs = element("div", "knapsack-tabs", TABS);
   const live = element("div", "knapsack-live", "");
@@ -39,7 +43,6 @@ export async function mount(root) {
   const form = element("form", "knapsack", CHART);
   form.id = "knapsack";
   form.setAttribute("aria-labelledby", "knapsack-title");
-  const editor = createEditor("Editable JavaScript", update);
   live.append(editor.element);
   root.prepend(tabs);
   printed.before(live, hint, run);

@@ -27,7 +27,9 @@ def _book(folder: Path, *texts: str) -> Book:
         path = folder / "chapters" / f"{name}.md"
         path.write_text(f"## {name}\n\n{text}", encoding="utf-8")
     chapters = [ChapterInfo(name, name, "", in_build=True) for name in names]
-    config = BookConfig("Book", "", "", "https://live/", "https://repo", chapters, [])
+    config = BookConfig(
+        "Book", "", "", "https://live/", "https://repo", chapters, [], folder
+    )
     return load_book(config, folder)
 
 

@@ -12,6 +12,7 @@ The PDF needs xelatex, latexmk, and biber.
 How it is organized (each step only knows the ones above it):
 
 - `config`   reads `book.toml` (order, titles, parts, sources)
+- `callouts` lists the kinds of callouts and how each output shows them
 - `parse`    turns one Markdown file into a token stream
 - `model`    joins the chapters, resolves links, and reports problems
 - `readme`, `web`, `latex`   write one output each
