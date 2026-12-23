@@ -13,6 +13,8 @@ this module adds what is specific to the primer:
   an `image_block` with link and caption
 - `<!-- pdf: size=tiny -->` is a layout hint for the next block, see `hints`
 - a table of pictures and captions becomes `figures`, see `figures`
+- `#:` comments in Python code become `note` tokens, the `children` of the
+  `fence`; they are explained in `notes`
 - `$...$` and ```` ```math ```` become math tokens with plain TeX
 
 All other comments (e.g. the `snippet:` markers of the tests) are dropped.
@@ -28,9 +30,11 @@ from markdown_it.rules_core import StateCore
 from markdown_it.token import Token
 from mdit_py_plugins.dollarmath import dollarmath_plugin
 
+from .api_notes import ApiNotes, add_api_notes
 from .callouts import BY_MARKER
 from .figures import FigureError, group_figures
 from .hints import Hint, HintError, attach_hint, parse_hint
+from .notes import NoteError, split_notes
 
 OUTPUTS = frozenset({"readme", "web", "pdf"})
 
@@ -74,11 +78,14 @@ def normalize_math(tex: str) -> str:
     return re.sub(r"\\\\([{}])", r"\\\1", re.sub(r"\\([\[\]])", r"\1", tex)).strip()
 
 
-def parse_markdown(text: str, *, doubled_backslashes: bool = False) -> list[Token]:
+def parse_markdown(
+    text: str, *, doubled_backslashes: bool = False, api: ApiNotes | None = None
+) -> list[Token]:
     """Parse one chapter.
 
     `doubled_backslashes` is for the chapter generated from LaTeX, which writes
-    every backslash in math twice because mdBook needs it.
+    every backslash in math twice because mdBook needs it. `api` explains names
+    of CP-SAT in the code.
     """
     md = MarkdownIt("commonmark", {"typographer": True})
     md.enable(["table", "strikethrough", "smartquotes"])
@@ -86,7 +93,10 @@ def parse_markdown(text: str, *, doubled_backslashes: bool = False) -> list[Toke
     md.core.ruler.after("block", "primer_blocks", _blocks_rule)
     try:
         tokens = group_figures(md.parse(text))
-    except (FigureError, HintError) as error:
+        for token in _walk(tokens):
+            if token.type == "fence" and token.info.strip() == "python":
+                _attach_notes(token, md, api or {})
+    except (FigureError, HintError, NoteError) as error:
         raise ParseError(str(error)) from error
     for token in _walk(tokens):
         if token.type in ("math_inline", "math_block"):
@@ -96,6 +106,20 @@ def parse_markdown(text: str, *, doubled_backslashes: bool = False) -> list[Toke
                 token.content = normalize_math(token.content)
     _check_balance(tokens)
     return tokens
+
+
+def _attach_notes(fence: Token, md: MarkdownIt, api: ApiNotes) -> None:
+    fence.content, notes = split_notes(fence.content)
+    fence.children = [
+        Token(
+            "note",
+            "",
+            0,
+            children=md.parseInline(note.text)[0].children,
+            meta={"start": note.start, "end": note.end},
+        )
+        for note in add_api_notes(fence.content, notes, api)
+    ]
 
 
 def for_output(tokens: Sequence[Token], output: str) -> list[Token]:

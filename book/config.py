@@ -16,6 +16,7 @@ class ChapterInfo:
     summary: str
     part: str | None = None
     manuscript: Path | None = None  # folder of the LaTeX source, if there is one
+    api_notes: bool = True  # explain names of CP-SAT in the code, see `api_notes`
     in_build: bool = True  # False: outside the trial, links go to the live book
 
     @property
@@ -70,6 +71,7 @@ def load_config(path: Path = ROOT / "book.toml") -> BookConfig:
                 summary=entry["summary"],
                 part=entry.get("part"),
                 manuscript=ROOT / entry["manuscript"] if is_latex else None,
+                api_notes=entry.get("api_notes", True),
                 in_build=trial is None or entry["id"] in trial,
             )
         )

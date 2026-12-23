@@ -75,6 +75,7 @@ summary = "Other optimization techniques and tools, and when they fit better tha
 
 [[chapters]]
 id = "mathopt"
+api_notes = false # its `model.add…` belongs to MathOpt, not to CP-SAT
 part = "The Basics"
 title = "MathOpt"
 summary = "One modeling layer for CP-SAT and for MIP solvers such as Gurobi or HiGHS."

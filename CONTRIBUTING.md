@@ -80,6 +80,22 @@ Every marked block is run automatically; to check what a snippet computes, call
 namespace. When you add or change a snippet, please mark it, or keep its marker
 working. `tests/_snippets.py` documents the format in detail.
 
+### Explaining Code
+
+A `#:` comment explains a part of the next line. The website shows it when
+readers point at that part; the README and the PDF leave it out, and the code
+still runs as it is:
+
+```python
+#: xs: One decision per item, **1** if we pack it.
+xs = [model.new_bool_var(f"x_{i}") for i in range(n)]
+```
+
+First comes the code to mark, then the explanation in Markdown. Long
+explanations continue on lines that start with `#:` and at least two spaces.
+Common names of CP-SAT, such as `new_bool_var`, are explained automatically in
+all snippets; you can add more of them to `book/api_notes.toml`.
+
 ## Submitting a Pull Request
 
 1. Fork the repository to your GitHub account.

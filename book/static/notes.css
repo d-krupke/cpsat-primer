@@ -1,0 +1,40 @@
+/* Explanations of code that open at a dotted line, see `notes.js`. Created in
+   December 2026, see `base.css`. */
+.note[tabindex] {
+  text-decoration: underline dotted var(--link);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.28em;
+  cursor: help;
+}
+.note[tabindex]:is(:hover, .open) {
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--link) 16%, transparent);
+}
+.note-popup {
+  position: fixed;
+  z-index: 10;
+  width: max-content;
+  max-width: min(25rem, calc(100vw - 1.5rem));
+  padding: 0.6rem 0.85rem;
+  border: 1px solid var(--link);
+  border-radius: 3px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 3px 12px rgb(0 0 0 / 0.18);
+  font: 0.86rem/1.45 var(--sans);
+}
+.note-popup[hidden] {
+  display: none;
+}
+.note-popup code {
+  font-size: 0.85em;
+}
+
+@media print {
+  .note[tabindex] {
+    text-decoration: none;
+  }
+  .note-popup {
+    display: none;
+  }
+}

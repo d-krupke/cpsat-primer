@@ -5,11 +5,13 @@ the LaTeX manuscripts (`md_build/content_preamble.tex`), so code looks the same
 in both outputs.
 """
 
-from pygments import highlight
+from collections.abc import Iterable, Iterator, Sequence
+
+from pygments import format
 from pygments.formatter import Formatter
 from pygments.lexers import get_lexer_by_name
 from pygments.style import Style
-from pygments.token import Comment, Keyword, Name, Number, Operator, String
+from pygments.token import Comment, Keyword, Name, Number, Operator, String, Text
 
 
 class LightStyle(Style):
@@ -38,7 +40,39 @@ class DarkStyle(Style):
     }
 
 
-def highlight_code(code: str, language: str, formatter: Formatter) -> str:
-    """Raises `pygments.util.ClassNotFound` for an unknown language."""
+# Private characters that no code contains, for the start and end of a mark
+MARK_START, MARK_END = "\ue000", "\ue001"
+
+
+def highlight_code(
+    code: str,
+    language: str,
+    formatter: Formatter,
+    marks: Sequence[tuple[int, int]] = (),
+) -> str:
+    """Raises `pygments.util.ClassNotFound` for an unknown language.
+
+    `marks` are ranges of the code in ascending order. The result has
+    `MARK_START` and `MARK_END` around them, never inside of the formatting.
+    """
     lexer = get_lexer_by_name(language or "text", stripnl=False)
-    return highlight(code, lexer, formatter)
+    return format(_marked(lexer.get_tokens(code), marks), formatter)
+
+
+def _marked(tokens: Iterable, marks: Sequence[tuple[int, int]]) -> Iterator:
+    cuts = [cut for a, b in marks for cut in ((a, MARK_START), (b, MARK_END))]
+    position = 0
+    for kind, text in tokens:
+        while cuts and cuts[0][0] <= position + len(text):
+            cut, mark = cuts[0]
+            if mark == MARK_START and cut == position + len(text):
+                break  # starts with the next token
+            cuts.pop(0)
+            before, text = text[: cut - position], text[cut - position :]
+            position = cut
+            if before:
+                yield kind, before
+            yield Text, mark
+        position += len(text)
+        if text:
+            yield kind, text

@@ -345,7 +345,8 @@ class MarkdownFile:
         self.url = target.replace(".md", ".html")
         self.content = ""
         with open(REPO_ROOT / path, "r") as f:
-            self.content = f.read()
+            # `#:` comments in code are tooltips of the new website (`book/notes.py`).
+            self.content = re.sub(r"(?m)^[ \t]*#:.*\n?", "", f.read())
         self.anchors = collect_anchors(self.content)
         self.anchor_links = collect_anchor_links(self.content)
 

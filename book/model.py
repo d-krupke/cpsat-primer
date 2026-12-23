@@ -13,6 +13,7 @@ from pathlib import Path
 
 from markdown_it.token import Token
 
+from .api_notes import load_api_notes
 from .config import ROOT, BookConfig, ChapterInfo
 from .figures import number_figures
 from .parse import ParseError, parse_markdown
@@ -91,6 +92,7 @@ def is_badge(url: str) -> bool:
 
 def load_book(config: BookConfig, root: Path = ROOT) -> Book:
     book = Book(config, [])
+    api = load_api_notes()
     for info in config.chapters:
         text = (root / info.path).read_text(encoding="utf-8")
         for insert in config.inserts:
@@ -99,7 +101,11 @@ def load_book(config: BookConfig, root: Path = ROOT) -> Book:
                     raise ValueError(f"insert does not match once: {insert.before!r}")
                 text = text.replace(insert.before, f"{insert.text}\n\n{insert.before}")
         try:
-            tokens = parse_markdown(text, doubled_backslashes=bool(info.manuscript))
+            tokens = parse_markdown(
+                text,
+                doubled_backslashes=bool(info.manuscript),
+                api=api if info.api_notes else None,
+            )
         except ParseError as error:
             raise ParseError(f"{info.path}: {error}") from error
         anchors = Counter(re.findall(r'<(?:a name|li id)="([^"]+)"', text))

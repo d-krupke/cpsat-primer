@@ -8,6 +8,7 @@ import re
 
 from .callouts import BY_MARKER
 from .model import Book
+from .notes import strip_notes
 from .parse import parse_marker, parse_outputs
 
 _HEADER = (
@@ -25,7 +26,7 @@ def convert(text: str) -> str:
     lines: list[str] = []
     skipping = False
     drop_blank = False
-    for line in text.splitlines():
+    for line in strip_notes(text).splitlines():
         comment = re.fullmatch(r"\s*<!--(.*?)-->\s*", line)
         marker = parse_marker(comment[1]) if comment else None
         if marker and marker[0] != "pdf_hint":  # invisible, stays a comment

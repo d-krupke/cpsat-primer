@@ -14,7 +14,7 @@ from markdown_it.renderer import RendererHTML
 from markdown_it.token import Token
 from pygments.formatters.html import HtmlFormatter
 
-from .highlight import highlight_code
+from .highlight import MARK_END, MARK_START, highlight_code
 from .config import ROOT
 from .model import Book, Chapter, is_badge, local_image, plain_text, slugify
 
@@ -148,9 +148,18 @@ class WebRenderer(RendererHTML):
         return f'<img src="{escape(url)}" alt="{escape(alt)}">'
 
     def fence(self, tokens, idx, options, env) -> str:
-        language = tokens[idx].info.strip()
+        token = tokens[idx]
+        language = token.info.strip()
         formatter = HtmlFormatter(cssclass="code", wrapcode=True)
-        html = highlight_code(tokens[idx].content, language, formatter)
+        notes = token.children or []
+        marks = [(note.meta["start"], note.meta["end"]) for note in notes]
+        html = highlight_code(token.content, language, formatter, marks)
+        html = html.replace(MARK_START, '<span class="note">')
+        html = html.replace(MARK_END, "</span>")
+        if notes:  # `notes.js` shows them
+            texts = (self.renderInline(n.children or [], options, env) for n in notes)
+            items = "".join(f"<div>{text}</div>" for text in texts)
+            html += f'<div class="note-texts" data-pagefind-ignore hidden>{items}</div>'
         kind = "" if language else " output"
         return f'<div class="listing{kind}">{html}</div>\n'
 
