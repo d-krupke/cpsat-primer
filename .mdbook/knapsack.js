@@ -1,4 +1,7 @@
-const maxGridItems = 200;
+import { sampleLog } from "./knapsack-log.js";
+
+const maxTableItems = 10_000;
+const rowLimit = 100;
 const solverUrl = "https://unpkg.com/or-tools-wasm@2.2.1/cp-sat";
 
 // The same module runs in the book and in its dedicated solver worker.
@@ -18,11 +21,11 @@ function initPage() {
       </div>
       <pre class="js-editor" hidden><code class="hljs language-javascript" aria-hidden="true"></code><textarea
         aria-label="Editable JavaScript" spellcheck="false" wrap="off"></textarea></pre>
-      <section id="packing" aria-label="Knapsack challenge"></section>
+      <section id="packing" aria-label="Knapsack example"></section>
     `;
     const [pythonTab, jsTab, reset] = demo.querySelectorAll(".languages button");
-    const packing = createPackingDemo(demo.querySelector("#packing"));
-    const solve = demo.querySelector(".solve");
+    const packing = createPackingDemo(demo.querySelector("#packing"), editInputs);
+    const solveButtons = demo.querySelectorAll(".solve");
     const download = demo.querySelector(".download");
     const panel = demo.querySelector(".js-editor");
     const editor = panel.querySelector("textarea");
@@ -74,6 +77,8 @@ const accumulatedValue = weightedSum(xs, values);
 model.maximize(accumulatedValue);
 
 const solver = new CpSolver();
+solver.parameters.logSearchProgress = true;
+solver.logCallback = console.debug;
 await solver.solve(model);
 
 console.log("Optimal selection:", xs.flatMap((x, i) => solver.value(x) ? [i] : []));
@@ -81,14 +86,28 @@ console.log("Total packed value:", solver.objectiveValue.toFixed(1));`;
 
     editor.value = source;
     panel.before(python);
-    panel.after(liveResult);
+    demo.querySelector(".solver-panel").append(liveResult);
     output.classList.add("solver-output");
+    output.id = "knapsack-output";
+    const logToggle = demo.querySelector(".log-toggle");
+    function expandLog(expanded) {
+        output.classList.toggle("expanded", expanded);
+        logToggle.setAttribute("aria-expanded", String(expanded));
+        logToggle.textContent = expanded ? "Hide Log" : "Full Log";
+        output.scrollTop = expanded && !output.hasAttribute("aria-busy") ? 0 : output.scrollHeight;
+    }
+    logToggle.onclick = () => expandLog(!output.classList.contains("expanded"));
+    output.ontransitionend = () => {
+        if (!output.classList.contains("expanded")) output.scrollTop = output.scrollHeight;
+    };
+    output.tabIndex = 0;
     output.title = "Live solve time excludes the download and one-time solver warm-up.";
     output.setAttribute("role", "status");
-    const sample = output.textContent.trimEnd() + "\nSolve time: 0.01 seconds";
-
+    const sample = output.textContent.trimEnd() + "\nSolve time: 0.009 seconds";
     const optimum = JSON.parse(sample.match(/\[.*\]/)[0]);
-    let otherPack = [];
+    const sampleDetails = document.createElement("span");
+    sampleDetails.className = "sample-log";
+    sampleDetails.textContent = `${sampleLog}\n\n`;
 
     function currentCode() {
         return panel.hidden ? source : editor.value;
@@ -96,14 +115,12 @@ console.log("Total packed value:", solver.objectiveValue.toFixed(1));`;
 
     function showJavaScript(active) {
         if (active === !panel.hidden) return;
-        const previous = packing.manualSelection();
         python.hidden = active;
         panel.hidden = reset.hidden = !active;
         pythonTab.setAttribute("aria-pressed", String(!active));
         jsTab.setAttribute("aria-pressed", String(active));
         if (active) render();
-        if (editor.value !== source) preview(otherPack);
-        otherPack = previous;
+        if (editor.value !== source) preview();
     }
 
     pythonTab.onclick = () => showJavaScript(false);
@@ -111,62 +128,100 @@ console.log("Total packed value:", solver.objectiveValue.toFixed(1));`;
     reset.onclick = () => {
         editor.value = source;
         render();
-        preview([]);
+        preview();
         editor.focus();
     };
 
-    function preview(selection) {
+    function canEditInputs() {
+        // Keep a reader’s JavaScript edits intact while viewing the Python example.
+        return !panel.hidden || editor.value === source;
+    }
+
+    function preview() {
         const code = currentCode();
         const original = code === source;
-        output.textContent = original ? sample : "Select Solve to run the edited model.";
-        packing.show(readInputs(code), { target: original ? optimum : null, selection });
+        const data = readInputs(code);
+        if (original) {
+            data.selection = optimum;
+            output.replaceChildren(sampleDetails, sample);
+            output.scrollTop = 0;
+        } else {
+            output.textContent = "Select Solve to run the edited model.";
+        }
+        packing.preview(data, canEditInputs());
     }
-    preview();
+
+    function editInputs(data) {
+        const code = currentCode();
+        const updated = code.replace(assignment, (_, prefix, name) => {
+            const value = data[name];
+            return prefix + (Array.isArray(value) ? "[" + value.join(", ") + "]" : value);
+        });
+        if (panel.hidden) showJavaScript(true);
+        editor.value = updated;
+        render();
+        preview();
+    }
 
     const runner = createRunner();
     function setBusy(busy) {
         editor.readOnly = busy;
         for (const button of [pythonTab, jsTab, reset]) button.disabled = busy;
         packing.setBusy(busy);
-        solve.textContent = busy ? "Stop" : "Solve";
+        demo.classList.toggle("solving", busy);
+        for (const button of solveButtons) {
+            button.textContent = busy ? "Stop" : "Solve";
+            button.onclick = busy ? runner.stop : run;
+        }
+    }
+
+    function appendOutput(parent, content) {
+        // Follow the live output unless the reader has scrolled back.
+        const follow = output.scrollHeight - output.clientHeight - output.scrollTop < 2;
+        parent.append(content);
+        if (follow) output.scrollTop = output.scrollHeight;
     }
 
     async function run() {
         const code = currentCode();
-        // Keep the result box in place while the worker runs, even for wrapped lines.
-        output.style.minHeight = output.getBoundingClientRect().height + "px";
-        output.textContent = "";
+        const log = document.createElement("span");
+        log.setAttribute("aria-live", "off");
+        const summary = document.createElement("span");
+        summary.className = "solver-summary";
+        output.setAttribute("aria-busy", "true");
+        output.replaceChildren(log);
         setBusy(true);
-        solve.onclick = runner.stop;
         try {
             const result = await runner.run(code, phase => {
                 download.textContent = phase === "download" ? "Downloading solver..."
                     : phase === "warmup" ? "Warming up solver..." : "Solving…";
-            });
-            output.textContent = result.message;
-            packing.show(result.instance, { solved: true });
+            }, message => appendOutput(log, message + "\n"));
+            summary.textContent = result.message;
+            packing.showSolution(result.instance, canEditInputs() && Boolean(readInputs(code)));
         } catch (error) {
-            output.textContent = error.message;
-            packing.show(readInputs(code));
+            summary.textContent = error.message;
+            packing.preview(readInputs(code), canEditInputs());
         } finally {
-            output.style.minHeight = "";
+            appendOutput(output, summary);
+            output.removeAttribute("aria-busy");
             download.textContent = "";
             setBusy(false);
-            solve.onclick = run;
         }
     }
-    solve.onclick = run;
+    setBusy(false);
     example.classList.add("knapsack-static");
     result.classList.add("knapsack-static");
     demo.hidden = false;
+    preview();
 }
 
 // Preview literal assignments without executing user code on the page.
 // The worker returns evaluated inputs after a solve, including computed arrays.
+const assignment = /^([ \t]*(?:const|let|var)\s+(weights|values|capacity)\s*=\s*)(\[[\d,\s-]*\]|-?\d+)(?=\s*(?:;|$))/gm;
 function readInputs(code) {
     const inputs = {};
-    const assignment = /^\s*(?:const|let|var)\s+(weights|values|capacity)\s*=\s*(\[[\d,\s-]*\]|-?\d+)\s*(?:;|$)/gm;
-    for (const [, name, literal] of code.matchAll(assignment)) {
+    for (const [, , name, literal] of code.matchAll(assignment)) {
+        if (name in inputs) return null;
         try {
             inputs[name] = JSON.parse(literal.replace(/,\s*\]/, "]"));
         } catch {
@@ -186,7 +241,7 @@ function createRunner() {
         rejectRun(new Error(message));
     }
 
-    function run(code, progress) {
+    function run(code, progress, onLog) {
         return new Promise((resolve, reject) => {
             rejectRun = reject;
             progress(worker ? "solving" : "download");
@@ -194,6 +249,7 @@ function createRunner() {
             worker.onerror = event => stop(event.message || "Could not start the JavaScript worker.");
             worker.onmessage = ({ data }) => {
                 switch (data?.type) {
+                    case "log": onLog(data.message); break;
                     case "warmup":
                     case "solving": progress(data.type); break;
                     case "result": resolve(data); break;
@@ -207,7 +263,6 @@ function createRunner() {
     return { run, stop: () => stop() };
 }
 
-const instructions = "Pack the most value you can within the weight limit. Then click Solve to compare.";
 const format = n => n.toLocaleString("en-US");
 
 function inputError(instance) {
@@ -220,18 +275,35 @@ function inputError(instance) {
     }
 }
 
-function createPackingDemo(card) {
+function createPackingDemo(card, edit) {
     card.innerHTML = `
-      <header>
-        <strong>Can you beat CP-SAT?</strong>
-        <button class="playground-toggle" aria-controls="knapsack-playground"></button>
-      </header>
-      <div id="knapsack-playground">
+      <section class="solver-panel" aria-label="Solver output">
+        <div class="pack-actions">
+          <small class="download" role="status"></small>
+          <button class="log-toggle" aria-controls="knapsack-output" aria-expanded="false">Full Log</button>
+          <button class="solve">Solve</button>
+        </div>
+      </section>
+      <details>
+        <summary class="playground-toggle">Explore the knapsack problem</summary>
         <div class="description"></div>
+        <div class="controls">
+          <div class="fields">
+            <label>Items <input name="count" type="number" min="1" max="${maxTableItems}"></label>
+            <label>Capacity <input name="capacity" type="number" min="0"></label>
+          </div>
+          <div class="pack-actions">
+            <button class="randomize" title="Generate new weights and values">Randomize</button>
+            <button class="clear" title="Empty the backpack and keep the inputs">Unpack all</button>
+            <button class="solve">Solve</button>
+          </div>
+        </div>
         <div class="packing-layout">
-          <div>
-            <div class="items" role="group" aria-label="Items by index. Use arrow keys to navigate and Space to pack or unpack."></div>
-            <div class="item-info"></div>
+          <div class="items">
+            <table>
+              <thead><tr><th>Item</th><th>Weight</th><th>Value</th><th>Packed</th></tr></thead>
+              <tbody></tbody>
+            </table>
           </div>
           <div class="hiker">
             <div class="pack-art">
@@ -246,181 +318,238 @@ function createPackingDemo(card) {
             </div>
           </div>
         </div>
-      </div>
-      <footer>
-        <span class="feedback" role="status"></span>
-        <small class="download" role="status"></small>
-        <span class="pack-actions">
-          <button class="empty">Empty pack</button>
-          <button class="solve">Solve</button>
-        </span>
-      </footer>`;
-
-    const toggle = card.querySelector(".playground-toggle");
-    const content = card.querySelector("#knapsack-playground");
+      </details>`;
+    const details = card.querySelector("details");
     const description = card.querySelector(".description");
+    const controls = card.querySelector(".controls");
+    const count = controls.querySelector("[name=count]");
+    const capacity = controls.querySelector("[name=capacity]");
+    const randomize = card.querySelector(".randomize");
+    const clear = card.querySelector(".clear");
     const layout = card.querySelector(".packing-layout");
-    const grid = card.querySelector(".items");
-    const info = card.querySelector(".item-info");
+    const rows = card.querySelector("tbody");
+    const list = card.querySelector(".items");
+    let offset = 0;
     const sky = card.querySelector(".drop-zone");
-    const empty = card.querySelector(".empty");
-    const feedback = card.querySelector(".feedback");
-
-    function expand(open) {
-        content.hidden = !open;
-        card.classList.toggle("expanded", open);
-        toggle.setAttribute("aria-expanded", String(open));
-        toggle.textContent = open ? "Hide interactive demo" : "Show interactive demo";
-    }
-    toggle.onclick = () => expand(content.hidden);
-    expand(location.hash === "#packing" || location.hash === "#knapsack-playground");
-
-    function dropIntoPack(index) {
-        if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-        const token = document.createElement("span");
-        token.className = "packing-token";
-        token.textContent = index;
-        sky.append(token);
-        // Start just above the platypus, regardless of the page's scroll position.
-        const fall = token.animate([
-            { top: "-8%", transform: "rotate(-45deg)" },
-            { top: "28%", transform: "rotate(12deg)" },
-        ], { duration: 400, easing: "ease-in" });
-        fall.onfinish = () => token.remove();
-    }
-
     let instance;
-    let best;
-    let manual = false;
-    const packed = new Set();
+    let editable = false;
+    // A missing selection means the edited instance has not been packed yet.
+    let packed = null;
 
-    function sum(indices, data) {
-        let total = 0;
-        for (const i of indices) total += data[i];
-        return total;
-    }
+    function animateCoins(amount, direction) {
+        sky.replaceChildren();
+        const out = direction === "out";
+        if (!details.open || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        // A short cascade keeps the opening visible even for large solutions.
+        const count = Math.min(amount, 7);
+        const between = (min, max) => min + Math.random() * (max - min);
+        for (let i = 0; i < count; i++) {
+            const token = document.createElement("span");
+            token.className = "packing-token";
+            token.style.width = between(6.5, 8.5) + "%";
+            sky.append(token);
 
-    function update() {
-        const { weights, values, capacity } = instance;
-        const weight = sum(packed, weights);
-        const value = sum(packed, values);
-        const left = capacity - weight;
-        card.classList.toggle("over", left < 0);
-        card.querySelector(".weight").textContent = `Weight ${format(weight)} / ${format(capacity)}`;
-        const percent = weight > capacity ? 100 : 100 * weight / Math.max(1, capacity);
-        card.querySelector(".meter div").style.width = percent + "%";
-        card.querySelector(".totals").textContent = `${packed.size} of ${weights.length} packed · Value ${format(value)}`;
-        feedback.textContent = left < 0 ? `${format(-left)} over the limit`
-            : value === best ? "Optimal pack!" : `${format(left)} weight left`;
-    }
-
-    function itemButton(weight, i) {
-        const value = instance.values[i];
-        const button = document.createElement("button");
-        button.textContent = i;
-        button.tabIndex = i === 0 ? 0 : -1;
-        button.setAttribute("aria-pressed", String(packed.has(i)));
-        button.setAttribute("aria-label", `Item ${i}, weight ${weight}, value ${value}`);
-        const inspect = () => {
-            info.textContent = `Item ${i}   ·   Weight ${weight}   ·   Value ${value}`;
-        };
-        button.onpointerenter = inspect;
-        button.onfocus = () => {
-            grid.querySelector('[tabindex="0"]').tabIndex = -1;
-            button.tabIndex = 0;
-            inspect();
-        };
-        button.onclick = () => {
-            inspect();
-            manual = true;
-            if (packed.has(i)) packed.delete(i);
-            else {
-                packed.add(i);
-                dropIntoPack(i);
-            }
-            button.setAttribute("aria-pressed", String(packed.has(i)));
-            description.textContent = instructions;
-            update();
-        };
-        return button;
-    }
-
-    grid.onkeydown = event => {
-        const i = Number(event.target.textContent);
-        const last = grid.childElementCount - 1;
-        const next = {
-            ArrowLeft: i - 1, ArrowRight: i + 1, ArrowUp: i - 10, ArrowDown: i + 10,
-            Home: 0, End: last,
-        }[event.key];
-        if (next === undefined) return;
-        event.preventDefault();
-        event.stopPropagation(); // Keep mdBook from navigating to another chapter.
-        grid.children[Math.max(0, Math.min(next, last))].focus();
-    };
-
-    empty.onclick = () => {
-        for (const i of packed) grid.children[i].setAttribute("aria-pressed", "false");
-        packed.clear();
-        manual = false;
-        description.textContent = instructions;
-        update();
-    };
-
-    function show(data, { target, selection, solved = false } = {}) {
-        let error = data ? inputError(data) : solved
-            ? "The demo needs weights, values and capacity to display this program."
-            : "Select Solve to visualize the computed inputs.";
-        if (!error && data.weights.length > maxGridItems) {
-            error = `The grid supports up to ${maxGridItems} items. You can still solve the full model.`;
+            // The dark opening spans roughly 59–76% of the illustration.
+            const landing = between(63, 69);
+            const start = landing + (out ? between(3, 14) : between(-10, 5));
+            const tilt = between(-35, 35);
+            const turn = between(-80, 80);
+            const height = between(-2, 5);
+            // Give the coin a visible edge as it turns, and accelerate only the fall.
+            const frames = Array.from({ length: 13 }, (_, step) => {
+                const t = step / 12;
+                const face = .2 + .8 * Math.abs(Math.cos(t * Math.PI));
+                return {
+                    left: start + (landing - start) * t + "%",
+                    top: height + (29 - height) * t * t + "%",
+                    opacity: Math.min(1, t * 5),
+                    transform: `rotate(${tilt + turn * t}deg) scaleX(${face})`,
+                };
+            });
+            const flight = token.animate(frames, {
+                duration: between(280, 360), delay: i * 75 + between(0, 20), fill: "backwards",
+                direction: out ? "reverse" : "normal",
+            });
+            flight.onfinish = () => token.remove();
         }
-        layout.hidden = empty.hidden = feedback.hidden = Boolean(error);
-        description.textContent = error || instructions;
+    }
+
+    function change(input) {
+        if (!input.reportValidity()) return;
+        const value = input.valueAsNumber;
+        if (input === count) resize(value, instance);
+        else if (input === capacity) instance.capacity = value;
+        else instance[input.name][input.closest("tr").dataset.index] = value;
+        edit(instance);
+    }
+
+    function resize(size, existing) {
+        for (const [key, max] of [["weights", 1000], ["values", 100]]) {
+            const old = existing?.[key];
+            instance[key] = Array.from({ length: size }, (_, i) =>
+                old?.[i] ?? 1 + Math.floor(Math.random() * max));
+        }
+    }
+
+    rows.onclick = event => {
+        const row = event.target.closest("tr");
+        if (!row || event.target.type === "number") return;
+        const i = Number(row.dataset.index);
+        packed ??= new Set();
+        const removed = packed.delete(i);
+        if (!removed) packed.add(i);
+        renderSelection(row);
+        renderScore();
+        animateCoins(1, removed ? "out" : "in");
+    };
+    clear.onclick = () => {
+        animateCoins(packed?.size ?? 0, "out");
+        packed = new Set();
+        for (const row of rows.children) renderSelection(row);
+        renderScore();
+    };
+    details.onchange = event => {
+        if (event.target.type === "number") change(event.target);
+    };
+    details.onkeydown = event => {
+        if (event.target.tagName !== "INPUT") return;
+        event.stopPropagation();
+        if (event.key === "Enter") event.target.blur();
+    };
+    randomize.onclick = () => {
+        resize(instance.weights.length);
+        offset = 0;
+        list.scrollTop = 0;
+        edit(instance);
+    };
+
+    // Keep a buffer on each side of the viewport and retain overlapping rows
+    // so a focused input stays editable while the list scrolls.
+    function scrollItems() {
+        if (!instance || !rows.firstChild) return;
+        const height = rows.firstChild.getBoundingClientRect().height;
+        if (!height) return;
+        const first = Math.floor(list.scrollTop / height);
+        const start = Math.max(0, Math.min(first - 40, instance.weights.length - rowLimit));
+        if (Math.abs(start - offset) >= 20) renderRows(start);
+    }
+    list.onscroll = scrollItems;
+    new ResizeObserver(() => {
+        if (instance && list.clientHeight) renderRows();
+    }).observe(list);
+
+    function renderRows(start = offset) {
+        const { weights, values } = instance;
+        const end = Math.min(start + rowLimit, weights.length);
+        for (const row of Array.from(rows.children)) {
+            const i = Number(row.dataset.index);
+            if (i < start || i >= end) {
+                if (row.contains(document.activeElement)) document.activeElement.blur();
+                row.remove();
+            }
+        }
+        offset = start;
+        for (let i = start; i < end; i++) {
+            let row = rows.children[i - start];
+            if (!row || Number(row.dataset.index) !== i) {
+                row = rows.insertRow(i - start);
+                row.dataset.index = i;
+                row.innerHTML = `<th scope="row">${i}</th>
+                    <td><input type="number" name="weights" min="0" aria-label="Weight of item ${i}"></td>
+                    <td><input type="number" name="values" aria-label="Value of item ${i}"></td>
+                    <td><input type="checkbox" aria-label="Pack item ${i}"></td>`;
+            } else if (row.contains(document.activeElement) && document.activeElement.type === "number") {
+                continue;
+            }
+            renderSelection(row);
+            row.cells[1].firstElementChild.value = weights[i];
+            row.cells[2].firstElementChild.value = values[i];
+        }
+        const height = rows.firstChild?.getBoundingClientRect().height || 0;
+        rows.style.setProperty("--above", start * height + "px");
+        rows.style.setProperty("--below", (weights.length - end) * height + "px");
+        for (const input of details.querySelectorAll("input[type=number]")) {
+            input.required = true;
+            if (input !== count) input.max = Number.MAX_SAFE_INTEGER;
+            if (input.name === "values") input.min = Number.MIN_SAFE_INTEGER;
+            input.readOnly = !editable;
+        }
+    }
+
+    function renderSelection(row) {
+        const selected = packed?.has(Number(row.dataset.index)) ?? false;
+        row.classList.toggle("packed", selected);
+        row.cells[3].firstElementChild.checked = selected;
+    }
+
+    function renderScore() {
+        const { weights, values, capacity } = instance;
+        let weight = 0, value = 0;
+        for (const i of packed ?? []) {
+            weight += weights[i];
+            value += values[i];
+        }
+        const over = weight > capacity;
+        card.querySelector(".score").classList.toggle("over", over);
+        card.querySelector(".weight").textContent =
+            `Weight ${format(weight)} / ${format(capacity)}${over ? " · Over limit" : ""}`;
+        card.querySelector(".meter div").style.width = 100 * weight / Math.max(1, capacity) + "%";
+        card.querySelector(".totals").innerHTML = packed
+            ? `${packed.size} of ${weights.length} packed · <strong>Value ${format(value)}</strong>`
+            : "Select Solve to pack the items.";
+    }
+
+    function renderInstance() {
+        description.textContent = editable
+            ? "Click a row to pack or unpack an item. Editing the numbers updates the JavaScript example."
+            : "Switch to the JavaScript tab to edit the inputs.";
+        count.value = instance.weights.length;
+        capacity.value = instance.capacity;
+        randomize.disabled = !editable;
+        renderRows(Math.min(offset, Math.max(0, instance.weights.length - rowLimit)));
+        renderScore();
+    }
+
+    function tableError(data) {
+        const error = inputError(data);
+        if (error) return error;
+        if (data.weights.length > maxTableItems) {
+            return `The table supports up to ${maxTableItems} items. You can still solve the full model.`;
+        }
+    }
+
+    function loadInstance(data, canEdit, missingMessage) {
+        sky.replaceChildren();
+        const error = data ? tableError(data) : missingMessage;
+        controls.hidden = layout.hidden = Boolean(error);
         if (error) {
-            manual = false;
-            instance = null;
+            instance = packed = null;
+            description.textContent = error;
             return;
         }
+        const { weights, values, capacity, selection } = data;
+        instance = { weights, values, capacity };
+        editable = canEdit;
+        packed = selection ? new Set(selection) : null;
+        renderInstance();
+    }
 
-        const sameItems = instance && ["weights", "values"].every(key =>
-            instance[key].length === data[key].length && data[key].every((v, i) => v === instance[key][i]));
-        const sameProblem = sameItems && data.capacity === instance.capacity;
-        const compare = solved && sameProblem && manual && !content.hidden && data.selection;
-        if (compare) {
-            const previous = sum(packed, data.values);
-            const score = sum(data.selection, data.values);
-            description.textContent = sum(packed, data.weights) > data.capacity
-                ? `Your pack exceeded the weight limit. CP-SAT packed a value of ${format(score)}.`
-                : `Your pack scored ${format(previous)}. CP-SAT scored ${format(score)}.`;
-        }
+    function preview(data, canEdit) {
+        loadInstance(data, canEdit, "Select Solve to visualize the computed inputs.");
+    }
 
-        instance = data;
-        if (!sameItems) {
-            grid.replaceChildren(...data.weights.map(itemButton));
-            info.textContent = "Select a number to pack or unpack it.";
-        }
-        if (solved || selection || !sameItems || (!manual && packed.size)) {
-            packed.clear();
-            const chosen = solved ? data.selection : selection;
-            chosen?.forEach(i => {
-                if (i < data.weights.length) packed.add(i);
-            });
-            manual = !solved && packed.size > 0;
-            for (const button of grid.children) {
-                button.setAttribute("aria-pressed", String(packed.has(Number(button.textContent))));
-            }
-        }
-        const optimal = data.status === "OPTIMAL" ? data.selection : target;
-        best = optimal && sum(optimal, data.values);
-        update();
+    function showSolution(data, canEdit) {
+        loadInstance(data, canEdit, "The demo needs weights, values and capacity to display this program.");
+        if (packed) animateCoins(packed.size, "in");
     }
 
     function setBusy(busy) {
-        toggle.disabled = busy;
-        grid.inert = busy;
-        empty.disabled = busy;
+        count.disabled = capacity.disabled = busy;
+        rows.inert = busy;
+        randomize.inert = clear.disabled = busy;
     }
 
-    return { show, setBusy, manualSelection: () => manual ? [...packed] : [] };
+    return { preview, showSolution, setBusy };
 }
 
 function initWorker() {
@@ -436,7 +565,10 @@ function initWorker() {
         model.maximize(weightedSum(items, [3, 4, 5]));
         await model.validate(); // Loads the lazy WASM runtime.
         postMessage({ type: "warmup" });
-        await new CpSolver().solve(model);
+        const solver = new CpSolver();
+        solver.parameters.logSearchProgress = true;
+        solver.logCallback = () => {};
+        await solver.solve(model);
         ready = true;
         postMessage({ type: "solving" });
     }
@@ -447,7 +579,8 @@ function initWorker() {
         const stringify = value => Array.isArray(value) ? `[${value.join(", ")}]` : String(value);
         self.writeLine = (...args) => lines.push(args.map(stringify).join(" "));
         const module = new Blob([
-            "const console = { ...globalThis.console, log: self.writeLine };\n",
+            `const console = { ...globalThis.console, log: self.writeLine,
+                debug: message => postMessage({ type: "log", message: String(message) }) };\n`,
             code,
             // A missing or renamed variable must not suppress the program's console output.
             `
