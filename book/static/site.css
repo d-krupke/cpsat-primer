@@ -448,15 +448,18 @@ details[open] > summary {
 .callout {
   --accent: var(--info);
   display: grid;
-  grid-template-columns: 3.4rem minmax(0, 1fr);
+  grid-template-columns: 4.8rem minmax(0, 1fr);
   gap: 1.1rem;
   border-left: 3px solid var(--accent);
   background: color-mix(in srgb, var(--accent) 6%, var(--paper));
   padding: 1rem 1.2rem 0.2rem 1rem;
   margin: 0 0 1.4rem;
 }
+/* Some drawings are square, others tall: the limit makes them equally heavy. */
 .callout > img {
   width: 100%;
+  max-height: 6.2rem;
+  object-fit: contain;
 }
 .callout-title {
   font: 700 1rem var(--sans);
@@ -485,18 +488,6 @@ blockquote {
   margin: 0 0 1.2rem;
   padding-left: 1.1rem;
   border-left: 3px solid var(--line);
-}
-
-.widget {
-  border: 1px solid var(--log);
-  border-radius: 3px;
-  padding: 0.9rem 0.9rem 0;
-  margin: 0 0 1.4rem;
-}
-.widget-note {
-  font: 0.88rem var(--sans);
-  color: var(--log);
-  margin-bottom: 0.7rem !important;
 }
 
 .neighbours {
@@ -722,8 +713,11 @@ dialog form button {
     padding-block: 0.45rem;
   }
   .callout {
-    grid-template-columns: 2.2rem minmax(0, 1fr);
+    grid-template-columns: 3.6rem minmax(0, 1fr);
     gap: 0.8rem;
+  }
+  .callout > img {
+    max-height: 4.8rem;
   }
   .home main {
     padding: 0 1.1rem 1.5rem;

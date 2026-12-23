@@ -70,6 +70,7 @@ accumulated_value = sum(x * v for x, v in zip(xs, values))
 model.maximize(accumulated_value)
 
 solver = cp_model.CpSolver()
+solver.parameters.log_search_progress = True  # show what CP-SAT is doing
 solver.solve(model)
 
 print("Optimal selection:", [i for i, x in enumerate(xs) if solver.value(x)])
@@ -77,6 +78,7 @@ print("Total packed value:", solver.objective_value)
 ```
 
 ```
+[... solver log ...]
 Optimal selection: [2, 14, 19, 20, 29, 33, 52, 53, 54, 58, 66, 72, 76, 77, 81, 86, 93, 94, 96]
 Total packed value: 1161.0
 ```

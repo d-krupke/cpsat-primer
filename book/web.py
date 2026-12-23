@@ -20,6 +20,7 @@ from .highlight import DarkStyle, LightStyle
 from .model import Book, Chapter, local_image, walk
 from .parse import for_output
 from .web_render import MathKey, WebRenderer
+from .web_widgets import copy_widgets
 
 HERE = Path(__file__).parent
 _ICONS = {"tip": "idea", "video": "tv"}  # kind of callout -> file name if different
@@ -138,16 +139,15 @@ def _copy_pdf(target: Path) -> bool:
 
 
 def _copy_widgets(book: Book, target: Path) -> None:
-    for chapter in book.built:
-        for token in chapter.tokens:
-            if token.type == "widget_open":
-                name = token.meta["name"]
-                source = ROOT / "widgets" / name
-                if (source / "widget.js").is_file():
-                    destination = target / "widgets" / name
-                    shutil.copytree(source, destination, dirs_exist_ok=True)
-                else:
-                    book.report(chapter, f"no widgets/{name}/widget.js")
+    users = {
+        token.meta["name"]: chapter
+        for chapter in book.built
+        for token in chapter.tokens
+        if token.type == "widget_open"
+    }
+    source, solver = ROOT / "widgets", ROOT / "dist" / "wasm"
+    for problem in copy_widgets(users, source, solver, target / "widgets"):
+        book.report(next(iter(users.values())), problem)
 
 
 def _image_paths(chapter: Chapter) -> list[Path]:
