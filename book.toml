@@ -224,3 +224,13 @@ text = "<!-- /widget -->"
 chapter = "lns"
 before = "For the Euclidean TSP, as opposed to a mesh"
 text = "<!-- widget: lns -->\n\n<!-- /widget -->"
+
+[[insert]]
+chapter = "lns"
+before = "#### Example 2: Different Neighborhoods for the Traveling Salesman Problem"
+text = "<!-- widget: neighborhoods/knapsack -->\n\n<!-- /widget -->"
+
+[[insert]]
+chapter = "lns"
+before = "#### Multi-Armed Bandit: Exploration vs. Exploitation"
+text = "<!-- widget: neighborhoods -->\n\n<!-- /widget -->"

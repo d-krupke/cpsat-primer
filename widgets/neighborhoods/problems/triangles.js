@@ -1,5 +1,14 @@
 // A triangulation with short edges, created in December 2026.
-import { exact, range, scatter, shuffled, total, turn } from "./geometry.js";
+import {
+  exact,
+  isIndex,
+  isListOf,
+  range,
+  scatter,
+  shuffled,
+  total,
+  turn,
+} from "../geometry.js";
 
 const sides = ([a, b, c]) => [
   [a, b],
@@ -32,6 +41,9 @@ function edgesOf(triangles) {
     }
   return [...edges.values()];
 }
+
+const area = (points, triangles) =>
+  total(triangles, (t) => Math.abs(turn(...t.map((i) => points[i]))));
 
 export default {
   title: "Triangulation",
@@ -77,6 +89,19 @@ export default {
     range(66).map((i) => ({
       at: [50 + 90 * (i % 11), 40 + 96 * Math.floor(i / 11)],
     })),
+  answer: "a list of triangles [a, b, c] with a < b < c that fill the hole",
+  isValid({ points, triangles }, filling, free) {
+    const isTriangle = (t) =>
+      isListOf(t, 3, (p, i) => isIndex(p, points.length) && !(p <= t[i - 1]));
+    if (!isListOf(filling, undefined, isTriangle)) return false;
+    const isFree = (t) => free.includes(key(t));
+    const all = [...triangles.filter((t) => !isFree(t)), ...filling];
+    return (
+      area(points, filling) === area(points, triangles.filter(isFree)) &&
+      edgesOf(all).every(({ beside }) => beside.length <= 2)
+    );
+  },
+
   cost: ({ points, triangles }) =>
     total(edgesOf(triangles), ({ side: [a, b] }) =>
       exact(points[a], points[b]),

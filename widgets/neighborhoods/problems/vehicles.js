@@ -2,11 +2,13 @@
 import {
   distance,
   integer,
+  isIndex,
+  isListOf,
   range,
   scatter,
   shuffled,
   total,
-} from "./geometry.js";
+} from "../geometry.js";
 import { edge, edgesOf } from "./routes.js";
 
 const CAPACITY = 30;
@@ -47,6 +49,24 @@ export default {
   },
 
   items: ({ places }) => places.map((at, id) => ({ id, at })).slice(1),
+  answer: `a list of routes that begin with ${DEPOT}, visit every customer once, and
+    deliver at most ${CAPACITY} units each`,
+  isValid({ places, demand }, tours) {
+    const isTour = (tour) =>
+      isListOf(tour, undefined, (c) => isIndex(c, places.length)) &&
+      tour[0] === DEPOT &&
+      tour.length > 1 &&
+      load({ demand }, tour) <= CAPACITY;
+    if (!isListOf(tours, undefined, isTour)) return false;
+    const visited = tours.flatMap((tour) => tour.slice(1));
+    const count = places.length - 1;
+    return (
+      visited.length === count &&
+      new Set(visited).size === count &&
+      !visited.includes(DEPOT)
+    );
+  },
+
   cost: (state) => total(state.tours, ({ tour }) => length(state, tour)),
   numbers(state) {
     return {

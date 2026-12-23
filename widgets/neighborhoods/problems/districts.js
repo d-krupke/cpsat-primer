@@ -2,12 +2,14 @@
 import {
   exact,
   integer,
+  isIndex,
+  isListOf,
   nearest,
   range,
   scatter,
   total,
   voronoi,
-} from "./geometry.js";
+} from "../geometry.js";
 
 const [CELLS, COUNT] = [170, 6];
 const BOX = [10, 10, 820, 550];
@@ -31,6 +33,15 @@ const limits = ({ people }) => {
 function unfair(state) {
   const [low, high] = limits(state);
   return total(sizes(state), (n) => Math.max(0, low - n, n - high));
+}
+
+/** Whether all areas of a district are connected. */
+function isConnected({ beside }, district, d) {
+  const own = range(CELLS).filter((c) => district[c] === d);
+  const found = new Set(own.slice(0, 1));
+  for (const c of found)
+    for (const b of beside[c]) if (district[b] === d) found.add(b);
+  return own.length > 0 && found.size === own.length;
 }
 
 export default {
@@ -98,6 +109,11 @@ export default {
     }
     return [...kept];
   },
+  answer: "a district from 0 to 5 for every area, all of them connected",
+  isValid: (state, district) =>
+    isListOf(district, CELLS, (d) => isIndex(d, COUNT)) &&
+    range(COUNT).every((d) => isConnected(state, district, d)),
+
   cost: (state) => border(state) + 30 * unfair(state),
   numbers: (state) => ({
     "Length of borders": border(state).toLocaleString("en-US"),
@@ -153,7 +169,7 @@ export default {
             attrs: {
               x: left,
               y,
-              width: n * scale,
+              width: Math.min(n * scale, 144),
               height: 22,
               rx: 3,
               class: "bar",

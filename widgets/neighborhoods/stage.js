@@ -4,7 +4,7 @@
 // when one of its `items` is free (with `all`, when all of them are). Pieces with
 // the same key are the same thing before and after a move and only change their
 // attributes. `mark: false` keeps a piece out of all this. The nearer to the
-// click, the earlier something happens.
+// click, the earlier something happens. `widget.js` decides when.
 import { exact } from "./geometry.js";
 
 const SVG = "http://www.w3.org/2000/svg";
@@ -90,10 +90,11 @@ export function createStage(svg) {
   }
 
   async function build(problem, state) {
-    const before = broken;
+    const [before, own] = [broken, layers];
     const wasLost = lost;
     lost = new Set();
     await before;
+    if (own !== layers) return; // another problem has begun meanwhile
     const pieces = problem.pieces(state);
     const keys = new Set(pieces.map(({ key }) => key));
     for (const [key, { element }] of shown)
@@ -153,6 +154,15 @@ export function createStage(svg) {
     return [x, y];
   }
 
+  /** A ring that shows where the keyboard is, or nothing. */
+  let ring;
+  function aim(point) {
+    ring?.remove();
+    if (!point) return;
+    const attrs = { class: "aim", cx: point[0], cy: point[1], r: 16 };
+    layers[3].append((ring = create({ tag: "circle", attrs })));
+  }
+
   /** The box that the reader draws, or nothing. */
   let frame;
   function outline(box) {
@@ -168,5 +178,5 @@ export function createStage(svg) {
     };
     layers[3].append((frame = create({ tag: "rect", attrs })));
   }
-  return { reset, mark, destroy, build, locate, outline };
+  return { reset, mark, destroy, build, locate, aim, outline };
 }

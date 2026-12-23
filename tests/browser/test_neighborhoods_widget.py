@@ -1,0 +1,184 @@
+"""Improves six problems by clicking on them like a reader, created in December 2026.
+
+`widgets/neighborhoods/search.test.mjs` has the problems and their code without a
+page.
+"""
+
+from contextlib import contextmanager
+
+import pytest
+
+GALLERY = ["roster", "districts", "vehicles", "budget", "triangles"]
+MOVING = ".neighborhoods :is(.old, .new, .solving)"
+KEYS = """svg => svg.innerHTML.replace(/ (style|class)="[^"]*"/g, "")
+  .split("><").sort().join()"""
+
+
+@contextmanager
+def widget(browser, url: str, name: str = "roster", **options):
+    """One problem in view and ready; errors on the page fail the test."""
+    page = browser.new_page(**options)
+    page.set_default_timeout(15_000)
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.goto(f"{url}/lns.html")
+    only = name not in GALLERY
+    argument = f"[data-argument={name}]" if only else ":not([data-argument])"
+    root = page.locator(f"[data-widget=neighborhoods]{argument}")
+    root.evaluate("e => e.scrollIntoView({ block: 'center' })")
+    root.locator(".nb-numbers dd").first.wait_for()
+    if not only:
+        root.locator(f"nav button[name={name}]").click()
+    root.locator("svg").evaluate("e => e.scrollIntoView({ block: 'center' })")
+    yield root
+    assert errors == []
+    page.close()
+
+
+def moves(root) -> int:
+    row = root.locator(".nb-numbers div", has_text="Moves")
+    return int(row.locator("dd").inner_text())
+
+
+def wait_for_moves(root, count: int) -> None:
+    root.locator(".nb-numbers div").filter(has_text="Moves").locator("dd").filter(
+        has_text=str(count)
+    ).wait_for()
+
+
+def settle(root) -> None:
+    root.page.wait_for_function(f"!document.querySelector('{MOVING}')")
+
+
+def middle(root) -> dict[str, float]:
+    box = root.locator("svg").bounding_box()
+    return {"x": box["width"] * 0.4, "y": box["height"] * 0.4}
+
+
+@pytest.mark.parametrize("name", [*GALLERY, "knapsack"])
+def test_a_click_improves_every_problem(browser, url, name):
+    """Nothing broken stays on the picture."""
+    with widget(browser, url, name) as root:
+        # In the middle, where several districts meet
+        root.locator("svg").click()
+        root.get_by_text("Better! CP-SAT").wait_for()
+        assert moves(root) == 1
+        settle(root)
+
+
+def test_a_box_chooses_what_is_in_it(browser, url):
+    """It is drawn while the pointer moves and gone afterwards."""
+    with widget(browser, url, "knapsack") as root:
+        box = root.locator("svg").bounding_box()
+        mouse = root.page.mouse
+        mouse.move(box["x"] + 150, box["y"] + 80)
+        mouse.down()
+        mouse.move(box["x"] + 350, box["y"] + 250, steps=4)
+        assert root.locator(".box").count() == 1
+        assert root.locator(".free").count() > 5
+        mouse.up()
+        wait_for_moves(root, 1)
+        assert root.locator(".box").count() == 0
+
+
+def test_a_failed_move_restores_the_picture(browser, url):
+    """The pieces are already destroyed when the code turns out wrong."""
+    with widget(browser, url) as root:
+        before = root.locator("svg").evaluate(KEYS)
+        root.locator("summary").click()
+        code = root.get_by_label("Code of a move")
+        original = code.input_value()
+        for wrong, text in [
+            ("throw new Error('mine')", "The move did not work: mine"),
+            ("console.log([1, 2]);", "has to be a shift from 0 to 3"),
+        ]:
+            code.fill(wrong)
+            root.locator("svg").focus()
+            root.page.keyboard.press("Space")
+            root.get_by_text(text).wait_for()
+            root.locator("svg").evaluate("e => e.blur()")
+            settle(root)
+            assert root.locator("svg").evaluate(KEYS) == before
+        root.get_by_role("button", name="Reset the code").click()
+        assert code.input_value() == original
+
+
+def test_changed_code_stays_with_its_problem(browser, url):
+    """Looking at another problem in between loses nothing."""
+    with widget(browser, url) as root:
+        root.locator("summary").click()
+        code = root.get_by_label("Code of a move")
+        changed = 'console.log("mine");\n' + code.input_value()
+        code.fill(changed)
+        root.get_by_role("button", name="Districts").click()
+        assert "district" in code.input_value()
+        root.get_by_role("button", name="Shift roster").click()
+        assert code.input_value() == changed
+        root.locator("svg").click(position=middle(root))
+        root.locator(".nb-output").get_by_text("mine").wait_for()
+
+
+def test_quick_clicks_and_another_problem_during_a_move(browser, url):
+    """Neither breaks anything, and no late move changes the next problem."""
+    with widget(browser, url, "triangles") as root:
+        for i in range(8):
+            position = {"x": 80 + 40 * i, "y": 60 + 20 * i}
+            root.locator("svg").click(position=position)
+        root.get_by_role("button", name="Delivery routes").click()
+        root.page.wait_for_timeout(500)
+        assert moves(root) == 0
+        root.locator("svg").click(position=middle(root))
+        wait_for_moves(root, 1)
+        settle(root)
+
+
+def test_without_a_pointer(browser, url):
+    """Arrow keys choose a place, shown by a ring, and space improves it."""
+    with widget(browser, url) as root:
+        root.locator("svg").focus()
+        root.page.keyboard.press("ArrowRight")
+        assert root.locator(".aim").count() == 1
+        assert root.locator(".cell.free").count() == 16
+        before = root.locator(".aim").get_attribute("cx")
+        root.page.keyboard.press("ArrowRight")
+        assert root.locator(".aim").get_attribute("cx") != before
+        root.page.keyboard.press("Space")
+        wait_for_moves(root, 1)
+        settle(root)
+        assert root.locator(".cell.free").count() == 16  # ready for the next
+
+
+def test_runs_automatically_until_a_local_optimum(browser, url):
+    """It ends by itself and tells why. No animations, so this is quick."""
+    with widget(browser, url, "knapsack", reduced_motion="reduce") as root:
+        root.get_by_role("button", name="Run automatically").click()
+        root.get_by_text("local optimum").wait_for(timeout=60_000)
+        root.get_by_role("button", name="Run automatically").wait_for()
+
+
+def test_pause_and_start_over(browser, url):
+    """Starting over gives the same problem again, a new one is different.
+
+    The animation of the last move must not draw into the new picture.
+    """
+    with widget(browser, url) as root:
+        before = root.locator("svg").evaluate(KEYS)
+        root.get_by_role("button", name="Run automatically").click()
+        root.get_by_text("Better!").wait_for()
+        root.get_by_role("button", name="Pause").click()
+        root.get_by_role("button", name="Start over").click()
+        root.page.wait_for_timeout(500)  # a late move would arrive by now
+        assert moves(root) == 0
+        assert root.locator("svg").evaluate(KEYS) == before
+        root.get_by_role("button", name="New problem").click()
+        assert root.locator("svg").evaluate(KEYS) != before
+
+
+@pytest.mark.parametrize("media", ["print", "screen"])
+def test_paper_and_phone(browser, url, media):
+    """There is nothing to click on paper, and a phone needs no scrolling."""
+    with widget(browser, url, viewport={"width": 375, "height": 700}) as root:
+        root.page.emulate_media(media=media)
+        assert root.locator("svg").is_visible() == (media == "screen")
+        wide = "document.documentElement.scrollWidth > innerWidth"
+        assert not root.page.evaluate(wide)

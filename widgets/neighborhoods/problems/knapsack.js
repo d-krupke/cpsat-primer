@@ -1,5 +1,5 @@
 // Which items to pack, drawn by weight and value. Created in December 2026.
-import { integer, range, shuffled, total } from "./geometry.js";
+import { integer, isListOf, range, shuffled, total } from "../geometry.js";
 
 const [LEFT, BOTTOM] = [46, 520];
 const place = ({ weight, value }) => [LEFT + weight * 11, BOTTOM - value * 5.6];
@@ -39,6 +39,11 @@ export default {
   },
 
   items: ({ items }) => items.map((item, id) => ({ id, at: place(item) })),
+  answer: "true or false for every item, and together they have to fit",
+  isValid: (state, isIn) =>
+    isListOf(isIn, state.items.length, (x) => typeof x === "boolean") &&
+    weight({ ...state, isIn }) <= state.capacity,
+
   cost: (state) => -value(state),
   numbers: (state) => ({
     Value: value(state),

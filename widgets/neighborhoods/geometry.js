@@ -1,4 +1,4 @@
-// Helpers for points [x, y] and random problems, created in December 2026.
+// Helpers for points [x, y], random problems, and answers, created in December 2026.
 export const exact = ([x1, y1], [x2, y2]) => Math.hypot(x1 - x2, y1 - y2);
 export const distance = (a, b) => Math.round(exact(a, b));
 export const range = (n) => Array.from({ length: n }, (_, i) => i);
@@ -41,6 +41,34 @@ export const nearest = (items, point, count) =>
     .sort(([a], [b]) => a - b)
     .slice(0, count)
     .map(([, id]) => id);
+
+/** Whether something is a list, of a given length if there is one. */
+export const isListOf = (list, length, isRight) =>
+  Array.isArray(list) &&
+  list.length === (length ?? list.length) &&
+  list.every(isRight);
+export const isIndex = (i, count) => Number.isInteger(i) && i >= 0 && i < count;
+
+const DIRECTIONS = {
+  ArrowLeft: [-1, 0],
+  ArrowRight: [1, 0],
+  ArrowUp: [0, -1],
+  ArrowDown: [0, 1],
+};
+/** The next of `points` in the direction of an arrow key, or `from` itself. */
+export function towards(points, from, key) {
+  const [dx, dy] = DIRECTIONS[key];
+  let [best, least] = [from, Infinity];
+  for (const point of points) {
+    const [x, y] = [point[0] - from[0], point[1] - from[1]];
+    const ahead = x * dx + y * dy;
+    const aside = Math.abs(x * dy) + Math.abs(y * dx);
+    // What is more to the side than ahead belongs to another key.
+    if (ahead <= 0.01 || aside > ahead) continue;
+    if (ahead + 2 * aside < least) [best, least] = [point, ahead + 2 * aside];
+  }
+  return best;
+}
 
 /** Twice the signed area. */
 export const turn = ([ax, ay], [bx, by], [cx, cy]) =>

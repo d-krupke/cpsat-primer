@@ -1,5 +1,5 @@
 // Who works when, for two weeks. Created in December 2026.
-import { integer, range, total } from "./geometry.js";
+import { integer, isIndex, isListOf, range, total } from "../geometry.js";
 
 const NAMES = "Ada Ben Cleo Dan Eva Finn Gina Hugo Ida Jon".split(" ");
 const DAYS = 14;
@@ -83,6 +83,20 @@ export default {
       range(days[1]).map((d) => `${rows[0] + p}-${days[0] + d}`),
     );
   },
+
+  answer:
+    "a shift from 0 to 3 for every person and day that respects the rests",
+  isValid: (_, plan) =>
+    isListOf(plan, NAMES.length, (row) =>
+      isListOf(
+        row,
+        DAYS,
+        (shift, d) =>
+          isIndex(shift, SHIFTS.length) &&
+          isAllowed(row[d - 1] ?? 0, shift) &&
+          (d < 5 || !row.slice(d - 5, d + 1).every(Boolean)),
+      ),
+    ),
 
   cost: (state) =>
     10 * gaps(state) + 5 * broken(state) + 3 * total(state.plan, unfair),

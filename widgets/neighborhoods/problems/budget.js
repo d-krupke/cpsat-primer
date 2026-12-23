@@ -2,11 +2,13 @@
 import {
   distance,
   integer,
+  isIndex,
+  isListOf,
   range,
   scatter,
   shuffled,
   total,
-} from "./geometry.js";
+} from "../geometry.js";
 import { edge, edgesOf } from "./routes.js";
 
 const HOME = 0;
@@ -36,6 +38,14 @@ export default {
   },
 
   items: ({ places }) => places.map((at, id) => ({ id, at })).slice(1),
+  answer: `a list of different places that begins with ${HOME}, and the tour has to be
+    at most ${BUDGET} long`,
+  isValid: (state, tour) =>
+    isListOf(tour, undefined, (c) => isIndex(c, state.places.length)) &&
+    tour[0] === HOME &&
+    new Set(tour).size === tour.length &&
+    length(state, tour) <= BUDGET,
+
   cost: (state) => -prize(state) + length(state, state.tour) / 1e5,
   numbers: (state) => ({
     Collected: `${prize(state)} / ${total(state.prizes)}`,
