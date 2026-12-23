@@ -42,6 +42,8 @@ CALLOUTS = {
 _COMMENT = re.compile(r"<!--(.*?)-*-->", re.DOTALL)
 _ANCHOR = re.compile(r'<a\s+name="([^"]+)"\s*>(?:\s*</a>)?')
 _DETAILS = re.compile(r"<details>\s*<summary>(.*?)</summary>", re.DOTALL)
+# The text of a callout starts on the next line or right after the marker.
+_MARKER = re.compile(r"(\[!\w+\]|:\w+:)(?:\s+|$)")
 _TITLE = re.compile(r"\*\*(.+?)\*\*")
 
 
@@ -179,10 +181,13 @@ def _open_callout(tokens: list[Token], i: int) -> bool:
     if tokens[i + 1].type != "paragraph_open":
         return False
     inline = tokens[i + 2]
-    marker, _, rest = inline.content.partition("\n")
-    if marker.strip() not in CALLOUTS:
+    match = _MARKER.match(inline.content)
+    if not match:
         return False
-    kind, title = CALLOUTS[marker.strip()]
+    if match[1] not in CALLOUTS:
+        raise ParseError(f"unknown callout {match[1]}")
+    kind, title = CALLOUTS[match[1]]
+    rest = inline.content[match.end() :]
     if match := _TITLE.fullmatch(rest.strip()):
         title, rest = match[1], ""
     inline.content = rest

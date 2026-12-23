@@ -39,13 +39,20 @@ def test_anchor_without_heading_is_kept():
     ("marker", "kind"),
     [("[!TIP]", "tip"), (":reference:", "book"), (":video:", "video")],
 )
-def test_callout_with_and_without_blank_line(marker: str, kind: str):
-    """The chapters use both spellings; the marker itself must not be shown."""
-    for separator in ("\n>\n", "\n"):
-        text = f"> {marker}{separator}> Hello"
+def test_callout_spellings(marker: str, kind: str):
+    """Text after a blank line, on the next line, or right after the marker: the
+    chapters use all three, and the marker itself must not be shown."""
+    for separator in ("\n>\n> ", "\n> ", " "):
+        text = f"> {marker}{separator}Hello"
         token = parse_markdown(text)[0]
         assert (token.type, token.meta["kind"]) == ("callout_open", kind)
         assert _text(text, "web") == "Hello"
+
+
+def test_unknown_callout_is_an_error():
+    """A typo would otherwise be printed as text."""
+    with pytest.raises(ParseError, match=":vidoe:"):
+        parse_markdown("> :vidoe: Hello")
 
 
 def test_callout_title_comes_from_a_bold_first_line():
