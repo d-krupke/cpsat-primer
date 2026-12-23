@@ -24,7 +24,7 @@ book = [
     "jinja2==3.1.6",
     "markdown-it-py==4.4.0",
     "mdit-py-plugins==0.8.0",
-    "pillow",
+    "pillow==13.0.0",
     "pygments==2.21.1",
     "ortools", # `ty` looks up the types of its names for the website
     "ty==1.5.0",

@@ -26,35 +26,44 @@ repository.
 
 To preview the changes that you make to the book:
 
-1. Install `mdbook` using the
-   [official mdBook installation guide](https://rust-lang.github.io/mdBook/guide/installation.html).
-
-2. From the root directory, run:
+1. Install [Node.js](https://nodejs.org/) and the packages the build needs:
 
    ```
-   python3 .scripts/build.py
+   (cd book && npm ci)
+   python3 -m venv .venv && .venv/bin/pip install --group dev
    ```
 
-3. Navigate to the `.mdbook` directory:
+2. Build the website. This also reports broken links and other mistakes:
 
    ```
-   cd .mdbook
+   .venv/bin/python -m book web
    ```
 
-4. Build the book:
+3. Look at it on <http://localhost:8000>:
 
    ```
-   mdbook build
+   python3 -m http.server -d dist/site
    ```
 
-5. To view and automatically update the book in your browser:
+GitHub does the same for every pull request and publishes the website when a
+change arrives in `main`, see `.github/workflows/deploy.yml`. Two parts are not
+built there because they take too long or need much software:
 
-   ```
-   mdbook watch --open .
-   ```
+- The solver for the interactive examples is committed in `wasm/prebuilt/`, see
+  `wasm/README.md`.
+- The PDF comes from the release `pdf`. The maintainer updates it with
 
-6. After any changes, rerun `python3 .scripts/build.py` from the root directory
-   to see the changes reflected in your browser.
+  ```
+  .venv/bin/python -m book pdf  # needs xelatex, latexmk, and biber
+  gh release upload pdf dist/latex/cpsat_primer.pdf --clobber
+  ```
+
+  and then runs the deployment again. It has to be created once with
+  `gh release create pdf --title "PDF" --notes "The primer as a PDF"`.
+
+Please do not load images, scripts, or fonts from other websites. Put images
+into `images/`, and add the license of anything that is not your own work to
+`book/web_licenses.py`.
 
 ## Testing the Code Snippets
 
@@ -110,10 +119,8 @@ texts for names of CP-SAT, such as `new_bool_var`, are in `book/api_notes.toml`.
    [Building the Book Locally](#building-the-book-locally) section above.
 
    ```
-   python3 .scripts/build.py
-   cd .mdbook
-   mdbook build
-   mdbook watch --open
+   python3 .scripts/build.py    # updates README.md
+   .venv/bin/python -m book web
    ```
 
 4. Commit your changes (including changes to the `README.md` file) with a clear
