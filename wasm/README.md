@@ -35,6 +35,14 @@ two special headers, which GitHub Pages does not support.
 
 You still trust the official Emscripten image and the pinned sources themselves.
 
+## Related work
+
+Axel Wickman maintains [or-tools-wasm](https://github.com/Axelwickm/or-tools-wasm),
+which brings many more OR-Tools solvers, threads, and a full JavaScript API to
+the browser, and proposed the primer's first interactive example. If you want to
+use OR-Tools in your own web project, start there. This folder does not contain
+code from it: the primer only needs a small CP-SAT that it builds itself.
+
 ## Files
 
 | File                             | Purpose                                      |
