@@ -56,16 +56,54 @@ def is_one_tour(root) -> bool:
     return length == root.locator("circle").count()
 
 
+def sorted_ends(line: list[float]) -> list[list[float]]:
+    return sorted([line[:2], line[2:]])
+
+
 def test_a_click_improves_the_tour_around_it(browser, url):
-    """The lines swing to the new tour, which is again a single round trip."""
+    """The new tour is again a single round trip."""
     with tour(browser, url) as root:
         before = number(root, "length")
         root.locator("svg").click(position={"x": 200, "y": 150})
         wait_for_moves(root, 1)
         assert number(root, "length") < before
         assert root.get_by_text("CP-SAT needed").is_visible()
-        root.page.wait_for_function("!document.querySelector('.lns .moving')")
+        root.page.wait_for_function(
+            "!document.querySelector('.lns :is(.old, .same, .new)')"
+        )
         assert is_one_tour(root)
+
+
+def test_a_click_destroys_at_once_and_rebuilds(browser, url):
+    """It does not wait for the solver, which comes late here."""
+    lines = "document.querySelectorAll('.lns line').length"
+    late = []
+    with tour(browser, url) as root:
+        root.page.route("**/*.wasm", late.append)
+        root.locator("svg").click(position={"x": 200, "y": 150})
+        # Ten cities have lost at least one connection each.
+        root.page.wait_for_function(f"{lines} <= 80 - 10")
+        root.page.wait_for_function("document.querySelector('.lns .solving')")
+        assert number(root, "moves") == 0
+        late[0].continue_()
+        root.page.wait_for_function("document.querySelector('.lns .new')")
+        root.page.wait_for_function("!document.querySelector('.lns .new')")
+        assert root.page.evaluate(lines) == 80
+        assert is_one_tour(root)
+
+
+def test_a_failed_move_restores_the_tour(browser, url):
+    """The connections are already destroyed when the code turns out wrong."""
+    with tour(browser, url) as root:
+        before = sorted(map(sorted_ends, root.locator("svg").evaluate(LINES)))
+        root.locator("summary").click()
+        root.get_by_label("Code of a move").fill("throw new Error('mine')")
+        root.locator("svg").click()
+        root.get_by_text("The move did not work: mine").wait_for()
+        settled = "!document.querySelector('.lns :is(.old, .same, .new)')"
+        root.page.wait_for_function(settled)
+        after = sorted(map(sorted_ends, root.locator("svg").evaluate(LINES)))
+        assert after == before
 
 
 def test_many_quick_clicks(browser, url):
@@ -74,11 +112,15 @@ def test_many_quick_clicks(browser, url):
         for i in range(12):
             position = {"x": 80 + 35 * i, "y": 60 + 15 * i}
             root.locator("svg").click(position=position)
-        root.page.wait_for_function("!document.querySelector('.lns .moving')")
+        root.page.wait_for_function(
+            "!document.querySelector('.lns :is(.old, .same, .new)')"
+        )
         moves = number(root, "moves")
         root.locator("svg").click(position={"x": 100, "y": 200})
         wait_for_moves(root, moves + 1)
-        root.page.wait_for_function("!document.querySelector('.lns .moving')")
+        root.page.wait_for_function(
+            "!document.querySelector('.lns :is(.old, .same, .new)')"
+        )
         assert is_one_tour(root)
 
 

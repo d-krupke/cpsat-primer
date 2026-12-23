@@ -1,106 +1,164 @@
 // The map with the animated tour, created in December 2026.
 //
-// Every connection of the tour is a line that stays the same element for ever:
-// for a new tour, it keeps one end and swings the other one to another city.
+// A move shows what a large neighborhood search does: the connections around the
+// click break away while the solver works, and as soon as it is done, the new
+// ones are drawn from city to city.
 import { add } from "../cpsat/svg.js";
-import { edgesOf, HEIGHT, swings, WIDTH } from "./tour.js";
+import { edgeKey, edgesOf, exact, HEIGHT, rebuild, WIDTH } from "./tour.js";
 
-const DURATION = 520; // milliseconds a line swings
-const DELAY = 260; // between the first and the last line
+// Milliseconds
+const BREAK = 220; // of one connection
+const SPREAD = 80; // until the farthest one breaks, too
+const DRAW = 520; // of all connections that are built
+const HOLD = 180; // to see which ones are new
 
-/** Goes a little too far and comes back, like something that snaps in. */
-function spring(share) {
-  const rest = share - 1;
-  return 1 + rest * rest * (2.4 * rest + 1.4);
-}
-
-const key = (a, b) => (a < b ? `${a}-${b}` : `${b}-${a}`);
+const limit = (share) => Math.min(1, Math.max(0, share));
+const easeIn = (share) => share * share;
+const easeOut = (share) => 1 - (1 - share) ** 2; // starts at once
+const between = ([x1, y1], [x2, y2], share) => [
+  x1 + share * (x2 - x1),
+  y1 + share * (y2 - y1),
+];
 const isStill = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function place(line, [x1, y1], [x2, y2]) {
+  for (const [name, value] of Object.entries({ x1, y1, x2, y2 }))
+    line.setAttribute(name, value);
+}
 
 export function createMap(svg) {
   svg.setAttribute("viewBox", `0 0 ${WIDTH} ${HEIGHT}`);
   let cities = [];
   let tour = [];
   let dots = [];
+  let layer; // of the lines, below the cities
   let lines = new Map(); // from both cities to the line between them
   let finish; // ends the current animation at once
+  let settled; // places the lines of an unfinished `build`
+  let broken = Promise.resolve(); // when the last `destroy` is over
+  let changes = 0; // to notice that something else has begun
 
-  function setEnd(line, end, [x, y]) {
-    line.setAttribute(`x${end}`, x);
-    line.setAttribute(`y${end}`, y);
+  function connect(a, b) {
+    const line = add(layer, "line", {});
+    place(line, cities[a], cities[b]);
+    lines.set(edgeKey(a, b), line);
+    return line;
   }
 
-  function place(line, a, b) {
-    setEnd(line, 1, cities[a]);
-    setEnd(line, 2, cities[b]);
+  function disconnect(a, b) {
+    const line = lines.get(edgeKey(a, b));
+    lines.delete(edgeKey(a, b));
+    return line;
+  }
+
+  /** Skip the rest of a move. */
+  function stop() {
+    finish?.();
+    settled?.();
+    settled = undefined;
+    changes++;
   }
 
   /** Show another problem without any animation. */
   function reset(newCities, newTour) {
-    finish?.();
+    stop();
     [cities, tour] = [newCities, newTour];
     svg.replaceChildren();
-    lines = new Map(
-      edgesOf(tour).map(([a, b]) => {
-        const line = add(svg, "line", {});
-        place(line, a, b);
-        return [key(a, b), line];
-      }),
-    );
+    layer = add(svg, "g", {});
+    lines = new Map();
+    for (const [a, b] of edgesOf(tour)) connect(a, b);
     dots = cities.map(([cx, cy]) => add(svg, "circle", { cx, cy }));
   }
 
-  /** Swing to a new tour of the same cities; resolves when it is there. */
-  function change(newTour) {
-    finish?.();
-    const moves = swings(tour, newTour).map(({ pivot, from, to }) => ({
-      line: lines.get(key(pivot, from)),
-      old: key(pivot, from),
-      pivot,
-      from,
-      to,
-    }));
-    tour = newTour;
-    for (const { old } of moves) lines.delete(old);
-    for (const { line, pivot, to } of moves) lines.set(key(pivot, to), line);
-    if (!moves.length) return Promise.resolve();
-    const settle = () => {
-      for (const { line, pivot, to } of moves) {
-        place(line, pivot, to);
-        line.classList.remove("moving");
+  /** Let the connections of the `free` cities break, first at the first city. */
+  function destroy(free) {
+    stop();
+    const center = cities[free[0]];
+    const breaking = rebuild(tour, tour, free).removed.map(([a, b]) => {
+      const middle = between(cities[a], cities[b], 0.5);
+      const far = Math.min(1, exact(center, middle) / (WIDTH / 2));
+      const ends = [cities[a], cities[b]];
+      return { line: disconnect(a, b), ends, middle, wait: SPREAD * far };
+    });
+    const remove = () => breaking.forEach(({ line }) => line.remove());
+    if (isStill()) return remove();
+    for (const { line } of breaking) line.classList.add("old");
+    /** Both ends let go, and the line shrinks into its middle. */
+    const draw = (time) => {
+      for (const { line, ends, middle, wait } of breaking) {
+        const share = easeIn(limit((time - wait) / BREAK));
+        place(line, ...ends.map((end) => between(end, middle, share)));
+        line.style.opacity = 1 - share;
       }
     };
-    if (isStill()) {
-      settle();
-      return Promise.resolve();
-    }
+    broken = animate(BREAK + SPREAD, draw, remove);
+  }
+
+  /**
+   * Build what a tour needs after `destroy(free)`, or whatever is different from
+   * the last tour. Resolves when it is there.
+   */
+  async function build(newTour, free) {
+    const { removed, paths } = rebuild(tour, newTour, free);
+    const old = new Set(removed.map(([a, b]) => edgeKey(a, b)));
+    for (const [a, b] of removed) disconnect(a, b)?.remove();
+    tour = newTour;
+    const drawing = paths.flatMap((path) => {
+      let length = 0;
+      const parts = path.slice(1).map((city, i) => {
+        const ends = [cities[path[i]], cities[city]];
+        const begin = length;
+        length += exact(...ends);
+        const line = connect(path[i], city);
+        const isSame = old.has(edgeKey(path[i], city));
+        return { line, isSame, ends, begin, end: length };
+      });
+      return parts.map((part) => ({ ...part, length }));
+    });
+    if (!drawing.length || isStill()) return;
+
+    for (const { line, isSame } of drawing)
+      line.classList.add(isSame ? "same" : "new");
+    /** One pen per path; all of them arrive at the same time. */
+    const draw = (time) => {
+      const share = easeOut(limit(time / DRAW));
+      for (const { line, ends, begin, end, length } of drawing) {
+        const own = limit((share * length - begin) / (end - begin));
+        place(line, ends[0], between(...ends, own));
+      }
+    };
+    const settle = () => {
+      for (const { line, ends } of drawing) {
+        place(line, ...ends);
+        line.classList.remove("same", "new");
+      }
+    };
+    draw(0); // hides the lines until everything is broken
+    settled = settle;
+    const own = changes;
+    await broken;
+    if (own === changes) await animate(DRAW + HOLD, draw, settle);
+  }
+
+  /** Resolves at the end, or when `finish` is called earlier. */
+  function animate(duration, draw, settle) {
     return new Promise((resolve) => {
       let frame;
-      finish = () => {
+      const start = performance.now();
+      const end = () => {
         cancelAnimationFrame(frame);
-        finish = undefined;
+        if (finish === end) finish = undefined;
         settle();
         resolve();
       };
-      for (const { line } of moves) line.classList.add("moving");
-      const start = performance.now();
-      const draw = (now) => {
+      finish = end;
+      const next = (now) => {
         const time = now - start;
-        if (time >= DURATION + DELAY) return finish();
-        moves.forEach(({ line, pivot, from, to }, i) => {
-          const wait = (DELAY * i) / moves.length;
-          const share = (time - wait) / DURATION;
-          const at = spring(Math.min(1, Math.max(0, share)));
-          const end = [0, 1].map(
-            (axis) =>
-              cities[from][axis] + at * (cities[to][axis] - cities[from][axis]),
-          );
-          setEnd(line, 1, cities[pivot]);
-          setEnd(line, 2, end);
-        });
-        frame = requestAnimationFrame(draw);
+        if (time >= duration) return end();
+        draw(time);
+        frame = requestAnimationFrame(next);
       };
-      frame = requestAnimationFrame(draw);
+      frame = requestAnimationFrame(next);
     });
   }
 
@@ -113,8 +171,8 @@ export function createMap(svg) {
     });
     for (const [a, b] of edgesOf(tour))
       lines
-        .get(key(a, b))
-        .classList.toggle("free", isFree.has(a) || isFree.has(b));
+        .get(edgeKey(a, b)) // nothing while it is destroyed
+        ?.classList.toggle("free", isFree.has(a) || isFree.has(b));
   }
 
   /** Where on the map a pointer is. */
@@ -126,5 +184,5 @@ export function createMap(svg) {
     ];
   }
 
-  return { reset, change, mark, locate };
+  return { reset, destroy, build, mark, locate };
 }

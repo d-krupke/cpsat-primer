@@ -46,6 +46,7 @@ export async function mount(root) {
   let seed = SEED;
   let isBusy = false;
   let isAutomatic = false;
+  let warm; // whether the solver is ready, as a promise
   let isLoaded = false;
   let pointed; // the city whose neighborhood is marked
   let waiting; // the city of a click during a move
@@ -66,8 +67,18 @@ export async function mount(root) {
   function stop() {
     setAutomatic(false);
     waiting = undefined;
-    if (isBusy) runner.stop();
+    if (isBusy) {
+      runner.stop();
+      [warm, isLoaded] = [undefined, false];
+    }
     isBusy = false;
+    svg.classList.remove("solving");
+  }
+
+  function warmUp() {
+    // If this fails, the move itself will tell why.
+    warm ??= search.rehearse(original).catch(() => {});
+    return warm;
   }
 
   function setAutomatic(value) {
@@ -111,10 +122,17 @@ export async function mount(root) {
   /** One move around a city; returns whether it worked. */
   async function improve(city) {
     const current = search;
+    const free = search.neighborhood(city);
     isBusy = true;
     point(city);
     if (!isLoaded) status.textContent = "Loading the solver…";
+    // Without a click, only show moves that change something.
+    const isShown = !isAutomatic;
+    if (isShown) map.destroy(free);
+    svg.classList.add("solving");
     try {
+      await warmUp();
+      if (current !== search) return false;
       const result = await current.improve(city, editor.code);
       if (current !== search) return false;
       isLoaded = true;
@@ -123,13 +141,20 @@ export async function mount(root) {
       status.textContent = describe(result);
       showNumbers();
       isBusy = false; // the next click need not wait for the animation
-      const change = map.change(search.tour);
+      svg.classList.remove("solving");
+      if (!isShown && result.saved) map.destroy(free);
+      const change = map.build(
+        search.tour,
+        isShown || result.saved ? free : [],
+      );
       point(pointed);
       await change;
       return true;
     } catch (error) {
       if (current === search) {
         isBusy = false;
+        svg.classList.remove("solving");
+        map.build(search.tour, free);
         const isStopped = error.name === "AbortError";
         status.textContent = isStopped
           ? ""
@@ -175,6 +200,8 @@ export async function mount(root) {
 
   const cityAt = (event) =>
     nearestCities(search.cities, map.locate(event), 1)[0];
+  for (const type of ["pointermove", "pointerdown", "focus"])
+    svg.addEventListener(type, warmUp, { once: true });
   svg.addEventListener("pointermove", (event) => {
     if (!isAutomatic && event.pointerType !== "touch") point(cityAt(event));
   });

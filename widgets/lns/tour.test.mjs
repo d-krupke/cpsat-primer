@@ -10,7 +10,7 @@ import {
   randomCities,
   randomNumbers,
   randomTour,
-  swings,
+  rebuild,
   tourLength,
 } from "./tour.js";
 
@@ -48,24 +48,33 @@ test("arrow keys walk over the map and stop at its border", () => {
   assert.equal(cityTowards(SQUARE, 0, "ArrowLeft"), 0);
 });
 
-test("swinging edges turn any tour into any other", () => {
+const pathEdges = (paths) =>
+  paths.flatMap((path) => path.slice(1).map((city, i) => [path[i], city]));
+
+test("removed connections and new paths turn any tour into any other", () => {
   // The animation must end with exactly the new tour, so replay it.
   const random = randomNumbers(3);
   for (let count = 3; count < 60; count++) {
-    const [before, after] = [
+    const [before, after, some] = [0, 0, 0].map(() =>
       randomTour(count, random),
-      randomTour(count, random),
-    ];
-    const edges = keys(edgesOf(before));
-    for (const { pivot, from, to } of swings(before, after)) {
-      const [old] = keys([[pivot, from]]);
-      assert.ok(edges.includes(old), `${old} was not there`);
-      edges.splice(edges.indexOf(old), 1, ...keys([[pivot, to]]));
-    }
-    assert.deepEqual(edges.sort(), keys(edgesOf(after)));
+    );
+    const free = some.slice(0, count / 3);
+    const { removed, paths } = rebuild(before, after, free);
+    const gone = keys(removed);
+    const kept = keys(edgesOf(before)).filter((key) => !gone.includes(key));
+    const edges = [...kept, ...keys(pathEdges(paths))].sort();
+    assert.deepEqual(edges, keys(edgesOf(after)));
   }
 });
 
-test("a reversed tour is the same one", () => {
-  assert.deepEqual(swings([0, 1, 2, 3], [3, 2, 1, 0]), []);
+test("all connections of free cities are rebuilt, even the same ones", () => {
+  // Readers see what the neighborhood is, also if nothing was better.
+  const { removed, paths } = rebuild([0, 1, 2, 3, 4], [0, 1, 2, 3, 4], [0]);
+  assert.deepEqual(keys(removed), ["0-1", "0-4"]);
+  assert.deepEqual(paths, [[4, 0, 1]]); // not cut where the list ends
+});
+
+test("without free cities, a reversed tour is the same one", () => {
+  const { removed, paths } = rebuild([0, 1, 2, 3], [3, 2, 1, 0], []);
+  assert.deepEqual([removed, paths], [[], []]);
 });

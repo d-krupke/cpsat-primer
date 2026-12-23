@@ -59,7 +59,8 @@ export function nearestCities(cities, place, count) {
   return order.slice(0, count).map(([, i]) => i);
 }
 
-const exact = ([x1, y1], [x2, y2]) => Math.hypot(x1 - x2, y1 - y2);
+/** The distance to draw with, not to calculate the length of a tour. */
+export const exact = ([x1, y1], [x2, y2]) => Math.hypot(x1 - x2, y1 - y2);
 
 const DIRECTIONS = {
   ArrowRight: [1, 0],
@@ -83,45 +84,34 @@ export function cityTowards(cities, from, key) {
   return best;
 }
 
-const edgeKey = ([a, b]) => (a < b ? `${a}-${b}` : `${b}-${a}`);
+/** The same text for both directions of a connection. */
+export const edgeKey = (a, b) => (a < b ? `${a}-${b}` : `${b}-${a}`);
 
 /**
- * How to turn one tour into another: every removed edge keeps the city `pivot`
- * and swings from the city `from` to `to`. Every city loses as many edges as it
- * gets, so removed and added edges take turns along closed walks.
+ * How to turn one tour into another by destroying and rebuilding: `removed` are
+ * all connections of the `free` cities and others that the new tour lacks. The
+ * new connections form `paths`, lists of cities in the order of the new tour.
  */
-export function swings(before, after) {
-  const [old, next] = [before, after].map(
-    (tour) => new Map(edgesOf(tour).map((edge) => [edgeKey(edge), edge])),
-  );
-  const only = (edges, others) =>
-    [...edges].filter(([key]) => !others.has(key)).map(([, edge]) => edge);
-  const removed = only(old, next);
-  const waiting = new Map(); // the added edges of every city
-  for (const edge of only(next, old))
-    for (const city of edge)
-      waiting.set(city, [...(waiting.get(city) ?? []), edge]);
-  const leaving = new Map(); // the removed edges of every city
-  for (const edge of removed)
-    for (const city of edge)
-      leaving.set(city, [...(leaving.get(city) ?? []), edge]);
-  const other = ([a, b], city) => (a === city ? b : a);
-  const partner = (from, to, city, edge) =>
-    to.get(city)[from.get(city).indexOf(edge)];
-
-  const result = [];
-  const done = new Set();
-  for (const first of removed) {
-    let edge = first;
-    let pivot = first[1];
-    while (!done.has(edge)) {
-      done.add(edge);
-      const added = partner(leaving, waiting, pivot, edge);
-      const to = other(added, pivot);
-      result.push({ pivot, from: other(edge, pivot), to });
-      edge = partner(waiting, leaving, to, added);
-      pivot = other(edge, to);
-    }
+export function rebuild(before, after, free) {
+  const isFree = new Set(free);
+  const missingIn = (tour) => {
+    const keys = new Set(edgesOf(tour).map(([a, b]) => edgeKey(a, b)));
+    return ([a, b]) =>
+      isFree.has(a) || isFree.has(b) || !keys.has(edgeKey(a, b));
+  };
+  const removed = edgesOf(before).filter(missingIn(after));
+  const edges = edgesOf(after);
+  const isNew = edges.map(missingIn(before));
+  // Start behind a kept connection, so that no path is cut at the list's end.
+  const start = isNew.indexOf(false) + 1;
+  const paths = [];
+  let path;
+  for (let i = 0; i < edges.length; i++) {
+    const at = (start + i) % edges.length;
+    const [from, to] = edges[at];
+    if (!isNew[at]) path = undefined;
+    else if (path) path.push(to);
+    else paths.push((path = [from, to]));
   }
-  return result;
+  return { removed, paths };
 }

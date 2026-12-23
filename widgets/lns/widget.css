@@ -1,10 +1,14 @@
 /* Look of the neighborhood search, created in December 2026.
    Colors and typefaces are the website's, see `book/static/base.css`. */
 .lns {
+  --destroyed: #cc2222;
   margin: 0 0 1.8rem;
   padding: 1rem 0 0.8rem;
   border-block: 1px solid var(--line);
   font: 0.88rem/1.45 var(--sans);
+}
+[data-theme="dark"] .lns {
+  --destroyed: #ff7066;
 }
 .lns [hidden] {
   display: none;
@@ -39,9 +43,29 @@
   stroke-linecap: round;
   vector-effect: non-scaling-stroke;
 }
-.lns line.free,
-.lns line.moving {
+.lns line.free {
   stroke: var(--warning);
+}
+.lns line.old {
+  stroke: var(--destroyed);
+}
+.lns line.new {
+  stroke: var(--tip);
+}
+.lns line.same {
+  stroke: var(--link);
+}
+.lns line:is(.old, .new) {
+  stroke-width: 3.2px;
+}
+/* Shows that the solver is at work, unless it is done before anybody looks. */
+.lns .solving circle.free {
+  animation: lns-solving 0.9s 0.35s ease-in-out infinite alternate;
+}
+@keyframes lns-solving {
+  to {
+    opacity: 0.35;
+  }
 }
 .lns circle {
   r: 6px;
@@ -148,6 +172,9 @@
 @media (prefers-reduced-motion: no-preference) {
   .lns line {
     transition: stroke 0.35s;
+  }
+  .lns line:is(.old, .same, .new) {
+    transition: none;
   }
   .lns circle {
     transition:
