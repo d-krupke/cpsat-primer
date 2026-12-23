@@ -25,6 +25,7 @@ from .latex_text import (
     latex_table,
 )
 from .model import Book, Chapter, is_badge, local_image, plain_text
+from .pdf_images import pdf_name
 
 _LEVELS = {3: "section", 4: "subsection", 5: "subsubsection"}
 PYGMENTS_OPTIONS = "breaklines,breakanywhere,breaksymbolleft={},fontsize=\\"
@@ -258,7 +259,7 @@ class LatexRenderer:
             return escape_tex(alt if is_badge(src) else f"[Image: {alt}]")
         if path.with_suffix(".pdf").is_file():
             path = path.with_suffix(".pdf")
-        name = path.name if path.suffix == ".pdf" else f"{path.stem}.png"
+        name = pdf_name(path)
         self.images[path] = name
         return f"\\bookimage{{images/{name}}}"
 

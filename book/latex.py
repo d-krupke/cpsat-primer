@@ -6,11 +6,9 @@ so nothing is lost on a detour through Markdown.
 """
 
 import re
-import shutil
 import subprocess
 from pathlib import Path
 
-from PIL import Image
 from pygments.formatters.latex import LatexFormatter
 
 from .config import ROOT, ChapterInfo
@@ -19,6 +17,7 @@ from .latex_render import LatexRenderer
 from .latex_text import escape_tex, label
 from .model import Book, Chapter
 from .parse import for_output
+from .pdf_images import write_image
 
 HERE = Path(__file__).parent
 _PREAMBLE_START = "% --- Tables, lists, floats"
@@ -92,7 +91,10 @@ def write_sources(book: Book, target: Path) -> int:
         (target / f"{chapter.info.id}.tex").write_text(text, encoding="utf-8")
         body.append(rf"\input{{{chapter.info.id}.tex}}")
     images[ROOT / "images" / "tv_platypus.webp"] = "platypus_video.png"
-    _write_images(images, target / "images")
+    folder = target / "images"
+    folder.mkdir(exist_ok=True)
+    for path, name in images.items():
+        write_image(path, folder / name)
 
     source, folder = _read_manuscript(style)
     preamble = manuscript_preamble(source, folder)
@@ -123,11 +125,21 @@ def a4_cover(source: str) -> str:
     return source.replace(size, f"paperwidth={9 * 210 / 297:.4f}in,paperheight=9in")
 
 
+def cover_with_art(source: str, art: str) -> str:
+    """The cover with another file as its art."""
+    before = r"\newcommand{\coverArt}{jetpack_platypus.png}"
+    if before not in source:
+        raise ValueError("cover.tex no longer names its cover art as expected")
+    return source.replace(before, rf"\newcommand{{\coverArt}}{{{art}}}")
+
+
 def write_cover(target: Path) -> None:
     folder = ROOT / "chapters" / "cover"
     source = (folder / "cover.tex").read_text(encoding="utf-8")
-    (target / "cover.tex").write_text(a4_cover(source), encoding="utf-8")
-    shutil.copy2(folder / "jetpack_platypus.png", target)
+    art = "jetpack_platypus.jpg"
+    text = cover_with_art(a4_cover(source), art)
+    (target / "cover.tex").write_text(text, encoding="utf-8")
+    write_image(folder / "jetpack_platypus.png", target / art)
 
 
 def _run_latex(name: str, folder: Path) -> str:
@@ -174,20 +186,3 @@ def read_log(log: str) -> tuple[list[str], int]:
 def _first_anchor(chapter: Chapter) -> str:
     heading = next(t for t in chapter.tokens if t.type == "heading_open")
     return heading.meta["anchors"][0]
-
-
-def _write_images(images: dict[Path, str], folder: Path) -> None:
-    """Copy images; xelatex reads neither WebP nor animations, so convert those."""
-    folder.mkdir(exist_ok=True)
-    for source, name in images.items():
-        destination = folder / name
-        if (
-            destination.exists()
-            and destination.stat().st_mtime > source.stat().st_mtime
-        ):
-            continue
-        if source.suffix in (".pdf", ".png"):
-            shutil.copy(source, destination)
-        else:
-            with Image.open(source) as image:  # a GIF opens at its first frame
-                image.convert("RGBA").save(destination)
