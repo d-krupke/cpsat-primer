@@ -1,0 +1,80 @@
+{
+  "circuits": [
+    [
+      {
+        "from": 0,
+        "to": 1,
+        "cost": 13,
+        "isUsed": true
+      },
+      {
+        "from": 1,
+        "to": 0,
+        "cost": 17,
+        "isUsed": false
+      },
+      {
+        "from": 1,
+        "to": 2,
+        "cost": 16,
+        "isUsed": false
+      },
+      {
+        "from": 2,
+        "to": 1,
+        "cost": 19,
+        "isUsed": false
+      },
+      {
+        "from": 0,
+        "to": 2,
+        "cost": 22,
+        "isUsed": false
+      },
+      {
+        "from": 2,
+        "to": 0,
+        "cost": 14,
+        "isUsed": true
+      },
+      {
+        "from": 3,
+        "to": 0,
+        "cost": 15,
+        "isUsed": false
+      },
+      {
+        "from": 3,
+        "to": 1,
+        "cost": 28,
+        "isUsed": false
+      },
+      {
+        "from": 3,
+        "to": 2,
+        "cost": 25,
+        "isUsed": true
+      },
+      {
+        "from": 0,
+        "to": 3,
+        "cost": 24,
+        "isUsed": false
+      },
+      {
+        "from": 1,
+        "to": 3,
+        "cost": 11,
+        "isUsed": true
+      },
+      {
+        "from": 2,
+        "to": 3,
+        "cost": 27,
+        "isUsed": false
+      }
+    ]
+  ],
+  "schedules": [],
+  "packings": []
+}

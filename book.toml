@@ -186,8 +186,23 @@ text = "<!-- /widget -->"
 
 [[insert]]
 chapter = "advanced_modelling"
-before = "Doing some quick magic with matplotlib, we can visualize"
-text = "<!-- widget: example/meetings -->\n\n<!-- /widget -->"
+before = "<a name=\"fig-meeting-schedule\"></a>"
+text = "<!-- widget: example/meetings -->"
+
+[[insert]]
+chapter = "advanced_modelling"
+before = "#### Scheduling for Multiple Resources with Optional Intervals"
+text = "<!-- /widget -->"
+
+[[insert]]
+chapter = "advanced_modelling"
+before = "<a name=\"fig-meeting-rooms\"></a>"
+text = "<!-- widget: example/meetings_with_rooms -->"
+
+[[insert]]
+chapter = "advanced_modelling"
+before = "> [!TIP]\n>\n> You could easily extend this model to schedule"
+text = "<!-- /widget -->"
 
 [[insert]]
 chapter = "advanced_modelling"

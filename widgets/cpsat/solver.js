@@ -6,7 +6,7 @@ import { describeModel, describeResponse, solve, validate } from "./cpsat.mjs";
 
 /**
  * For `worker.js`: `onStarted` gets the promise of every solve, `onSolved` the
- * response once it is finished.
+ * response and the model once it is finished.
  */
 export const hooks = { onStarted: undefined, onSolved: undefined };
 
@@ -131,7 +131,7 @@ export class CpSolver extends Answer {
       this.isSolving = false;
       this.#stop = undefined;
     }
-    hooks.onSolved?.(this.responseProto);
+    hooks.onSolved?.(this.responseProto, model.proto);
     return this.statusName();
   }
   /**

@@ -6,6 +6,7 @@
 //   const solved = await runner.run(code, (line) => console.log(line));
 //   solved?.status; // of the last solve, `undefined` if there was none
 //   solved?.solution; // values of all variables in the order of creation
+//   solved?.structure; // what charts need, see `structure.js`
 //   runner.stop(); // makes a running `run` fail with an "AbortError"
 //
 // The code imports its modelling interface from "cpsat", see `cp_model.js`, and

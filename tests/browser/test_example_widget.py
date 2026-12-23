@@ -15,8 +15,11 @@ LISTED = [
 ]
 FOLDED = [
     ("advanced_modelling", "meetings", "meeting_a starts"),
+    ("advanced_modelling", "meetings_with_rooms", "meeting_a starts"),
     ("advanced_modelling", "packing_with_rotations", "is at ("),
 ]
+CHARTS = ["circuit", "meetings", "meetings_with_rooms", "packing_with_rotations"]
+STALE = "Run the changed code to update the chart."
 
 
 @contextmanager
@@ -106,5 +109,52 @@ def test_fits_on_a_phone(browser, url):
     size = {"width": 375, "height": 700}
     with widget(browser, url, "parameters", "assumptions", viewport=size) as root:
         run(root)
+        wide = "document.documentElement.scrollWidth > innerWidth"
+        assert not root.page.evaluate(wide)
+
+
+@pytest.mark.parametrize("name", CHARTS)
+def test_chart_is_there_before_the_first_run(browser, url, name):
+    """The stored solution is shown at once, without loading the solver."""
+    with widget(browser, url, "advanced_modelling", name) as root:
+        assert root.locator(".example-chart svg").is_visible()
+        assert root.locator("figure img").count() == 0
+        loaded = "performance.getEntriesByType('resource').map((r) => r.name)"
+        assert not any(".wasm" in each for each in root.page.evaluate(loaded))
+
+
+def test_chart_keeps_number_and_target_of_the_figure(browser, url):
+    """The text refers to the figure, whose caption still describes the chart."""
+    with widget(browser, url, "advanced_modelling", "meetings") as root:
+        figure = root.locator("figure#fig-meeting-schedule")
+        assert figure.locator(".example-chart svg").is_visible()
+        assert figure.locator("figcaption").is_visible()
+
+
+def test_chart_follows_the_code(browser, url):
+    """A changed example shows its own solution, but only after running it."""
+    with widget(browser, url, "advanced_modelling", "circuit") as root:
+        chart = root.locator(".example-chart")
+        original = chart.inner_text()
+        run(root)
+        assert chart.inner_text() == original
+        root.get_by_role("button", name="JavaScript, editable").click()
+        code = root.get_by_label("Editable JavaScript")
+        code.fill(code.input_value().replace("minimize", "maximize"))
+        assert chart.get_by_text(STALE).is_visible()
+        run(root)
+        assert not chart.get_by_text(STALE).is_visible()
+        assert chart.inner_text() != original
+        root.get_by_role("button", name="Reset").click()
+        assert chart.inner_text() == original
+
+
+@pytest.mark.parametrize("name", CHARTS)
+def test_chart_fits_on_a_phone(browser, url, name):
+    """Charts are drawn for the width there is instead of being cut off."""
+    size = {"width": 375, "height": 700}
+    with widget(browser, url, "advanced_modelling", name, viewport=size) as root:
+        box = root.locator(".example-chart svg").bounding_box()
+        assert box["x"] >= 0 and box["x"] + box["width"] <= size["width"]
         wide = "document.documentElement.scrollWidth > innerWidth"
         assert not root.page.evaluate(wide)

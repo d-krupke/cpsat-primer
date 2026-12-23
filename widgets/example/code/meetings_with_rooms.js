@@ -1,6 +1,10 @@
-import { CpModel, Domain } from "cpsat";
+import { CpModel, CpSolver, Domain } from "cpsat";
 
 const toIndex = (hour, minute) => (hour - 8) * 12 + minute / 5;
+const toTime = (index) => {
+  const minute = String((index % 12) * 5).padStart(2, "0");
+  return `${8 + Math.floor(index / 12)}:${minute}`;
+};
 const between = (from, to) => [toIndex(from, 0), toIndex(to, 0)];
 
 // Meeting definitions
@@ -51,3 +55,14 @@ for (const options of inRoom) model.addExactlyOne(options);
 
 for (const r of rooms.keys())
   model.addNoOverlap(intervals.map((ofMeeting) => ofMeeting[r]));
+
+// Solve the model and print the solution
+const solver = new CpSolver();
+await solver.solve(model);
+if (solver.hasSolution())
+  meetings.forEach(({ name }, i) => {
+    const room = rooms.find((_, r) => solver.value(inRoom[i][r]));
+    const time = toTime(solver.value(starts[i]));
+    console.log(`${name} starts at ${time} in ${room}`);
+  });
+else console.log("No feasible solution found.");

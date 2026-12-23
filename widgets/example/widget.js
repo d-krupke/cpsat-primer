@@ -7,7 +7,10 @@
 // The JavaScript version is `code/circuit.js`; `tests/test_chapter_examples.py`
 // compares it with the chapter. If the Python code is spread over the text, put
 // both markers without anything in between after it: readers can then unfold the
-// complete example in JavaScript.
+// complete example in JavaScript. Between the markers, there may also be a figure:
+// examples in `charts.js` replace its picture by a chart of the solution.
+import { CHARTS } from "./charts.js";
+import { createChartView } from "./chart_view.js";
 import { createCell } from "../cpsat/cell.js";
 import { element } from "../cpsat/html.js";
 import { loadStyle } from "../cpsat/style.js";
@@ -17,18 +20,31 @@ const HINT = `Change anything and run it again. Names are like in Python:
   <code>x + y &lt;= 5</code> is <code>x.plus(y).le(5)</code>.`;
 
 export async function mount(root) {
-  const file = new URL(`code/${root.dataset.argument}.js`, import.meta.url);
-  const [response] = await Promise.all([
-    fetch(file),
+  const name = root.dataset.argument;
+  const [code, structure] = await Promise.all([
+    load(`${name}.js`),
+    CHARTS[name] && load(`${name}.json`),
     loadStyle(new URL("widget.css", import.meta.url)),
   ]);
-  if (!response.ok) throw new Error(`${file} is missing`);
-  const original = (await response.text()).trimEnd();
+  const original = code.trimEnd();
+  const chart =
+    structure && createChartView(root, CHARTS[name], JSON.parse(structure));
   let place = root;
   if (!root.querySelector(":scope > .listing")) {
     const title = "Run and change the complete example in JavaScript";
     place = element("details", "example-folded", `<summary>${title}</summary>`);
     root.append(place);
   }
-  await createCell(place, { original, hint: HINT });
+  await createCell(place, {
+    original,
+    hint: HINT,
+    onChange: (isOriginal) => chart?.refresh(isOriginal),
+    onSolved: (solved) => chart?.show(solved.structure),
+  });
+}
+
+async function load(name) {
+  const response = await fetch(new URL(`code/${name}`, import.meta.url));
+  if (!response.ok) throw new Error(`code/${name} is missing`);
+  return response.text();
 }

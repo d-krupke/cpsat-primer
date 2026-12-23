@@ -8,8 +8,8 @@
 // `original`. While nobody has changed it, it also runs from the Python tab.
 // Without Python code, there is only JavaScript.
 //
-// Optional functions tell an example what happens: `onChange()` after every
-// change of the code, `onBusy(isBusy)`, `onMessage(text)` while loading and
+// Optional functions tell an example what happens: `onChange(isOriginal)` after
+// every change of the code, `onBusy(isBusy)`, `onMessage(text)` while loading and
 // solving or if that fails, and `onSolved(solved)`, see `CodeRunner.run`.
 // `canRun()` may refuse.
 import { CodeRunner } from "./client.js";
@@ -74,7 +74,7 @@ export async function createCell(root, options) {
       ? printed?.textContent ?? ""
       : "Run the code to see the result.";
     refresh();
-    onChange();
+    onChange(isOriginal());
   }
 
   function refresh() {

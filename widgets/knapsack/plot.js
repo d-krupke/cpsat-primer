@@ -2,21 +2,12 @@
 // Clicking near a dot calls `onToggle(item)`, pointing at one `onPoint(item)`
 // (`undefined` when leaving). See `drag.js` for moving dots, and `keys.js` for
 // using the chart without a pointer.
+import { add } from "../cpsat/svg.js";
 import { enableDragging } from "./drag.js";
 import { enableKeys } from "./keys.js";
 
-const SVG = "http://www.w3.org/2000/svg";
 const MARGIN = { top: 26, right: 10, bottom: 42, left: 44 };
 const REACH = 24; // how far from a dot a click may be, in pixels
-
-function add(parent, name, attributes, text = "") {
-  const element = document.createElementNS(SVG, name);
-  for (const [key, value] of Object.entries(attributes))
-    element.setAttribute(key, value);
-  element.textContent = text;
-  parent.append(element);
-  return element;
-}
 
 /** About four round numbers from 0 to at least `max`. */
 export function ticks(max) {

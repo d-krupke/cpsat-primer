@@ -2,19 +2,11 @@
 //
 // Every connection of the tour is a line that stays the same element for ever:
 // for a new tour, it keeps one end and swings the other one to another city.
+import { add } from "../cpsat/svg.js";
 import { edgesOf, HEIGHT, swings, WIDTH } from "./tour.js";
 
-const SVG = "http://www.w3.org/2000/svg";
 const DURATION = 520; // milliseconds a line swings
 const DELAY = 260; // between the first and the last line
-
-function add(parent, name, attributes) {
-  const element = document.createElementNS(SVG, name);
-  for (const [key, value] of Object.entries(attributes))
-    element.setAttribute(key, value);
-  parent.append(element);
-  return element;
-}
 
 /** Goes a little too far and comes back, like something that snaps in. */
 function spring(share) {
