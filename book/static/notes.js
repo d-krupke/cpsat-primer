@@ -20,7 +20,10 @@ function show(note) {
   const listing = note.closest(".listing");
   const index = [...listing.querySelectorAll(".note")].indexOf(note);
   const text = listing.querySelector(".note-texts").children[index];
-  popup.innerHTML = text.innerHTML;
+  const code = document.createElement("div");
+  code.className = "code";
+  code.innerHTML = note.innerHTML;
+  popup.replaceChildren(code, text.cloneNode(true));
   popup.hidden = false;
   current = note;
   note.classList.add("open");

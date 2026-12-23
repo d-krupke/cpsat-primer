@@ -15,7 +15,9 @@ def test_pointing_at_code_explains_it(browser, url):
         assert not popup.is_visible()
         _note(page, "accumulated_weight <= capacity").hover()
         popup.wait_for()
-        assert "Python compares nothing here" in popup.inner_text()
+        code, text = popup.inner_text().split("\n", 1)
+        assert code == "accumulated_weight <= capacity"
+        assert "Python compares nothing here" in text
         box, size = popup.bounding_box(), page.viewport_size
         assert box["x"] >= 0 and box["x"] + box["width"] <= size["width"]
         assert box["y"] >= 0 and box["y"] + box["height"] <= size["height"]
@@ -63,6 +65,7 @@ def test_readable_without_javascript(browser, url):
     page = browser.new_page(java_script_enabled=False)
     page.goto(f"{url}/intro.html")
     note = page.locator(".note").first
-    line = note.evaluate("e => getComputedStyle(e).textDecorationLine")
-    assert line == "none" and not page.locator(".note-texts").first.is_visible()
+    background = note.evaluate("e => getComputedStyle(e).backgroundColor")
+    assert background == "rgba(0, 0, 0, 0)"
+    assert not page.locator(".note-texts").first.is_visible()
     page.close()

@@ -1,23 +1,27 @@
-/* Explanations of code that open at a dotted line, see `notes.js`. Created in
+/* Explanations of code that open at a soft highlight, see `notes.js`. Created in
    December 2026, see `base.css`. */
 .note[tabindex] {
-  text-decoration: underline dotted var(--link);
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 0.28em;
+  --tint: 7%;
+  padding-block: 0.12em;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--link) var(--tint), transparent);
   cursor: help;
 }
-.note[tabindex]:is(:hover, .open) {
-  border-radius: 2px;
-  background: color-mix(in srgb, var(--link) 16%, transparent);
+/* No lines below the code, because editors mark mistakes with them. Like there,
+   the highlight gets clearer when the pointer comes closer. */
+.listing:hover .note[tabindex] {
+  --tint: 13%;
+}
+.listing .note[tabindex]:is(:hover, .open) {
+  --tint: 28%;
 }
 .note-popup {
   position: fixed;
   z-index: 10;
   width: max-content;
   max-width: min(25rem, calc(100vw - 1.5rem));
-  padding: 0.6rem 0.85rem;
-  border: 1px solid var(--link);
-  border-radius: 3px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
   background: var(--paper);
   color: var(--ink);
   box-shadow: 0 3px 12px rgb(0 0 0 / 0.18);
@@ -26,13 +30,26 @@
 .note-popup[hidden] {
   display: none;
 }
+/* Like in an editor: the code on top, its explanation below. */
+.note-popup > * {
+  padding: 0.5rem 0.85rem;
+}
+.note-popup > .code {
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+  border-radius: 5px 5px 0 0;
+  background: var(--code);
+  font: 0.75rem/1.5 var(--mono);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .note-popup code {
   font-size: 0.85em;
 }
 
 @media print {
   .note[tabindex] {
-    text-decoration: none;
+    background: none;
   }
   .note-popup {
     display: none;
