@@ -113,13 +113,13 @@ def test_many_quick_clicks(browser, url):
             position = {"x": 80 + 35 * i, "y": 60 + 15 * i}
             root.locator("svg").click(position=position)
         root.page.wait_for_function(
-            "!document.querySelector('.lns :is(.old, .same, .new)')"
+            "!document.querySelector('.lns :is(.old, .same, .new, .solving)')"
         )
         moves = number(root, "moves")
         root.locator("svg").click(position={"x": 100, "y": 200})
         wait_for_moves(root, moves + 1)
         root.page.wait_for_function(
-            "!document.querySelector('.lns :is(.old, .same, .new)')"
+            "!document.querySelector('.lns :is(.old, .same, .new, .solving)')"
         )
         assert is_one_tour(root)
 

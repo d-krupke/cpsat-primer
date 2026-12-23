@@ -33,6 +33,10 @@
   user-select: none;
   -webkit-user-select: none;
 }
+/* Browsers frame an SVG even after a click. */
+.lns svg:focus:not(:focus-visible) {
+  outline: none;
+}
 .lns svg:focus-visible {
   outline: 2px solid var(--link);
   outline-offset: 2px;
