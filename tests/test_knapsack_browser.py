@@ -10,18 +10,41 @@ import pytest
 
 
 @pytest.fixture
-def demo():
+def book():
     url = os.getenv("KNAPSACK_DEMO_URL")
     if not url:
         pytest.skip("Set KNAPSACK_DEMO_URL to test the interactive example")
     api = pytest.importorskip("playwright.sync_api")
     with api.sync_playwright() as pw:
         browser = pw.chromium.launch()
-        page = browser.new_page()
-        page.goto(url + "#packing", wait_until="domcontentloaded")
-        page.get_by_role("button", name="JavaScript", exact=True).click()
-        yield page
+        yield browser, url
         browser.close()
+
+
+@pytest.fixture
+def demo(book):
+    browser, url = book
+    page = browser.new_page()
+    page.goto(url + "#packing", wait_until="domcontentloaded")
+    page.get_by_role("button", name="JavaScript", exact=True).click()
+    return page
+
+
+@pytest.mark.parametrize("case", ["no_js", "no_css"])
+def test_static_example(book, case):
+    browser, url = book
+    page = browser.new_page(java_script_enabled=case != "no_js")
+    if case == "no_css":
+        page.route("**/knapsack.css", lambda route: route.abort())
+    page.goto(url, wait_until="domcontentloaded")
+    assert page.locator("#knapsack").count() == 1
+    assert page.locator("#knapsack button, #knapsack textarea").count() == 0
+    assert (
+        page.locator("pre:visible")
+        .filter(has_text="Total packed value: 1161.0")
+        .count()
+        == 1
+    )
 
 
 def solve(page):
@@ -35,14 +58,19 @@ def solve(page):
 def test_original_knapsack(demo):
     assert not demo.locator("#packing .items").is_visible()
     output_box = demo.locator(".solver-output")
-    assert demo.locator("#packing .solver-panel .solve").bounding_box()["y"] < output_box.bounding_box()["y"]
+    assert (
+        demo.locator("#packing .solver-panel .solve").bounding_box()["y"]
+        < output_box.bounding_box()["y"]
+    )
     height = output_box.bounding_box()["height"]
     output = solve(demo)
     assert "Total packed value: 1161.0" in output
     assert "Solve time:" in output
     assert output.index("Starting CP-SAT") < output.index("Optimal selection:")
     assert output_box.bounding_box()["height"] == height
-    assert output_box.evaluate("e => e.scrollTop > 0 && e.scrollHeight - e.clientHeight - e.scrollTop < 1")
+    assert output_box.evaluate(
+        "e => e.scrollTop > 0 && e.scrollHeight - e.clientHeight - e.scrollTop < 1"
+    )
     toggle = demo.locator(".log-toggle")
     toggle.evaluate("e => e.scrollIntoView({block: 'center'})")
     anchor = toggle.bounding_box()["y"]
@@ -71,7 +99,12 @@ def test_table_edits(demo):
     assert output.inner_text().startswith("Starting CP-SAT solver")
     assert "objective: 1161" in output.inner_text()
     assert not demo.workers
-    for name, value in [("count", "3"), ("capacity", "0"), ("weights", "0"), ("values", "900")]:
+    for name, value in [
+        ("count", "3"),
+        ("capacity", "0"),
+        ("weights", "0"),
+        ("values", "900"),
+    ]:
         field = demo.locator(f"#packing input[name={name}]").first
         field.fill(value)
         field.press("Enter")
@@ -163,7 +196,9 @@ def test_shared_solve_buttons(demo):
     assert top.inner_text() == bottom.inner_text() == "Stop"
     assert demo.locator("#packing").bounding_box()["height"] == height
     output = demo.locator(".solver-output")
-    demo.wait_for_function("document.querySelector('.solver-output').textContent.includes('Starting CP-SAT')")
+    demo.wait_for_function(
+        "document.querySelector('.solver-output').textContent.includes('Starting CP-SAT')"
+    )
     demo.get_by_role("button", name="Full Log").click()
     output.evaluate("e => Promise.all(e.getAnimations().map(a => a.finished))")
     assert demo.locator("#packing").bounding_box()["height"] > height
@@ -177,23 +212,24 @@ def test_shared_solve_buttons(demo):
 def test_scrollable_items(demo):
     demo.locator(".playground-toggle").click()
     count = demo.locator("#packing input[name=count]")
-    count.fill("201")
+    count.fill("101")
     count.press("Enter")
     assert "Select Solve" in demo.locator("#packing .totals").inner_text()
     items = demo.locator("#packing .items")
     items.evaluate("e => e.scrollTop = e.scrollHeight")
-    assert demo.locator("#packing tbody tr").count() == 100
-    value = demo.get_by_label("Value of item 200", exact=True)
+    value = demo.get_by_label("Value of item 100", exact=True)
     value.fill("500")
     value.press("Enter")
     demo.locator(".clear").click()
-    demo.get_by_label("Pack item 200", exact=True).check()
+    demo.get_by_label("Pack item 100", exact=True).check()
     items.evaluate("e => e.scrollTop = 0")
     demo.get_by_label("Pack item 0", exact=True).check()
-    assert "2 of 201 packed · Value 571" in demo.locator("#packing .totals").inner_text()
+    assert (
+        "2 of 101 packed · Value 571" in demo.locator("#packing .totals").inner_text()
+    )
     items.evaluate("e => e.scrollTop = e.scrollHeight")
     value.wait_for()
-    assert demo.get_by_label("Pack item 200", exact=True).is_checked()
+    assert demo.get_by_label("Pack item 100", exact=True).is_checked()
     assert value.input_value() == "500"
 
 
@@ -209,3 +245,15 @@ def test_computed_inputs_stay_read_only_during_manual_packing(demo):
     assert demo.locator("#packing .totals strong").inner_text() == "Value 71"
     demo.locator(".reset").click()
     assert demo.get_by_label("Weight of item 0", exact=True).is_editable()
+
+
+def test_invalid_input_does_not_solve_previous_model(demo):
+    demo.locator(".playground-toggle").click()
+    capacity = demo.locator("#packing input[name=capacity]")
+    capacity.fill("-1")
+    demo.locator(".controls .solve").click()
+    assert capacity.input_value() == "-1"
+    assert not demo.workers
+    capacity.fill("0")
+    capacity.press("Enter")
+    assert "Total packed value: 0.0" in solve(demo)

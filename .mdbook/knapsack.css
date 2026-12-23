@@ -1,4 +1,5 @@
 #knapsack {
+    --knapsack-styles: loaded;
     --accent: var(--links);
     --rule: color-mix(in srgb, var(--fg) 25%, transparent);
     --over-limit: #ac3e22;

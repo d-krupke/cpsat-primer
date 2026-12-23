@@ -7,6 +7,8 @@ const solverUrl = "https://unpkg.com/or-tools-wasm@2.2.1/cp-sat";
 // The same module runs in the book and in its dedicated solver worker.
 function initPage() {
     const demo = document.querySelector("#knapsack");
+    // A failed stylesheet would leave duplicate examples on the page.
+    if (!demo || !getComputedStyle(demo).getPropertyValue("--knapsack-styles")) return;
     // Keep the original Markdown blocks untouched for print and the static fallback.
     const example = demo.previousElementSibling;
     const result = document.querySelector("#knapsack ~ pre");
@@ -183,6 +185,7 @@ console.log("Total packed value:", solver.objectiveValue.toFixed(1));`;
     }
 
     async function run() {
+        if (!packing.validateInputs()) return;
         const code = currentCode();
         const log = document.createElement("span");
         log.setAttribute("aria-live", "off");
@@ -289,7 +292,7 @@ function createPackingDemo(card, edit) {
         <div class="description"></div>
         <div class="controls">
           <div class="fields">
-            <label>Items <input name="count" type="number" min="1" max="${maxTableItems}"></label>
+            <label>Items <input name="count" type="number" min="0" max="${maxTableItems}"></label>
             <label>Capacity <input name="capacity" type="number" min="0"></label>
           </div>
           <div class="pack-actions">
@@ -430,8 +433,11 @@ function createPackingDemo(card, edit) {
         const height = rows.firstChild.getBoundingClientRect().height;
         if (!height) return;
         const first = Math.floor(list.scrollTop / height);
-        const start = Math.max(0, Math.min(first - 40, instance.weights.length - rowLimit));
-        if (Math.abs(start - offset) >= 20) renderRows(start);
+        const lastStart = Math.max(0, instance.weights.length - rowLimit);
+        const start = Math.min(Math.max(0, first - 40), lastStart);
+        if (start === offset) return;
+        // The first and last windows can be less than a full batch apart.
+        if (start === 0 || start === lastStart || Math.abs(start - offset) >= 20) renderRows(start);
     }
     list.onscroll = scrollItems;
     new ResizeObserver(() => {
@@ -543,13 +549,21 @@ function createPackingDemo(card, edit) {
         if (packed) animateCoins(packed.size, "in");
     }
 
+    function validateInputs() {
+        // Invalid fields haven't been written back to the editor. Don't solve stale code.
+        const invalid = instance && details.querySelector("input:invalid");
+        if (!invalid) return true;
+        details.open = true;
+        return invalid.reportValidity();
+    }
+
     function setBusy(busy) {
         count.disabled = capacity.disabled = busy;
         rows.inert = busy;
         randomize.inert = clear.disabled = busy;
     }
 
-    return { preview, showSolution, setBusy };
+    return { preview, showSolution, setBusy, validateInputs };
 }
 
 function initWorker() {
