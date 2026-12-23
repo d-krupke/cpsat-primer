@@ -11,13 +11,13 @@ export const TABS = `
   </div>
   <button type="button" name="reset">Reset</button>`;
 
-/** Below the editor: run it and see what the solver does. */
+/** Attached to the code: run it and see what the solver does. */
 export const CONSOLE = `
   <div class="knapsack-row">
-    <button form="knapsack" class="knapsack-solve">Solve with CP-SAT</button>
+    <button form="knapsack" class="knapsack-solve" data-label="Run">Run</button>
+    <span class="knapsack-progress" role="status"></span>
     <button type="button" name="expand" aria-controls="knapsack-output"
       >Full log</button>
-    <span class="knapsack-progress" role="status"></span>
   </div>
   <pre class="knapsack-output" id="knapsack-output" tabindex="0"
     aria-label="Output"></pre>`;
@@ -32,7 +32,7 @@ export const CHART = `
     capacity as plain whole numbers in the code, for at most
     ${MAX_ITEMS.toLocaleString(
       "en-US",
-    )} items, also before you can open a file. You can still solve your
+    )} items, also before you can open a file. You can still run your
     code.</p>
   <div class="knapsack-chart">
   <fieldset class="knapsack-row" aria-label="Problem">
@@ -58,7 +58,8 @@ export const CHART = `
       <div class="knapsack-bar"><div></div></div>
       <p class="knapsack-status" role="status"></p>
       <div class="knapsack-row">
-        <button class="knapsack-solve">Solve with CP-SAT</button>
+        <button class="knapsack-solve" data-label="Solve with CP-SAT"
+          >Solve with CP-SAT</button>
         <button type="button" name="empty">Empty the knapsack</button>
       </div>
     </div>

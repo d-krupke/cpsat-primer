@@ -21,11 +21,10 @@ import {
 import { CHART, CONSOLE, TABS, duration, element } from "./view.js";
 
 const HINTS = {
-  python: `Solve runs this model right here, using the JavaScript version of the
-    code.`,
-  changed: `You have changed the JavaScript version, so solving continues there.
-    Reset it to solve the model above.`,
-  javascript: `Change anything and solve again. For example, forbid packing items 2
+  python: `Runs on your device, using the JavaScript version of this code.`,
+  changed: `You have changed the JavaScript version, so Run continues there.
+    Reset it to run the code above.`,
+  javascript: `Change anything and run it again. For example, forbid packing items 2
     and 14 together: <code>model.add(xs[2].plus(xs[14]).le(1));</code>`,
 };
 
@@ -44,8 +43,10 @@ export async function mount(root) {
   form.id = "knapsack";
   form.setAttribute("aria-labelledby", "knapsack-title");
   live.append(editor.element);
-  root.prepend(tabs);
-  printed.before(live, hint, run);
+  // Like a cell of a notebook: the code, the bar that runs it, and its output.
+  const cell = element("div", "knapsack-cell", "");
+  python.before(cell);
+  cell.append(tabs, python, live, run, printed, hint);
   root.append(form);
 
   const button = (name) => root.querySelector(`button[name=${name}]`);
@@ -69,7 +70,7 @@ export async function mount(root) {
     shown = instance;
     output.textContent = isOriginal()
       ? printed.textContent
-      : "Solve to see the log of CP-SAT and the result.";
+      : "Run the code to see the log of CP-SAT and the result.";
     refresh();
   }
 
@@ -117,7 +118,7 @@ export async function mount(root) {
     editor.readOnly = busy;
     button("reset").disabled = busy;
     for (const solve of solveButtons)
-      solve.textContent = busy ? "Stop" : "Solve with CP-SAT";
+      solve.textContent = busy ? "Stop" : solve.dataset.label;
   }
 
   async function solve() {

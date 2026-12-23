@@ -3,9 +3,6 @@
 [data-widget="knapsack"] [hidden] {
   display: none;
 }
-[data-widget="knapsack"] :is(.listing, .editor) {
-  margin-bottom: 0.8rem;
-}
 .knapsack {
   margin: 0 0 1.8rem;
   padding: 1rem 0 0.8rem;
@@ -67,11 +64,27 @@
   color: #fff;
 }
 
-/* The code: tabs, and what happens when it runs. */
+/* One frame around the code, the bar that runs it, and its output. */
+.knapsack-cell {
+  margin-bottom: 1.8rem;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--code);
+}
+.knapsack-cell:has(textarea:focus) {
+  border-color: var(--link);
+}
+.knapsack-cell :is(.listing, .code),
+.knapsack-cell .listing.output .code {
+  margin: 0;
+  border: 0;
+}
 .knapsack-tabs {
   display: flex;
   justify-content: space-between;
-  margin-bottom: 0.6rem;
+  align-items: center;
+  padding: 0.3rem 1rem 0;
+  border-bottom: 1px solid var(--line);
   font: 0.88rem/1.45 var(--sans);
 }
 .knapsack-tabs [role="group"] button {
@@ -81,23 +94,62 @@
   border-bottom: 2px solid transparent;
   border-radius: 0;
 }
+.knapsack-tabs button[name="reset"] {
+  padding-inline: 0;
+  border: 0;
+}
 .knapsack-tabs [aria-pressed="true"] {
   border-color: var(--link) !important;
   color: var(--link);
   font-weight: 700;
 }
-.knapsack-console,
-.knapsack-hint {
+.knapsack-console {
   font: 0.88rem/1.45 var(--sans);
+}
+.knapsack-console .knapsack-row {
+  margin: 0;
+  padding: 0.5rem 1rem;
+  border-block: 1px solid var(--line);
+}
+.knapsack-console .knapsack-solve {
+  min-width: 5.5rem;
+}
+.knapsack-console .knapsack-solve::before {
+  content: "";
+  display: inline-block;
+  width: 0.6em;
+  height: 0.7em;
+  margin-right: 0.5em;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.solving .knapsack-console .knapsack-solve::before {
+  clip-path: none;
+}
+.knapsack-console button[name="expand"] {
+  margin-left: auto;
+  padding-inline: 0;
+  border: 0;
+  color: var(--link);
+}
+.knapsack-hint {
+  margin: 0;
+  padding: 0.4rem 1rem;
+  border-top: 1px solid var(--line);
+  color: var(--slate);
+  font: 0.78rem/1.45 var(--sans);
 }
 .knapsack-progress {
   color: var(--slate);
 }
+.knapsack-output,
+.knapsack-cell > .output {
+  background: var(--paper);
+}
 .knapsack-output {
   max-height: 14rem;
-  margin: 0 0 1.4rem;
+  margin: 0;
   padding: 0.8rem 1rem;
-  border-left: 3px solid var(--line);
   overflow: auto;
   font: 0.75rem/1.45 var(--mono);
 }
@@ -292,11 +344,16 @@
   .knapsack,
   .knapsack-tabs,
   .knapsack-console,
+  .knapsack-hint,
   .knapsack-live {
     display: none;
   }
+  .knapsack-cell {
+    border: 0;
+    background: none;
+  }
   /* Always print the Python version. */
-  [data-widget="knapsack"] > .listing[hidden] {
+  [data-widget="knapsack"] .knapsack-cell > .listing[hidden] {
     display: block;
   }
 }

@@ -39,7 +39,7 @@ def test_shows_the_log_and_the_result(browser, url):
 def test_solves_below_the_python_code(browser, url):
     """The unchanged JavaScript is the same model, so nobody has to switch."""
     with example(browser, url) as page:
-        python = page.locator(".widget > .listing").first
+        python = page.locator(".knapsack-cell > .listing").first
         assert "log_search_progress = True" in python.inner_text()
         output = page.locator(".knapsack-output")
         assert output.inner_text().startswith("[... solver log ...]")
@@ -51,7 +51,7 @@ def test_solves_below_the_python_code(browser, url):
         assert "1168" in solve(page, button=0)
         page.get_by_role("button", name="Python", exact=True).click()
         assert not output.is_visible()
-        assert page.locator(".widget > .listing.output").is_visible()
+        assert page.locator(".knapsack-cell > .listing.output").is_visible()
         assert page.get_by_text("You have changed the JavaScript").is_visible()
         solve(page, button=0)
         assert code_field(page).is_visible()
@@ -60,6 +60,34 @@ def test_solves_below_the_python_code(browser, url):
         assert "Total packed value: 1161" in solve(page, button=0)
         assert python.is_visible() and output.is_visible()
         assert page.errors == []
+
+
+def test_code_and_output_belong_together(browser, url):
+    """Code, Run, and output touch each other like in a notebook, in both
+    languages; how it works is only a note below them."""
+    with example(browser, url) as page:
+        for code in (".knapsack-cell > .listing:visible", ".editor"):
+            parts = [code, ".knapsack-console .knapsack-row", ".knapsack-output"]
+            boxes = [
+                page.locator(part).first.bounding_box()
+                for part in [*parts, ".knapsack-hint"]
+            ]
+            for above, below in zip(boxes, boxes[1:]):
+                assert abs(above["y"] + above["height"] - below["y"]) < 1.5
+            assert page.get_by_role("button", name="Run", exact=True).is_visible()
+            open_code(page)
+
+
+def test_printing_shows_the_python_example(browser, url):
+    """Paper has no use for buttons, whatever was open on the screen."""
+    with example(browser, url) as page:
+        open_code(page)
+        page.emulate_media(media="print")
+        cell = page.locator(".knapsack-cell")
+        assert "from ortools.sat.python import cp_model" in cell.inner_text()
+        assert "Total packed value: 1161" in cell.inner_text()
+        for hidden in ("console", "hint", "tabs", "live"):
+            assert not page.locator(f".knapsack-{hidden}").is_visible()
 
 
 def test_changed_code_is_what_runs(browser, url):
