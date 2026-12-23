@@ -1,6 +1,6 @@
 // For the tests of all widgets, created in December 2026: `library` is
 // `cp_model.js` with the real solver. Pass `skip` to tests that use it, because
-// `dist/wasm/` may not be built. Like the website build, this puts the solver
+// `wasm/prebuilt/` may be missing. Like the website build, this puts the solver
 // next to `cp_model.js`, but in a temporary folder.
 import { cpSync, existsSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -8,9 +8,9 @@ import { join } from "node:path";
 import { after } from "node:test";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
-const wasm = fileURLToPath(new URL("../../dist/wasm", import.meta.url));
+const wasm = fileURLToPath(new URL("../../wasm/prebuilt", import.meta.url));
 const built = existsSync(join(wasm, "cpsat.mjs"));
-export const skip = !built && "dist/wasm is not built";
+export const skip = !built && "wasm/prebuilt is missing";
 export let library;
 if (built) {
   const folder = mkdtempSync(join(tmpdir(), "cpsat-widget-"));

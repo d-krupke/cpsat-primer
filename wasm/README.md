@@ -7,8 +7,14 @@ The website can then ship its own solver and does not have to load one from
 somebody else's server. You only need Docker:
 
 ```sh
-wasm/build.sh 16 # number of parallel jobs; writes to dist/wasm/
+wasm/build.sh 16 # number of parallel jobs; writes to wasm/prebuilt/
 ```
+
+The result is committed in `prebuilt/`, because the build takes minutes and the
+file rarely changes. GitHub only checks it (`tests/test_wasm_prebuilt.py`): the
+checksums must match, the sources in this folder must be the ones it was built
+from, and it must solve a few models. So after changing something here, run the
+build and commit `prebuilt/` as well. Do not edit the files in there by hand.
 
 ## How to use the result
 
@@ -31,6 +37,8 @@ two special headers, which GitHub Pages does not support.
 - After the download, everything is compiled and tested without network access.
 - OR-Tools is not patched except for two build settings: bzip2 is pinned, and
   the dependencies are linked statically.
+- A repeated build gave exactly the same module, so you can check the committed
+  one by building it yourself.
 - `SHA256SUMS` lists the checksums of the result, `LICENSES.txt` the licenses.
 
 You still trust the official Emscripten image and the pinned sources themselves.
@@ -53,6 +61,7 @@ code from it: the primer only needs a small CP-SAT that it builds itself.
 | `cpsat_wasm.cc`, `cpsat.cmake`   | entry point in C++ and how it is linked      |
 | `cpsat.mjs`                      | what websites import                         |
 | `test.mjs`                       | checks the result, runs as part of the build |
+| `prebuilt/`                      | the result; `INPUTS` has checksums of its sources |
 
 ## How to update OR-Tools
 

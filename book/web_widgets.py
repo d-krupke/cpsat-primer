@@ -28,7 +28,7 @@ def copy_widgets(
     if (solver / "cpsat.mjs").is_file():
         _copy(solver, target / "cpsat")
     else:
-        problems.append("widgets cannot solve: run wasm/build.sh to get dist/wasm")
+        problems.append("widgets cannot solve: run wasm/build.sh to get wasm/prebuilt")
     return problems
 
 

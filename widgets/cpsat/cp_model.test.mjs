@@ -1,5 +1,5 @@
 // Tests of the modelling interface with the real solver, created in December
-// 2026. They need `dist/wasm/`, see `testing.mjs`.
+// 2026. They need `wasm/prebuilt/`, see `testing.mjs`.
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { library, skip } from "./testing.mjs";

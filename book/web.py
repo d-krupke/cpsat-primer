@@ -145,7 +145,7 @@ def _copy_widgets(book: Book, target: Path) -> None:
         for token in chapter.tokens
         if token.type == "widget_open"
     }
-    source, solver = ROOT / "widgets", ROOT / "dist" / "wasm"
+    source, solver = ROOT / "widgets", ROOT / "wasm" / "prebuilt"
     for problem in copy_widgets(users, source, solver, target / "widgets"):
         book.report(next(iter(users.values())), problem)
 

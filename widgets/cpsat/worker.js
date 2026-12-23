@@ -1,5 +1,5 @@
 // The background part of `client.js`, created in December 2026. The website
-// build puts the files of `dist/wasm/`, such as `cpsat.mjs`, next to this one.
+// build puts the files of `wasm/prebuilt/`, such as `cpsat.mjs`, next to this one.
 import { hooks } from "./cp_model.js";
 
 const library = new URL("cp_model.js", import.meta.url).href;
