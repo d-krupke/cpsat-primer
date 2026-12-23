@@ -1,0 +1,33 @@
+<!doctype html>
+<!-- Prototypes of problems that improve with every click, created in December
+     2026 to choose from. They are not part of the book. From the repository:
+       uv run python -m book web
+       python3 -m http.server 8011 --bind 127.0.0.1
+     and open http://127.0.0.1:8011/prototypes/neighborhoods/ -->
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Prototypes: improve it with your clicks</title>
+  <link rel="stylesheet" href="../../dist/site/static/base.css" />
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    document.documentElement.dataset.theme =
+      new URLSearchParams(location.search).get("theme") ??
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  </script>
+  <script type="module" src="main.js"></script>
+  <main>
+    <h1>Improve it with your clicks</h1>
+    <nav></nav>
+    <p class="text"></p>
+    <svg role="application"></svg>
+    <dl></dl>
+    <p class="status" role="status"></p>
+    <div class="row">
+      <button name="auto">Run automatically</button>
+      <button name="restart">Start over</button>
+      <button name="random">New problem</button>
+      <label>Size of a click <input type="range" /> <output></output></label>
+    </div>
+  </main>
+</html>
