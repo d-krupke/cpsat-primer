@@ -13,6 +13,7 @@ from markdown_it.token import Token
 from pygments.formatters.latex import LatexFormatter
 
 from .highlight import LightStyle, highlight_code
+from .hints import NO_HINT, SIZES, Hint
 from .latex_text import (
     breakable,
     code_symbols,
@@ -28,7 +29,7 @@ from .model import Book, Chapter, is_badge, local_image, plain_text
 _CALLOUTS = {"tip": "tip", "info": "info", "warning": "warning", "book": "book"}
 _CALLOUTS |= {"log": "log", "tune": "param", "video": "video"}
 _LEVELS = {3: "section", 4: "subsection", 5: "subsubsection"}
-PYGMENTS_OPTIONS = "breaklines,breakanywhere,breaksymbolleft={},fontsize=\\footnotesize"
+PYGMENTS_OPTIONS = "breaklines,breakanywhere,breaksymbolleft={},fontsize=\\"
 
 
 class LatexRenderer:
@@ -40,6 +41,7 @@ class LatexRenderer:
         self._seen_title = False
         self._links: list[str] = []  # what to write when a link closes
         self._in_heading = False
+        self._list_ends: list[str] = []  # the same for lists
         self._callout = ""  # environment of the open callout
         self.images: set[Path] = set()
 
@@ -155,16 +157,29 @@ class LatexRenderer:
         return f"\\phantomsection{labels}\n"
 
     def _bullet_list_open(self, token, tokens, i) -> str:
-        return "\\begin{itemize}\n"
+        return self._list_start(token, "itemize", "")
 
     def _bullet_list_close(self, token, tokens, i) -> str:
-        return "\\end{itemize}\n\n"
+        return self._list_ends.pop()
 
     def _ordered_list_open(self, token, tokens, i) -> str:
-        return f"\\begin{{enumerate}}[start={token.attrGet('start') or 1}]\n"
+        return self._list_start(
+            token, "enumerate", f"start={token.attrGet('start') or 1}"
+        )
 
-    def _ordered_list_close(self, token, tokens, i) -> str:
-        return "\\end{enumerate}\n\n"
+    _ordered_list_close = _bullet_list_close
+
+    def _list_start(self, token: Token, environment: str, options: str) -> str:
+        hint: Hint = token.meta.get("pdf", NO_HINT)
+        begin, end = "", f"\\end{{{environment}}}\n"
+        if hint.size:
+            begin, end = f"\\begingroup\\{hint.size}\n", f"{end}\\endgroup\n"
+            options = ",".join(filter(None, [options, "nosep"]))
+        if hint.columns > 1:
+            begin += f"\\begin{{multicols}}{{{hint.columns}}}\\raggedright\n"
+            end = end.replace("\n", "\n\\end{multicols}\n", 1)
+        self._list_ends.append(f"{end}\n")
+        return f"{begin}\\begin{{{environment}}}{f'[{options}]' if options else ''}\n"
 
     def _list_item_open(self, token, tokens, i) -> str:
         return "\\item{} "
@@ -193,7 +208,9 @@ class LatexRenderer:
 
     def _fence(self, token, tokens, i) -> str:
         language = token.info.strip()
-        formatter = LatexFormatter(style=LightStyle, verboptions=PYGMENTS_OPTIONS)
+        size = token.meta.get("pdf", NO_HINT).size or "footnotesize"
+        options = f"{PYGMENTS_OPTIONS}{size}"
+        formatter = LatexFormatter(style=LightStyle, verboptions=options)
         code = code_symbols(highlight_code(token.content, language, formatter))
         environment = "codelisting" if language else "codeoutput"
         return f"\\begin{{{environment}}}\n{code}\\end{{{environment}}}\n\n"
@@ -225,6 +242,20 @@ class LatexRenderer:
         )
         return f"\\captionedimage{{{picture}}}{{{link}}}\n\n"
 
+    def _figures(self, token, tokens, i) -> str:
+        figures = token.children or []
+        width = f"{1 / len(figures) - 0.01:.3f}"
+        parts = []
+        for figure in figures:
+            picture, caption = (
+                self._render(part.children or []) for part in figure.children or []
+            )
+            labels = "".join(f"\\label{{{label(a)}}}" for a in figure.meta["anchors"])
+            parts.append(
+                f"\\numberedimage{{{width}}}{{{picture}}}{{{caption}}}{{{labels}}}"
+            )
+        return "\\begin{center}\n" + "\\hfill\n".join(parts) + "\n\\end{center}\n\n"
+
     def _picture(self, src: str, alt: str) -> str:
         path = local_image(src)
         if path is None:  # on the web only; its text usually is a link to it
@@ -247,11 +278,14 @@ class LatexRenderer:
             elif other.type == "table_close":
                 break
         cells = [[self._render(c.children or []) for c in row] for row in rows]
-        if len(rows[0]) == 1:  # a picture and its caption
-            picture, *caption = [row[0] for row in cells]
-            return f"\\captionedimage{{{picture}}}{{{' '.join(caption)}}}\n\n"
+        hint: Hint = token.meta.get("pdf", NO_HINT)
+        size = hint.size or "small"
         texts = [[plain_text(cell) for cell in row] for row in rows]
-        return latex_table(cells, column_widths(texts))
+        widths = hint.widths or column_widths(texts, SIZES[size])
+        table = latex_table(cells, widths, size)
+        if hint.landscape:
+            return f"\\begin{{landscape}}\n{table}\\end{{landscape}}\n\n"
+        return table
 
     def _skip(self, token, tokens, i) -> str:
         return ""

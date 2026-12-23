@@ -13,6 +13,7 @@ from pathlib import Path
 from markdown_it.token import Token
 
 from .config import ROOT, BookConfig, ChapterInfo
+from .figures import number_figures
 from .parse import ParseError, parse_markdown
 
 _IMAGE_URLS = (
@@ -34,6 +35,7 @@ class Book:
     config: BookConfig
     chapters: list[Chapter]  # all of them; see `built`
     problems: list[str] = field(default_factory=list)
+    figures: dict[str, str] = field(default_factory=dict)  # anchor -> number
 
     @property
     def built(self) -> list[Chapter]:
@@ -101,6 +103,8 @@ def load_book(config: BookConfig, root: Path = ROOT) -> Book:
             raise ParseError(f"{info.path}: {error}") from error
         anchors = set(re.findall(r'<(?:a name|li id)="([^"]+)"', text))
         book.chapters.append(Chapter(info, text, tokens, anchors))
+    for number, chapter in enumerate(book.built, start=1):
+        book.figures |= number_figures(chapter.tokens, number)
     _check(book)
     return book
 

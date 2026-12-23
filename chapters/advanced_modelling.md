@@ -650,7 +650,10 @@ else:
     print("No feasible solution found.")
 ```
 
-Doing some quick magic with matplotlib, we can visualize the schedule.
+Doing some quick magic with matplotlib, we can visualize
+[the schedule](#fig-meeting-schedule).
+
+<a name="fig-meeting-schedule"></a>
 
 |                ![Schedule](https://raw.githubusercontent.com/d-krupke/cpsat-primer/main/images/scheduling_example.png)                |
 | :-----------------------------------------------------------------------------------------------------------------------------------: |
@@ -754,7 +757,10 @@ for room in rooms:
     model.add_no_overlap([interval_vars[name][room] for name in meetings])
 ```
 
-Again, doing some quick magic with matplotlib, we get the following schedule.
+Again, doing some quick magic with matplotlib, we get the
+[following schedule](#fig-meeting-rooms).
+
+<a name="fig-meeting-rooms"></a>
 
 | ![Schedule multiple rooms](https://raw.githubusercontent.com/d-krupke/cpsat-primer/main/images/scheduling_multiple_resources.png) |
 | :-------------------------------------------------------------------------------------------------------------------------------: |
@@ -1286,13 +1292,16 @@ supplier. Additionally, you only have a certain amount of customers willing to
 pay a certain price for your product. If you want to sell more, you will have to
 lower the price, which will decrease your profit.
 
-Let us assume such a function looks like $y=f(x)$ in the following figure.
-Unfortunately, it is a rather complex function that we cannot directly express
-in CP-SAT. However, we can approximate it with a piecewise linear function as
-shown in red. Such piecewise linear approximations are very common, and some
-solvers can even do them automatically, e.g., Gurobi. The resolution can be
-arbitrarily high, but the more segments you have, the more complex the model
-becomes. Thus, it is usually only chosen to be as high as necessary.
+Let us assume such a function looks like $y=f(x)$ in the
+[following figure](#fig-piecewise-linear). Unfortunately, it is a rather complex
+function that we cannot directly express in CP-SAT. However, we can approximate
+it with a piecewise linear function as shown in red. Such piecewise linear
+approximations are very common, and some solvers can even do them automatically,
+e.g., Gurobi. The resolution can be arbitrarily high, but the more segments you
+have, the more complex the model becomes. Thus, it is usually only chosen to be
+as high as necessary.
+
+<a name="fig-piecewise-linear"></a>
 
 |                                                                                                                     ![./images/pwla.png](https://github.com/d-krupke/cpsat-primer/blob/main/images/pwla.png)                                                                                                                      |
 | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
@@ -1302,7 +1311,9 @@ Using linear constraints (`model.add`) and reification (`.only_enforce_if`), we
 can model such a piecewise linear function in CP-SAT. For this we simply use
 boolean variables to decide for a segment, and then activate the corresponding
 linear constraint via reification. However, this has two problems in CP-SAT, as
-shown in the next figure.
+shown in the [next figure](#fig-piecewise-linear-problems).
+
+<a name="fig-piecewise-linear-problems"></a>
 
 |                                                                                                             ![./images/pwla_problems.png](https://github.com/d-krupke/cpsat-primer/blob/main/images/pwla_problems.png)                                                                                                              |
 | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
@@ -1387,9 +1398,11 @@ Let us use this code to solve an instance of the problem above.
 We have two products that each require three components. The first product
 requires 3 of component 1, 5 of component 2, and 2 of component 3. The second
 product requires 2 of component 1, 1 of component 2, and 3 of component 3. We
-can buy up to 1500 of each component for the price given in the figure below. We
-can produce up to 300 of each product and sell them for the price given in the
-figure below.
+can buy up to 1500 of each component for the price given in the
+[figure below](#fig-component-costs). We can produce up to 300 of each product
+and sell them for the price given in the [figure below](#fig-selling-prices).
+
+<a name="fig-component-costs"></a><a name="fig-selling-prices"></a>
 
 | ![./images/production_example_cost_components.png](https://github.com/d-krupke/cpsat-primer/blob/main/images/production_example_cost_components.png) | ![./images/production_example_selling_price.png](https://github.com/d-krupke/cpsat-primer/blob/main/images/production_example_selling_price.png) |
 | :--------------------------------------------------------------------------------------------------------------------------------------------------: | :----------------------------------------------------------------------------------------------------------------------------------------------: |

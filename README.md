@@ -2495,7 +2495,10 @@ else:
     print("No feasible solution found.")
 ```
 
-Doing some quick magic with matplotlib, we can visualize the schedule.
+Doing some quick magic with matplotlib, we can visualize
+[the schedule](#fig-meeting-schedule).
+
+<a name="fig-meeting-schedule"></a>
 
 |                ![Schedule](https://raw.githubusercontent.com/d-krupke/cpsat-primer/main/images/scheduling_example.png)                |
 | :-----------------------------------------------------------------------------------------------------------------------------------: |
@@ -2599,7 +2602,10 @@ for room in rooms:
     model.add_no_overlap([interval_vars[name][room] for name in meetings])
 ```
 
-Again, doing some quick magic with matplotlib, we get the following schedule.
+Again, doing some quick magic with matplotlib, we get the
+[following schedule](#fig-meeting-rooms).
+
+<a name="fig-meeting-rooms"></a>
 
 | ![Schedule multiple rooms](https://raw.githubusercontent.com/d-krupke/cpsat-primer/main/images/scheduling_multiple_resources.png) |
 | :-------------------------------------------------------------------------------------------------------------------------------: |
@@ -3131,13 +3137,16 @@ supplier. Additionally, you only have a certain amount of customers willing to
 pay a certain price for your product. If you want to sell more, you will have to
 lower the price, which will decrease your profit.
 
-Let us assume such a function looks like $y=f(x)$ in the following figure.
-Unfortunately, it is a rather complex function that we cannot directly express
-in CP-SAT. However, we can approximate it with a piecewise linear function as
-shown in red. Such piecewise linear approximations are very common, and some
-solvers can even do them automatically, e.g., Gurobi. The resolution can be
-arbitrarily high, but the more segments you have, the more complex the model
-becomes. Thus, it is usually only chosen to be as high as necessary.
+Let us assume such a function looks like $y=f(x)$ in the
+[following figure](#fig-piecewise-linear). Unfortunately, it is a rather complex
+function that we cannot directly express in CP-SAT. However, we can approximate
+it with a piecewise linear function as shown in red. Such piecewise linear
+approximations are very common, and some solvers can even do them automatically,
+e.g., Gurobi. The resolution can be arbitrarily high, but the more segments you
+have, the more complex the model becomes. Thus, it is usually only chosen to be
+as high as necessary.
+
+<a name="fig-piecewise-linear"></a>
 
 |                                                                                                                     ![./images/pwla.png](https://github.com/d-krupke/cpsat-primer/blob/main/images/pwla.png)                                                                                                                      |
 | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
@@ -3147,7 +3156,9 @@ Using linear constraints (`model.add`) and reification (`.only_enforce_if`), we
 can model such a piecewise linear function in CP-SAT. For this we simply use
 boolean variables to decide for a segment, and then activate the corresponding
 linear constraint via reification. However, this has two problems in CP-SAT, as
-shown in the next figure.
+shown in the [next figure](#fig-piecewise-linear-problems).
+
+<a name="fig-piecewise-linear-problems"></a>
 
 |                                                                                                             ![./images/pwla_problems.png](https://github.com/d-krupke/cpsat-primer/blob/main/images/pwla_problems.png)                                                                                                              |
 | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
@@ -3232,9 +3243,11 @@ Let us use this code to solve an instance of the problem above.
 We have two products that each require three components. The first product
 requires 3 of component 1, 5 of component 2, and 2 of component 3. The second
 product requires 2 of component 1, 1 of component 2, and 3 of component 3. We
-can buy up to 1500 of each component for the price given in the figure below. We
-can produce up to 300 of each product and sell them for the price given in the
-figure below.
+can buy up to 1500 of each component for the price given in the
+[figure below](#fig-component-costs). We can produce up to 300 of each product
+and sell them for the price given in the [figure below](#fig-selling-prices).
+
+<a name="fig-component-costs"></a><a name="fig-selling-prices"></a>
 
 | ![./images/production_example_cost_components.png](https://github.com/d-krupke/cpsat-primer/blob/main/images/production_example_cost_components.png) | ![./images/production_example_selling_price.png](https://github.com/d-krupke/cpsat-primer/blob/main/images/production_example_selling_price.png) |
 | :--------------------------------------------------------------------------------------------------------------------------------------------------: | :----------------------------------------------------------------------------------------------------------------------------------------------: |
@@ -3667,6 +3680,8 @@ strategies). Each row describes the addition of various solvers with respect to
 the previous row. Note that some parameters/constraints/objectives can change
 the parallelization strategy. Also check
 [the official documentation](https://github.com/google/or-tools/blob/main/ortools/sat/docs/troubleshooting.md#improving-performance-with-multiple-workers).
+
+<!-- pdf: size=tiny -->
 
 | # Workers | Full Problem Subsolvers                                                        | First Solution Subsolvers                                                                                                                                                                                                                                                                 | Incomplete Subsolvers                                                                                                                                                                                                                                                  | Helper Subsolvers                                                                 |
 | --------- | ------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
@@ -8358,6 +8373,8 @@ to the smallest counterexample.
 <details>
 <summary>Here would be the inputs that hypothesis tested automatically:</summary>
 
+<!-- pdf: size=tiny, columns=2 -->
+
 - `[]`
 - `[0]`
 - `[26242, -1963]`
@@ -9848,8 +9865,11 @@ certain optimization problems, and in simpler cases (like the Knapsack Problem)
 it often succeeds by automatically writing Python code that calls an external
 solver (e.g., HiGHs). Although this approach may work for small instances, it
 generally runs much slower than a dedicated solver and can introduce subtle
-errors. In the example below, ChatGPT took around 10 seconds, whereas a
-specialized solver would have solved the same instance almost instantly:
+errors. In the [example below](#fig-chatgpt-knapsack), ChatGPT took around 10
+seconds, whereas a specialized solver would have solved the same instance almost
+instantly:
+
+<a name="fig-chatgpt-knapsack"></a>
 
 | ![ChatGPT Optimization](https://raw.githubusercontent.com/d-krupke/cpsat-primer/main/images/chatgpt-knapsack_1.png) | ![ChatGPT Optimization Analysis](https://raw.githubusercontent.com/d-krupke/cpsat-primer/main/images/chatgpt-knapsack_2.png) |
 | :-----------------------------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------------------------------: |
@@ -10586,8 +10606,11 @@ metrics, particularly when you want to ensure that gains in one metric do not
 come at the expense of unacceptable losses in another. In practice, it is often
 difficult to precisely quantify the relative importance of each metric from the
 outset. The intuitive nature of these plots offers a valuable overview, serving
-as a visual aid before you commit to a specific performance metric. The example
-below illustrates a hypothetical scenario involving a vehicle routing problem.
+as a visual aid before you commit to a specific performance metric. The
+[example below](#fig-scatter-plot) illustrates a hypothetical scenario involving
+a vehicle routing problem.
+
+<a name="fig-scatter-plot"></a>
 
 |                                                                                                                                                             ![Scatter Plot for Multi-Objectives](https://raw.githubusercontent.com/d-krupke/cpsat-primer/main/images/scatter_performance_zones.png)                                                                                                                                                              |
 | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
@@ -10887,12 +10910,14 @@ performance improves when the tolerance is relaxed. However, if your primary
 interest lies in **solution quality**, performance plots are likely to be more
 appropriate.
 
-In the following example, different optimality tolerances reveal a visible
-performance improvement for the strategies `AddCircuit` and
-`Miller-Tucker-Zemlin`. For the other two strategies, the impact of tolerance
-changes is minimal. This variation of the cactus plot can also be applied to
-compare solver performance across different benchmark sets, especially if you
-suspect significant variation across instance categories.
+In the [following example](#fig-cactus-tolerance), different optimality
+tolerances reveal a visible performance improvement for the strategies
+`AddCircuit` and `Miller-Tucker-Zemlin`. For the other two strategies, the
+impact of tolerance changes is minimal. This variation of the cactus plot can
+also be applied to compare solver performance across different benchmark sets,
+especially if you suspect significant variation across instance categories.
+
+<a name="fig-cactus-tolerance"></a>
 
 | ![Cactus Plot with Optimality Tolerances](https://github.com/d-krupke/cpsat-primer/blob/main/evaluations/tsp/2023-11-18_random_euclidean/PUBLIC_DATA/cactus_plot_opt_tol.png?raw=true) |
 | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
@@ -10931,10 +10956,12 @@ instances. Often, a logarithmic scale is used for the x-axis, especially when
 the performance ratios vary widely. However, down below we use a linear scale
 because the values are close to 1.
 
-In the example below, based on the **Capacitated Vehicle Routing Problem
-(CVRP)**, the performance plots compare three different models across a
-benchmark set. These plots offer a clear visual summary of how closely each
-model approaches the best solution.
+In the [example below](#fig-performance-plot), based on the **Capacitated
+Vehicle Routing Problem (CVRP)**, the performance plots compare three different
+models across a benchmark set. These plots offer a clear visual summary of how
+closely each model approaches the best solution.
+
+<a name="fig-performance-plot"></a>
 
 |                                                                                                                                 ![Performance Plot Objective](https://github.com/d-krupke/cpsat-primer/blob/main/images/performance_plot_objective.png?raw=true)                                                                                                                                  |
 | :-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
@@ -11154,9 +11181,12 @@ If an instance is solved within the time limit, its actual runtime is shown. If
 not, the point is plotted above the time limit on a **transformed y-axis** that
 now displays the **optimality gap** instead of runtime.
 
-An example of such a plot is shown below. Since aggregating this data into a
-line plot can be challenging, the visualization may become cluttered if too many
-instances are included or if multiple models are compared simultaneously.
+An example of such a plot is [shown below](#fig-split-plot). Since aggregating
+this data into a line plot can be challenging, the visualization may become
+cluttered if too many instances are included or if multiple models are compared
+simultaneously.
+
+<a name="fig-split-plot"></a>
 
 |                                                                                                  ![Split Plot](https://raw.githubusercontent.com/d-krupke/cpsat-primer/main/images/split_plot.png)                                                                                                   |
 | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
@@ -11688,14 +11718,16 @@ advantageous neighborhoods but also offers visually appealing representations.
 When you have several neighborhood strategies, they can be dynamically
 integrated using an Adaptive Large Neighborhood Search (ALNS).
 
-The image illustrates an optimization process for a tour that needs to traverse
-the green areas, factoring in turn costs, within an embedded graph (mesh). The
-optimization involves choosing specific regions (highlighted in red) and
-calculating the optimal tour within them. As iterations progress, the initial
-tour generally improves, although some iterations may not yield any enhancement.
-Regions in red are selected due to the high cost of the tour within them. Once
-optimized, the center of that region is added to a tabu list, preventing it from
-being chosen again.
+The [image](#fig-lns-coverage) illustrates an optimization process for a tour
+that needs to traverse the green areas, factoring in turn costs, within an
+embedded graph (mesh). The optimization involves choosing specific regions
+(highlighted in red) and calculating the optimal tour within them. As iterations
+progress, the initial tour generally improves, although some iterations may not
+yield any enhancement. Regions in red are selected due to the high cost of the
+tour within them. Once optimized, the center of that region is added to a tabu
+list, preventing it from being chosen again.
+
+<a name="fig-lns-coverage"></a>
 
 |                                                                   ![Large Neighborhood Search Geometry Example](https://github.com/d-krupke/cpsat-primer/blob/main/images/lns_pcpp.png)                                                                   |
 | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
@@ -11715,9 +11747,11 @@ straightforward. Multiple effective strategies exist, such as employing a
 segment from the previous tour rather than a geometric region. By implementing
 various neighborhoods and evaluating their success rates, you can allocate a
 higher selection probability to the top-performing ones. This approach is
-demonstrated in an animation crafted by two of my students, Gabriel Gehrke and
-Laurenz Illner. They incorporated four distinct neighborhoods and utilized ALNS
-to dynamically select the most effective one.
+demonstrated in [an animation](#fig-alns-tsp) crafted by two of my students,
+Gabriel Gehrke and Laurenz Illner. They incorporated four distinct neighborhoods
+and utilized ALNS to dynamically select the most effective one.
+
+<a name="fig-alns-tsp"></a>
 
 |                                                                                                                                                                         ![ALNS TSP](https://github.com/d-krupke/cpsat-primer/blob/main/images/alns_tsp_compr.gif)                                                                                                                                                                         |
 | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |

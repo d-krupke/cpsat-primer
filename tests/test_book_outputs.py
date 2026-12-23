@@ -85,14 +85,17 @@ def test_widget_keeps_its_static_version_everywhere(tmp_path: Path):
 
 
 def test_tables_in_latex(tmp_path: Path):
-    """A one-column table is how the chapters give an image a caption."""
+    """A small table without hints keeps its natural width."""
     book = _book(tmp_path, "## A\n\n| x | y |\n| - | - |\n| 1 | `2` |")
     assert "x & y \\\\\n\\midrule\n1 & \\texttt{2} \\\\" in _latex(book)
+
+
+def test_vector_version_of_an_image_is_preferred(tmp_path: Path):
+    """The PDF next to a PNG is sharper in print."""
     image = "https://raw.githubusercontent.com/d-krupke/cpsat-primer/main/images/inverse.png"
-    (tmp_path / "two").mkdir()
-    book = _book(tmp_path / "two", f"## A\n\n| ![x]({image}) |\n| - |\n| Caption |")
-    # The vector version next to the PNG is preferred.
-    assert r"\captionedimage{\bookimage{images/inverse.pdf}}{Caption}" in _latex(book)
+    assert r"\bookimage{images/inverse.pdf}" in _latex(
+        _book(tmp_path, f"## A\n\n![x]({image})")
+    )
 
 
 def test_unsupported_content_is_reported(tmp_path: Path):
@@ -137,7 +140,9 @@ def test_long_tables_can_break(tmp_path: Path):
     """A page-long table in a callout once made LaTeX add pages forever."""
     rows = "\n".join(f"> | {i} | text |" for i in range(20))
     book = _book(tmp_path, f"## A\n\n> [!TIP]\n>\n> | x | y |\n> | - | - |\n{rows}")
-    assert _latex(book).count(r"\begin{tabular}") == 21
+    latex = _latex(book)
+    assert latex.count(r"\begin{tabular}") == 21
+    assert latex.count(r"\par\nopagebreak") == 5  # no lonely row on a page
 
 
 def test_images_from_other_sites(tmp_path: Path):

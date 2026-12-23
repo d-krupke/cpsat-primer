@@ -57,19 +57,21 @@ def label(anchor: str) -> str:
     return f"web:{anchor}"
 
 
-def column_widths(rows: Sequence[Sequence[str]]) -> list[float] | None:
+def column_widths(
+    rows: Sequence[Sequence[str]], per_line: int = 85
+) -> list[float] | None:
     """Shares of the line for the columns, or None if the table is small."""
     columns = [[row[c] for row in rows] for c in range(len(rows[0]))]
     longest = [max(map(len, column)) for column in columns]
-    if sum(longest) <= 75 and len(rows) <= _MAX_ROWS:
+    if sum(longest) <= per_line - 10 and len(rows) <= _MAX_ROWS:
         return None
     # Room for the longest word first (`breakable` splits at the same characters,
-    # about 85 characters fit on a line), the rest by the amount of text.
+    # `per_line` of them fit on a line), the rest by the amount of text.
     words = [
         max(len(w) for text in col for w in re.split(r"[\s_./(,=]+", text))
         for col in columns
     ]
-    floors = [(word + 2) / 85 for word in words]
+    floors = [(word + 2) / per_line for word in words]
     if sum(floors) >= 1:
         return [floor / sum(floors) for floor in floors]
     weights = [min(n, 60) for n in longest]
@@ -77,19 +79,24 @@ def column_widths(rows: Sequence[Sequence[str]]) -> list[float] | None:
     return [f + spare * weight for f, weight in zip(floors, weights)]
 
 
-def latex_table(cells: list[list[str]], widths: list[float] | None) -> str:
+def latex_table(
+    cells: list[list[str]], widths: Sequence[float] | None, size: str = "small"
+) -> str:
     head, *body = [" & ".join(row) + r" \\" for row in cells]
     columns = "l" * len(cells[0])
     if widths:
         columns = "".join(rf"L{{{width:.3f}}}" for width in widths)
     begin, end = rf"\begin{{tabular}}{{{columns}}}", r"\end{tabular}"
     if len(cells) <= _MAX_ROWS:
-        lines = [r"\begin{center}\small", begin, r"\toprule", head, r"\midrule"]
+        lines = [rf"\begin{{center}}\{size}", begin, r"\toprule", head, r"\midrule"]
         lines += [*body, r"\bottomrule", end, r"\end{center}"]
     else:  # LaTeX cannot break a table inside of a box: one table for each row
         parts = [f"\\toprule\n{head}\n\\midrule", *body[:-1]]
         parts.append(f"{body[-1]}\n\\bottomrule")
-        lines = [r"\begin{longrows}"]
-        lines += [f"{begin}\n{part}\n{end}\\par" for part in parts]
+        lines = [rf"\begin{{longrows}}\{size}"]
+        # At least three rows stay together at the start and at the end.
+        for row, part in enumerate(parts):
+            keep = r"\nopagebreak" if row < 2 or row >= len(parts) - 3 else ""
+            lines.append(f"{begin}\n{part}\n{end}\\par{keep}")
         lines.append(r"\end{longrows}")
     return "\n".join(lines) + "\n\n"

@@ -11,6 +11,8 @@ this module adds what is specific to the primer:
 - `<a name="x"></a>` becomes the anchor of the heading that follows it
 - `<details><summary>` becomes `details` tokens, a centered `<p>` with an image
   an `image_block` with link and caption
+- `<!-- pdf: size=tiny -->` is a layout hint for the next block, see `hints`
+- a table of pictures and captions becomes `figures`, see `figures`
 - `$...$` and ```` ```math ```` become math tokens with plain TeX
 
 All other comments (e.g. the `snippet:` markers of the tests) are dropped.
@@ -24,6 +26,9 @@ from markdown_it import MarkdownIt
 from markdown_it.rules_core import StateCore
 from markdown_it.token import Token
 from mdit_py_plugins.dollarmath import dollarmath_plugin
+
+from .figures import FigureError, group_figures
+from .hints import Hint, HintError, attach_hint, parse_hint
 
 OUTPUTS = frozenset({"readme", "web", "pdf"})
 
@@ -62,6 +67,8 @@ def parse_marker(comment: str) -> tuple[str, str] | None:
         return "widget_close", ""
     if match := re.fullmatch(r"(only|widget):\s*(.+)", text):
         return f"{match[1]}_open", match[2]
+    if match := re.fullmatch(r"pdf:\s*(.*)", text):
+        return "pdf_hint", match[1]
     return None
 
 
@@ -87,7 +94,10 @@ def parse_markdown(text: str, *, doubled_backslashes: bool = False) -> list[Toke
     md.enable(["table", "strikethrough", "smartquotes"])
     md.use(dollarmath_plugin, allow_labels=False, double_inline=False)
     md.core.ruler.after("block", "primer_blocks", _blocks_rule)
-    tokens = md.parse(text)
+    try:
+        tokens = group_figures(md.parse(text))
+    except (FigureError, HintError) as error:
+        raise ParseError(str(error)) from error
     for token in _walk(tokens):
         if token.type in ("math_inline", "math_block"):
             if doubled_backslashes:
@@ -122,6 +132,7 @@ def _blocks_rule(state: StateCore) -> None:
     """Runs between block and inline parsing, so text can still be adjusted."""
     result: list[Token] = []
     pending_anchors: list[str] = []
+    hint: Hint | None = None
     tokens = state.tokens
     callout_levels: list[int] = []
     i = 0
@@ -142,8 +153,16 @@ def _blocks_rule(state: StateCore) -> None:
                 )
             pending_anchors = []
 
+        if hint:
+            attach_hint(hint, tokens, i)
+            hint = None
+
         if token.type == "html_block":
-            result += _html_block(token)
+            for new in _html_block(token):
+                if new.type == "pdf_hint":
+                    hint = new.meta["hint"]
+                else:
+                    result.append(new)
         elif token.type == "fence" and token.info.strip() == "math":
             token.type = "math_block"
             result.append(token)
@@ -166,6 +185,8 @@ def _blocks_rule(state: StateCore) -> None:
         else:
             result.append(token)
         i += 1
+    if hint:
+        attach_hint(hint, tokens, i)
     if pending_anchors:
         result.append(Token("anchors", "", 0, meta={"anchors": pending_anchors}))
     state.tokens = result
@@ -208,6 +229,8 @@ def _html_block(token: Token) -> list[Token]:
             meta = {"outputs": parse_outputs(value)}
         elif kind == "widget_open":
             meta = {"name": value}
+        elif kind == "pdf_hint":
+            meta = {"hint": parse_hint(value)}
         result.append(Token(kind, "", 0, meta=meta))
     rest = _COMMENT.sub("", token.content).strip()
     if rest.startswith("<img") and rest.count("<") == 1:

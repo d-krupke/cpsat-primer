@@ -217,14 +217,16 @@ advantageous neighborhoods but also offers visually appealing representations.
 When you have several neighborhood strategies, they can be dynamically
 integrated using an Adaptive Large Neighborhood Search (ALNS).
 
-The image illustrates an optimization process for a tour that needs to traverse
-the green areas, factoring in turn costs, within an embedded graph (mesh). The
-optimization involves choosing specific regions (highlighted in red) and
-calculating the optimal tour within them. As iterations progress, the initial
-tour generally improves, although some iterations may not yield any enhancement.
-Regions in red are selected due to the high cost of the tour within them. Once
-optimized, the center of that region is added to a tabu list, preventing it from
-being chosen again.
+The [image](#fig-lns-coverage) illustrates an optimization process for a tour
+that needs to traverse the green areas, factoring in turn costs, within an
+embedded graph (mesh). The optimization involves choosing specific regions
+(highlighted in red) and calculating the optimal tour within them. As iterations
+progress, the initial tour generally improves, although some iterations may not
+yield any enhancement. Regions in red are selected due to the high cost of the
+tour within them. Once optimized, the center of that region is added to a tabu
+list, preventing it from being chosen again.
+
+<a name="fig-lns-coverage"></a>
 
 |                                                                   ![Large Neighborhood Search Geometry Example](https://github.com/d-krupke/cpsat-primer/blob/main/images/lns_pcpp.png)                                                                   |
 | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
@@ -244,9 +246,11 @@ straightforward. Multiple effective strategies exist, such as employing a
 segment from the previous tour rather than a geometric region. By implementing
 various neighborhoods and evaluating their success rates, you can allocate a
 higher selection probability to the top-performing ones. This approach is
-demonstrated in an animation crafted by two of my students, Gabriel Gehrke and
-Laurenz Illner. They incorporated four distinct neighborhoods and utilized ALNS
-to dynamically select the most effective one.
+demonstrated in [an animation](#fig-alns-tsp) crafted by two of my students,
+Gabriel Gehrke and Laurenz Illner. They incorporated four distinct neighborhoods
+and utilized ALNS to dynamically select the most effective one.
+
+<a name="fig-alns-tsp"></a>
 
 |                                                                                                                                                                         ![ALNS TSP](https://github.com/d-krupke/cpsat-primer/blob/main/images/alns_tsp_compr.gif)                                                                                                                                                                         |
 | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |

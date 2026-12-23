@@ -45,6 +45,7 @@ class WebRenderer(RendererHTML):
         self._math = math
         self._page = Page()
         self._ids: set[str] = set()
+        self._link_ends: list[str] = []
         self._sections = _section_sources(book, chapter)
 
     def render_page(self, tokens: Sequence[Token]) -> Page:
@@ -95,6 +96,8 @@ class WebRenderer(RendererHTML):
 
     def link_open(self, tokens, idx, options, env) -> str:
         href = str(tokens[idx].attrGet("href"))
+        number = self._book.figures.get(href[1:])
+        self._link_ends.append(f" (Figure&nbsp;{number})</a>" if number else "</a>")
         if not href.startswith("#"):
             return f'<a href="{escape(href)}">'
         name = href[1:]
@@ -104,6 +107,9 @@ class WebRenderer(RendererHTML):
         if not target.info.in_build:
             return f'<a href="{self._book.live_link(target.info, name)}">'
         return f'<a href="{target.info.page}#{name}">'
+
+    def link_close(self, tokens, idx, options, env) -> str:
+        return self._link_ends.pop()
 
     # --- images, code, math -------------------------------------------------
 
@@ -119,6 +125,23 @@ class WebRenderer(RendererHTML):
         link = f'<a href="{escape(meta["href"])}">'
         caption = f"<figcaption>{link}{escape(meta['caption'])}</a></figcaption>"
         return f'<figure class="linked">{link}{img}</a>{caption}</figure>\n'
+
+    def figures(self, tokens, idx, options, env) -> str:
+        figures = tokens[idx].children
+        html = "".join(self._figure(figure, options, env) for figure in figures)
+        return html if len(figures) == 1 else f'<div class="figures">\n{html}</div>\n'
+
+    def _figure(self, token: Token, options, env) -> str:
+        picture, caption = (
+            self.renderInline(part.children or [], options, env)
+            for part in token.children or []
+        )
+        name = "".join(f' id="{anchor}"' for anchor in token.meta["anchors"])
+        number = f"<b>Figure {token.meta['number']}:</b>"
+        return (
+            f'<figure class="captioned"{name}>{picture}\n'
+            f"<figcaption>{number} {caption}</figcaption></figure>\n"
+        )
 
     def _img(self, src: str, alt: str) -> str:
         if is_badge(src):

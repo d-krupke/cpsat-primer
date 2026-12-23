@@ -16,6 +16,9 @@
 
 \usepackage[export]{adjustbox}
 \usepackage{array}
+\usepackage{multicol}
+\usepackage{needspace}
+\usepackage{pdflscape}
 \usepackage[normalem]{ulem}
 \usepackage{fvextra}
 \usepackage{qrcode}
@@ -48,15 +51,21 @@
 \newcommand{\bookimage}[1]{{\centering
   \includegraphics[max width=\linewidth,max totalheight=0.4\textheight]{#1}\par}}
 \newcommand{\captionedimage}[2]{\begin{center}#1\par\smallskip\small #2\end{center}}
+% A figure at its place in the text: width, picture, caption, labels. The empty
+% option keeps the caption out of the list of figures, which the book lacks.
+\makeatletter
+\newcommand{\numberedimage}[4]{\begin{minipage}[t]{#1\linewidth}%
+  \vspace{0pt}#2\def\@captype{figure}\caption[]{#3}#4\end{minipage}}
+\makeatother
 \newcommand{\sectionbreak}{\begin{center}\rule{0.3\linewidth}{0.4pt}\end{center}}
 
 % Columns with a share of the line; a long table is one small table per row.
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{\dimexpr#1\linewidth-2\tabcolsep}}
-\newenvironment{longrows}{\par\medskip\small\setlength{\parindent}{0pt}%
+\newenvironment{longrows}{\par\medskip\setlength{\parindent}{0pt}%
   \setlength{\parskip}{0pt}\offinterlineskip}{\par\medskip}
 
 % Folded on the website; a PDF has to show it.
-\newcommand{\foldedpart}[1]{\par\medskip\noindent\textbf{#1}\par\nopagebreak}
+\newcommand{\foldedpart}[1]{\par\needspace{8\baselineskip}\medskip\noindent\textbf{#1}\par\nopagebreak}
 
 % An interactive element of the website; the static version stands above it.
 \newcommand{\webwidget}[1]{\par\noindent

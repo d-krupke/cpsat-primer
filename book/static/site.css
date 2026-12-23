@@ -394,11 +394,20 @@ td {
 td {
   border-bottom: 1px solid var(--line);
 }
-/* A one-column table is a picture with its caption. */
-table:not(:has(tr > :nth-child(2))) :is(th, td) {
-  border: 0;
-  padding: 0.2rem;
+
+/* A picture with its caption and number; several share a line if they fit. */
+.captioned {
+  margin: 1.6rem auto;
+  text-align: center;
+}
+.captioned figcaption {
   font-size: 0.9rem;
+  margin-top: 0.4rem;
+}
+.figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+  gap: 0 1.5rem;
 }
 
 .figure {

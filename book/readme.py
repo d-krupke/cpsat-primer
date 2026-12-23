@@ -34,7 +34,7 @@ def convert(text: str) -> str:
     for line in text.splitlines():
         comment = re.fullmatch(r"\s*<!--(.*?)-->\s*", line)
         marker = parse_marker(comment[1]) if comment else None
-        if marker:
+        if marker and marker[0] != "pdf_hint":  # invisible, stays a comment
             kind, value = marker
             if kind == "only_open":
                 skipping = "readme" not in parse_outputs(value)

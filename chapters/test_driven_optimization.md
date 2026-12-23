@@ -2110,6 +2110,8 @@ to the smallest counterexample.
 <details>
 <summary>Here would be the inputs that hypothesis tested automatically:</summary>
 
+<!-- pdf: size=tiny, columns=2 -->
+
 - `[]`
 - `[0]`
 - `[26242, -1963]`
