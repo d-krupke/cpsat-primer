@@ -30,7 +30,7 @@ def test_pointing_at_a_name_shows_its_type(browser, url):
 def test_info_explains_a_line(browser, url):
     """The button is in sight, also at a line that is too long for a phone."""
     with example(browser, url, viewport={"width": 375, "height": 700}) as page:
-        lines = page.locator(".knapsack-cell .info")
+        lines = page.locator(".knapsack-cell .line-note")
         assert lines.count() == 4
         for info in lines.all():
             info.scroll_into_view_if_needed()
@@ -84,5 +84,17 @@ def test_readable_without_javascript(browser, url):
     background = note.evaluate("e => getComputedStyle(e).backgroundColor")
     assert background == "rgba(0, 0, 0, 0)"
     assert not page.locator(".note-texts").first.is_visible()
-    assert not page.locator(".info").first.is_visible()
+    assert not page.locator(".line-note").first.is_visible()
+    page.close()
+
+
+def test_callouts_do_not_look_like_buttons(browser, url):
+    """Boxes named `info` once got the style of the button at a line of code."""
+    page = browser.new_page()
+    page.goto(f"{url}/example.html")
+    box = page.locator(".callout.info").first
+    width = page.locator("article").bounding_box()["width"]
+    assert box.bounding_box()["width"] > 0.9 * width
+    page.emulate_media(media="print")
+    assert box.is_visible()
     page.close()

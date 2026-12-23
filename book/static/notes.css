@@ -18,7 +18,7 @@
   --tint: 28%;
 }
 
-.info {
+.line-note {
   position: sticky; /* stays in sight next to lines that are too long */
   right: 0.4em;
   width: 1.25em;
@@ -35,19 +35,19 @@
   vertical-align: baseline;
   cursor: pointer;
 }
-.info[hidden] {
+.line-note[hidden] {
   display: none;
 }
-.info::before {
+.line-note::before {
   content: "i"; /* not in the document, so nobody copies it with the code */
 }
 /* Larger than it looks, for fingers */
-.info::after {
+.line-note::after {
   position: absolute;
   inset: -0.45em -0.8em;
   content: "";
 }
-.info:is(:hover, .open) {
+.line-note:is(:hover, .open) {
   background: var(--link);
   color: var(--code);
 }
@@ -90,7 +90,7 @@
   .explained .name {
     background: none;
   }
-  .info,
+  .line-note,
   .note-popup {
     display: none;
   }

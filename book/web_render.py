@@ -166,7 +166,7 @@ class WebRenderer(RendererHTML):
         for number, note in enumerate(notes):
             if note.type == "note":
                 lines[note.meta["line"]] += (
-                    f'<button class="info" type="button" data-note="{number}"'
+                    f'<button class="line-note" type="button" data-note="{number}"'
                     ' aria-label="Explain this line" hidden></button>'
                 )
         html = "\n".join(lines)

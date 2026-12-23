@@ -52,7 +52,7 @@ function place() {
 
 const ownerAt = (event) => event.target.closest?.("[data-note]");
 
-for (const info of document.querySelectorAll(".info")) info.hidden = false;
+for (const info of document.querySelectorAll(".line-note")) info.hidden = false;
 // Tab stops only at names of CP-SAT; one at every variable would be in the way.
 for (const name of document.querySelectorAll(".name.main")) {
   name.tabIndex = 0;
