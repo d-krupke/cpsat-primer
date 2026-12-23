@@ -20,6 +20,7 @@ All other comments (e.g. the `snippet:` markers of the tests) are dropped.
 
 import re
 from collections.abc import Sequence
+from copy import deepcopy
 from html.parser import HTMLParser
 
 from markdown_it import MarkdownIt
@@ -109,7 +110,10 @@ def parse_markdown(text: str, *, doubled_backslashes: bool = False) -> list[Toke
 
 
 def for_output(tokens: Sequence[Token], output: str) -> list[Token]:
-    """The tokens one output should render, without the `only` markers."""
+    """The tokens one output should render, without the `only` markers.
+
+    These are copies, so that renderers may change them.
+    """
     result: list[Token] = []
     skipping = False
     for token in tokens:
@@ -118,7 +122,7 @@ def for_output(tokens: Sequence[Token], output: str) -> list[Token]:
         elif token.type == "only_close":
             skipping = False
         elif not skipping:
-            result.append(token)
+            result.append(deepcopy(token))
     return result
 
 

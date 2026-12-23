@@ -151,7 +151,6 @@ export function createChart(form, onChange) {
     },
     set busy(value) {
       busy = value;
-      form.classList.toggle("busy", value);
       for (const fieldset of form.querySelectorAll("fieldset"))
         fieldset.disabled = value;
       empty.disabled = value;

@@ -58,12 +58,32 @@ def test_dead_links_and_missing_images_are_problems(tmp_path: Path):
     assert len(book.problems) == 2
 
 
+def test_duplicate_anchors_are_problems(tmp_path: Path):
+    """Links lead to the first one, but may show the number of the second."""
+    anchor = '<a name="x"></a>\n\n'
+    book = _book(tmp_path, f"## A\n\n{anchor}Text\n\n{anchor}Text", f"{anchor}## B")
+    assert book.problems == [
+        "chapters/a.md: anchor #x exists 2 times",
+        "chapters/b.md: anchor #x also exists in chapters/a.md",
+    ]
+
+
 def test_heading_ids_match_mdbook(tmp_path: Path):
     """Deep links into the current book have to keep working."""
     text = "## A\n\n### Logical Constraints (Propositional Logic)\n\n### X\n\n### X"
     web = _web(_book(tmp_path, text))
     assert 'id="logical-constraints-propositional-logic"' in web
     assert 'id="x"' in web and 'id="x-1"' in web
+
+
+def test_outputs_do_not_influence_each_other(tmp_path: Path):
+    """The PDF once shortened the headings of the pages built after it."""
+    text = "## The Long Title\n\n### B\n\n| x |\n| - |\n| 1 |"
+    book = _book(tmp_path, text)
+    web, latex = _web(book), _latex(book)
+    assert '<h1 id="the-long-title">The Long Title' in web
+    assert r"\chapter{A}" in latex
+    assert (_web(book), _latex(book)) == (web, latex)
 
 
 def test_code_is_escaped(tmp_path: Path):
@@ -143,6 +163,14 @@ def test_long_tables_can_break(tmp_path: Path):
     latex = _latex(book)
     assert latex.count(r"\begin{tabular}") == 21
     assert latex.count(r"\par\nopagebreak") == 5  # no lonely row on a page
+
+
+def test_ordered_lists_keep_their_first_number(tmp_path: Path):
+    """Zero is a valid start, too."""
+    for start in (0, 1, 3):
+        (tmp_path / str(start)).mkdir()
+        book = _book(tmp_path / str(start), f"## A\n\n{start}. x")
+        assert rf"\begin{{enumerate}}[start={start}]" in _latex(book)
 
 
 def test_images_from_other_sites(tmp_path: Path):

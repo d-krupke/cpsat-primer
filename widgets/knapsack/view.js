@@ -32,7 +32,8 @@ export const CHART = `
     capacity as plain whole numbers in the code, for at most
     ${MAX_ITEMS.toLocaleString(
       "en-US",
-    )} items. You can still solve your code.</p>
+    )} items, also before you can open a file. You can still solve your
+    code.</p>
   <div class="knapsack-chart">
   <fieldset class="knapsack-row" aria-label="Problem">
     <label>Items <input type="number" name="size" required min="1"

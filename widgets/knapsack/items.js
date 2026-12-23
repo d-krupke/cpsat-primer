@@ -61,10 +61,14 @@ export function createItems(form, onChange) {
         "This is not a plain text file. In a spreadsheet, save it as CSV (UTF-8).",
         source.name,
       );
-    if (form.classList.contains("busy")) return; // started in the meantime
+    if (!canOpen()) return; // solving or paused in the meantime
     text.value = content;
     read(source.name);
   }
+
+  /** Not while solving, or if the code has no place for the items. */
+  const canOpen = () =>
+    !open.matches(":disabled") && !form.classList.contains("paused");
 
   text.addEventListener("input", () => read());
   details.addEventListener("toggle", () => {
@@ -82,9 +86,8 @@ export function createItems(form, onChange) {
   form.addEventListener("dragover", (event) => {
     if (!hasFile(event)) return;
     event.preventDefault();
-    const possible = !open.matches(":disabled");
-    event.dataTransfer.dropEffect = possible ? "copy" : "none";
-    highlight(possible);
+    event.dataTransfer.dropEffect = canOpen() ? "copy" : "none";
+    highlight(canOpen());
   });
   form.addEventListener("dragleave", (event) => {
     if (!form.contains(event.relatedTarget)) highlight(false);
@@ -93,7 +96,7 @@ export function createItems(form, onChange) {
     if (!hasFile(event)) return;
     event.preventDefault(); // the browser would leave the page and show it
     highlight(false);
-    if (!open.matches(":disabled")) load(event.dataTransfer.files[0]);
+    if (canOpen()) load(event.dataTransfer.files[0]);
   });
 
   return {

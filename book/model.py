@@ -6,6 +6,7 @@ an output cannot render) are collected in `Book.problems` and fail the build.
 """
 
 import re
+from collections import Counter
 from collections.abc import Iterator, Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -27,7 +28,7 @@ class Chapter:
     info: ChapterInfo
     text: str
     tokens: list[Token]
-    anchors: set[str]
+    anchors: Counter[str]  # with the number of times each one exists
 
 
 @dataclass
@@ -101,7 +102,7 @@ def load_book(config: BookConfig, root: Path = ROOT) -> Book:
             tokens = parse_markdown(text, doubled_backslashes=bool(info.manuscript))
         except ParseError as error:
             raise ParseError(f"{info.path}: {error}") from error
-        anchors = set(re.findall(r'<(?:a name|li id)="([^"]+)"', text))
+        anchors = Counter(re.findall(r'<(?:a name|li id)="([^"]+)"', text))
         book.chapters.append(Chapter(info, text, tokens, anchors))
     for number, chapter in enumerate(book.built, start=1):
         book.figures |= number_figures(chapter.tokens, number)
@@ -112,7 +113,9 @@ def load_book(config: BookConfig, root: Path = ROOT) -> Book:
 def _check(book: Book) -> None:
     owners: dict[str, str] = {}
     for chapter in book.chapters:
-        for anchor in chapter.anchors:
+        for anchor, count in chapter.anchors.items():
+            if count > 1:
+                book.report(chapter, f"anchor #{anchor} exists {count} times")
             if anchor in owners:
                 book.report(
                     chapter, f"anchor #{anchor} also exists in {owners[anchor]}"

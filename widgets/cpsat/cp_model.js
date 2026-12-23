@@ -140,7 +140,9 @@ export class CpSolver {
     const onLog = logSearchProgress ? this.logCallback : undefined;
     this.#response = undefined;
     try {
-      this.#response = await solve(model.proto, parameters, onLog);
+      const response = await solve(model.proto, parameters, onLog);
+      // The solver leaves out fields with default values.
+      this.#response = { status: "UNKNOWN", ...response };
     } catch (error) {
       if (!(error instanceof WebAssembly.RuntimeError)) throw error;
       throw new Error(

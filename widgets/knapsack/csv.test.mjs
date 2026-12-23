@@ -22,7 +22,7 @@ test("usual formats all give the same items", () => {
     "value;weight\n34;12\n6;5",
     'name,Profit,Weight (kg)\n"Tent, large",34,12\nStove,6,5',
     "id\tw\tp\n0\t12\t34\n1\t5\t6",
-    "item_weight,item_value\n12.0,34.0\n5.0,6.0",
+    "item_weight,item_value\n12.0,34.0\n5.00,6.",
     '"weight","value"\n"12","34"\n"5","6"',
     "# my items\n\n12,34\n,,\n5,6\n\n",
   ];
@@ -57,6 +57,10 @@ test("mistakes are explained, with their line", () => {
     ["1,2\n-3,4", /^Line 2: the weight -3 is negative/],
     ["1,2\n3", /^Line 2: the value is missing/],
     ["1,2\n,3", /^Line 2: the weight is missing/],
+    // 1000 in some countries, 1 in others.
+    ["1;2\n1.000;4", /^Line 2: the weight 1.000 is ambiguous/],
+    ["1;2\n1,000;4", /^Line 2: the weight 1,000 is ambiguous/],
+    ["# capacity: 2.000.000\n1;2", /^Line 1: .* 2.000.000 is ambiguous/],
     ["1,2\n3,10000000000", /^Line 2: .* larger than 1,000,000,000/],
     ["1\n2", /^Line 1: expected a weight and a value, but found one column/],
     ["1,2,3", /^Line 1: .* 3 columns.* names like weight,value/],

@@ -163,8 +163,9 @@ class LatexRenderer:
         return self._list_ends.pop()
 
     def _ordered_list_open(self, token, tokens, i) -> str:
+        start = token.attrGet("start")  # may be 0
         return self._list_start(
-            token, "enumerate", f"start={token.attrGet('start') or 1}"
+            token, "enumerate", f"start={1 if start is None else start}"
         )
 
     _ordered_list_close = _bullet_list_close

@@ -459,6 +459,44 @@ def test_dropping_files(browser, url):
         assert page.locator(".knapsack.dropping").count() == 0
 
 
+def test_no_files_while_paused(browser, url):
+    """Only a part of the file could be written into such code."""
+    with _example(browser, url) as page:
+        _open_code(page)
+        _replace(page, "capacity = 2000", "capacity = 2 * 1000")
+        code = _code(page).input_value()
+        accepted = page.locator(".knapsack").evaluate(
+            """form => {
+              const data = new DataTransfer();
+              data.items.add(new File(["7,8"], "mine.csv"));
+              const options = {dataTransfer: data, bubbles: true, cancelable: true};
+              form.dispatchEvent(new DragEvent("dragover", options));
+              const marked = form.classList.contains("dropping");
+              form.dispatchEvent(new DragEvent("drop", options));
+              return marked;
+            }"""
+        )
+        page.wait_for_timeout(300)
+        assert not accepted
+        assert _code(page).input_value() == code
+        assert page.get_by_text("before you can open a file").is_visible()
+
+
+def test_stopping_without_an_answer(browser, url):
+    """A time limit is something readers will try, and no mistake in the code."""
+    with _example(browser, url) as page:
+        _open_code(page)
+        _replace(
+            page,
+            "await solver.solve(model);",
+            "solver.parameters.maxTimeInSeconds = 0;\n"
+            "console.log(await solver.solve(model)); /*",
+        )
+        _replace(page, "solver.objectiveValue);", "solver.objectiveValue); */")
+        assert _solve(page, button=0).endswith("UNKNOWN\n")
+        assert "answer to your model: unknown" in _status(page)
+
+
 def test_many_items(browser, url):
     """The largest allowed instance still reacts to every change at once."""
     with _example(browser, url) as page:

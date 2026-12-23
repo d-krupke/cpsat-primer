@@ -114,8 +114,12 @@ function number(cell, name, line, max) {
   const where = `Line ${line}: the ${name}`;
   if (!cell) throw new Error(`${where} is missing.`);
   if (/^-\d/.test(cell)) throw new Error(`${where} ${cell} is negative.`);
+  if (/^\+?\d{1,3}([.,]\d{3})+$/.test(cell))
+    throw new Error(
+      `${where} ${cell} is ambiguous. Write it without a thousands separator.`,
+    );
   // Other programs like to write whole numbers as 12.0.
-  if (!/^\+?\d+(\.0*)?$/.test(cell))
+  if (!/^\+?\d+(\.0{0,2})?$/.test(cell))
     throw new Error(
       /^\+?\d*[.,]\d+$/.test(cell)
         ? `${where} ${cell} is not a whole number, but CP-SAT only works with

@@ -93,6 +93,20 @@ test("parameters and the log reach the solver", { skip }, async () => {
   await assert.rejects(solver.solve(new CpModel()));
 });
 
+test("a solve without any answer has a status as well", { skip }, async () => {
+  // The solver leaves out fields with default values, and UNKNOWN is one.
+  const { CpModel, CpSolver, hooks } = library;
+  const solver = new CpSolver();
+  solver.parameters.maxTimeInSeconds = 0;
+  const model = new CpModel();
+  model.newBoolVar("x");
+  let solved;
+  hooks.onSolved = (response) => (solved = response);
+  assert.equal(await solver.solve(model), "UNKNOWN");
+  hooks.onSolved = undefined;
+  assert.equal(solved.status, "UNKNOWN");
+});
+
 test("highlighting changes nothing but colors", () => {
   // Any other difference would shift the visible code against the cursor.
   const code = 'const a = "<b>"; // 1 & "2"\nfor (x of [1, 2e3]) `const ${a}`';
