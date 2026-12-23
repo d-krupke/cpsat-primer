@@ -15,6 +15,7 @@ from book.latex import a4_cover, read_log, write_sources
 from book.latex_render import LatexRenderer
 from book.model import Book, load_book
 from book.parse import for_output
+from book.previews import MOVES
 from book.readme import convert, render_readme
 from book.web import HERE, template_environment
 from book.web_render import WebRenderer
@@ -114,6 +115,18 @@ def test_widget_can_have_an_argument(tmp_path: Path):
     html = _web(_book(tmp_path, text))
     assert '<div class="widget" data-widget="w" data-argument="x">' in html
     assert convert(text) == "## A\n\nEnd"
+
+
+@pytest.mark.parametrize("marker", MOVES)
+def test_widgets_without_a_static_version_have_a_picture_in_the_pdf(
+    tmp_path: Path, marker: str
+):
+    """A QR code alone would not tell what it leads to."""
+    text = f"## A\n\n<!-- widget: {marker} -->\n\n<!-- /widget -->\n\nEnd"
+    book = _book(tmp_path, text)
+    latex = _latex(book)
+    assert latex.index(r"\widgetpreview{images/") < latex.index(r"\webwidget{")
+    assert ".pdf" not in _web(book)
 
 
 def test_tables_in_latex(tmp_path: Path):

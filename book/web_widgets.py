@@ -40,5 +40,5 @@ def copy_widgets(
 
 
 def _copy(source: Path, target: Path) -> None:
-    ignore = shutil.ignore_patterns("*.test.mjs", "testing.mjs")
+    ignore = shutil.ignore_patterns("*.test.mjs", "testing.mjs", "preview*")
     shutil.copytree(source, target, ignore=ignore, dirs_exist_ok=True)

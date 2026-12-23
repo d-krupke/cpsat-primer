@@ -26,6 +26,7 @@ from .latex_text import (
 )
 from .model import Book, Chapter, is_badge, local_image, plain_text
 from .pdf_images import pdf_name
+from .previews import WIDGETS, preview_of
 
 _LEVELS = {3: "section", 4: "subsection", 5: "subsubsection"}
 PYGMENTS_OPTIONS = "breaklines,breakanywhere,breaksymbolleft={},fontsize=\\"
@@ -219,7 +220,13 @@ class LatexRenderer:
         return ""
 
     def _widget_open(self, token, tokens, i) -> str:
-        return ""
+        """A picture for a widget that has no static version in the chapter."""
+        picture = preview_of(token.meta["name"])
+        if not picture.is_file():
+            return ""
+        name = "-".join(picture.relative_to(WIDGETS).parts)
+        self.images[picture] = name
+        return f"\\widgetpreview{{images/{name}}}\n\n"
 
     def _widget_close(self, token, tokens, i) -> str:
         return f"\\webwidget{{{self._book.live_link(self._chapter.info)}}}\n\n"

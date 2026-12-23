@@ -73,6 +73,12 @@
   \begin{minipage}{\dimexpr\linewidth-1.6cm}\small This example is interactive on
   the web: \weblink{#1}{\nolinkurl{#1}}\end{minipage}\par\bigskip}
 
+% How such an element looks after some use, if it has no static version.
+\newcommand{\widgetpreview}[1]{{\par\medskip\centering
+  \includegraphics[max width=0.8\linewidth,max totalheight=0.7\textheight]{#1}\par}
+  \nopagebreak\smallskip\noindent{\small A click on the web destroys the orange
+  part and lets CP-SAT rebuild it in the best way.}\par\nopagebreak\smallskip}
+
 % Running heads in normal case; long section titles do not fit in capitals.
 \pagestyle{fancy}
 \fancyhf{}
