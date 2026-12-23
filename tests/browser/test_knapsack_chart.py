@@ -126,7 +126,7 @@ def test_invalid_numbers_are_not_solved(browser, url):
     """Neither the wrong number nor the previous one may be used silently."""
     with example(browser, url) as page:
         set_number(page, "Capacity", "-1")
-        page.locator(".knapsack-solve:visible").last.click()
+        page.locator(".knapsack-solve").click()
         assert page.get_by_label("Capacity", exact=True).input_value() == "-1"
         assert not any("cpsat_core" in request for request in page.requests)
         set_number(page, "Capacity", "0")
@@ -156,6 +156,6 @@ def test_stays_readable_without_javascript(browser, url):
         open_code(page)
         page.emulate_media(media="print")
         assert not page.locator(".knapsack").is_visible()
-        assert not page.locator(".knapsack-console").is_visible()
-        for listing in page.locator(".widget > .listing").all():
-            assert listing.is_visible()
+        assert not page.locator(".cpsat-console").is_visible()
+        listings = page.locator(".cpsat-cell > .listing").all()
+        assert len(listings) == 2 and all(each.is_visible() for each in listings)

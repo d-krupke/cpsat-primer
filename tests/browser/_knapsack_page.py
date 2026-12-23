@@ -27,9 +27,10 @@ def example(browser, url: str, **options):
 
 def solve(page, button: int = -1) -> str:
     """Solve with the button at the chart (or 0: at the code); return the output."""
-    page.locator(".knapsack-solve:visible").nth(button).click()
+    names = {0: ".cpsat-run", -1: ".knapsack-solve"}
+    page.locator(names[button]).click()
     page.wait_for_function("!document.querySelector('.widget.solving')")
-    return page.locator(".knapsack-output").text_content()
+    return page.locator(".cpsat-output").text_content()
 
 
 def totals(page) -> str:

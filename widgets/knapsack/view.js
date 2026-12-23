@@ -3,25 +3,6 @@ import { MAX_CAPACITY, MAX_ITEMS } from "./instance.js";
 
 const image = new URL("platypus.webp", import.meta.url).href;
 
-/** Above the code: which version of it is shown. */
-export const TABS = `
-  <div role="group" aria-label="Language of the example">
-    <button type="button" name="python">Python</button>
-    <button type="button" name="javascript">JavaScript, editable</button>
-  </div>
-  <button type="button" name="reset">Reset</button>`;
-
-/** Attached to the code: run it and see what the solver does. */
-export const CONSOLE = `
-  <div class="knapsack-row">
-    <button form="knapsack" class="knapsack-solve" data-label="Run">Run</button>
-    <span class="knapsack-progress" role="status"></span>
-    <button type="button" name="expand" aria-controls="knapsack-output"
-      >Full log</button>
-  </div>
-  <pre class="knapsack-output" id="knapsack-output" tabindex="0"
-    aria-label="Output"></pre>`;
-
 /** The chart with everything that belongs to it. */
 export const CHART = `
   <p class="knapsack-title" id="knapsack-title">Pack it yourself</p>
@@ -78,15 +59,4 @@ export const CHART = `
     <a href="https://github.com/d-krupke/cpsat-primer/pull/89">Axel Wickman</a>.
     Everything runs on your device, with a single solver thread.</p>`;
 
-export function element(name, className, html) {
-  const created = document.createElement(name);
-  created.className = className;
-  created.innerHTML = html;
-  return created;
-}
-
 export const format = (n) => n.toLocaleString("en-US");
-export const duration = (seconds) =>
-  seconds < 1
-    ? `${Math.max(1, Math.round(seconds * 1000))} ms`
-    : `${seconds.toFixed(1)} s`;

@@ -22,10 +22,10 @@ def test_shows_the_log_and_the_result(browser, url):
         output = solve(page, button=0)
         assert output.index("Starting CP-SAT") < output.index("Optimal selection: [2,")
         assert output.endswith("Total packed value: 1161\n")
-        box = page.locator(".knapsack-output")
+        box = page.locator(".cpsat-output")
         end = "e => e.scrollHeight - e.clientHeight - e.scrollTop < 4"
         assert box.evaluate(end)
-        page.get_by_role("button", name="Full log").click()
+        page.get_by_role("button", name="Show all").click()
         assert box.evaluate("e => e.scrollTop") == 0
         assert "best possible value" in status(page)
         assert "Value 1,161" in totals(page)
@@ -39,9 +39,9 @@ def test_shows_the_log_and_the_result(browser, url):
 def test_solves_below_the_python_code(browser, url):
     """The unchanged JavaScript is the same model, so nobody has to switch."""
     with example(browser, url) as page:
-        python = page.locator(".knapsack-cell > .listing").first
+        python = page.locator(".cpsat-cell > .listing").first
         assert "log_search_progress = True" in python.inner_text()
-        output = page.locator(".knapsack-output")
+        output = page.locator(".cpsat-output")
         assert output.inner_text().startswith("[... solver log ...]")
         assert "Starting CP-SAT" in solve(page, button=0)
         assert python.is_visible() and not code_field(page).is_visible()
@@ -51,7 +51,7 @@ def test_solves_below_the_python_code(browser, url):
         assert "1168" in solve(page, button=0)
         page.get_by_role("button", name="Python", exact=True).click()
         assert not output.is_visible()
-        assert page.locator(".knapsack-cell > .listing.output").is_visible()
+        assert page.locator(".cpsat-cell > .listing.output").is_visible()
         assert page.get_by_text("You have changed the JavaScript").is_visible()
         solve(page, button=0)
         assert code_field(page).is_visible()
@@ -66,11 +66,11 @@ def test_code_and_output_belong_together(browser, url):
     """Code, Run, and output touch each other like in a notebook, in both
     languages; how it works is only a note below them."""
     with example(browser, url) as page:
-        for code in (".knapsack-cell > .listing:visible", ".editor"):
-            parts = [code, ".knapsack-console .knapsack-row", ".knapsack-output"]
+        for code in (".cpsat-cell > .listing:visible", ".editor"):
+            parts = [code, ".cpsat-console .cpsat-row", ".cpsat-output"]
             boxes = [
                 page.locator(part).first.bounding_box()
-                for part in [*parts, ".knapsack-hint"]
+                for part in [*parts, ".cpsat-hint"]
             ]
             for above, below in zip(boxes, boxes[1:]):
                 assert abs(above["y"] + above["height"] - below["y"]) < 1.5
@@ -83,11 +83,11 @@ def test_printing_shows_the_python_example(browser, url):
     with example(browser, url) as page:
         open_code(page)
         page.emulate_media(media="print")
-        cell = page.locator(".knapsack-cell")
+        cell = page.locator(".cpsat-cell")
         assert "from ortools.sat.python import cp_model" in cell.inner_text()
         assert "Total packed value: 1161" in cell.inner_text()
         for hidden in ("console", "hint", "tabs", "live"):
-            assert not page.locator(f".knapsack-{hidden}").is_visible()
+            assert not page.locator(f".cpsat-{hidden}").is_visible()
 
 
 def test_changed_code_is_what_runs(browser, url):
@@ -175,7 +175,7 @@ def test_stop_and_solve_again(browser, url):
     with example(browser, url) as page:
         open_code(page)
         replace(page, "// Now we solve", "while (true);\n// Now we solve")
-        page.locator(".knapsack-solve:visible").first.click()
+        page.locator(".cpsat-run").click()
         assert page.get_by_label("Capacity", exact=True).is_disabled()
         page.get_by_role("button", name="Stop").first.click()
         assert "Stopped" in status(page)

@@ -1,0 +1,138 @@
+/* Look of `cell.js`, created in December 2026.
+   Colors and typefaces are the website's, see `book/static/base.css`. */
+.cpsat-cell [hidden] {
+  display: none;
+}
+:is(.cpsat-console, .cpsat-tabs) button {
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+:is(.cpsat-console, .cpsat-tabs) button:hover:enabled {
+  border-color: var(--link);
+}
+
+/* One frame around the code, the bar that runs it, and its output. */
+.cpsat-cell {
+  margin-bottom: 1.8rem;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--code);
+}
+.cpsat-cell:has(textarea:focus) {
+  border-color: var(--link);
+}
+.cpsat-cell :is(.listing, .code),
+.cpsat-cell .listing.output .code {
+  margin: 0;
+  border: 0;
+}
+.cpsat-live .editor {
+  background: var(--code);
+}
+.cpsat-tabs {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.3rem 1rem 0;
+  border-bottom: 1px solid var(--line);
+  font: 0.88rem/1.45 var(--sans);
+}
+.cpsat-tabs [role="group"] button {
+  padding-inline: 0;
+  margin-right: 1.2rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+}
+.cpsat-tabs button[name="reset"] {
+  padding-inline: 0;
+  border: 0;
+}
+.cpsat-tabs [aria-pressed="true"] {
+  border-color: var(--link) !important;
+  color: var(--link);
+  font-weight: 700;
+}
+.cpsat-console {
+  font: 0.88rem/1.45 var(--sans);
+}
+.cpsat-console .cpsat-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 0.9rem;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  border-block: 1px solid var(--line);
+}
+.cpsat-console .cpsat-run {
+  min-width: 5.5rem;
+  border-color: var(--petrol);
+  background: var(--petrol);
+  color: #fff;
+}
+.cpsat-console .cpsat-run::before {
+  content: "";
+  display: inline-block;
+  width: 0.6em;
+  height: 0.7em;
+  margin-right: 0.5em;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.cpsat-console .busy::before {
+  clip-path: none;
+}
+.cpsat-console button[name="expand"] {
+  margin-left: auto;
+  padding-inline: 0;
+  border: 0;
+  color: var(--link);
+}
+.cpsat-hint {
+  margin: 0;
+  padding: 0.4rem 1rem;
+  border-top: 1px solid var(--line);
+  color: var(--slate);
+  font: 0.78rem/1.45 var(--sans);
+}
+.cpsat-progress {
+  color: var(--slate);
+}
+.cpsat-output,
+.cpsat-cell > .output {
+  background: var(--paper);
+}
+.cpsat-output {
+  max-height: 14rem;
+  margin: 0;
+  padding: 0.8rem 1rem;
+  overflow: auto;
+  font: 0.75rem/1.45 var(--mono);
+}
+.cpsat-output.expanded {
+  max-height: min(75vh, 50rem);
+}
+.cpsat-output:empty {
+  display: none;
+}
+.cpsat-console:has(.cpsat-output:empty) + .cpsat-hint {
+  border-top: 0;
+}
+
+@media print {
+  .cpsat-tabs,
+  .cpsat-console,
+  .cpsat-hint,
+  .cpsat-live {
+    display: none;
+  }
+  .cpsat-cell {
+    border: 0;
+    background: none;
+  }
+  /* Always print the Python version. */
+  .cpsat-cell > .listing[hidden] {
+    display: block;
+  }
+}

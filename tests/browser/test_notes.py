@@ -5,7 +5,7 @@ from _knapsack_page import example, solve
 
 
 def _name(page, text: str):
-    return page.locator(".knapsack-cell .name", has_text=text).first
+    return page.locator(".cpsat-cell .name", has_text=text).first
 
 
 def test_pointing_at_a_name_shows_its_type(browser, url):
@@ -30,7 +30,7 @@ def test_pointing_at_a_name_shows_its_type(browser, url):
 def test_info_explains_a_line(browser, url):
     """The button is in sight, also at a line that is too long for a phone."""
     with example(browser, url, viewport={"width": 375, "height": 700}) as page:
-        lines = page.locator(".knapsack-cell .line-note")
+        lines = page.locator(".cpsat-cell .line-note")
         assert lines.count() == 4
         for info in lines.all():
             info.scroll_into_view_if_needed()
@@ -70,7 +70,7 @@ def test_tapping_opens_and_closes(browser, url):
 def test_notes_do_not_disturb_the_example(browser, url):
     """The same code is copied and run as without them."""
     with example(browser, url) as page:
-        code = page.locator(".knapsack-cell pre").first.inner_text()
+        code = page.locator(".cpsat-cell pre").first.inner_text()
         assert "model.add(accumulated_weight <= capacity)" in code
         assert "#:" not in code and "compares" not in code
         assert solve(page, button=0).endswith("Total packed value: 1161\n")
