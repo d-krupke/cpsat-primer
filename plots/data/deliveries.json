@@ -1,0 +1,230 @@
+{
+  "baseline": {
+    "0": {
+      "mean_delivery_time_to_customer": 39.353613,
+      "max_delivery_time_to_customer": 41.082014,
+      "mean_tour_length_for_drivers": 20.435475,
+      "max_tour_length_for_drivers": 20.452875,
+      "revenue": 370.600409,
+      "satisfaction_score": 77.787101
+    },
+    "1": {
+      "mean_delivery_time_to_customer": 56.600938,
+      "max_delivery_time_to_customer": 45.496477,
+      "mean_tour_length_for_drivers": 24.509637,
+      "max_tour_length_for_drivers": 25.833067,
+      "revenue": 483.645781,
+      "satisfaction_score": 103.423432
+    },
+    "2": {
+      "mean_delivery_time_to_customer": 66.519729,
+      "max_delivery_time_to_customer": 56.704875,
+      "mean_tour_length_for_drivers": 29.679451,
+      "max_tour_length_for_drivers": 31.899222,
+      "revenue": 622.1124,
+      "satisfaction_score": 121.574848
+    },
+    "3": {
+      "mean_delivery_time_to_customer": 48.828385,
+      "max_delivery_time_to_customer": 50.39358,
+      "mean_tour_length_for_drivers": 25.350327,
+      "max_tour_length_for_drivers": 23.900558,
+      "revenue": 509.169136,
+      "satisfaction_score": 96.813364
+    },
+    "4": {
+      "mean_delivery_time_to_customer": 26.544752,
+      "max_delivery_time_to_customer": 29.305573,
+      "mean_tour_length_for_drivers": 16.247092,
+      "max_tour_length_for_drivers": 14.650843,
+      "revenue": 289.310459,
+      "satisfaction_score": 62.051554
+    },
+    "5": {
+      "mean_delivery_time_to_customer": 40.253024,
+      "max_delivery_time_to_customer": 42.579373,
+      "mean_tour_length_for_drivers": 17.061784,
+      "max_tour_length_for_drivers": 19.877555,
+      "revenue": 398.161954,
+      "satisfaction_score": 82.313889
+    },
+    "6": {
+      "mean_delivery_time_to_customer": 93.784146,
+      "max_delivery_time_to_customer": 99.425497,
+      "mean_tour_length_for_drivers": 43.960761,
+      "max_tour_length_for_drivers": 44.553116,
+      "revenue": 918.413775,
+      "satisfaction_score": 180.898441
+    },
+    "7": {
+      "mean_delivery_time_to_customer": 56.025047,
+      "max_delivery_time_to_customer": 59.496908,
+      "mean_tour_length_for_drivers": 30.309655,
+      "max_tour_length_for_drivers": 29.09371,
+      "revenue": 597.704574,
+      "satisfaction_score": 135.956081
+    },
+    "8": {
+      "mean_delivery_time_to_customer": 39.653874,
+      "max_delivery_time_to_customer": 37.618916,
+      "mean_tour_length_for_drivers": 19.545518,
+      "max_tour_length_for_drivers": 19.580523,
+      "revenue": 399.22793,
+      "satisfaction_score": 80.176533
+    },
+    "9": {
+      "mean_delivery_time_to_customer": 52.456486,
+      "max_delivery_time_to_customer": 49.029306,
+      "mean_tour_length_for_drivers": 23.58034,
+      "max_tour_length_for_drivers": 26.193629,
+      "revenue": 544.060668,
+      "satisfaction_score": 99.553992
+    },
+    "10": {
+      "mean_delivery_time_to_customer": 65.291026,
+      "max_delivery_time_to_customer": 56.237354,
+      "mean_tour_length_for_drivers": 26.780913,
+      "max_tour_length_for_drivers": 32.282812,
+      "revenue": 580.508866,
+      "satisfaction_score": 117.156774
+    },
+    "11": {
+      "mean_delivery_time_to_customer": 121.032321,
+      "max_delivery_time_to_customer": 112.801098,
+      "mean_tour_length_for_drivers": 56.500019,
+      "max_tour_length_for_drivers": 55.04389,
+      "revenue": 1032.816219,
+      "satisfaction_score": 244.69539
+    },
+    "12": {
+      "mean_delivery_time_to_customer": 144.642872,
+      "max_delivery_time_to_customer": 130.344467,
+      "mean_tour_length_for_drivers": 69.341159,
+      "max_tour_length_for_drivers": 72.724858,
+      "revenue": 1362.880291,
+      "satisfaction_score": 294.601721
+    },
+    "13": {
+      "mean_delivery_time_to_customer": 70.321673,
+      "max_delivery_time_to_customer": 74.134564,
+      "mean_tour_length_for_drivers": 32.408155,
+      "max_tour_length_for_drivers": 33.628059,
+      "revenue": 675.150028,
+      "satisfaction_score": 145.747632
+    }
+  },
+  "prototype": {
+    "0": {
+      "mean_delivery_time_to_customer": 38.735652,
+      "max_delivery_time_to_customer": 36.491386,
+      "mean_tour_length_for_drivers": 22.034036,
+      "max_tour_length_for_drivers": 17.758191,
+      "revenue": 408.881146,
+      "satisfaction_score": 84.441427
+    },
+    "1": {
+      "mean_delivery_time_to_customer": 55.403082,
+      "max_delivery_time_to_customer": 51.038904,
+      "mean_tour_length_for_drivers": 24.642146,
+      "max_tour_length_for_drivers": 18.930511,
+      "revenue": 485.074317,
+      "satisfaction_score": 98.982178
+    },
+    "2": {
+      "mean_delivery_time_to_customer": 60.475988,
+      "max_delivery_time_to_customer": 49.423187,
+      "mean_tour_length_for_drivers": 31.220274,
+      "max_tour_length_for_drivers": 26.466405,
+      "revenue": 597.016918,
+      "satisfaction_score": 113.606224
+    },
+    "3": {
+      "mean_delivery_time_to_customer": 52.340796,
+      "max_delivery_time_to_customer": 51.900668,
+      "mean_tour_length_for_drivers": 28.32548,
+      "max_tour_length_for_drivers": 21.755085,
+      "revenue": 493.057722,
+      "satisfaction_score": 92.474298
+    },
+    "4": {
+      "mean_delivery_time_to_customer": 32.503853,
+      "max_delivery_time_to_customer": 27.856551,
+      "mean_tour_length_for_drivers": 16.612993,
+      "max_tour_length_for_drivers": 13.634545,
+      "revenue": 311.603082,
+      "satisfaction_score": 59.355636
+    },
+    "5": {
+      "mean_delivery_time_to_customer": 38.052942,
+      "max_delivery_time_to_customer": 42.86176,
+      "mean_tour_length_for_drivers": 19.924128,
+      "max_tour_length_for_drivers": 17.008492,
+      "revenue": 374.634171,
+      "satisfaction_score": 78.330345
+    },
+    "6": {
+      "mean_delivery_time_to_customer": 94.513328,
+      "max_delivery_time_to_customer": 85.801736,
+      "mean_tour_length_for_drivers": 49.067103,
+      "max_tour_length_for_drivers": 44.731778,
+      "revenue": 912.64911,
+      "satisfaction_score": 192.225449
+    },
+    "7": {
+      "mean_delivery_time_to_customer": 63.171138,
+      "max_delivery_time_to_customer": 60.839929,
+      "mean_tour_length_for_drivers": 31.263532,
+      "max_tour_length_for_drivers": 25.427127,
+      "revenue": 555.882986,
+      "satisfaction_score": 122.705059
+    },
+    "8": {
+      "mean_delivery_time_to_customer": 39.507765,
+      "max_delivery_time_to_customer": 40.829394,
+      "mean_tour_length_for_drivers": 22.106269,
+      "max_tour_length_for_drivers": 17.967738,
+      "revenue": 404.627215,
+      "satisfaction_score": 87.754167
+    },
+    "9": {
+      "mean_delivery_time_to_customer": 54.368534,
+      "max_delivery_time_to_customer": 44.69422,
+      "mean_tour_length_for_drivers": 26.732981,
+      "max_tour_length_for_drivers": 20.532966,
+      "revenue": 515.163279,
+      "satisfaction_score": 97.438148
+    },
+    "10": {
+      "mean_delivery_time_to_customer": 65.150393,
+      "max_delivery_time_to_customer": 57.462906,
+      "mean_tour_length_for_drivers": 31.375659,
+      "max_tour_length_for_drivers": 27.110822,
+      "revenue": 578.870998,
+      "satisfaction_score": 118.050475
+    },
+    "11": {
+      "mean_delivery_time_to_customer": 107.68518,
+      "max_delivery_time_to_customer": 105.793357,
+      "mean_tour_length_for_drivers": 53.890842,
+      "max_tour_length_for_drivers": 47.653131,
+      "revenue": 1083.465453,
+      "satisfaction_score": 211.950829
+    },
+    "12": {
+      "mean_delivery_time_to_customer": 152.339631,
+      "max_delivery_time_to_customer": 140.712286,
+      "mean_tour_length_for_drivers": 66.844077,
+      "max_tour_length_for_drivers": 61.810985,
+      "revenue": 1432.389264,
+      "satisfaction_score": 281.988242
+    },
+    "13": {
+      "mean_delivery_time_to_customer": 76.789808,
+      "max_delivery_time_to_customer": 65.586543,
+      "mean_tour_length_for_drivers": 36.594759,
+      "max_tour_length_for_drivers": 32.534075,
+      "revenue": 752.003976,
+      "satisfaction_score": 151.200593
+    }
+  }
+}

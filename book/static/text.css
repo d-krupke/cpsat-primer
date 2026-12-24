@@ -181,6 +181,18 @@ td {
   border-radius: 3px;
 }
 
+/* The plots of `python -m plots` bring their proportions and their colors. */
+.plot {
+  display: block;
+  width: 100%;
+  max-height: 34rem;
+  font-family: var(--sans);
+}
+.plot * {
+  stroke-linejoin: round;
+  stroke-linecap: butt;
+}
+
 .linked {
   margin: 1.6rem auto;
   max-width: 20rem;

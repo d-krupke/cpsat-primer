@@ -11,7 +11,7 @@ export function createChartView(root, { part, draw, caption }, original) {
   const chart = createChart(draw);
   const text = element("p", "example-caption");
   view.append(chart.element, text);
-  const picture = root.querySelector("figure img");
+  const picture = root.querySelector("figure :is(img, .plot)");
   if (picture) picture.replaceWith(view);
   else root.append(view);
 

@@ -1,0 +1,306 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 345.6 208.8" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <g id="pwla-figure_1">
+  <g id="pwla-patch_1">
+   <path d="M 0 208.8
+L 345.6 208.8
+L 345.6 0
+L 0 0
+L 0 208.8
+z
+" style="fill: none"/>
+  </g>
+  <g id="pwla-axes_1">
+   <g id="pwla-patch_2">
+    <path d="M 42.70024 171.99976
+L 332.19976 171.99976
+L 332.19976 27.40024
+L 42.70024 27.40024
+L 42.70024 171.99976
+z
+" style="fill: none"/>
+   </g>
+   <g id="pwla-matplotlib.axis_1">
+    <g id="pwla-xtick_1">
+     <g id="pwla-line2d_1">
+      <path d="M 42.70024 171.99976
+L 42.70024 27.40024
+" clip-path="url(#pwla-pc837d75741)" style="fill: none; stroke: var(--line, #ccd7de); stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="pwla-line2d_2">
+      <defs>
+       <path id="pwla-mef5dff0e7e" d="M 0 0
+L 0 3.5
+" style="stroke: var(--line, #ccd7de); stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#pwla-mef5dff0e7e" x="42.70024" y="171.99976" style="fill: var(--line, #ccd7de); stroke: var(--line, #ccd7de); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="pwla-text_1">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--slate, #3f4a52)" x="42.70024" y="187.93976" transform="rotate(-0 42.70024 187.93976)">0</text>
+     </g>
+    </g>
+    <g id="pwla-xtick_2">
+     <g id="pwla-line2d_3">
+      <path d="M 115.07512 171.99976
+L 115.07512 27.40024
+" clip-path="url(#pwla-pc837d75741)" style="fill: none; stroke: var(--line, #ccd7de); stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="pwla-line2d_4">
+      <g>
+       <use xlink:href="#pwla-mef5dff0e7e" x="115.07512" y="171.99976" style="fill: var(--line, #ccd7de); stroke: var(--line, #ccd7de); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="pwla-text_2">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--slate, #3f4a52)" x="115.07512" y="187.93976" transform="rotate(-0 115.07512 187.93976)">500</text>
+     </g>
+    </g>
+    <g id="pwla-xtick_3">
+     <g id="pwla-line2d_5">
+      <path d="M 187.45 171.99976
+L 187.45 27.40024
+" clip-path="url(#pwla-pc837d75741)" style="fill: none; stroke: var(--line, #ccd7de); stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="pwla-line2d_6">
+      <g>
+       <use xlink:href="#pwla-mef5dff0e7e" x="187.45" y="171.99976" style="fill: var(--line, #ccd7de); stroke: var(--line, #ccd7de); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="pwla-text_3">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--slate, #3f4a52)" x="187.45" y="187.93976" transform="rotate(-0 187.45 187.93976)">1,000</text>
+     </g>
+    </g>
+    <g id="pwla-xtick_4">
+     <g id="pwla-line2d_7">
+      <path d="M 259.82488 171.99976
+L 259.82488 27.40024
+" clip-path="url(#pwla-pc837d75741)" style="fill: none; stroke: var(--line, #ccd7de); stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="pwla-line2d_8">
+      <g>
+       <use xlink:href="#pwla-mef5dff0e7e" x="259.82488" y="171.99976" style="fill: var(--line, #ccd7de); stroke: var(--line, #ccd7de); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="pwla-text_4">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--slate, #3f4a52)" x="259.82488" y="187.93976" transform="rotate(-0 259.82488 187.93976)">1,500</text>
+     </g>
+    </g>
+    <g id="pwla-xtick_5">
+     <g id="pwla-line2d_9">
+      <path d="M 332.19976 171.99976
+L 332.19976 27.40024
+" clip-path="url(#pwla-pc837d75741)" style="fill: none; stroke: var(--line, #ccd7de); stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="pwla-line2d_10">
+      <g>
+       <use xlink:href="#pwla-mef5dff0e7e" x="332.19976" y="171.99976" style="fill: var(--line, #ccd7de); stroke: var(--line, #ccd7de); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="pwla-text_5">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--slate, #3f4a52)" x="332.19976" y="187.93976" transform="rotate(-0 332.19976 187.93976)">2,000</text>
+     </g>
+    </g>
+    <g id="pwla-text_6">
+     <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--slate, #3f4a52)" x="187.45" y="203.33976" transform="rotate(-0 187.45 203.33976)">size of the bulk order x</text>
+    </g>
+   </g>
+   <g id="pwla-matplotlib.axis_2">
+    <g id="pwla-ytick_1">
+     <g id="pwla-line2d_11">
+      <path d="M 42.70024 171.99976
+L 332.19976 171.99976
+" clip-path="url(#pwla-pc837d75741)" style="fill: none; stroke: var(--line, #ccd7de); stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="pwla-line2d_12"/>
+     <g id="pwla-text_7">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: end; fill: var(--slate, #3f4a52)" x="39.20024" y="176.46976" transform="rotate(-0 39.20024 176.46976)">0</text>
+     </g>
+    </g>
+    <g id="pwla-ytick_2">
+     <g id="pwla-line2d_13">
+      <path d="M 42.70024 147.565085
+L 332.19976 147.565085
+" clip-path="url(#pwla-pc837d75741)" style="fill: none; stroke: var(--line, #ccd7de); stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="pwla-line2d_14"/>
+     <g id="pwla-text_8">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: end; fill: var(--slate, #3f4a52)" x="39.20024" y="152.035085" transform="rotate(-0 39.20024 152.035085)">1,000</text>
+     </g>
+    </g>
+    <g id="pwla-ytick_3">
+     <g id="pwla-line2d_15">
+      <path d="M 42.70024 123.13041
+L 332.19976 123.13041
+" clip-path="url(#pwla-pc837d75741)" style="fill: none; stroke: var(--line, #ccd7de); stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="pwla-line2d_16"/>
+     <g id="pwla-text_9">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: end; fill: var(--slate, #3f4a52)" x="39.20024" y="127.60041" transform="rotate(-0 39.20024 127.60041)">2,000</text>
+     </g>
+    </g>
+    <g id="pwla-ytick_4">
+     <g id="pwla-line2d_17">
+      <path d="M 42.70024 98.695735
+L 332.19976 98.695735
+" clip-path="url(#pwla-pc837d75741)" style="fill: none; stroke: var(--line, #ccd7de); stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="pwla-line2d_18"/>
+     <g id="pwla-text_10">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: end; fill: var(--slate, #3f4a52)" x="39.20024" y="103.165735" transform="rotate(-0 39.20024 103.165735)">3,000</text>
+     </g>
+    </g>
+    <g id="pwla-ytick_5">
+     <g id="pwla-line2d_19">
+      <path d="M 42.70024 74.26106
+L 332.19976 74.26106
+" clip-path="url(#pwla-pc837d75741)" style="fill: none; stroke: var(--line, #ccd7de); stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="pwla-line2d_20"/>
+     <g id="pwla-text_11">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: end; fill: var(--slate, #3f4a52)" x="39.20024" y="78.73106" transform="rotate(-0 39.20024 78.73106)">4,000</text>
+     </g>
+    </g>
+    <g id="pwla-ytick_6">
+     <g id="pwla-line2d_21">
+      <path d="M 42.70024 49.826385
+L 332.19976 49.826385
+" clip-path="url(#pwla-pc837d75741)" style="fill: none; stroke: var(--line, #ccd7de); stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="pwla-line2d_22"/>
+     <g id="pwla-text_12">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: end; fill: var(--slate, #3f4a52)" x="39.20024" y="54.296385" transform="rotate(-0 39.20024 54.296385)">5,000</text>
+     </g>
+    </g>
+    <g id="pwla-text_13">
+     <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--slate, #3f4a52)" x="11.94024" y="99.7" transform="rotate(-90 11.94024 99.7)">cost f(x)</text>
+    </g>
+   </g>
+   <g id="pwla-patch_3">
+    <path d="M 42.70024 171.99976
+L 332.19976 171.99976
+" style="fill: none; stroke: var(--line, #ccd7de); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="pwla-line2d_23">
+    <path d="M 42.70024 171.99976
+L 46.318984 166.453089
+L 49.937728 161.202077
+L 53.556472 156.234508
+L 57.175216 151.547937
+L 60.64921 147.303634
+L 64.123204 143.301234
+L 67.597199 139.535851
+L 71.071193 135.99771
+L 74.545187 132.681924
+L 78.019181 129.578721
+L 81.493176 126.683212
+L 84.96717 123.985624
+L 88.441164 121.481069
+L 91.915158 119.159775
+L 95.389153 117.014411
+L 98.863147 115.037646
+L 102.337141 113.219706
+L 105.811135 111.555704
+L 109.28513 110.038311
+L 112.903874 108.601552
+L 116.522618 107.306514
+L 120.286111 106.096998
+L 124.049605 105.021872
+L 127.957849 104.032268
+L 132.010842 103.135515
+L 136.353335 102.304736
+L 140.840577 101.57414
+L 145.617319 100.916847
+L 150.828311 100.325528
+L 156.763051 99.778191
+L 163.855789 99.252845
+L 174.133022 98.629761
+L 188.463248 97.745226
+L 195.845486 97.158794
+L 202.069726 96.547927
+L 207.714966 95.87353
+L 213.070708 95.111168
+L 218.136949 94.263285
+L 223.058441 93.312776
+L 227.835183 92.262085
+L 232.467175 91.111212
+L 236.954418 89.86993
+L 241.44166 88.499145
+L 245.928903 86.993969
+L 250.416146 85.351959
+L 254.903388 83.570671
+L 259.390631 81.650106
+L 264.022623 79.516958
+L 268.654615 77.237203
+L 273.431357 74.732649
+L 278.352849 71.993522
+L 283.419091 69.010048
+L 288.630082 65.777341
+L 294.130573 62.197661
+L 299.920564 58.258791
+L 306.289553 53.74815
+L 313.527041 48.443382
+L 322.791026 41.457509
+L 332.05501 34.391001
+L 332.05501 34.391001
+L 332.19976 34.285931
+" style="fill: none; stroke: var(--link, #24597a); stroke-width: 1.8; stroke-linecap: square"/>
+   </g>
+   <g id="pwla-line2d_24">
+    <path d="M 42.70024 171.99976
+L 115.07512 107.809869
+L 187.45 97.816087
+L 259.82488 81.444854
+L 332.19976 34.285931
+" style="fill: none; stroke: var(--red, #b3261e); stroke-width: 1.4; stroke-linecap: square"/>
+    <defs>
+     <path id="pwla-m209a4bf2cf" d="M 0 2.5
+C 0.663008 2.5 1.29895 2.236584 1.767767 1.767767
+C 2.236584 1.29895 2.5 0.663008 2.5 0
+C 2.5 -0.663008 2.236584 -1.29895 1.767767 -1.767767
+C 1.29895 -2.236584 0.663008 -2.5 0 -2.5
+C -0.663008 -2.5 -1.29895 -2.236584 -1.767767 -1.767767
+C -2.236584 -1.29895 -2.5 -0.663008 -2.5 0
+C -2.5 0.663008 -2.236584 1.29895 -1.767767 1.767767
+C -1.29895 2.236584 -0.663008 2.5 0 2.5
+z
+" style="stroke: var(--red, #b3261e)"/>
+    </defs>
+    <g>
+     <use xlink:href="#pwla-m209a4bf2cf" x="42.70024" y="171.99976" style="fill: var(--red, #b3261e); stroke: var(--red, #b3261e)"/>
+     <use xlink:href="#pwla-m209a4bf2cf" x="115.07512" y="107.809869" style="fill: var(--red, #b3261e); stroke: var(--red, #b3261e)"/>
+     <use xlink:href="#pwla-m209a4bf2cf" x="187.45" y="97.816087" style="fill: var(--red, #b3261e); stroke: var(--red, #b3261e)"/>
+     <use xlink:href="#pwla-m209a4bf2cf" x="259.82488" y="81.444854" style="fill: var(--red, #b3261e); stroke: var(--red, #b3261e)"/>
+     <use xlink:href="#pwla-m209a4bf2cf" x="332.19976" y="34.285931" style="fill: var(--red, #b3261e); stroke: var(--red, #b3261e)"/>
+    </g>
+   </g>
+   <g id="pwla-legend_1">
+    <g id="pwla-line2d_25">
+     <path d="M 87.813281 12.44024
+L 97.813281 12.44024
+L 107.813281 12.44024
+" style="fill: none; stroke: var(--link, #24597a); stroke-width: 1.8; stroke-linecap: square"/>
+    </g>
+    <g id="pwla-text_14">
+     <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: start; fill: var(--ink, #1b1b1d)" x="113.813281" y="15.94024" transform="rotate(-0 113.813281 15.94024)">original function</text>
+    </g>
+    <g id="pwla-line2d_26">
+     <path d="M 196.357031 12.44024
+L 206.357031 12.44024
+L 216.357031 12.44024
+" style="fill: none; stroke: var(--red, #b3261e); stroke-width: 1.4; stroke-linecap: square"/>
+     <g>
+      <use xlink:href="#pwla-m209a4bf2cf" x="206.357031" y="12.44024" style="fill: var(--red, #b3261e); stroke: var(--red, #b3261e)"/>
+     </g>
+    </g>
+    <g id="pwla-text_15">
+     <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: start; fill: var(--ink, #1b1b1d)" x="222.357031" y="15.94024" transform="rotate(-0 222.357031 15.94024)">linear segments</text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pwla-pc837d75741">
+   <rect x="42.70024" y="27.40024" width="289.49952" height="144.59952"/>
+  </clipPath>
+ </defs>
+</svg>

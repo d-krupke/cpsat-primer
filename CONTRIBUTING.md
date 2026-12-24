@@ -65,6 +65,10 @@ Please do not load images, scripts, or fonts from other websites. Put images
 into `images/`, and add the license of anything that is not your own work to
 `book/web_licenses.py`.
 
+The plots of data come from `plots/`. `.venv/bin/python -m plots` draws them all
+in the book's fonts and colors: as PNG for the README, as PDF for the book, and
+as SVG for the website, where they follow the light or dark theme.
+
 ## Testing the Code Snippets
 
 The tests run the python blocks of the chapters themselves, so a snippet that

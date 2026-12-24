@@ -41,7 +41,7 @@ select = ["E4", "E7", "E9", "F"]
 [tool.ty.src]
 # The examples and evaluations are standalone projects with their own
 # dependencies; only the tests and build scripts are type-checked.
-include = ["tests", ".scripts", "book"]
+include = ["tests", ".scripts", "book", "plots"]
 
 [tool.ty.environment]
 # Tests import their helpers (`_snippets`, `_solve`) as top-level modules.

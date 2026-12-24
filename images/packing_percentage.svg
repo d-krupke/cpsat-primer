@@ -1,0 +1,563 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 432 180" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <g id="packing_percentage-figure_1">
+  <g id="packing_percentage-patch_1">
+   <path d="M 0 180
+L 432 180
+L 432 0
+L 0 0
+L 0 180
+z
+" style="fill: none"/>
+  </g>
+  <g id="packing_percentage-axes_1">
+   <g id="packing_percentage-patch_2">
+    <path d="M 45.15024 146.69976
+L 428.99976 146.69976
+L 428.99976 27.40024
+L 45.15024 27.40024
+L 45.15024 146.69976
+z
+" style="fill: none"/>
+   </g>
+   <g id="packing_percentage-matplotlib.axis_1">
+    <g id="packing_percentage-xtick_1">
+     <g id="packing_percentage-line2d_1"/>
+     <g id="packing_percentage-text_1">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--slate, #3f4a52)" x="75.853902" y="159.13976" transform="rotate(-0 75.853902 159.13976)">16</text>
+     </g>
+    </g>
+    <g id="packing_percentage-xtick_2">
+     <g id="packing_percentage-line2d_2"/>
+     <g id="packing_percentage-text_2">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--slate, #3f4a52)" x="111.680813" y="159.13976" transform="rotate(-0 111.680813 159.13976)">17</text>
+     </g>
+    </g>
+    <g id="packing_percentage-xtick_3">
+     <g id="packing_percentage-line2d_3"/>
+     <g id="packing_percentage-text_3">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--slate, #3f4a52)" x="147.507724" y="159.13976" transform="rotate(-0 147.507724 159.13976)">25</text>
+     </g>
+    </g>
+    <g id="packing_percentage-xtick_4">
+     <g id="packing_percentage-line2d_4"/>
+     <g id="packing_percentage-text_4">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--slate, #3f4a52)" x="183.334634" y="159.13976" transform="rotate(-0 183.334634 159.13976)">28</text>
+     </g>
+    </g>
+    <g id="packing_percentage-xtick_5">
+     <g id="packing_percentage-line2d_5"/>
+     <g id="packing_percentage-text_5">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--slate, #3f4a52)" x="219.161545" y="159.13976" transform="rotate(-0 219.161545 159.13976)">29</text>
+     </g>
+    </g>
+    <g id="packing_percentage-xtick_6">
+     <g id="packing_percentage-line2d_6"/>
+     <g id="packing_percentage-text_6">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--slate, #3f4a52)" x="254.988455" y="159.13976" transform="rotate(-0 254.988455 159.13976)">49</text>
+     </g>
+    </g>
+    <g id="packing_percentage-xtick_7">
+     <g id="packing_percentage-line2d_7"/>
+     <g id="packing_percentage-text_7">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--slate, #3f4a52)" x="290.815366" y="159.13976" transform="rotate(-0 290.815366 159.13976)">73</text>
+     </g>
+    </g>
+    <g id="packing_percentage-xtick_8">
+     <g id="packing_percentage-line2d_8"/>
+     <g id="packing_percentage-text_8">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--slate, #3f4a52)" x="326.642276" y="159.13976" transform="rotate(-0 326.642276 159.13976)">97</text>
+     </g>
+    </g>
+    <g id="packing_percentage-xtick_9">
+     <g id="packing_percentage-line2d_9"/>
+     <g id="packing_percentage-text_9">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--slate, #3f4a52)" x="362.469187" y="159.13976" transform="rotate(-0 362.469187 159.13976)">196</text>
+     </g>
+    </g>
+    <g id="packing_percentage-xtick_10">
+     <g id="packing_percentage-line2d_10"/>
+     <g id="packing_percentage-text_10">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--slate, #3f4a52)" x="398.296098" y="159.13976" transform="rotate(-0 398.296098 159.13976)">197</text>
+     </g>
+    </g>
+    <g id="packing_percentage-text_11">
+     <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--slate, #3f4a52)" x="237.075" y="174.53976" transform="rotate(-0 237.075 174.53976)">number of rectangles in the instance</text>
+    </g>
+   </g>
+   <g id="packing_percentage-matplotlib.axis_2">
+    <g id="packing_percentage-ytick_1">
+     <g id="packing_percentage-line2d_11">
+      <path d="M 45.15024 146.69976
+L 428.99976 146.69976
+" clip-path="url(#packing_percentage-p1a4c1f5219)" style="fill: none; stroke: var(--line, #ccd7de); stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="packing_percentage-line2d_12"/>
+     <g id="packing_percentage-text_12">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: end; fill: var(--slate, #3f4a52)" x="41.65024" y="151.16976" transform="rotate(-0 41.65024 151.16976)">0 %</text>
+     </g>
+    </g>
+    <g id="packing_percentage-ytick_2">
+     <g id="packing_percentage-line2d_13">
+      <path d="M 45.15024 118.021991
+L 428.99976 118.021991
+" clip-path="url(#packing_percentage-p1a4c1f5219)" style="fill: none; stroke: var(--line, #ccd7de); stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="packing_percentage-line2d_14"/>
+     <g id="packing_percentage-text_13">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: end; fill: var(--slate, #3f4a52)" x="41.65024" y="122.491991" transform="rotate(-0 41.65024 122.491991)">25 %</text>
+     </g>
+    </g>
+    <g id="packing_percentage-ytick_3">
+     <g id="packing_percentage-line2d_15">
+      <path d="M 45.15024 89.344222
+L 428.99976 89.344222
+" clip-path="url(#packing_percentage-p1a4c1f5219)" style="fill: none; stroke: var(--line, #ccd7de); stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="packing_percentage-line2d_16"/>
+     <g id="packing_percentage-text_14">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: end; fill: var(--slate, #3f4a52)" x="41.65024" y="93.814222" transform="rotate(-0 41.65024 93.814222)">50 %</text>
+     </g>
+    </g>
+    <g id="packing_percentage-ytick_4">
+     <g id="packing_percentage-line2d_17">
+      <path d="M 45.15024 60.666452
+L 428.99976 60.666452
+" clip-path="url(#packing_percentage-p1a4c1f5219)" style="fill: none; stroke: var(--line, #ccd7de); stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="packing_percentage-line2d_18"/>
+     <g id="packing_percentage-text_15">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: end; fill: var(--slate, #3f4a52)" x="41.65024" y="65.136452" transform="rotate(-0 41.65024 65.136452)">75 %</text>
+     </g>
+    </g>
+    <g id="packing_percentage-ytick_5">
+     <g id="packing_percentage-line2d_19">
+      <path d="M 45.15024 31.988683
+L 428.99976 31.988683
+" clip-path="url(#packing_percentage-p1a4c1f5219)" style="fill: none; stroke: var(--line, #ccd7de); stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="packing_percentage-line2d_20"/>
+     <g id="packing_percentage-text_16">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: end; fill: var(--slate, #3f4a52)" x="41.65024" y="36.458683" transform="rotate(-0 41.65024 36.458683)">100 %</text>
+     </g>
+    </g>
+    <g id="packing_percentage-text_17">
+     <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--slate, #3f4a52)" x="11.94024" y="87.05" transform="rotate(-90 11.94024 87.05)">rectangles packed</text>
+    </g>
+   </g>
+   <g id="packing_percentage-patch_3">
+    <path d="M 62.597945 146.69976
+L 74.779095 146.69976
+L 74.779095 31.988683
+L 62.597945 31.988683
+z
+" clip-path="url(#packing_percentage-p1a4c1f5219)" style="fill: var(--paper, #fdfdfd)"/>
+   </g>
+   <g id="packing_percentage-patch_4">
+    <path d="M 98.424856 146.69976
+L 110.606006 146.69976
+L 110.606006 31.988683
+L 98.424856 31.988683
+z
+" clip-path="url(#packing_percentage-p1a4c1f5219)" style="fill: var(--paper, #fdfdfd)"/>
+   </g>
+   <g id="packing_percentage-patch_5">
+    <path d="M 134.251767 146.69976
+L 146.432916 146.69976
+L 146.432916 32.562238
+L 134.251767 32.562238
+z
+" clip-path="url(#packing_percentage-p1a4c1f5219)" style="fill: var(--paper, #fdfdfd)"/>
+   </g>
+   <g id="packing_percentage-patch_6">
+    <path d="M 170.078677 146.69976
+L 182.259827 146.69976
+L 182.259827 31.988683
+L 170.078677 31.988683
+z
+" clip-path="url(#packing_percentage-p1a4c1f5219)" style="fill: var(--paper, #fdfdfd)"/>
+   </g>
+   <g id="packing_percentage-patch_7">
+    <path d="M 205.905588 146.69976
+L 218.086737 146.69976
+L 218.086737 33.636831
+L 205.905588 33.636831
+z
+" clip-path="url(#packing_percentage-p1a4c1f5219)" style="fill: var(--paper, #fdfdfd)"/>
+   </g>
+   <g id="packing_percentage-patch_8">
+    <path d="M 241.732498 146.69976
+L 253.913648 146.69976
+L 253.913648 33.159204
+L 241.732498 33.159204
+z
+" clip-path="url(#packing_percentage-p1a4c1f5219)" style="fill: var(--paper, #fdfdfd)"/>
+   </g>
+   <g id="packing_percentage-patch_9">
+    <path d="M 277.559409 146.69976
+L 289.740559 146.69976
+L 289.740559 33.06901
+L 277.559409 33.06901
+z
+" clip-path="url(#packing_percentage-p1a4c1f5219)" style="fill: var(--paper, #fdfdfd)"/>
+   </g>
+   <g id="packing_percentage-patch_10">
+    <path d="M 313.38632 146.69976
+L 325.567469 146.69976
+L 325.567469 32.727801
+L 313.38632 32.727801
+z
+" clip-path="url(#packing_percentage-p1a4c1f5219)" style="fill: var(--paper, #fdfdfd)"/>
+   </g>
+   <g id="packing_percentage-patch_11">
+    <path d="M 349.21323 146.69976
+L 361.39438 146.69976
+L 361.39438 34.329725
+L 349.21323 34.329725
+z
+" clip-path="url(#packing_percentage-p1a4c1f5219)" style="fill: var(--paper, #fdfdfd)"/>
+   </g>
+   <g id="packing_percentage-patch_12">
+    <path d="M 385.040141 146.69976
+L 397.22129 146.69976
+L 397.22129 33.832601
+L 385.040141 33.832601
+z
+" clip-path="url(#packing_percentage-p1a4c1f5219)" style="fill: var(--paper, #fdfdfd)"/>
+   </g>
+   <g id="packing_percentage-patch_13">
+    <path d="M 62.597945 146.69976
+L 74.779095 146.69976
+L 74.779095 31.988683
+L 62.597945 31.988683
+z
+" clip-path="url(#packing_percentage-p1a4c1f5219)" style="fill: var(--link, #24597a); fill-opacity: 0.4; stroke: var(--link, #24597a); stroke-linejoin: miter"/>
+   </g>
+   <g id="packing_percentage-patch_14">
+    <path d="M 98.424856 146.69976
+L 110.606006 146.69976
+L 110.606006 31.988683
+L 98.424856 31.988683
+z
+" clip-path="url(#packing_percentage-p1a4c1f5219)" style="fill: var(--link, #24597a); fill-opacity: 0.4; stroke: var(--link, #24597a); stroke-linejoin: miter"/>
+   </g>
+   <g id="packing_percentage-patch_15">
+    <path d="M 134.251767 146.69976
+L 146.432916 146.69976
+L 146.432916 32.562238
+L 134.251767 32.562238
+z
+" clip-path="url(#packing_percentage-p1a4c1f5219)" style="fill: var(--link, #24597a); fill-opacity: 0.4; stroke: var(--link, #24597a); stroke-linejoin: miter"/>
+   </g>
+   <g id="packing_percentage-patch_16">
+    <path d="M 170.078677 146.69976
+L 182.259827 146.69976
+L 182.259827 31.988683
+L 170.078677 31.988683
+z
+" clip-path="url(#packing_percentage-p1a4c1f5219)" style="fill: var(--link, #24597a); fill-opacity: 0.4; stroke: var(--link, #24597a); stroke-linejoin: miter"/>
+   </g>
+   <g id="packing_percentage-patch_17">
+    <path d="M 205.905588 146.69976
+L 218.086737 146.69976
+L 218.086737 33.636831
+L 205.905588 33.636831
+z
+" clip-path="url(#packing_percentage-p1a4c1f5219)" style="fill: var(--link, #24597a); fill-opacity: 0.4; stroke: var(--link, #24597a); stroke-linejoin: miter"/>
+   </g>
+   <g id="packing_percentage-patch_18">
+    <path d="M 241.732498 146.69976
+L 253.913648 146.69976
+L 253.913648 33.159204
+L 241.732498 33.159204
+z
+" clip-path="url(#packing_percentage-p1a4c1f5219)" style="fill: var(--link, #24597a); fill-opacity: 0.4; stroke: var(--link, #24597a); stroke-linejoin: miter"/>
+   </g>
+   <g id="packing_percentage-patch_19">
+    <path d="M 277.559409 146.69976
+L 289.740559 146.69976
+L 289.740559 33.06901
+L 277.559409 33.06901
+z
+" clip-path="url(#packing_percentage-p1a4c1f5219)" style="fill: var(--link, #24597a); fill-opacity: 0.4; stroke: var(--link, #24597a); stroke-linejoin: miter"/>
+   </g>
+   <g id="packing_percentage-patch_20">
+    <path d="M 313.38632 146.69976
+L 325.567469 146.69976
+L 325.567469 32.727801
+L 313.38632 32.727801
+z
+" clip-path="url(#packing_percentage-p1a4c1f5219)" style="fill: var(--link, #24597a); fill-opacity: 0.4; stroke: var(--link, #24597a); stroke-linejoin: miter"/>
+   </g>
+   <g id="packing_percentage-patch_21">
+    <path d="M 349.21323 146.69976
+L 361.39438 146.69976
+L 361.39438 34.329725
+L 349.21323 34.329725
+z
+" clip-path="url(#packing_percentage-p1a4c1f5219)" style="fill: var(--link, #24597a); fill-opacity: 0.4; stroke: var(--link, #24597a); stroke-linejoin: miter"/>
+   </g>
+   <g id="packing_percentage-patch_22">
+    <path d="M 385.040141 146.69976
+L 397.22129 146.69976
+L 397.22129 33.832601
+L 385.040141 33.832601
+z
+" clip-path="url(#packing_percentage-p1a4c1f5219)" style="fill: var(--link, #24597a); fill-opacity: 0.4; stroke: var(--link, #24597a); stroke-linejoin: miter"/>
+   </g>
+   <g id="packing_percentage-patch_23">
+    <path d="M 76.92871 146.69976
+L 89.109859 146.69976
+L 89.109859 31.988683
+L 76.92871 31.988683
+z
+" clip-path="url(#packing_percentage-p1a4c1f5219)" style="fill: var(--paper, #fdfdfd)"/>
+   </g>
+   <g id="packing_percentage-patch_24">
+    <path d="M 112.75562 146.69976
+L 124.93677 146.69976
+L 124.93677 31.988683
+L 112.75562 31.988683
+z
+" clip-path="url(#packing_percentage-p1a4c1f5219)" style="fill: var(--paper, #fdfdfd)"/>
+   </g>
+   <g id="packing_percentage-patch_25">
+    <path d="M 148.582531 146.69976
+L 160.76368 146.69976
+L 160.76368 33.422572
+L 148.582531 33.422572
+z
+" clip-path="url(#packing_percentage-p1a4c1f5219)" style="fill: var(--paper, #fdfdfd)"/>
+   </g>
+   <g id="packing_percentage-patch_26">
+    <path d="M 184.409441 146.69976
+L 196.590591 146.69976
+L 196.590591 31.988683
+L 184.409441 31.988683
+z
+" clip-path="url(#packing_percentage-p1a4c1f5219)" style="fill: var(--paper, #fdfdfd)"/>
+   </g>
+   <g id="packing_percentage-patch_27">
+    <path d="M 220.236352 146.69976
+L 232.417502 146.69976
+L 232.417502 33.636831
+L 220.236352 33.636831
+z
+" clip-path="url(#packing_percentage-p1a4c1f5219)" style="fill: var(--paper, #fdfdfd)"/>
+   </g>
+   <g id="packing_percentage-patch_28">
+    <path d="M 256.063263 146.69976
+L 268.244412 146.69976
+L 268.244412 33.159204
+L 256.063263 33.159204
+z
+" clip-path="url(#packing_percentage-p1a4c1f5219)" style="fill: var(--paper, #fdfdfd)"/>
+   </g>
+   <g id="packing_percentage-patch_29">
+    <path d="M 291.890173 146.69976
+L 304.071323 146.69976
+L 304.071323 33.06901
+L 291.890173 33.06901
+z
+" clip-path="url(#packing_percentage-p1a4c1f5219)" style="fill: var(--paper, #fdfdfd)"/>
+   </g>
+   <g id="packing_percentage-patch_30">
+    <path d="M 327.717084 146.69976
+L 339.898233 146.69976
+L 339.898233 33.171271
+L 327.717084 33.171271
+z
+" clip-path="url(#packing_percentage-p1a4c1f5219)" style="fill: var(--paper, #fdfdfd)"/>
+   </g>
+   <g id="packing_percentage-patch_31">
+    <path d="M 363.543994 146.69976
+L 375.725144 146.69976
+L 375.725144 34.622356
+L 363.543994 34.622356
+z
+" clip-path="url(#packing_percentage-p1a4c1f5219)" style="fill: var(--paper, #fdfdfd)"/>
+   </g>
+   <g id="packing_percentage-patch_32">
+    <path d="M 399.370905 146.69976
+L 411.552055 146.69976
+L 411.552055 34.317842
+L 399.370905 34.317842
+z
+" clip-path="url(#packing_percentage-p1a4c1f5219)" style="fill: var(--paper, #fdfdfd)"/>
+   </g>
+   <g id="packing_percentage-patch_33">
+    <path d="M 76.92871 146.69976
+L 89.109859 146.69976
+L 89.109859 31.988683
+L 76.92871 31.988683
+z
+" clip-path="url(#packing_percentage-p1a4c1f5219)" style="fill: var(--warning, #b05a00); fill-opacity: 0.4; stroke: var(--warning, #b05a00); stroke-linejoin: miter"/>
+   </g>
+   <g id="packing_percentage-patch_34">
+    <path d="M 112.75562 146.69976
+L 124.93677 146.69976
+L 124.93677 31.988683
+L 112.75562 31.988683
+z
+" clip-path="url(#packing_percentage-p1a4c1f5219)" style="fill: var(--warning, #b05a00); fill-opacity: 0.4; stroke: var(--warning, #b05a00); stroke-linejoin: miter"/>
+   </g>
+   <g id="packing_percentage-patch_35">
+    <path d="M 148.582531 146.69976
+L 160.76368 146.69976
+L 160.76368 33.422572
+L 148.582531 33.422572
+z
+" clip-path="url(#packing_percentage-p1a4c1f5219)" style="fill: var(--warning, #b05a00); fill-opacity: 0.4; stroke: var(--warning, #b05a00); stroke-linejoin: miter"/>
+   </g>
+   <g id="packing_percentage-patch_36">
+    <path d="M 184.409441 146.69976
+L 196.590591 146.69976
+L 196.590591 31.988683
+L 184.409441 31.988683
+z
+" clip-path="url(#packing_percentage-p1a4c1f5219)" style="fill: var(--warning, #b05a00); fill-opacity: 0.4; stroke: var(--warning, #b05a00); stroke-linejoin: miter"/>
+   </g>
+   <g id="packing_percentage-patch_37">
+    <path d="M 220.236352 146.69976
+L 232.417502 146.69976
+L 232.417502 33.636831
+L 220.236352 33.636831
+z
+" clip-path="url(#packing_percentage-p1a4c1f5219)" style="fill: var(--warning, #b05a00); fill-opacity: 0.4; stroke: var(--warning, #b05a00); stroke-linejoin: miter"/>
+   </g>
+   <g id="packing_percentage-patch_38">
+    <path d="M 256.063263 146.69976
+L 268.244412 146.69976
+L 268.244412 33.159204
+L 256.063263 33.159204
+z
+" clip-path="url(#packing_percentage-p1a4c1f5219)" style="fill: var(--warning, #b05a00); fill-opacity: 0.4; stroke: var(--warning, #b05a00); stroke-linejoin: miter"/>
+   </g>
+   <g id="packing_percentage-patch_39">
+    <path d="M 291.890173 146.69976
+L 304.071323 146.69976
+L 304.071323 33.06901
+L 291.890173 33.06901
+z
+" clip-path="url(#packing_percentage-p1a4c1f5219)" style="fill: var(--warning, #b05a00); fill-opacity: 0.4; stroke: var(--warning, #b05a00); stroke-linejoin: miter"/>
+   </g>
+   <g id="packing_percentage-patch_40">
+    <path d="M 327.717084 146.69976
+L 339.898233 146.69976
+L 339.898233 33.171271
+L 327.717084 33.171271
+z
+" clip-path="url(#packing_percentage-p1a4c1f5219)" style="fill: var(--warning, #b05a00); fill-opacity: 0.4; stroke: var(--warning, #b05a00); stroke-linejoin: miter"/>
+   </g>
+   <g id="packing_percentage-patch_41">
+    <path d="M 363.543994 146.69976
+L 375.725144 146.69976
+L 375.725144 34.622356
+L 363.543994 34.622356
+z
+" clip-path="url(#packing_percentage-p1a4c1f5219)" style="fill: var(--warning, #b05a00); fill-opacity: 0.4; stroke: var(--warning, #b05a00); stroke-linejoin: miter"/>
+   </g>
+   <g id="packing_percentage-patch_42">
+    <path d="M 399.370905 146.69976
+L 411.552055 146.69976
+L 411.552055 34.317842
+L 399.370905 34.317842
+z
+" clip-path="url(#packing_percentage-p1a4c1f5219)" style="fill: var(--warning, #b05a00); fill-opacity: 0.4; stroke: var(--warning, #b05a00); stroke-linejoin: miter"/>
+   </g>
+   <g id="packing_percentage-patch_43">
+    <path d="M 45.15024 146.69976
+L 428.99976 146.69976
+" style="fill: none; stroke: var(--line, #ccd7de); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="packing_percentage-text_18">
+    <text style="font-size: 8px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--ink, #1b1b1d)" x="68.68852" y="30.268017" transform="rotate(-0 68.68852 30.268017)">100</text>
+   </g>
+   <g id="packing_percentage-text_19">
+    <text style="font-size: 8px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--ink, #1b1b1d)" x="104.515431" y="30.268017" transform="rotate(-0 104.515431 30.268017)">100</text>
+   </g>
+   <g id="packing_percentage-text_20">
+    <text style="font-size: 8px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--ink, #1b1b1d)" x="140.342341" y="30.841572" transform="rotate(-0 140.342341 30.841572)">100</text>
+   </g>
+   <g id="packing_percentage-text_21">
+    <text style="font-size: 8px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--ink, #1b1b1d)" x="176.169252" y="30.268017" transform="rotate(-0 176.169252 30.268017)">100</text>
+   </g>
+   <g id="packing_percentage-text_22">
+    <text style="font-size: 8px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--ink, #1b1b1d)" x="211.996163" y="31.916165" transform="rotate(-0 211.996163 31.916165)">99</text>
+   </g>
+   <g id="packing_percentage-text_23">
+    <text style="font-size: 8px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--ink, #1b1b1d)" x="247.823073" y="31.438538" transform="rotate(-0 247.823073 31.438538)">99</text>
+   </g>
+   <g id="packing_percentage-text_24">
+    <text style="font-size: 8px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--ink, #1b1b1d)" x="283.649984" y="31.348344" transform="rotate(-0 283.649984 31.348344)">99</text>
+   </g>
+   <g id="packing_percentage-text_25">
+    <text style="font-size: 8px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--ink, #1b1b1d)" x="319.476894" y="31.007135" transform="rotate(-0 319.476894 31.007135)">99</text>
+   </g>
+   <g id="packing_percentage-text_26">
+    <text style="font-size: 8px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--ink, #1b1b1d)" x="355.303805" y="32.609059" transform="rotate(-0 355.303805 32.609059)">98</text>
+   </g>
+   <g id="packing_percentage-text_27">
+    <text style="font-size: 8px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--ink, #1b1b1d)" x="391.130716" y="32.111934" transform="rotate(-0 391.130716 32.111934)">98</text>
+   </g>
+   <g id="packing_percentage-text_28">
+    <text style="font-size: 8px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--ink, #1b1b1d)" x="83.019284" y="30.268017" transform="rotate(-0 83.019284 30.268017)">100</text>
+   </g>
+   <g id="packing_percentage-text_29">
+    <text style="font-size: 8px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--ink, #1b1b1d)" x="118.846195" y="30.268017" transform="rotate(-0 118.846195 30.268017)">100</text>
+   </g>
+   <g id="packing_percentage-text_30">
+    <text style="font-size: 8px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--ink, #1b1b1d)" x="154.673106" y="31.701905" transform="rotate(-0 154.673106 31.701905)">99</text>
+   </g>
+   <g id="packing_percentage-text_31">
+    <text style="font-size: 8px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--ink, #1b1b1d)" x="190.500016" y="30.268017" transform="rotate(-0 190.500016 30.268017)">100</text>
+   </g>
+   <g id="packing_percentage-text_32">
+    <text style="font-size: 8px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--ink, #1b1b1d)" x="226.326927" y="31.916165" transform="rotate(-0 226.326927 31.916165)">99</text>
+   </g>
+   <g id="packing_percentage-text_33">
+    <text style="font-size: 8px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--ink, #1b1b1d)" x="262.153837" y="31.438538" transform="rotate(-0 262.153837 31.438538)">99</text>
+   </g>
+   <g id="packing_percentage-text_34">
+    <text style="font-size: 8px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--ink, #1b1b1d)" x="297.980748" y="31.348344" transform="rotate(-0 297.980748 31.348344)">99</text>
+   </g>
+   <g id="packing_percentage-text_35">
+    <text style="font-size: 8px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--ink, #1b1b1d)" x="333.807659" y="31.450605" transform="rotate(-0 333.807659 31.450605)">99</text>
+   </g>
+   <g id="packing_percentage-text_36">
+    <text style="font-size: 8px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--ink, #1b1b1d)" x="369.634569" y="32.90169" transform="rotate(-0 369.634569 32.90169)">98</text>
+   </g>
+   <g id="packing_percentage-text_37">
+    <text style="font-size: 8px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--ink, #1b1b1d)" x="405.46148" y="32.597176" transform="rotate(-0 405.46148 32.597176)">98</text>
+   </g>
+   <g id="packing_percentage-legend_1">
+    <g id="packing_percentage-patch_44">
+     <path d="M 138.949219 15.94024
+L 158.949219 15.94024
+L 158.949219 8.94024
+L 138.949219 8.94024
+z
+" style="fill: var(--link, #24597a); fill-opacity: 0.4; stroke: var(--link, #24597a); stroke-linejoin: miter"/>
+    </g>
+    <g id="packing_percentage-text_38">
+     <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: start; fill: var(--ink, #1b1b1d)" x="164.949219" y="15.94024" transform="rotate(-0 164.949219 15.94024)">without rotations</text>
+    </g>
+    <g id="packing_percentage-patch_45">
+     <path d="M 250.960156 15.94024
+L 270.960156 15.94024
+L 270.960156 8.94024
+L 250.960156 8.94024
+z
+" style="fill: var(--warning, #b05a00); fill-opacity: 0.4; stroke: var(--warning, #b05a00); stroke-linejoin: miter"/>
+    </g>
+    <g id="packing_percentage-text_39">
+     <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: start; fill: var(--ink, #1b1b1d)" x="276.960156" y="15.94024" transform="rotate(-0 276.960156 15.94024)">with rotations</text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="packing_percentage-p1a4c1f5219">
+   <rect x="45.15024" y="27.40024" width="383.84952" height="119.29952"/>
+  </clipPath>
+ </defs>
+</svg>

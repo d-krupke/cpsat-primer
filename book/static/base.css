@@ -55,6 +55,7 @@
   --log: #30688e;
   --tune: #0b6e6e;
   --video: #8a3b3b;
+  --red: #b3261e;
   --serif: Libertinus, "Times New Roman", serif;
   --sans: "Libertinus Sans", "Segoe UI", sans-serif;
   --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas,
@@ -76,6 +77,7 @@
   --log: #7fb6da;
   --tune: #62bdbd;
   --video: #dc9292;
+  --red: #f08a80;
   color-scheme: dark;
 }
 

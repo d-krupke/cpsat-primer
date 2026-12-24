@@ -8,6 +8,7 @@ import re
 from collections.abc import Sequence
 from dataclasses import dataclass, field
 from html import escape
+from pathlib import Path
 
 from markdown_it import MarkdownIt
 from markdown_it.renderer import RendererHTML
@@ -146,6 +147,8 @@ class WebRenderer(RendererHTML):
         if is_badge(src):
             return escape(alt)
         path = local_image(src)
+        if path and path.with_suffix(".svg").is_file():
+            return inline_plot(path.with_suffix(".svg"), alt)
         url = path.relative_to(ROOT).as_posix() if path else src
         return f'<img src="{escape(url)}" alt="{escape(alt)}">'
 
@@ -259,6 +262,18 @@ class WebRenderer(RendererHTML):
     def html_inline(self, tokens, idx, options, env) -> str:
         self._book.report(self._chapter, f"HTML in text: {tokens[idx].content}")
         return ""
+
+
+def inline_plot(path: Path, alt: str) -> str:
+    """A plot as part of the page, so that it follows the light or dark theme.
+
+    `python -m plots` writes these files, see `plots/output.py`.
+    """
+    if alt.endswith(".png"):  # some chapters only repeat the name of the file
+        alt = Path(alt).stem.replace("_", " ")
+    attributes = f'class="plot" role="img" aria-label="{escape(alt)}"'
+    svg = path.read_text(encoding="utf-8").strip()
+    return svg.replace("<svg ", f"<svg {attributes} data-pagefind-ignore ", 1)
 
 
 def _name_tag(number: int, stands_out: bool) -> str:

@@ -118,7 +118,7 @@ def test_chart_is_there_before_the_first_run(browser, url, name):
     """The stored solution is shown at once, without loading the solver."""
     with widget(browser, url, "advanced_modelling", name) as root:
         assert root.locator(".example-chart svg").is_visible()
-        assert root.locator("figure img").count() == 0
+        assert root.locator("figure :is(img, .plot)").count() == 0
         loaded = "performance.getEntriesByType('resource').map((r) => r.name)"
         assert not any(".wasm" in each for each in root.page.evaluate(loaded))
 

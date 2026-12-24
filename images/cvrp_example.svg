@@ -1,0 +1,443 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 367.2 331.2" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <g id="cvrp_example-figure_1">
+  <g id="cvrp_example-patch_1">
+   <path d="M 0 331.2
+L 367.2 331.2
+L 367.2 0
+L 0 0
+L 0 331.2
+z
+" style="fill: none"/>
+  </g>
+  <g id="cvrp_example-axes_1">
+   <g id="cvrp_example-line2d_1">
+    <path d="M 171.223844 175.442637
+L 45.988934 177.50533
+L 48.051627 206.088356
+L 73.393279 289.480073
+L 115.531143 284.765347
+L 171.223844 175.442637
+" clip-path="url(#cvrp_example-p9818abbe65)" style="fill: none; stroke: var(--link, #24597a); stroke-width: 1.8; stroke-linecap: square"/>
+   </g>
+   <g id="cvrp_example-line2d_2">
+    <path d="M 171.223844 175.442637
+L 224.559182 273.862543
+L 245.480779 314.527055
+L 194.208134 246.163527
+L 171.223844 175.442637
+" clip-path="url(#cvrp_example-p9818abbe65)" style="fill: none; stroke: var(--warning, #b05a00); stroke-width: 1.8; stroke-linecap: square"/>
+   </g>
+   <g id="cvrp_example-line2d_3">
+    <path d="M 171.223844 175.442637
+L 289.681335 264.727761
+L 281.430565 309.812329
+L 300.584139 298.025513
+L 327.693814 263.84375
+L 295.869413 242.922153
+L 171.223844 175.442637
+" clip-path="url(#cvrp_example-p9818abbe65)" style="fill: none; stroke: var(--book, #7a3fa0); stroke-width: 1.8; stroke-linecap: square"/>
+   </g>
+   <g id="cvrp_example-line2d_4">
+    <path d="M 171.223844 175.442637
+L 191.26143 155.994392
+L 232.220612 121.812629
+L 279.367872 115.624551
+L 259.919627 195.774893
+L 171.223844 175.442637
+" clip-path="url(#cvrp_example-p9818abbe65)" style="fill: none; stroke: var(--tip, #33803a); stroke-width: 1.8; stroke-linecap: square"/>
+   </g>
+   <g id="cvrp_example-line2d_5">
+    <path d="M 171.223844 175.442637
+L 206.87896 95.292295
+L 255.204901 70.245313
+L 297.932106 64.351905
+L 317.675021 99.41768
+L 306.477547 120.633947
+L 171.223844 175.442637
+" clip-path="url(#cvrp_example-p9818abbe65)" style="fill: none; stroke: var(--link, #24597a); stroke-width: 1.8; stroke-linecap: square"/>
+   </g>
+   <g id="cvrp_example-line2d_6">
+    <path d="M 171.223844 175.442637
+L 139.988784 127.411366
+L 116.709825 113.267188
+L 117.888506 130.063399
+L 171.223844 175.442637
+" clip-path="url(#cvrp_example-p9818abbe65)" style="fill: none; stroke: var(--warning, #b05a00); stroke-width: 1.8; stroke-linecap: square"/>
+   </g>
+   <g id="cvrp_example-line2d_7">
+    <path d="M 171.223844 175.442637
+L 134.979388 49.029046
+L 116.120484 41.072945
+L 39.506186 112.088506
+L 63.669157 139.198181
+L 171.223844 175.442637
+" clip-path="url(#cvrp_example-p9818abbe65)" style="fill: none; stroke: var(--book, #7a3fa0); stroke-width: 1.8; stroke-linecap: square"/>
+   </g>
+   <g id="cvrp_example-line2d_8">
+    <path d="M 171.223844 175.442637
+L 144.40884 170.727911
+L 108.753724 158.351755
+L 103.154987 140.082192
+L 171.223844 175.442637
+" clip-path="url(#cvrp_example-p9818abbe65)" style="fill: none; stroke: var(--tip, #33803a); stroke-width: 1.8; stroke-linecap: square"/>
+   </g>
+   <g id="cvrp_example-line2d_9">
+    <defs>
+     <path id="cvrp_example-mb86df851f8" d="M 0 6
+C 1.591219 6 3.117479 5.367802 4.242641 4.242641
+C 5.367802 3.117479 6 1.591219 6 0
+C 6 -1.591219 5.367802 -3.117479 4.242641 -4.242641
+C 3.117479 -5.367802 1.591219 -6 0 -6
+C -1.591219 -6 -3.117479 -5.367802 -4.242641 -4.242641
+C -5.367802 -3.117479 -6 -1.591219 -6 0
+C -6 1.591219 -5.367802 3.117479 -4.242641 4.242641
+C -3.117479 5.367802 -1.591219 6 0 6
+z
+" style="stroke: var(--link, #24597a); stroke-width: 1.4"/>
+    </defs>
+    <g clip-path="url(#cvrp_example-p9818abbe65)">
+     <use xlink:href="#cvrp_example-mb86df851f8" x="45.988934" y="177.50533" style="fill: var(--paper, #fdfdfd); stroke: var(--link, #24597a); stroke-width: 1.4"/>
+    </g>
+   </g>
+   <g id="cvrp_example-line2d_10">
+    <g clip-path="url(#cvrp_example-p9818abbe65)">
+     <use xlink:href="#cvrp_example-mb86df851f8" x="48.051627" y="206.088356" style="fill: var(--paper, #fdfdfd); stroke: var(--link, #24597a); stroke-width: 1.4"/>
+    </g>
+   </g>
+   <g id="cvrp_example-line2d_11">
+    <g clip-path="url(#cvrp_example-p9818abbe65)">
+     <use xlink:href="#cvrp_example-mb86df851f8" x="73.393279" y="289.480073" style="fill: var(--paper, #fdfdfd); stroke: var(--link, #24597a); stroke-width: 1.4"/>
+    </g>
+   </g>
+   <g id="cvrp_example-line2d_12">
+    <g clip-path="url(#cvrp_example-p9818abbe65)">
+     <use xlink:href="#cvrp_example-mb86df851f8" x="115.531143" y="284.765347" style="fill: var(--paper, #fdfdfd); stroke: var(--link, #24597a); stroke-width: 1.4"/>
+    </g>
+   </g>
+   <g id="cvrp_example-line2d_13">
+    <defs>
+     <path id="cvrp_example-m1ab5792143" d="M 0 6
+C 1.591219 6 3.117479 5.367802 4.242641 4.242641
+C 5.367802 3.117479 6 1.591219 6 0
+C 6 -1.591219 5.367802 -3.117479 4.242641 -4.242641
+C 3.117479 -5.367802 1.591219 -6 0 -6
+C -1.591219 -6 -3.117479 -5.367802 -4.242641 -4.242641
+C -5.367802 -3.117479 -6 -1.591219 -6 0
+C -6 1.591219 -5.367802 3.117479 -4.242641 4.242641
+C -3.117479 5.367802 -1.591219 6 0 6
+z
+" style="stroke: var(--warning, #b05a00); stroke-width: 1.4"/>
+    </defs>
+    <g clip-path="url(#cvrp_example-p9818abbe65)">
+     <use xlink:href="#cvrp_example-m1ab5792143" x="224.559182" y="273.862543" style="fill: var(--paper, #fdfdfd); stroke: var(--warning, #b05a00); stroke-width: 1.4"/>
+    </g>
+   </g>
+   <g id="cvrp_example-line2d_14">
+    <g clip-path="url(#cvrp_example-p9818abbe65)">
+     <use xlink:href="#cvrp_example-m1ab5792143" x="245.480779" y="314.527055" style="fill: var(--paper, #fdfdfd); stroke: var(--warning, #b05a00); stroke-width: 1.4"/>
+    </g>
+   </g>
+   <g id="cvrp_example-line2d_15">
+    <g clip-path="url(#cvrp_example-p9818abbe65)">
+     <use xlink:href="#cvrp_example-m1ab5792143" x="194.208134" y="246.163527" style="fill: var(--paper, #fdfdfd); stroke: var(--warning, #b05a00); stroke-width: 1.4"/>
+    </g>
+   </g>
+   <g id="cvrp_example-line2d_16">
+    <defs>
+     <path id="cvrp_example-m8b3752cd87" d="M 0 6
+C 1.591219 6 3.117479 5.367802 4.242641 4.242641
+C 5.367802 3.117479 6 1.591219 6 0
+C 6 -1.591219 5.367802 -3.117479 4.242641 -4.242641
+C 3.117479 -5.367802 1.591219 -6 0 -6
+C -1.591219 -6 -3.117479 -5.367802 -4.242641 -4.242641
+C -5.367802 -3.117479 -6 -1.591219 -6 0
+C -6 1.591219 -5.367802 3.117479 -4.242641 4.242641
+C -3.117479 5.367802 -1.591219 6 0 6
+z
+" style="stroke: var(--book, #7a3fa0); stroke-width: 1.4"/>
+    </defs>
+    <g clip-path="url(#cvrp_example-p9818abbe65)">
+     <use xlink:href="#cvrp_example-m8b3752cd87" x="289.681335" y="264.727761" style="fill: var(--paper, #fdfdfd); stroke: var(--book, #7a3fa0); stroke-width: 1.4"/>
+    </g>
+   </g>
+   <g id="cvrp_example-line2d_17">
+    <g clip-path="url(#cvrp_example-p9818abbe65)">
+     <use xlink:href="#cvrp_example-m8b3752cd87" x="281.430565" y="309.812329" style="fill: var(--paper, #fdfdfd); stroke: var(--book, #7a3fa0); stroke-width: 1.4"/>
+    </g>
+   </g>
+   <g id="cvrp_example-line2d_18">
+    <g clip-path="url(#cvrp_example-p9818abbe65)">
+     <use xlink:href="#cvrp_example-m8b3752cd87" x="300.584139" y="298.025513" style="fill: var(--paper, #fdfdfd); stroke: var(--book, #7a3fa0); stroke-width: 1.4"/>
+    </g>
+   </g>
+   <g id="cvrp_example-line2d_19">
+    <g clip-path="url(#cvrp_example-p9818abbe65)">
+     <use xlink:href="#cvrp_example-m8b3752cd87" x="327.693814" y="263.84375" style="fill: var(--paper, #fdfdfd); stroke: var(--book, #7a3fa0); stroke-width: 1.4"/>
+    </g>
+   </g>
+   <g id="cvrp_example-line2d_20">
+    <g clip-path="url(#cvrp_example-p9818abbe65)">
+     <use xlink:href="#cvrp_example-m8b3752cd87" x="295.869413" y="242.922153" style="fill: var(--paper, #fdfdfd); stroke: var(--book, #7a3fa0); stroke-width: 1.4"/>
+    </g>
+   </g>
+   <g id="cvrp_example-line2d_21">
+    <defs>
+     <path id="cvrp_example-m1a1c0121e0" d="M 0 6
+C 1.591219 6 3.117479 5.367802 4.242641 4.242641
+C 5.367802 3.117479 6 1.591219 6 0
+C 6 -1.591219 5.367802 -3.117479 4.242641 -4.242641
+C 3.117479 -5.367802 1.591219 -6 0 -6
+C -1.591219 -6 -3.117479 -5.367802 -4.242641 -4.242641
+C -5.367802 -3.117479 -6 -1.591219 -6 0
+C -6 1.591219 -5.367802 3.117479 -4.242641 4.242641
+C -3.117479 5.367802 -1.591219 6 0 6
+z
+" style="stroke: var(--tip, #33803a); stroke-width: 1.4"/>
+    </defs>
+    <g clip-path="url(#cvrp_example-p9818abbe65)">
+     <use xlink:href="#cvrp_example-m1a1c0121e0" x="191.26143" y="155.994392" style="fill: var(--paper, #fdfdfd); stroke: var(--tip, #33803a); stroke-width: 1.4"/>
+    </g>
+   </g>
+   <g id="cvrp_example-line2d_22">
+    <g clip-path="url(#cvrp_example-p9818abbe65)">
+     <use xlink:href="#cvrp_example-m1a1c0121e0" x="232.220612" y="121.812629" style="fill: var(--paper, #fdfdfd); stroke: var(--tip, #33803a); stroke-width: 1.4"/>
+    </g>
+   </g>
+   <g id="cvrp_example-line2d_23">
+    <g clip-path="url(#cvrp_example-p9818abbe65)">
+     <use xlink:href="#cvrp_example-m1a1c0121e0" x="279.367872" y="115.624551" style="fill: var(--paper, #fdfdfd); stroke: var(--tip, #33803a); stroke-width: 1.4"/>
+    </g>
+   </g>
+   <g id="cvrp_example-line2d_24">
+    <g clip-path="url(#cvrp_example-p9818abbe65)">
+     <use xlink:href="#cvrp_example-m1a1c0121e0" x="259.919627" y="195.774893" style="fill: var(--paper, #fdfdfd); stroke: var(--tip, #33803a); stroke-width: 1.4"/>
+    </g>
+   </g>
+   <g id="cvrp_example-line2d_25">
+    <g clip-path="url(#cvrp_example-p9818abbe65)">
+     <use xlink:href="#cvrp_example-mb86df851f8" x="206.87896" y="95.292295" style="fill: var(--paper, #fdfdfd); stroke: var(--link, #24597a); stroke-width: 1.4"/>
+    </g>
+   </g>
+   <g id="cvrp_example-line2d_26">
+    <g clip-path="url(#cvrp_example-p9818abbe65)">
+     <use xlink:href="#cvrp_example-mb86df851f8" x="255.204901" y="70.245313" style="fill: var(--paper, #fdfdfd); stroke: var(--link, #24597a); stroke-width: 1.4"/>
+    </g>
+   </g>
+   <g id="cvrp_example-line2d_27">
+    <g clip-path="url(#cvrp_example-p9818abbe65)">
+     <use xlink:href="#cvrp_example-mb86df851f8" x="297.932106" y="64.351905" style="fill: var(--paper, #fdfdfd); stroke: var(--link, #24597a); stroke-width: 1.4"/>
+    </g>
+   </g>
+   <g id="cvrp_example-line2d_28">
+    <g clip-path="url(#cvrp_example-p9818abbe65)">
+     <use xlink:href="#cvrp_example-mb86df851f8" x="317.675021" y="99.41768" style="fill: var(--paper, #fdfdfd); stroke: var(--link, #24597a); stroke-width: 1.4"/>
+    </g>
+   </g>
+   <g id="cvrp_example-line2d_29">
+    <g clip-path="url(#cvrp_example-p9818abbe65)">
+     <use xlink:href="#cvrp_example-mb86df851f8" x="306.477547" y="120.633947" style="fill: var(--paper, #fdfdfd); stroke: var(--link, #24597a); stroke-width: 1.4"/>
+    </g>
+   </g>
+   <g id="cvrp_example-line2d_30">
+    <g clip-path="url(#cvrp_example-p9818abbe65)">
+     <use xlink:href="#cvrp_example-m1ab5792143" x="139.988784" y="127.411366" style="fill: var(--paper, #fdfdfd); stroke: var(--warning, #b05a00); stroke-width: 1.4"/>
+    </g>
+   </g>
+   <g id="cvrp_example-line2d_31">
+    <g clip-path="url(#cvrp_example-p9818abbe65)">
+     <use xlink:href="#cvrp_example-m1ab5792143" x="116.709825" y="113.267188" style="fill: var(--paper, #fdfdfd); stroke: var(--warning, #b05a00); stroke-width: 1.4"/>
+    </g>
+   </g>
+   <g id="cvrp_example-line2d_32">
+    <g clip-path="url(#cvrp_example-p9818abbe65)">
+     <use xlink:href="#cvrp_example-m1ab5792143" x="117.888506" y="130.063399" style="fill: var(--paper, #fdfdfd); stroke: var(--warning, #b05a00); stroke-width: 1.4"/>
+    </g>
+   </g>
+   <g id="cvrp_example-line2d_33">
+    <g clip-path="url(#cvrp_example-p9818abbe65)">
+     <use xlink:href="#cvrp_example-m8b3752cd87" x="134.979388" y="49.029046" style="fill: var(--paper, #fdfdfd); stroke: var(--book, #7a3fa0); stroke-width: 1.4"/>
+    </g>
+   </g>
+   <g id="cvrp_example-line2d_34">
+    <g clip-path="url(#cvrp_example-p9818abbe65)">
+     <use xlink:href="#cvrp_example-m8b3752cd87" x="116.120484" y="41.072945" style="fill: var(--paper, #fdfdfd); stroke: var(--book, #7a3fa0); stroke-width: 1.4"/>
+    </g>
+   </g>
+   <g id="cvrp_example-line2d_35">
+    <g clip-path="url(#cvrp_example-p9818abbe65)">
+     <use xlink:href="#cvrp_example-m8b3752cd87" x="39.506186" y="112.088506" style="fill: var(--paper, #fdfdfd); stroke: var(--book, #7a3fa0); stroke-width: 1.4"/>
+    </g>
+   </g>
+   <g id="cvrp_example-line2d_36">
+    <g clip-path="url(#cvrp_example-p9818abbe65)">
+     <use xlink:href="#cvrp_example-m8b3752cd87" x="63.669157" y="139.198181" style="fill: var(--paper, #fdfdfd); stroke: var(--book, #7a3fa0); stroke-width: 1.4"/>
+    </g>
+   </g>
+   <g id="cvrp_example-line2d_37">
+    <g clip-path="url(#cvrp_example-p9818abbe65)">
+     <use xlink:href="#cvrp_example-m1a1c0121e0" x="144.40884" y="170.727911" style="fill: var(--paper, #fdfdfd); stroke: var(--tip, #33803a); stroke-width: 1.4"/>
+    </g>
+   </g>
+   <g id="cvrp_example-line2d_38">
+    <g clip-path="url(#cvrp_example-p9818abbe65)">
+     <use xlink:href="#cvrp_example-m1a1c0121e0" x="108.753724" y="158.351755" style="fill: var(--paper, #fdfdfd); stroke: var(--tip, #33803a); stroke-width: 1.4"/>
+    </g>
+   </g>
+   <g id="cvrp_example-line2d_39">
+    <g clip-path="url(#cvrp_example-p9818abbe65)">
+     <use xlink:href="#cvrp_example-m1a1c0121e0" x="103.154987" y="140.082192" style="fill: var(--paper, #fdfdfd); stroke: var(--tip, #33803a); stroke-width: 1.4"/>
+    </g>
+   </g>
+   <g id="cvrp_example-text_1">
+    <text style="font-size: 8.5px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--ink, #1b1b1d)" x="45.988934" y="181.30483" transform="rotate(-0 45.988934 181.30483)">1</text>
+   </g>
+   <g id="cvrp_example-text_2">
+    <text style="font-size: 8.5px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--ink, #1b1b1d)" x="48.051627" y="209.887856" transform="rotate(-0 48.051627 209.887856)">4</text>
+   </g>
+   <g id="cvrp_example-text_3">
+    <text style="font-size: 8.5px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--ink, #1b1b1d)" x="73.393279" y="293.279573" transform="rotate(-0 73.393279 293.279573)">5</text>
+   </g>
+   <g id="cvrp_example-text_4">
+    <text style="font-size: 8.5px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--ink, #1b1b1d)" x="115.531143" y="288.564847" transform="rotate(-0 115.531143 288.564847)">2</text>
+   </g>
+   <g id="cvrp_example-text_5">
+    <text style="font-size: 8.5px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--ink, #1b1b1d)" x="224.559182" y="277.662043" transform="rotate(-0 224.559182 277.662043)">3</text>
+   </g>
+   <g id="cvrp_example-text_6">
+    <text style="font-size: 8.5px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--ink, #1b1b1d)" x="245.480779" y="318.326555" transform="rotate(-0 245.480779 318.326555)">5</text>
+   </g>
+   <g id="cvrp_example-text_7">
+    <text style="font-size: 8.5px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--ink, #1b1b1d)" x="194.208134" y="249.963027" transform="rotate(-0 194.208134 249.963027)">4</text>
+   </g>
+   <g id="cvrp_example-text_8">
+    <text style="font-size: 8.5px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--ink, #1b1b1d)" x="289.681335" y="268.527261" transform="rotate(-0 289.681335 268.527261)">2</text>
+   </g>
+   <g id="cvrp_example-text_9">
+    <text style="font-size: 8.5px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--ink, #1b1b1d)" x="281.430565" y="313.611829" transform="rotate(-0 281.430565 313.611829)">4</text>
+   </g>
+   <g id="cvrp_example-text_10">
+    <text style="font-size: 8.5px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--ink, #1b1b1d)" x="300.584139" y="301.825013" transform="rotate(-0 300.584139 301.825013)">2</text>
+   </g>
+   <g id="cvrp_example-text_11">
+    <text style="font-size: 8.5px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--ink, #1b1b1d)" x="327.693814" y="267.64325" transform="rotate(-0 327.693814 267.64325)">1</text>
+   </g>
+   <g id="cvrp_example-text_12">
+    <text style="font-size: 8.5px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--ink, #1b1b1d)" x="295.869413" y="246.721653" transform="rotate(-0 295.869413 246.721653)">5</text>
+   </g>
+   <g id="cvrp_example-text_13">
+    <text style="font-size: 8.5px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--ink, #1b1b1d)" x="191.26143" y="159.793892" transform="rotate(-0 191.26143 159.793892)">4</text>
+   </g>
+   <g id="cvrp_example-text_14">
+    <text style="font-size: 8.5px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--ink, #1b1b1d)" x="232.220612" y="125.612129" transform="rotate(-0 232.220612 125.612129)">1</text>
+   </g>
+   <g id="cvrp_example-text_15">
+    <text style="font-size: 8.5px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--ink, #1b1b1d)" x="279.367872" y="119.424051" transform="rotate(-0 279.367872 119.424051)">5</text>
+   </g>
+   <g id="cvrp_example-text_16">
+    <text style="font-size: 8.5px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--ink, #1b1b1d)" x="259.919627" y="199.574393" transform="rotate(-0 259.919627 199.574393)">5</text>
+   </g>
+   <g id="cvrp_example-text_17">
+    <text style="font-size: 8.5px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--ink, #1b1b1d)" x="206.87896" y="99.091795" transform="rotate(-0 206.87896 99.091795)">2</text>
+   </g>
+   <g id="cvrp_example-text_18">
+    <text style="font-size: 8.5px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--ink, #1b1b1d)" x="255.204901" y="74.044813" transform="rotate(-0 255.204901 74.044813)">3</text>
+   </g>
+   <g id="cvrp_example-text_19">
+    <text style="font-size: 8.5px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--ink, #1b1b1d)" x="297.932106" y="68.151405" transform="rotate(-0 297.932106 68.151405)">3</text>
+   </g>
+   <g id="cvrp_example-text_20">
+    <text style="font-size: 8.5px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--ink, #1b1b1d)" x="317.675021" y="103.21718" transform="rotate(-0 317.675021 103.21718)">2</text>
+   </g>
+   <g id="cvrp_example-text_21">
+    <text style="font-size: 8.5px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--ink, #1b1b1d)" x="306.477547" y="124.433447" transform="rotate(-0 306.477547 124.433447)">5</text>
+   </g>
+   <g id="cvrp_example-text_22">
+    <text style="font-size: 8.5px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--ink, #1b1b1d)" x="139.988784" y="131.210866" transform="rotate(-0 139.988784 131.210866)">3</text>
+   </g>
+   <g id="cvrp_example-text_23">
+    <text style="font-size: 8.5px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--ink, #1b1b1d)" x="116.709825" y="117.066688" transform="rotate(-0 116.709825 117.066688)">4</text>
+   </g>
+   <g id="cvrp_example-text_24">
+    <text style="font-size: 8.5px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--ink, #1b1b1d)" x="117.888506" y="133.862899" transform="rotate(-0 117.888506 133.862899)">4</text>
+   </g>
+   <g id="cvrp_example-text_25">
+    <text style="font-size: 8.5px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--ink, #1b1b1d)" x="134.979388" y="52.828546" transform="rotate(-0 134.979388 52.828546)">4</text>
+   </g>
+   <g id="cvrp_example-text_26">
+    <text style="font-size: 8.5px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--ink, #1b1b1d)" x="116.120484" y="44.872445" transform="rotate(-0 116.120484 44.872445)">2</text>
+   </g>
+   <g id="cvrp_example-text_27">
+    <text style="font-size: 8.5px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--ink, #1b1b1d)" x="39.506186" y="115.888006" transform="rotate(-0 39.506186 115.888006)">4</text>
+   </g>
+   <g id="cvrp_example-text_28">
+    <text style="font-size: 8.5px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--ink, #1b1b1d)" x="63.669157" y="142.997681" transform="rotate(-0 63.669157 142.997681)">5</text>
+   </g>
+   <g id="cvrp_example-text_29">
+    <text style="font-size: 8.5px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--ink, #1b1b1d)" x="144.40884" y="174.527411" transform="rotate(-0 144.40884 174.527411)">2</text>
+   </g>
+   <g id="cvrp_example-text_30">
+    <text style="font-size: 8.5px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--ink, #1b1b1d)" x="108.753724" y="162.151255" transform="rotate(-0 108.753724 162.151255)">5</text>
+   </g>
+   <g id="cvrp_example-text_31">
+    <text style="font-size: 8.5px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--ink, #1b1b1d)" x="103.154987" y="143.881692" transform="rotate(-0 103.154987 143.881692)">5</text>
+   </g>
+   <g id="cvrp_example-line2d_40">
+    <defs>
+     <path id="cvrp_example-mabf2d6dc93" d="M -6 6
+L 6 6
+L 6 -6
+L -6 -6
+z
+" style="stroke: var(--ink, #1b1b1d); stroke-linejoin: miter"/>
+    </defs>
+    <g clip-path="url(#cvrp_example-p9818abbe65)">
+     <use xlink:href="#cvrp_example-mabf2d6dc93" x="171.223844" y="175.442637" style="fill: var(--ink, #1b1b1d); stroke: var(--ink, #1b1b1d); stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="cvrp_example-legend_1">
+    <g id="cvrp_example-line2d_41">
+     <defs>
+      <path id="cvrp_example-me4c3e2005e" d="M -5 5
+L 5 5
+L 5 -5
+L -5 -5
+z
+" style="stroke: var(--ink, #1b1b1d); stroke-linejoin: miter"/>
+     </defs>
+     <g>
+      <use xlink:href="#cvrp_example-me4c3e2005e" x="94.964844" y="12.44024" style="fill: var(--ink, #1b1b1d); stroke: var(--ink, #1b1b1d); stroke-linejoin: miter"/>
+     </g>
+    </g>
+    <g id="cvrp_example-text_32">
+     <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: start; fill: var(--ink, #1b1b1d)" x="110.964844" y="15.94024" transform="rotate(-0 110.964844 15.94024)">depot</text>
+    </g>
+    <g id="cvrp_example-line2d_42">
+     <defs>
+      <path id="cvrp_example-md283dcfc48" d="M 0 5
+C 1.326016 5 2.597899 4.473168 3.535534 3.535534
+C 4.473168 2.597899 5 1.326016 5 0
+C 5 -1.326016 4.473168 -2.597899 3.535534 -3.535534
+C 2.597899 -4.473168 1.326016 -5 0 -5
+C -1.326016 -5 -2.597899 -4.473168 -3.535534 -3.535534
+C -4.473168 -2.597899 -5 -1.326016 -5 0
+C -5 1.326016 -4.473168 2.597899 -3.535534 3.535534
+C -2.597899 4.473168 -1.326016 5 0 5
+z
+" style="stroke: var(--slate, #3f4a52)"/>
+     </defs>
+     <g>
+      <use xlink:href="#cvrp_example-md283dcfc48" x="158.494531" y="12.44024" style="fill: var(--paper, #fdfdfd); stroke: var(--slate, #3f4a52)"/>
+     </g>
+    </g>
+    <g id="cvrp_example-text_33">
+     <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: start; fill: var(--ink, #1b1b1d)" x="174.494531" y="15.94024" transform="rotate(-0 174.494531 15.94024)">customer with its demand</text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="cvrp_example-p9818abbe65">
+   <rect x="25.096805" y="27.40024" width="317.006391" height="300.79952"/>
+  </clipPath>
+ </defs>
+</svg>
