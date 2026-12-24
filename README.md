@@ -3386,55 +3386,45 @@ lower and upper bounds.
 An example log might look like this:
 
 ```
-Starting CP-SAT solver v9.10.4067
-Parameters: max_time_in_seconds: 30 log_search_progress: true relative_gap_limit: 0.01
-Setting number of workers to 16
+Starting CP-SAT solver v9.15.6755
+Parameters: max_time_in_seconds: 30 log_search_progress: true num_workers: 16
 
-Initial optimization model '': (model_fingerprint: 0x1d316fc2ae4c02b1)
-#Variables: 450 (#bools: 276 #ints: 6 in objective)
-  - 342 Booleans in [0,1]
-  - 12 in [0][10][20][30][40][50][60][70][80][90][100]
-  - 6 in [0][10][20][30][40][100]
-  - 6 in [0][80][100]
-  - 6 in [0][100]
-  - 6 in [0,1][34][67][100]
-  - 12 in [0,6]
-  - 18 in [0,7]
-  - 6 in [0,35]
-  - 6 in [0,36]
-  - 6 in [0,100]
-  - 12 in [21,57]
-  - 12 in [22,57]
-#kBoolOr: 30 (#literals: 72)
-#kLinear1: 33 (#enforced: 12)
-#kLinear2: 1'811
-#kLinear3: 36
-#kLinearN: 94 (#terms: 1'392)
+Initial optimization model '': (model_fingerprint: 0x9acc4307ede83c73)
+#Variables: 1'000 (#bools: 240 #ints: 480 in objective) (760 primary variables)
+  - 280 Booleans in [0,1]
+  - 240 in [0][20][30][40][60][100]
+  - 65 in [0,15]
+  - 54 in [0,30]
+  - 65 in [0,45]
+  - 56 in [0,60]
+  - 240 in [0,80]
+#kAtMostOne: 60 (#literals: 240)
+#kBoolOr: 40 (#literals: 240)
+#kLinear1: 240 (#enforced: 240)
+#kLinear3: 40
+#kLinearN: 206 (#terms: 1'280)
 
 Starting presolve at 0.00s
-  3.26e-04s  0.00e+00d  [DetectDominanceRelations]
-  6.60e-03s  0.00e+00d  [PresolveToFixPoint] #num_loops=4 #num_dual_strengthening=3
-  2.69e-05s  0.00e+00d  [ExtractEncodingFromLinear] #potential_supersets=44 #potential_subsets=12
-[Symmetry] Graph for symmetry has 2'224 nodes and 5'046 arcs.
-[Symmetry] Symmetry computation done. time: 0.000374304 dtime: 0.00068988
-[Symmetry] #generators: 2, average support size: 12
-[Symmetry] 12 orbits with sizes: 2,2,2,2,2,2,2,2,2,2,...
-[Symmetry] Found orbitope of size 6 x 2
-[SAT presolve] num removable Booleans: 0 / 309
+  2.46e-04s  0.00e+00d  [DetectDominanceRelations]
+  2.02e-03s  0.00e+00d  [PresolveToFixPoint] #num_loops=2 #num_dual_strengthening=1
+  7.52e-06s  0.00e+00d  [ExtractEncodingFromLinear] #potential_supersets=60
+  3.81e-05s  0.00e+00d  [DetectDuplicateColumns]
+  2.57e-04s  0.00e+00d  [DetectDuplicateConstraints]
+[Symmetry] Graph for symmetry has 3'276 nodes and 3'900 arcs.
+[Symmetry] Symmetry computation done. time: 0.000313848 dtime: 0.00071502
+[SAT presolve] num removable Booleans: 0 / 240
 [SAT presolve] num trivial clauses: 0
-[SAT presolve] [0s] clauses:570 literals:1152 vars:303 one_side_vars:268 simple_definition:35 singleton_clauses:0
-[SAT presolve] [3.0778e-05s] clauses:570 literals:1152 vars:303 one_side_vars:268 simple_definition:35 singleton_clauses:0
-[SAT presolve] [4.6758e-05s] clauses:570 literals:1152 vars:303 one_side_vars:268 simple_definition:35 singleton_clauses:0
-  1.10e-02s  9.68e-03d  [Probe] #probed=1'738 #new_bounds=12 #new_binary_clauses=1'111
-  2.34e-03s  0.00e+00d  [MaxClique] Merged 602(1374 literals) into 506(1960 literals) at_most_ones.
-  3.31e-04s  0.00e+00d  [DetectDominanceRelations]
-  1.89e-03s  0.00e+00d  [PresolveToFixPoint] #num_loops=2 #num_dual_strengthening=1
-  5.45e-04s  0.00e+00d  [ProcessAtMostOneAndLinear]
-  8.19e-04s  0.00e+00d  [DetectDuplicateConstraints] #without_enforcements=306
-  8.62e-05s  7.21e-06d  [DetectDominatedLinearConstraints] #relevant_constraints=114 #num_inclusions=42
-  1.94e-05s  0.00e+00d  [DetectDifferentVariables]
-  1.90e-04s  8.39e-06d  [ProcessSetPPC] #relevant_constraints=560 #num_inclusions=24
-  2.01e-05s  0.00e+00d  [FindAlmostIdenticalLinearConstraints]
+[SAT presolve] [0s] clauses:40 literals:240 vars:150 one_side_vars:150 simple_definition:0 singleton_clauses:0
+[SAT presolve] [1.083e-05s] clauses:40 literals:240 vars:150 one_side_vars:150 simple_definition:0 singleton_clauses:0
+[SAT presolve] [2.0919e-05s] clauses:40 literals:240 vars:150 one_side_vars:150 simple_definition:0 singleton_clauses:0
+  2.89e-04s  0.00e+00d  [DetectDuplicateConstraintsWithDifferentEnforcements]
+  1.96e-03s  6.42e-04d  [Probe] #probed=1'040
+  5.67e-05s  5.22e-05d  [MaxClique]
+  2.22e-04s  0.00e+00d  [DetectDominanceRelations]
+  1.25e-03s  0.00e+00d  [PresolveToFixPoint] #num_loops=1 #num_dual_strengthening=1
+  9.34e-05s  0.00e+00d  [ProcessAtMostOneAndLinear]
+  2.56e-04s  0.00e+00d  [DetectDuplicateConstraints]
+  2.44e-04s  0.00e+00d  [DetectDuplicateConstraintsWithDifferentEnforcements]
 ...
 ```
 
@@ -3655,13 +3645,15 @@ solver.log_callback = lambda msg: print("LOG:", msg)  # (str) -> None
 ### Parallelization
 
 CP-SAT is a portfolio-solver that uses different techniques to solve the
-problem. There is some information exchange between the different workers, but
-it does not split the solution space into different parts, thus, it does not
-parallelize the branch-and-bound algorithm as MIP-solvers do. This can lead to
-some redundancy in the search, but running different techniques in parallel will
-also increase the chance of running the right technique. Predicting which
-technique will be the best for a specific problem is often hard, thus, this
-parallelization can be quite useful.
+problem. There is some information exchange between the different workers, such
+as solutions, bounds, and short clauses, but most of them search the whole
+solution space on their own. This can lead to some redundancy in the search, but
+running different techniques in parallel will also increase the chance of
+running the right technique. Predicting which technique will be the best for a
+specific problem is often hard, thus, this parallelization can be quite useful.
+Only with many workers does CP-SAT additionally use a few workers
+(`shared_tree`) that split the search tree among them, similar to the parallel
+branch-and-bound algorithm of MIP-solvers.
 
 By default, CP-SAT leverages all available cores (including hyperthreading). You
 can control the parallelization of CP-SAT by setting the number of search
@@ -3681,40 +3673,60 @@ solver.parameters.num_workers = 8  # use 8 cores
 > workers might also decrease the overall chance of one of them making progress,
 > as there are fewer directions being explored simultaneously.
 
-Here are the solvers used by CP-SAT 9.9 on different parallelization levels for
+Here are the solvers used by CP-SAT 9.15 on different parallelization levels for
 an optimization problem and no additional specifications (e.g., decision
 strategies). Each row describes the addition of various solvers with respect to
-the previous row. Note that some parameters/constraints/objectives can change
-the parallelization strategy. Also check
+the previous row, and a number in brackets is the new number of workers with
+this strategy. Note that some parameters/constraints/objectives can change the
+parallelization strategy, and that the strategies change with every version. You
+can create the lists for your version with
+[log_example.py](https://github.com/d-krupke/cpsat-primer/blob/main/examples/log_example.py).
+Also check
 [the official documentation](https://github.com/google/or-tools/blob/main/ortools/sat/docs/troubleshooting.md#improving-performance-with-multiple-workers).
 
 <!-- pdf: size=tiny -->
 
-| # Workers | Full Problem Subsolvers                                                        | First Solution Subsolvers                                                                                                                                                                                                                                                                 | Incomplete Subsolvers                                                                                                                                                                                                                                                  | Helper Subsolvers                                                                 |
-| --------- | ------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| **1**     | `default_lp`                                                                   | No solver                                                                                                                                                                                                                                                                                 | No solver                                                                                                                                                                                                                                                              | No solver                                                                         |
-| **2**     |                                                                                |                                                                                                                                                                                                                                                                                           | +13 solvers: `feasibility_pump`, `graph_arc_lns`, `graph_cst_lns`, `graph_dec_lns`, `graph_var_lns`, `packing_precedences_lns`, `packing_rectangles_lns`, `packing_slice_lns`, `rins/rens`, `rnd_cst_lns`, `rnd_var_lns`, `scheduling_precedences_lns`, `violation_ls` | +3 solvers: `neighborhood_helper`, `synchronization_agent`, `update_gap_integral` |
-| **3**     | +1 solver: `no_lp`                                                             |                                                                                                                                                                                                                                                                                           |                                                                                                                                                                                                                                                                        |                                                                                   |
-| **4**     | +1 solver: `max_lp`                                                            |                                                                                                                                                                                                                                                                                           |                                                                                                                                                                                                                                                                        |                                                                                   |
-| **5**     |                                                                                | +1 solver: `fj_short_default`                                                                                                                                                                                                                                                             |                                                                                                                                                                                                                                                                        |                                                                                   |
-| **6**     | +1 solver: `quick_restart`                                                     |                                                                                                                                                                                                                                                                                           |                                                                                                                                                                                                                                                                        |                                                                                   |
-| **7**     | +1 solver: `reduced_costs`                                                     |                                                                                                                                                                                                                                                                                           |                                                                                                                                                                                                                                                                        |                                                                                   |
-| **8**     | +1 solver: `quick_restart_no_lp`                                               |                                                                                                                                                                                                                                                                                           |                                                                                                                                                                                                                                                                        |                                                                                   |
-| **12**    | +2 solvers: `lb_tree_search`, `pseudo_costs`                                   | +2 solvers: `fj_long_default`, `fs_random`                                                                                                                                                                                                                                                |                                                                                                                                                                                                                                                                        |                                                                                   |
-| **16**    | +3 solvers: `objective_lb_search`, `objective_shaving_search_no_lp`, `probing` | +1 solver: `fs_random_quick_restart`                                                                                                                                                                                                                                                      |                                                                                                                                                                                                                                                                        |                                                                                   |
-| **20**    | +2 solvers: `objective_shaving_search_max_lp`, `probing_max_lp`                | +1 solver: `fj_short_lin_default`                                                                                                                                                                                                                                                         |                                                                                                                                                                                                                                                                        |                                                                                   |
-| **32**    | +2 solvers: `objective_lb_search_max_lp`, `objective_lb_search_no_lp`          | +8 solvers: `fj_long_lin_default`, `fj_long_lin_random`, `fj_long_random`, `fj_short_lin_random`, `fj_short_random`, `fs_random_no_lp`, `fs_random_quick_restart_no_lp`                                                                                                                   | +1 solver: `violation_ls(3)`                                                                                                                                                                                                                                           |                                                                                   |
-| **64**    |                                                                                | +11 solvers: `fj_long_default(2)`, `fj_long_lin_default(2)`, `fj_long_lin_random(2)`, `fj_long_random(2)`, `fj_short_default(2)`, `fj_short_lin_default(2)`, `fj_short_random(2)`, `fs_random(6)`, `fs_random_no_lp(6)`, `fs_random_quick_restart(6)`, `fs_random_quick_restart_no_lp(5)` | +1 solver: `violation_ls(7)`                                                                                                                                                                                                                                           |                                                                                   |
+| # Workers | Full Problem Subsolvers                                                                                    | First Solution Subsolvers                                                                                                                | Interleaved Subsolvers                                                                                                                              | Helper Subsolvers                                                                 |
+| --------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| **1**     | `main`                                                                                                     | No solver                                                                                                                                | No solver                                                                                                                                           | No solver                                                                         |
+| **2**     | `default_lp` (instead of `main`)                                                                           | +1 solver: `fj`                                                                                                                          | +9 solvers: `feasibility_pump`, `graph_arc_lns`, `graph_cst_lns`, `graph_dec_lns`, `graph_var_lns`, `ls`, `rins/rens`, `rnd_cst_lns`, `rnd_var_lns` | +3 solvers: `neighborhood_helper`, `synchronization_agent`, `update_gap_integral` |
+| **3**     | +1 solver: `core`                                                                                          |                                                                                                                                          |                                                                                                                                                     |                                                                                   |
+| **4**     | +1 solver: `no_lp`                                                                                         |                                                                                                                                          |                                                                                                                                                     |                                                                                   |
+| **5**     |                                                                                                            | +1 solver: `fs_random_no_lp`                                                                                                             |                                                                                                                                                     |                                                                                   |
+| **6**     | +1 solver: `max_lp`                                                                                        |                                                                                                                                          |                                                                                                                                                     |                                                                                   |
+| **7**     | +1 solver: `quick_restart`                                                                                 |                                                                                                                                          |                                                                                                                                                     |                                                                                   |
+| **8**     | +1 solver: `reduced_costs`                                                                                 |                                                                                                                                          |                                                                                                                                                     |                                                                                   |
+| **12**    | +2 solvers: `pseudo_costs`, `quick_restart_no_lp`                                                          | +2 solvers: `fj(2)`, `fs_random`                                                                                                         | +1 solver: `ls_lin`                                                                                                                                 |                                                                                   |
+| **16**    | +3 solvers: `lb_tree_search`, `objective_lb_search`, `probing`                                             | +1 solver: `fs_random_quick_restart_no_lp`                                                                                               | +1 solver: `lb_relax_lns`                                                                                                                           |                                                                                   |
+| **20**    | +2 solvers: `objective_shaving_max_lp`, `objective_shaving_no_lp`                                          | +2 solvers: `fj_lin`, `fs_random_quick_restart`                                                                                          | +2 solvers: `ls(2)`, `variables_shaving`                                                                                                            |                                                                                   |
+| **24**    | +2 solvers: `probing_max_lp`, `probing_no_lp`                                                              | +2 solvers: `fj(3)`, `fs_random_no_lp(2)`                                                                                                |                                                                                                                                                     |                                                                                   |
+| **32**    | +8 solvers: `shared_tree(8)`                                                                               |                                                                                                                                          |                                                                                                                                                     |                                                                                   |
+| **64**    | +24 solvers: `default_lp(7)`, `objective_lb_search_max_lp`, `objective_lb_search_no_lp`, `shared_tree(24)` | +8 solvers: `fj(5)`, `fj_lin(2)`, `fs_random(3)`, `fs_random_no_lp(3)`, `fs_random_quick_restart(2)`, `fs_random_quick_restart_no_lp(2)` | +5 solvers: `ls(4)`, `ls_lin(2)`, `variables_shaving_max_lp`, `variables_shaving_no_lp`                                                             |                                                                                   |
 
 Important steps:
 
-- With a single worker, only the default subsolver is used.
-- With two workers or more, CP-SAT starts using incomplete subsolvers, i.e.,
-  heuristics such as LNS.
-- With five workers, CP-SAT will also have a first solution subsolver.
-- With 32 workers, all 15 full problem subsolvers are used.
-- For more than 32 workers, primarily the number of first solution subsolvers is
-  increased.
+- With a single worker, there is only one subsolver, `main`. It simply uses the
+  parameters you have set.
+- With two workers or more, CP-SAT starts using interleaved subsolvers, i.e.,
+  heuristics such as LNS, and a first solution subsolver. As soon as there is a
+  solution, the workers of the first solution subsolvers switch to the
+  interleaved subsolvers.
+- With 16 workers, CP-SAT starts using the subsolvers that specialize in
+  improving the bound.
+- With 26 workers or more, some workers explore a shared search tree.
+- With even more workers, mainly the number of `shared_tree`, `default_lp`, and
+  first solution workers is increased.
+
+Your model also has an influence. For example:
+
+- Without an objective, the subsolvers that work with it do not run: `core`,
+  `lb_tree_search`, `objective_lb_search`, `objective_shaving`, `pseudo_costs`,
+  and `reduced_costs`. Further `default_lp` workers take their place, and
+  `shared_tree` already starts at 15 workers.
+- With intervals, there are additional neighborhoods for scheduling and packing
+  (`scheduling_*_lns`, `packing_*_lns`), and with circuits for routing
+  (`routing_*_lns`).
+- If the model has symmetries, `max_lp_sym` may run instead of `max_lp`.
 
 **Full problem subsolvers** are solvers that search the full problem space,
 e.g., by a branch-and-bound algorithm. Available full problem subsolvers are:
@@ -3730,12 +3742,13 @@ e.g., by a branch-and-bound algorithm. Available full problem subsolvers are:
   feasibility of the current lower bound.
   - `objective_lb_search_max_lp`: With maximal linearization.
   - `objective_lb_search_no_lp`: Without linearization.
-  - `objective_shaving_search_max_lp`: Should be quite similar to
-    `objective_lb_search_max_lp`.
-  - `objective_shaving_search_no_lp`: Should be quite similar to
-    `objective_lb_search_no_lp`.
+- `objective_shaving_max_lp`, `objective_shaving_no_lp`: The same idea as
+  `objective_lb_search`, but the objective is fixed to the current bound
+  directly in the model, which is then presolved again. This is more work for
+  each step, but the presolve can exploit the fixed objective.
 - `probing`: Fixing variables and seeing what happens.
   - `probing_max_lp`: Same as probing but with maximal linearization.
+  - `probing_no_lp`: Same as probing but without linearization.
 - `pseudo_costs`: Uses pseudo costs for branching, which are computed from
   historical changes in objective bounds following certain branching decisions.
 - `quick_restart`: Restarts the search more eagerly. Restarts rebuild the search
@@ -3747,14 +3760,17 @@ e.g., by a branch-and-bound algorithm. Available full problem subsolvers are:
   branching.
 - `core`: A strategy from the SAT-community that extracts unsatisfiable cores of
   the formula.
-- `fixed`: User-specified search strategy.
+- `shared_tree`: Multiple workers explore different parts of the same search
+  tree.
+- `fixed`: Follows a given search strategy. It only runs if you have added a
+  decision strategy or if the model contains scheduling constraints.
 
 You can modify the used subsolvers by `solver.parameters.subsolvers`,
 `solver.parameters.extra_subsolvers`, and `solver.parameters.ignore_subsolvers`.
 This can be interesting, e.g., if you are using CP-SAT especially because the
 linear relaxation is not useful (and the BnB-algorithm performing badly). There
 are even more options, but for these you can simply look into the
-[documentation](https://github.com/google/or-tools/blob/49b6301e1e1e231d654d79b6032e79809868a70e/ortools/sat/sat_parameters.proto#L513).
+[documentation](https://github.com/google/or-tools/blob/v9.15/ortools/sat/sat_parameters.proto#L742).
 Be aware that fine-tuning such a solver is not a simple task, and often you do
 more harm than good by tinkering around. However, I noticed that decreasing the
 number of search workers can actually improve the runtime for some problems.
@@ -3770,70 +3786,99 @@ You can evaluate the performance of the different strategies by looking at the
 `Solutions` and `Objective bounds` blocks in the log. Here an example:
 
 ```
-Solutions (7)             Num   Rank
-                'no_lp':    3  [1,7]
-        'quick_restart':    1  [3,3]
-  'quick_restart_no_lp':    3  [2,5]
+Solutions (44)                        Num     Rank
+                             'core':    4    [1,5]
+                       'default_lp':    2    [6,7]
+                 'lb_relax_lns_int':    2  [19,20]
+  'ls_lin_restart_compound_perturb':    2  [42,43]
+      'ls_restart_compound_perturb':    2  [41,42]
+                           'max_lp':    8   [7,44]
+                            'no_lp':    6    [0,4]
+                     'pseudo_costs':   10   [5,30]
+                    'quick_restart':    2  [28,29]
+              'quick_restart_no_lp':   48   [9,41]
+                    'reduced_costs':    2    [8,9]
 
-Objective bounds                     Num
-                  'initial_domain':    1
-             'objective_lb_search':    2
-       'objective_lb_search_no_lp':    4
-  'objective_shaving_search_no_lp':    1
+Objective bounds          Num
+           'default_lp':    1
+       'initial_domain':    1
+       'lb_tree_search':   15
+               'max_lp':   10
+  'objective_lb_search':    8
 ```
 
-For solutions, the first number is the number of solutions found by the
-strategy, the second number is the range of the ranks of the solutions. The
-value `[1,7]` indicates that the solutions found by the strategy have ranks
-between 1 and 7. In this case, it means that the strategy `no_lp` found the best
-and the worst solution.
+For solutions, the first number tells you how many solutions the strategy found,
+and the second one the range of their ranks, where a higher rank is a better
+solution. In this example, `no_lp` found the first solution, `max_lp` found the
+best one, and `quick_restart_no_lp` contributed the most. In CP-SAT 9.15, do not
+take the values literally: they add up to twice the number of solutions, and the
+ranges start one too early. Comparing the strategies with each other still
+works.
 
 For objective bounds, the number indicates how often the strategy contributed to
-the best bound. For this example, it seems that the `no_lp` strategies are the
-most successful. Note that for both cases, it is more interesting, which
-strategies do not appear in the list.
+the best bound. For this example, `lb_tree_search`, `max_lp`, and
+`objective_lb_search` are the most successful. Note that for both cases, it is
+more interesting, which strategies do not appear in the list.
 
 In the search log, you can also see at which time which subsolver contributed
-something. This log also includes the incomplete and first solution subsolvers.
+something. This log also includes the interleaved and first solution subsolvers.
 
 ```
-#1       0.01s best:43    next:[6,42]     no_lp (fixed_bools=0/155)
-#Bound   0.01s best:43    next:[7,42]     objective_shaving_search_no_lp (vars=73 csts=120)
-#2       0.01s best:33    next:[7,32]     quick_restart_no_lp (fixed_bools=0/143)
-#3       0.01s best:31    next:[7,30]     quick_restart (fixed_bools=0/123)
-#4       0.01s best:17    next:[7,16]     quick_restart_no_lp (fixed_bools=2/143)
-#5       0.01s best:16    next:[7,15]     quick_restart_no_lp (fixed_bools=22/147)
-#Bound   0.01s best:16    next:[8,15]     objective_lb_search_no_lp
-#6       0.01s best:15    next:[8,14]     no_lp (fixed_bools=41/164)
-#7       0.01s best:14    next:[8,13]     no_lp (fixed_bools=42/164)
-#Bound   0.01s best:14    next:[9,13]     objective_lb_search
-#Bound   0.02s best:14    next:[10,13]    objective_lb_search_no_lp
-#Bound   0.04s best:14    next:[11,13]    objective_lb_search_no_lp
-#Bound   0.06s best:14    next:[12,13]    objective_lb_search
-#Bound   0.25s best:14    next:[13,13]    objective_lb_search_no_lp
-#Model   0.26s var:125/126 constraints:162/162
-#Model   2.24s var:124/126 constraints:160/162
-#Model   2.58s var:123/126 constraints:158/162
-#Model   2.91s var:121/126 constraints:157/162
-#Model   2.95s var:120/126 constraints:155/162
-#Model   2.97s var:109/126 constraints:140/162
-#Model   2.98s var:103/126 constraints:135/162
-#Done    2.98s objective_lb_search_no_lp
-#Done    2.98s quick_restart_no_lp
-#Model   2.98s var:66/126 constraints:91/162
+#1       0.01s best:110   next:[111,28155] no_lp
+#2       0.01s best:1275  next:[1276,28155] core
+#Bound   0.01s best:1275  next:[1276,10419] max_lp
+#3       0.01s best:2615  next:[2616,10419] no_lp
+#4       0.01s best:2715  next:[2716,10419] no_lp
+#5       0.01s best:4043  next:[4044,10419] core
+#Bound   0.01s best:4043  next:[4044,10381] default_lp
+#Bound   0.01s best:4043  next:[4044,9550] max_lp
+#6       0.02s best:6668  next:[6669,9550] pseudo_costs
+#7       0.02s best:6697  next:[6698,9550] default_lp
+#8       0.02s best:6757  next:[6758,9550] max_lp
+#9       0.02s best:6873  next:[6874,9550] reduced_costs
+#Bound   0.02s best:6873  next:[6874,9548] max_lp
+#10      0.02s best:7077  next:[7078,9548] quick_restart_no_lp
+...
+#44      0.13s best:8447  next:[8448,8960] max_lp
+#Bound   0.14s best:8447  next:[8448,8867] objective_lb_search
+#Bound   0.16s best:8447  next:[8448,8866] objective_lb_search
+#Bound   0.17s best:8447  next:[8448,8864] objective_lb_search
+#Bound   0.19s best:8447  next:[8448,8863] lb_tree_search (nodes=55/55 rc=6 decisions=228 @root=16 restarts=0 lp_iters=[0, 0, 1'366, 470])
+#Bound   0.19s best:8447  next:[8448,8858] lb_tree_search (nodes=55/56 rc=6 decisions=245 @root=16 restarts=0 lp_iters=[0, 0, 1'563, 477])
+#Bound   0.19s best:8447  next:[8448,8846] objective_lb_search
+#Model   0.21s var:188/192 constraints:138/140
+#Model   0.23s var:186/192 constraints:136/140
+#Model   0.25s var:184/192 constraints:135/140
+#Done    0.26s max_lp
+#Bound   0.26s best:8447  next:[8448,8554] max_lp [skipped_logs=13]
 ```
 
-**Incomplete subsolvers** are solvers that do not search the full problem space,
-but work heuristically. Notable strategies are large neighborhood search (LNS)
-and feasibility pumps. The first one tries to find a better solution by changing
-only a few variables, the second one tries to make infeasible/incomplete
-solutions feasible. You can also run only the incomplete subsolvers by setting
+**Interleaved subsolvers** do not search the full problem space, but work
+heuristically. The workers that are not occupied by another subsolver take turns
+running them in small portions, which gave them their name. (In older versions
+of CP-SAT, the log calls them _incomplete subsolvers_.)
+
+- `*_lns` and `rins/rens`: Large neighborhood search (LNS) tries to find a
+  better solution by changing only a part of the current one. The names tell you
+  how this part is selected. We will build such neighborhoods ourselves in the
+  chapter on [Large Neighborhood Search](#09-lns).
+- `ls`, `ls_lin`: A local search that starts from a good solution, changes the
+  values of single variables, and repairs violated constraints. `ls_lin` uses
+  more of the linearization.
+- `feasibility_pump`: Tries to turn solutions of the linear relaxation into
+  feasible solutions.
+- `variables_shaving`: Tries to reduce the domains of variables, i.e., it does
+  not look for solutions.
+
+You can also run only the heuristics by setting
 `solver.parameters.use_lns_only = True`, but this needs to be combined with a
-time limit, as the incomplete subsolvers do not know when to stop.
+time limit, as they do not know when to stop.
 
 **First solution subsolvers** are strategies that try to find a first solution
-as fast as possible. They are often used to warm up the solver and to get a
-first impression of the problem.
+as fast as possible. `fj` stands for _feasibility jump_, a local search that
+starts from arbitrary values and jumps towards feasibility. The `fs_random`
+strategies are full searches that make random decisions. All of them stop as
+soon as there is a solution.
 
 <!-- Source on Parallelization in Gurobi and general opportunities -->
 
@@ -4300,7 +4345,7 @@ in the list of active subsolvers. If it is not shown, you probably used
 parameters incompatible with the model, causing the subsolver to be excluded.
 
 ```
-8 full problem subsolvers: [MyPackingSubsolver, default_lp, max_lp, no_lp, probing, probing_max_lp, quick_restart, quick_restart_no_lp]
+8 full problem subsolvers: [MyPackingSubsolver, core, default_lp, max_lp, no_lp, quick_restart, quick_restart_no_lp, reduced_costs]
 ```
 
 If you want to find out how the existing subsolvers are configured, you can
@@ -4413,17 +4458,25 @@ As a reminder, you activate logging with
 solver.parameters.log_search_progress = True  # Enable logging
 ```
 
+The log in this chapter is from CP-SAT 9.15 and belongs to a small production
+plan: which of 40 products do we make in which of 6 weeks, and in which lot
+sizes, to maximize the profit? You can find the model in
+[log_example.py](https://github.com/d-krupke/cpsat-primer/blob/main/examples/log_example.py)
+and create the log yourself. The times and the order of the solutions will
+differ a little on your computer. Other versions of CP-SAT may also use slightly
+different names and tables.
+
 ### Initialization
 
-The log starts with the version of CP-SAT, the parameters you set, and how many
-workers it has been using. For example, we have set a time limit via
-`max_time_in_seconds` to 30 seconds. If you are given a log, you can directly
-see under which conditions the solver was running.
+The log starts with the version of CP-SAT and the parameters you set. For
+example, we have set a time limit of 30 seconds via `max_time_in_seconds` and
+use 16 workers. If you are given a log, you can directly see under which
+conditions the solver was running. If you do not set the number of workers
+yourself, there will also be a line such as `Setting number of workers to 24`.
 
 ```
-Starting CP-SAT solver v9.10.4067
-Parameters: max_time_in_seconds: 30 log_search_progress: true relative_gap_limit: 0.01
-Setting number of workers to 16
+Starting CP-SAT solver v9.15.6755
+Parameters: max_time_in_seconds: 30 log_search_progress: true num_workers: 16
 ```
 
 ### Initial Model Description
@@ -4432,33 +4485,30 @@ The next block provides an overview of the model before presolve, detailing the
 number of variables and constraints, as well as their coefficients and domains.
 
 ```
-Initial optimization model '': (model_fingerprint: 0x1d316fc2ae4c02b1)
-#Variables: 450 (#bools: 276 #ints: 6 in objective)
-  - 342 Booleans in [0,1]
-  - 12 in [0][10][20][30][40][50][60][70][80][90][100]
-  - 6 in [0][10][20][30][40][100]
-  - 6 in [0][80][100]
-  - 6 in [0][100]
-  - 6 in [0,1][34][67][100]
-  - 12 in [0,6]
-  - 18 in [0,7]
-  - 6 in [0,35]
-  - 6 in [0,36]
-  - 6 in [0,100]
-  - 12 in [21,57]
-  - 12 in [22,57]
-#kBoolOr: 30 (#literals: 72)
-#kLinear1: 33 (#enforced: 12)
-#kLinear2: 1'811
-#kLinear3: 36
-#kLinearN: 94 (#terms: 1'392)
+Initial optimization model '': (model_fingerprint: 0x9acc4307ede83c73)
+#Variables: 1'000 (#bools: 240 #ints: 480 in objective) (760 primary variables)
+  - 280 Booleans in [0,1]
+  - 240 in [0][20][30][40][60][100]
+  - 65 in [0,15]
+  - 54 in [0,30]
+  - 65 in [0,45]
+  - 56 in [0,60]
+  - 240 in [0,80]
+#kAtMostOne: 60 (#literals: 240)
+#kBoolOr: 40 (#literals: 240)
+#kLinear1: 240 (#enforced: 240)
+#kLinear3: 40
+#kLinearN: 206 (#terms: 1'280)
 ```
 
-For example, `- 12 in [22,57]` indicates that there are 12 variables with a
-domain of `[22,57]`, meaning their values can range between 22 and 57.
+For example, `- 65 in [0,45]` indicates that there are 65 variables with a
+domain of `[0,45]`, meaning their values can range between 0 and 45. The line
+`- 240 in [0][20][30][40][60][100]` stands for the 240 variables that select a
+lot size and can only take one of these six values.
 
-Similarly, `#kLinearN: 94 (#terms: 1'392)` indicates the presence of 94 linear
-constraints with 1,392 coefficients.
+Similarly, `#kLinearN: 206 (#terms: 1'280)` indicates the presence of 206 linear
+constraints with 1,280 terms in total. The `#enforced: 240` behind `#kLinear1`
+tells you that these constraints have an `only_enforce_if`.
 
 Comparing this data to the model after presolve (coming up soon) is useful to
 ensure it aligns with your expectations. The presolve phase often reformulates
@@ -4478,7 +4528,7 @@ During this phase, the solver reformulates your model for greater efficiency.
 For instance, it may detect an affine relationship between variables, such as
 `x=2y-1`, and replace `x` with `2y-1` in all constraints. It can also identify
 and remove redundant constraints or unnecessary variables. For example, the log
-entry `rule 'presolve: 33 unused variables removed.' was applied 1 time` may
+entry `rule 'presolve: 40 unused variables removed.' was applied 1 time` may
 indicate that some variables created by your code were unnecessary or became
 redundant due to the reformulation. Multiple rounds of applying various rules
 for domain reduction, expansion, equivalence checking, substitution, and probing
@@ -4486,46 +4536,51 @@ are performed during presolve. These rules can significantly enhance the
 efficiency of your model, though they may take some time to run. However, this
 time investment usually pays off during the search phase.
 
+In our example, the 40 unused variables are indeed a mistake in the code: there
+is a variable for each product that never appears in a constraint. The 240
+affine relations are the lot sizes, which are all multiples of 10. CP-SAT
+replaces them by variables that are ten times smaller.
+
 ```
 Starting presolve at 0.00s
-  3.26e-04s  0.00e+00d  [DetectDominanceRelations]
-  6.60e-03s  0.00e+00d  [PresolveToFixPoint] #num_loops=4 #num_dual_strengthening=3
-  2.69e-05s  0.00e+00d  [ExtractEncodingFromLinear] #potential_supersets=44 #potential_subsets=12
-[Symmetry] Graph for symmetry has 2'224 nodes and 5'046 arcs.
-[Symmetry] Symmetry computation done. time: 0.000374304 dtime: 0.00068988
-[Symmetry] #generators: 2, average support size: 12
-[Symmetry] 12 orbits with sizes: 2,2,2,2,2,2,2,2,2,2,...
-[Symmetry] Found orbitope of size 6 x 2
-[SAT presolve] num removable Booleans: 0 / 309
+  2.46e-04s  0.00e+00d  [DetectDominanceRelations]
+  2.02e-03s  0.00e+00d  [PresolveToFixPoint] #num_loops=2 #num_dual_strengthening=1
+  7.52e-06s  0.00e+00d  [ExtractEncodingFromLinear] #potential_supersets=60
+  3.81e-05s  0.00e+00d  [DetectDuplicateColumns]
+  2.57e-04s  0.00e+00d  [DetectDuplicateConstraints]
+[Symmetry] Graph for symmetry has 3'276 nodes and 3'900 arcs.
+[Symmetry] Symmetry computation done. time: 0.000313848 dtime: 0.00071502
+[SAT presolve] num removable Booleans: 0 / 240
 [SAT presolve] num trivial clauses: 0
-[SAT presolve] [0s] clauses:570 literals:1152 vars:303 one_side_vars:268 simple_definition:35 singleton_clauses:0
-[SAT presolve] [3.0778e-05s] clauses:570 literals:1152 vars:303 one_side_vars:268 simple_definition:35 singleton_clauses:0
-[SAT presolve] [4.6758e-05s] clauses:570 literals:1152 vars:303 one_side_vars:268 simple_definition:35 singleton_clauses:0
-  1.10e-02s  9.68e-03d  [Probe] #probed=1'738 #new_bounds=12 #new_binary_clauses=1'111
-  2.34e-03s  0.00e+00d  [MaxClique] Merged 602(1374 literals) into 506(1960 literals) at_most_ones.
-  3.31e-04s  0.00e+00d  [DetectDominanceRelations]
-  1.89e-03s  0.00e+00d  [PresolveToFixPoint] #num_loops=2 #num_dual_strengthening=1
-  5.45e-04s  0.00e+00d  [ProcessAtMostOneAndLinear]
-  8.19e-04s  0.00e+00d  [DetectDuplicateConstraints] #without_enforcements=306
-  8.62e-05s  7.21e-06d  [DetectDominatedLinearConstraints] #relevant_constraints=114 #num_inclusions=42
+[SAT presolve] [0s] clauses:40 literals:240 vars:150 one_side_vars:150 simple_definition:0 singleton_clauses:0
+[SAT presolve] [1.083e-05s] clauses:40 literals:240 vars:150 one_side_vars:150 simple_definition:0 singleton_clauses:0
+[SAT presolve] [2.0919e-05s] clauses:40 literals:240 vars:150 one_side_vars:150 simple_definition:0 singleton_clauses:0
+  2.89e-04s  0.00e+00d  [DetectDuplicateConstraintsWithDifferentEnforcements]
+  1.96e-03s  6.42e-04d  [Probe] #probed=1'040
+  5.67e-05s  5.22e-05d  [MaxClique]
+  2.22e-04s  0.00e+00d  [DetectDominanceRelations]
+  1.25e-03s  0.00e+00d  [PresolveToFixPoint] #num_loops=1 #num_dual_strengthening=1
+  9.34e-05s  0.00e+00d  [ProcessAtMostOneAndLinear]
+  2.56e-04s  0.00e+00d  [DetectDuplicateConstraints]
+  2.44e-04s  0.00e+00d  [DetectDuplicateConstraintsWithDifferentEnforcements]
 ...
 
 Presolve summary:
-  - 54 affine relations were detected.
-  - rule 'TODO dual: make linear1 equiv' was applied 6 times.
-  - rule 'TODO dual: only one blocking constraint?' was applied 1'074 times.
-  - rule 'TODO dual: only one unspecified blocking constraint?' was applied 48 times.
-  - rule 'TODO duplicate: identical constraint with different enforcements' was applied 612 times.
-  - rule 'TODO linear2: contains a Boolean.' was applied 1'626 times.
-  - rule 'TODO symmetry: add symmetry breaking inequalities?' was applied 2 times.
-...
-  - rule 'objective: variable not used elsewhere' was applied 15 times.
-  - rule 'presolve: 33 unused variables removed.' was applied 1 time.
-  - rule 'presolve: iteration' was applied 2 times.
-  - rule 'variables with 2 values: create encoding literal' was applied 12 times.
-  - rule 'variables with 2 values: new affine relation' was applied 12 times.
-  - rule 'variables: canonicalize affine domain' was applied 30 times.
-  - rule 'variables: detect half reified value encoding' was applied 54 times.
+  - 240 affine relations were detected.
+  - rule 'TODO domination: unexploited dominations' was applied 9 times.
+  - rule 'TODO dual: only one blocking constraint?' was applied 3'870 times.
+  - rule 'affine: new relation' was applied 240 times.
+  - rule 'deductions: 330 stored' was applied 1 time.
+  - rule 'dual: make encoding equiv' was applied 810 times.
+  - rule 'linear: divide by GCD' was applied 246 times.
+  - rule 'linear: reduced variable domains' was applied 69 times.
+  - rule 'linear: remapped using affine relations' was applied 486 times.
+  - rule 'linear: simplified rhs' was applied 360 times.
+  - rule 'presolve: 40 unused variables removed.' was applied 1 time.
+  - rule 'presolve: iteration' was applied 3 times.
+  - rule 'variables: canonicalize affine domain' was applied 240 times.
+  - rule 'variables: detect fully reified value encoding' was applied 90 times.
+  - rule 'variables: detect half reified value encoding' was applied 330 times.
 ```
 
 The presolve log can be challenging to read, but it provides vital information
@@ -4539,11 +4594,12 @@ This is the most important block of the presolve phase and gives an overview of
 the model after presolve. It contains the number of variables and constraints,
 as well as coefficients and domains.
 
-`- 200 in [0,199]` will indicate that there are 200 variables with domain
-`[0,199]`, i.e., values between 0 and 199. `- 6 in [0,1][34][67][100]` will
-indicate that there are 6 variables with domain `[0,1][34][67][100]`, i.e.,
-values 0, 1, 34, 67, and 100. `#kLinearN: 3'000 (#terms: 980'948)` indicates
-that there are 3000 linear constraints with 980'948 coefficients.
+`- 65 in [0,45]` still indicates that there are 65 variables with values between
+0 and 45. The lot sizes are now listed as `- 175 in [0][2,4][6][10]`, i.e., 175
+variables with the values 0, 2, 3, 4, 6, and 10: they have been divided by 10.
+For another 65 variables, the largest lot was removed because it can never be
+used. The unused variables are gone, and there are 90 additional `#kLinear1`
+constraints.
 
 It is useful to compare this to the initial model, to see if your model was
 simplified by presolve, which indicates that you can simplify your model
@@ -4555,27 +4611,23 @@ It is also interesting to see if the presolve replaced some of your constraints
 with more efficient ones.
 
 ```
-Presolved optimization model '': (model_fingerprint: 0xb4e599720afb8c14)
-#Variables: 405 (#bools: 261 #ints: 6 in objective)
-  - 309 Booleans in [0,1]
-  - 12 in [0][2,6]
-  - 6 in [0][4,5]
-  - 6 in [0,3]
-  - 6 in [0,4]
-  - 6 in [0,6]
-  - 6 in [0,7]
-  - 12 in [0,10]
-  - 12 in [0,13]
-  - 6 in [0,100]
-  - 12 in [21,57]
-  - 12 in [22,57]
-#kAtMostOne: 452 (#literals: 1'750)
-#kBoolAnd: 36 (#enforced: 36) (#literals: 90)
-#kBoolOr: 12 (#literals: 36)
-#kLinear1: 854 (#enforced: 854)
-#kLinear2: 42
-#kLinear3: 24
-#kLinearN: 48 (#enforced: 18) (#terms: 1'046)
+Presolved optimization model '': (model_fingerprint: 0x6f0d15b94ca95d3)
+#Variables: 960 (#bools: 240 #ints: 480 in objective) (720 primary variables)
+  - 240 Booleans in [0,1]
+  - 65 in [0][2,4][6]
+  - 175 in [0][2,4][6][10]
+  - 13 in [0][5,40][45,60]
+  - 65 in [0,15]
+  - 54 in [0,30]
+  - 65 in [0,45]
+  - 56 in [0,60]
+  - 4 in [0,60][70,80]
+  - 223 in [0,80]
+#kAtMostOne: 60 (#literals: 240)
+#kBoolOr: 40 (#literals: 240)
+#kLinear1: 330 (#enforced: 330)
+#kLinear3: 40
+#kLinearN: 206 (#terms: 1'280)
 ```
 
 > [!NOTE]
@@ -4590,16 +4642,14 @@ This block serves as a prelude to the search phase and provides an overview of
 the model at the beginning of the search. Typically, this information is not
 very interesting unless the presolve phase was highly effective, essentially
 solving the model before the search phase begins. This can lead to entries that
-look very similar to that of the actual search phase, which comes next.
+look very similar to that of the actual search phase, which comes next. Here, we
+only learn that the best profit has to be between -90,420 and 118,770, which
+follows directly from the domains.
 
 ```
 Preloading model.
-#Bound   0.05s best:-inf  next:[-0.7125]  initial_domain
-[Symmetry] Graph for symmetry has 2,111 nodes and 5,096 arcs.
-[Symmetry] Symmetry computation done. time: 0.000365377 dtime: 0.00068122
-[Symmetry] #generators: 2, average support size: 12
-[Symmetry] Found orbitope of size 6 x 2
-#Model   0.05s var:405/405 constraints:1468/1468
+#Bound   0.03s best:-inf  next:[-90420,118770] initial_domain
+#Model   0.03s var:960/960 constraints:676/676
 ```
 
 ### Search Phase
@@ -4635,57 +4685,82 @@ The `COMMENT` section provides essential information about the strategies that
 led to these improvements.
 
 Events labeled `#Model` signal modifications to the model, such as fixing
-certain variables.
+certain variables. An event `#Done` names the subsolver that finished the
+search.
+
+If there are too many new bounds, CP-SAT does not show all of them.
+`[skipped_logs=11]` tells you that 11 lines are missing at this point.
 
 ```
-Starting search at 0.05s with 16 workers.
+Starting search at 0.03s with 16 workers.
 11 full problem subsolvers: [core, default_lp, lb_tree_search, max_lp, no_lp, objective_lb_search, probing, pseudo_costs, quick_restart, quick_restart_no_lp, reduced_costs]
-4 first solution subsolvers: [fj_long_default, fj_short_default, fs_random, fs_random_quick_restart]
-9 incomplete subsolvers: [feasibility_pump, graph_arc_lns, graph_cst_lns, graph_dec_lns, graph_var_lns, rins/rens, rnd_cst_lns, rnd_var_lns, violation_ls]
+5 first solution subsolvers: [fj(2), fs_random, fs_random_no_lp, fs_random_quick_restart_no_lp]
+11 interleaved subsolvers: [feasibility_pump, graph_arc_lns, graph_cst_lns, graph_dec_lns, graph_var_lns, lb_relax_lns, ls, ls_lin, rins/rens, rnd_cst_lns, rnd_var_lns]
 3 helper subsolvers: [neighborhood_helper, synchronization_agent, update_gap_integral]
-#1       0.06s best:-0    next:[1,7125]   fj_short_default(batch:1 #lin_moves:0 #lin_evals:0 #weight_updates:0)
-#2       0.07s best:1050  next:[1051,7125] fj_long_default(batch:1 #lin_moves:1'471 #lin_evals:2'102 #weight_updates:123)
-#3       0.08s best:1051  next:[1052,7125] quick_restart_no_lp (fixed_bools=0/884)
-#Bound   0.09s best:1051  next:[1052,1650] default_lp
-#4       0.10s best:1052  next:[1053,1650] quick_restart_no_lp (fixed_bools=22/898)
-#5       0.10s best:1053  next:[1054,1650] quick_restart_no_lp (fixed_bools=22/901)
-#6       0.11s best:1055  next:[1056,1650] quick_restart_no_lp (fixed_bools=22/906)
-#7       0.11s best:1056  next:[1057,1650] quick_restart_no_lp (fixed_bools=22/909)
-#8       0.11s best:1057  next:[1058,1650] quick_restart_no_lp (fixed_bools=22/913)
-#9       0.11s best:1058  next:[1059,1650] quick_restart_no_lp (fixed_bools=22/914)
-#10      0.12s best:1059  next:[1060,1650] quick_restart_no_lp (fixed_bools=26/916)
-#11      0.12s best:1060  next:[1061,1650] quick_restart_no_lp (fixed_bools=26/917)
-#12      0.12s best:1061  next:[1062,1650] quick_restart_no_lp (fixed_bools=26/918)
-#13      0.13s best:1062  next:[1063,1650] quick_restart_no_lp (fixed_bools=28/918)
-#14      0.13s best:1063  next:[1064,1650] quick_restart_no_lp (fixed_bools=28/921)
-#Bound   0.13s best:1063  next:[1064,1579] lb_tree_search
-#15      0.13s best:1064  next:[1065,1579] quick_restart_no_lp (fixed_bools=28/924)
-#Model   0.13s var:404/405 constraints:1435/1468
-#16      0.13s best:1065  next:[1066,1579] quick_restart_no_lp (fixed_bools=28/930)
-#17      0.13s best:1066  next:[1067,1579] quick_restart_no_lp (fixed_bools=28/932)
-#18      0.14s best:1067  next:[1068,1579] quick_restart_no_lp (fixed_bools=28/935)
-#19      0.14s best:1071  next:[1072,1579] quick_restart_no_lp (fixed_bools=28/946)
-#20      0.15s best:1072  next:[1073,1579] quick_restart_no_lp (fixed_bools=28/950)
-#21      0.15s best:1089  next:[1090,1579] quick_restart_no_lp (fixed_bools=28/966)
-#22      0.15s best:1090  next:[1091,1579] quick_restart_no_lp (fixed_bools=28/966)
+
+#1       0.03s best:-5695 next:[-5694,118770] fj_restart(batch:1 lin{mvs:24 evals:76} #w_updates:0 #perturb:0)
+#2       0.03s best:5498  next:[5499,118770] no_lp
+#3       0.03s best:21277 next:[21278,118770] core
+#Bound   0.03s best:21277 next:[21278,114026] reduced_costs
+#Bound   0.03s best:21277 next:[21278,62604] quick_restart
+#Bound   0.04s best:21277 next:[21278,57433] reduced_costs
+#Bound   0.04s best:21277 next:[21278,50808] max_lp
+#4       0.04s best:21927 next:[21928,50808] core
+#5       0.04s best:22190 next:[22191,50808] core
+#6       0.05s best:22814 next:[22815,50808] core
+#Bound   0.05s best:22814 next:[22815,48448] max_lp
+#Bound   0.06s best:22814 next:[22815,47346] max_lp
+#Bound   0.06s best:22814 next:[22815,47262] lb_tree_search
+#Bound   0.06s best:22814 next:[22815,46830] lb_tree_search
+#Bound   0.06s best:22814 next:[22815,46078] max_lp
+#7       0.07s best:22815 next:[22816,46078] quick_restart_no_lp
+#Bound   0.08s best:22815 next:[22816,45590] lb_tree_search
+#Bound   0.08s best:22815 next:[22816,45087] max_lp
+#8       0.10s best:33890 next:[33891,45087] quick_restart
+#Bound   0.11s best:33890 next:[33891,44793] lb_tree_search
+#Bound   0.11s best:33890 next:[33891,44671] lb_tree_search
+#9       0.11s best:37452 next:[37453,44671] reduced_costs
+#Bound   0.11s best:37452 next:[37453,44654] lb_tree_search
+#Bound   0.11s best:37452 next:[37453,44619] lb_tree_search
+#10      0.12s best:37749 next:[37750,44619] quick_restart_no_lp
+#Bound   0.15s best:37749 next:[37750,44469] lb_tree_search
+#11      0.16s best:37869 next:[37870,44469] quick_restart_no_lp
+#12      0.16s best:38081 next:[38082,44469] quick_restart_no_lp
+#13      0.18s best:38482 next:[38483,44469] graph_dec_lns (d=5.00e-01 s=22 t=0.10 p=0.00 stall=0 h=base)
+#Bound   0.21s best:38482 next:[38483,44361] lb_tree_search
+#14      0.21s best:38492 next:[38493,44361] quick_restart_no_lp
+#Bound   0.21s best:38492 next:[38493,44337] lb_tree_search
+#Bound   0.21s best:38492 next:[38493,44335] lb_tree_search
+#15      0.23s best:38503 next:[38504,44335] quick_restart_no_lp
 ...
-#Bound   8.73s best:1449  next:[1450,1528] lb_tree_search (nodes=13/18 rc=0 decisions=133 @root=28 restarts=0)
-#Model   8.99s var:390/405 constraints:1292/1468
-#Bound   9.37s best:1449  next:[1450,1527] lb_tree_search (nodes=15/20 rc=0 decisions=152 @root=28 restarts=0)
-#Bound  11.79s best:1449  next:[1450,1526] lb_tree_search (nodes=78/83 rc=0 decisions=327 @root=28 restarts=0)
-#Bound  12.40s best:1449  next:[1450,1525] lb_tree_search (nodes=96/104 rc=0 decisions=445 @root=28 restarts=0)
-#Bound  13.50s best:1449  next:[1450,1524] lb_tree_search (nodes=123/138 rc=0 decisions=624 @root=28 restarts=0)
-#Bound  15.71s best:1449  next:[1450,1523] lb_tree_search (nodes=164/180 rc=0 decisions=847 @root=29 restarts=0)
-#132    16.69s best:1450  next:[1451,1523] rnd_var_lns (d=0.88 s=657 t=0.10 p=0.54 stall=53 h=folio_rnd)
-#Bound  17.13s best:1450  next:[1451,1522] lb_tree_search (nodes=176/192 rc=0 decisions=1001 @root=30 restarts=0)
-#Model  17.85s var:389/405 constraints:1289/1468
-#Bound  19.35s best:1450  next:[1451,1521] lb_tree_search (nodes=44/44 rc=0 decisions=1112 @root=33 restarts=1)
-#Bound  20.12s best:1450  next:[1451,1520] lb_tree_search (nodes=53/53 rc=0 decisions=1176 @root=34 restarts=1)
-#Bound  22.08s best:1450  next:[1451,1519] lb_tree_search (nodes=114/114 rc=0 decisions=1369 @root=35 restarts=1)
-#Bound  23.92s best:1450  next:[1451,1518] lb_tree_search (nodes=131/131 rc=0 decisions=1517 @root=36 restarts=1)
-#Bound  25.84s best:1450  next:[1451,1517] lb_tree_search (nodes=174/174 rc=0 decisions=1754 @root=36 restarts=1)
-#Bound  29.35s best:1450  next:[1451,1515] objective_lb_search
+#Bound  10.00s best:42367 next:[42368,44083] lb_tree_search (nodes=77/77 rc=42 decisions=6245 @root=81 restarts=6 lp_iters=[0, 0, 97'605, 26'405])  [skipped_logs=8]
+#Bound  10.52s best:42367 next:[42368,44071] lb_tree_search (nodes=151/151 rc=44 decisions=6934 @root=81 restarts=6 lp_iters=[0, 0, 108'567, 27'985])  [skipped_logs=11]
+#Bound  11.90s best:42367 next:[42368,44066] lb_tree_search (nodes=216/216 rc=48 decisions=8041 @root=89 restarts=7 lp_iters=[0, 0, 123'145, 34'279])  [skipped_logs=4]
+#134    12.16s best:42368 next:[42369,44066] graph_arc_lns (d=3.91e-01 s=581 t=0.10 p=0.51 stall=45 h=stalling)
+#135    12.17s best:42384 next:[42385,44066] quick_restart_no_lp
+#136    12.19s best:42401 next:[42402,44066] quick_restart_no_lp
+#137    12.21s best:42404 next:[42405,44066] ls_restart_decay_compound_perturb(batch:1 lin{mvs:0 evals:28'401} gen{mvs:163 evals:0} comp{mvs:19 btracks:72} #w_updates:3 #perturb:0)
+#138    12.21s best:42419 next:[42420,44066] rins_pump_lns (d=2.11e-01 s=591 t=0.10 p=0.49 stall=44 h=stalling)
+#139    12.21s best:42422 next:[42423,44066] rins_pump_lns (d=2.11e-01 s=591 t=0.10 p=0.49 stall=44 h=stalling) [combined with: ls_restart_decay_com...]
+#140    12.29s best:42423 next:[42424,44066] quick_restart_no_lp
+#141    12.30s best:42424 next:[42425,44066] quick_restart_no_lp
+#Bound  12.80s best:42424 next:[42425,44064] lb_tree_search (nodes=231/231 rc=54 decisions=8990 @root=93 restarts=8 lp_iters=[0, 0, 133'717, 39'206])  [skipped_logs=1]
+#142    13.78s best:42462 next:[42463,44063] graph_arc_lns (d=2.66e-01 s=669 t=0.10 p=0.48 stall=3 h=base)
+#Bound  13.67s best:42424 next:[42425,44063] lb_tree_search (nodes=264/264 rc=64 decisions=9982 @root=95 restarts=9 lp_iters=[0, 0, 146'114, 45'736])  [skipped_logs=0]
+#Bound  14.99s best:42462 next:[42463,44061] lb_tree_search (nodes=267/267 rc=81 decisions=11135 @root=101 restarts=10 lp_iters=[0, 0, 159'095, 52'546])  [skipped_logs=1]
+#143    15.15s best:42471 next:[42472,44060] graph_var_lns (d=3.90e-01 s=727 t=0.10 p=0.51 stall=55 h=stalling)
+#Bound  16.02s best:42471 next:[42472,44055] lb_tree_search (nodes=474/474 rc=100 decisions=12889 @root=101 restarts=10 lp_iters=[0, 0, 178'648, 55'943])  [skipped_logs=5]
+#Bound  16.70s best:42471 next:[42472,44052] lb_tree_search (nodes=622/622 rc=113 decisions=14019 @root=101 restarts=10 lp_iters=[0, 0, 192'295, 58'506])  [skipped_logs=2]
+...
+#Bound  27.43s best:42471 next:[42472,44033] lb_tree_search (nodes=2271/2271 rc=343 decisions=31115 @root=104 restarts=10 lp_iters=[0, 0, 347'637, 84'416])  [skipped_logs=0]
+#Bound  28.76s best:42471 next:[42472,44031] lb_tree_search (nodes=2536/2536 rc=380 decisions=33810 @root=105 restarts=10 lp_iters=[0, 0, 372'452, 88'634])  [skipped_logs=1]
+#Bound  29.39s best:42471 next:[42472,44030] lb_tree_search (nodes=2629/2629 rc=394 decisions=35026 @root=106 restarts=10 lp_iters=[0, 0, 383'797, 89'908])  [skipped_logs=0]
 ```
+
+You can see how the roles are split in this example. At first, many different
+subsolvers contribute solutions. Later, `lb_tree_search` slowly improves the
+bound, while new solutions become rare. The search ends after 30 seconds with a
+gap of a few percent.
 
 As this log is event-driven, it can be challenging to interpret. The
 [Log Analyzer](https://cpsat-loganalyzer.krupke-algorithms.de/) helps by
@@ -4710,30 +4785,48 @@ this data, you could try to tune the various parameters of CP-SAT for your
 problem. However, note that you will probably need a lot of experience and
 experiments to gain an advantage compared to the default settings.
 
+The tables that are the easiest to use are those that tell you who was
+successful. In `LNS stats`, `Improv/Calls` shows how often a neighborhood led to
+an improvement. The tables `Solutions` and `Objective bounds` are explained in
+the chapter on [parameters](#05-parameters).
+
 ```
-Task timing                          n [     min,      max]      avg      dev     time         n [     min,      max]      avg      dev    dtime
-                     'core':         1 [  29.95s,   29.95s]   29.95s   0.00ns   29.95s         1 [  27.99s,   27.99s]   27.99s   0.00ns   27.99s
-               'default_lp':         1 [  29.94s,   29.94s]   29.94s   0.00ns   29.94s         1 [  21.11s,   21.11s]   21.11s   0.00ns   21.11s
-         'feasibility_pump':       123 [  4.51ms,  70.61ms]  38.93ms   9.87ms    4.79s       122 [  6.31ms,  41.77ms]  17.96ms   6.53ms    2.19s
-          'fj_long_default':         1 [ 10.28ms,  10.28ms]  10.28ms   0.00ns  10.28ms         1 [  2.08ms,   2.08ms]   2.08ms   0.00ns   2.08ms
-         'fj_short_default':         1 [579.83us, 579.83us] 579.83us   0.00ns 579.83us         0 [  0.00ns,   0.00ns]   0.00ns   0.00ns   0.00ns
-                'fs_random':         1 [  6.57ms,   6.57ms]   6.57ms   0.00ns   6.57ms         1 [ 20.00ns,  20.00ns]  20.00ns   0.00ns  20.00ns
-  'fs_random_quick_restart':         1 [  6.82ms,   6.82ms]   6.82ms   0.00ns   6.82ms         1 [ 20.00ns,  20.00ns]  20.00ns   0.00ns  20.00ns
-            'graph_arc_lns':       123 [  3.65ms, 430.55ms] 169.44ms 106.16ms   20.84s       123 [ 10.00ns, 119.31ms]  61.95ms  43.70ms    7.62s
+Task timing                                n [     min,      max]      avg      dev     time         n [     min,      max]      avg      dev    dtime
+                           'core':         1 [  30.15s,   30.15s]   30.15s   0.00ns   30.15s         2 [462.24us,    1.47m]   44.13s   44.13s    1.47m
+                     'default_lp':         1 [  29.97s,   29.97s]   29.97s   0.00ns   29.97s         2 [592.21us,   21.66s]   10.83s   10.83s   21.66s
+               'feasibility_pump':       148 [ 29.78us,  24.78ms]  21.21ms   4.97ms    3.14s       145 [154.13us,  22.19ms]  21.32ms   2.95ms    3.09s
+                      'fs_random':         1 [  1.07ms,   1.07ms]   1.07ms   0.00ns   1.07ms         0 [  0.00ns,   0.00ns]   0.00ns   0.00ns   0.00ns
+                  'graph_arc_lns':       131 [  3.34ms, 269.53ms] 113.49ms  91.60ms   14.87s       131 [  2.62us, 102.03ms]  56.79ms  46.74ms    7.44s
 
 ...
 
-Clauses shared            Num
-                 'core':  137
-           'default_lp':    1
-       'lb_tree_search':    4
-               'max_lp':    1
-                'no_lp':   10
-  'objective_lb_search':    3
-         'pseudo_costs':    4
-        'quick_restart':    4
-  'quick_restart_no_lp':   74
-        'reduced_costs':    2
+LNS stats           Improv/Calls  Closed  Difficulty  TimeLimit
+  'graph_arc_lns':        10/131     50%    3.11e-01       0.10
+  'graph_cst_lns':         5/122     51%    4.23e-01       0.10
+  'graph_dec_lns':        11/125     50%    5.17e-01       0.10
+  'graph_var_lns':         8/124     50%    3.44e-01       0.10
+   'lb_relax_lns':          5/31     45%    1.99e-01       0.50
+      'rins/rens':        16/126     49%    1.87e-01       0.10
+    'rnd_cst_lns':        13/124     50%    4.68e-01       0.10
+    'rnd_var_lns':        23/131     50%    5.69e-01       0.10
+
+...
+
+Clauses shared                      #Exported  #Imported  #BinaryRead  #BinaryTotal
+                           'core':          1         18            0             0
+                     'default_lp':          3         18            0             0
+                      'fs_random':          0          0            0             0
+                'fs_random_no_lp':          0          0            0             0
+  'fs_random_quick_restart_no_lp':          0          0            0             0
+                 'lb_tree_search':          0         16            0             0
+                         'max_lp':          0         21            0             0
+                          'no_lp':          2         18            0             0
+            'objective_lb_search':          3         16            0             0
+                        'probing':          0         21            0             0
+                   'pseudo_costs':          0         20            0             0
+                  'quick_restart':          0         21            0             0
+            'quick_restart_no_lp':         12          7            0             0
+                  'reduced_costs':          0         21            0             0
 ```
 
 ### Summary
@@ -4742,27 +4835,31 @@ This final block of the log contains a summary by the solver. Here you find the
 most important information, such as how successful the search was.
 
 You can find the original documentation
-[here](https://github.com/google/or-tools/blob/8768ed7a43f8899848effb71295a790f3ecbe2f2/ortools/sat/cp_model.proto#L720).
+[here](https://github.com/google/or-tools/blob/v9.15/ortools/sat/cp_model.proto#L730).
 
 ```
 CpSolverResponse summary:
 status: FEASIBLE  # The status of the search. Can be FEASIBLE, OPTIMAL, INFEASIBLE, UNKNOWN, or MODEL_INVALID.
-objective: 1450  # The value of the objective function for the best solution found.
-best_bound: 1515  # The proven bound on the objective function, i.e., the best possible value.
-integers: 416
-booleans: 857
+objective: 42471  # The value of the objective function for the best solution found.
+best_bound: 44030  # The proven bound on the objective function, i.e., the best possible value.
+integers: 960
+booleans: 390
 conflicts: 0
-branches: 370
-propagations: 13193
-integer_propagations: 6897
-restarts: 370
+branches: 0
+propagations: 0
+integer_propagations: 0
+restarts: 0
 lp_iterations: 0
-walltime: 30.4515  # The time in seconds since solver creation.
-usertime: 30.4515
-deterministic_time: 306.548
-gap_integral: 1292.47  # The integral of the gap over time. A lower value will indicate that the solver is converging faster.
-solution_fingerprint: 0xf10c47f1901c2c16  # Useful to check if two runs result in the same solution.
+walltime: 30.186  # The time in seconds since solver creation.
+usertime: 30.186
+deterministic_time: 405.603
+gap_integral: 2989.81  # The integral of the gap over time. A lower value will indicate that the solver is converging faster.
+solution_fingerprint: 0x438ad21c0b83f3a7  # Useful to check if two runs result in the same solution.
 ```
+
+Do not be surprised by the zeros: with multiple workers, the numbers from
+`conflicts` to `lp_iterations` only describe the first subsolver and not the
+whole search. You find the numbers of the other subsolvers in the tables above.
 
 <!-- This file was generated by the `.scripts/build.py` script. Do not edit it manually. -->
 <!-- ./chapters/search_core.md -->
