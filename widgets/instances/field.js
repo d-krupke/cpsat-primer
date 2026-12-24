@@ -17,7 +17,8 @@ const MAX_BYTES = 1_000_000; // far more than any example can solve
 
 export const fieldView = (label, format) => `
   <details class="instance"><summary>Use your own data</summary>
-    <p>${format}</p>
+    <p>${format} You can also drop a file anywhere on this example. Nothing leaves
+      your browser.</p>
     <p class="instance-error" role="alert"></p>
     <textarea rows="10" spellcheck="false" autocapitalize="off" autocomplete="off"
       aria-label="${label}"></textarea>

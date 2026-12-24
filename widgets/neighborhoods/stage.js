@@ -43,8 +43,8 @@ export function createStage(svg) {
     return element;
   };
 
-  function reset(problem, state) {
-    svg.setAttribute("viewBox", `0 0 ${problem.width} ${problem.height}`);
+  function reset(problem, state, [width, height]) {
+    svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
     layers = [0, 1, 2, 3].map(() => create({ tag: "g", attrs: {} }));
     svg.replaceChildren(...layers);
     shown = new Map();

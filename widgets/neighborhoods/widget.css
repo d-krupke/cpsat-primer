@@ -88,7 +88,7 @@
   min-width: 1.5em;
   font-variant-numeric: tabular-nums;
 }
-.neighborhoods summary {
+.nb-code summary {
   padding: 0.25rem 0;
   color: var(--link);
   cursor: pointer;

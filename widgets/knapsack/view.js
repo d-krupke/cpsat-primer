@@ -1,5 +1,5 @@
 // The fixed parts of the knapsack example, created in December 2026.
-import { MAX_CAPACITY, MAX_ITEMS } from "./instance.js";
+import { MAX_CAPACITY, MAX_ITEMS } from "../instances/items.js";
 
 const image = new URL("platypus.webp", import.meta.url).href;
 

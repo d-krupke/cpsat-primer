@@ -104,7 +104,7 @@ def test_a_failed_move_restores_the_picture(browser, url):
     """The pieces are already destroyed when the code turns out wrong."""
     with widget(browser, url) as root:
         before = root.locator("svg").evaluate(KEYS)
-        root.locator("summary").click()
+        root.locator(".nb-code summary").click()
         code = root.get_by_label("Code of a move")
         original = code.input_value()
         for wrong, text in [
@@ -146,7 +146,7 @@ def test_every_problem_has_its_section(browser, url):
 def test_changed_code_is_used_by_its_problem_only(browser, url):
     """Two widgets on the page do not get in each other's way."""
     with widget(browser, url) as root:
-        root.locator("summary").click()
+        root.locator(".nb-code summary").click()
         code = root.get_by_label("Code of a move")
         code.fill('console.log("mine");\n' + code.input_value())
         root.locator("svg").click(position=middle(root))
@@ -213,6 +213,82 @@ def test_pause_and_start_over(browser, url):
         assert root.locator("svg").evaluate(KEYS) == before
         root.get_by_role("button", name="New problem").click()
         assert root.locator("svg").evaluate(KEYS) != before
+
+
+# A file for every problem, a shape in its picture, and how many of them there are
+OWN = {
+    "knapsack": ("capacity: 9\n3,4\n5,6\n4,1\n2,2", "circle.dot", 4),
+    "vehicles": ("capacity: 9\n0,0,0\n300,0,4\n0,300,5\n300,300,6", "circle.dot", 3),
+    "budget": ("length: 900\n0,0\n300,0\n0,300\n300,300", "circle.dot", 3),
+    "triangles": ("0,0\n300,0\n0,300\n300,310\n100,120", "circle.dot", 5),
+    "districts": (
+        "districts: 2\n" + "\n".join(f"{i % 4},{i // 4},5" for i in range(16)),
+        "circle.people",
+        16,
+    ),
+    "roster": (
+        "name,Mon,Tue,Wed,Thu,Fri,Sat,Sun\nAda,x\nBen,,x\nCleo,,,x\n"
+        "early,1,1,1,1,1,1,1\nlate,1,1,1,1,1,1,1\nnight,0,0,0,0,0,0,0",
+        ".cell",
+        21,
+    ),
+}
+
+
+@pytest.mark.parametrize("name", PROBLEMS)
+def test_own_data(browser, url, name):
+    """Opened, improved, and there again after starting over."""
+    content, shape, count = OWN[name]
+    with widget(browser, url, name) as root:
+        assert root.locator(shape).count() != count
+        file = {"name": "mine.csv", "mimeType": "", "buffer": content.encode()}
+        root.locator("input[type=file]").set_input_files(file)
+        root.get_by_text("Opened mine.csv.").wait_for()
+        assert root.locator(shape).count() == count
+        before = root.locator("svg").evaluate(KEYS)
+        root.locator("svg").click()
+        wait_for_moves(root, 1)
+        settle(root)
+        root.get_by_role("button", name="Start over").click()
+        assert root.locator("svg").evaluate(KEYS) == before
+        root.get_by_role("button", name="New problem").click()
+        assert root.locator(shape).count() != count
+        assert root.locator(".instance textarea").input_value() != content
+
+
+def test_mistakes_in_own_data(browser, url):
+    """They are explained, and the picture stays until they are corrected."""
+    with widget(browser, url, "knapsack") as root:
+        root.locator(".instance summary").click()
+        text = root.get_by_label("Knapsack as text")
+        original = text.input_value()
+        before = root.locator("svg").evaluate(KEYS)
+        text.fill("3,4\n5,six")
+        assert root.get_by_text("Line 2").is_visible()
+        assert root.locator("svg").evaluate(KEYS) == before
+        places = """e => [...e.querySelectorAll("circle")]
+          .map(c => [c.getAttribute("cx"), c.getAttribute("cy")].join()).sort()"""
+        items = root.locator("svg").evaluate(places)
+        text.fill(original)
+        assert root.locator(".instance-error").inner_text() == ""
+        # The same items, but other ones are packed at the start.
+        assert root.locator("svg").evaluate(places) == items
+
+
+def test_a_dropped_file_during_a_move(browser, url):
+    """It replaces the problem, and the late move does not change it."""
+    drop = """(e, content) => {
+      const dataTransfer = new DataTransfer();
+      dataTransfer.items.add(new File([content], "mine.csv"));
+      e.dispatchEvent(new DragEvent("drop", { dataTransfer, bubbles: true }));
+    }"""
+    with widget(browser, url, "vehicles") as root:
+        root.locator("svg").click()
+        root.locator("svg").evaluate(drop, OWN["vehicles"][0])
+        root.get_by_text("Opened mine.csv.").wait_for()
+        root.page.wait_for_timeout(500)
+        assert moves(root) == 0
+        assert root.locator("circle.dot").count() == 3
 
 
 @pytest.mark.parametrize("media", ["print", "screen"])

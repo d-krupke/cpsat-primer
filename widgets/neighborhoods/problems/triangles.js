@@ -1,5 +1,11 @@
 // A triangulation with short edges, created in December 2026.
 import {
+  formatPlaces,
+  putOnMap,
+  readPlaces,
+  shrink,
+} from "../../instances/places.js";
+import {
   exact,
   isIndex,
   isListOf,
@@ -15,17 +21,28 @@ const sides = ([a, b, c]) => [
   [b, c],
   [a, c],
 ];
+const BOX = [20, 20, 980, 540];
 const middle = (points) =>
   [0, 1].map((k) => total(points, (p) => p[k]) / points.length);
 const key = (list) => list.join("-");
-const round = (points, t) =>
+const around = (points, t) =>
   total(sides(t), ([a, b]) => exact(points[a], points[b]));
+/** Rounded like in the code, so that both agree on what is better. */
+const length = (a, b) => Math.round(10 * exact(a, b)) / 10;
 
 function cross(points, [a, b], [c, d]) {
   if (a === c || a === d || b === c || b === d) return false;
   const [p, q, r, s] = [a, b, c, d].map((i) => points[i]);
   return turn(p, q, r) * turn(p, q, s) < 0 && turn(r, s, p) * turn(r, s, q) < 0;
 }
+/** Such an edge would have a triangle without an area beside it. */
+const hasPointOn = (points, [a, b]) => {
+  const [p, q] = [points[a], points[b]];
+  const isBetween = (r) =>
+    turn(p, q, r) === 0 &&
+    (r[0] - p[0]) * (r[0] - q[0]) + (r[1] - p[1]) * (r[1] - q[1]) < 0;
+  return points.some(isBetween);
+};
 const isInside = (p, [a, b, c]) => {
   const signs = [turn(a, b, p), turn(b, c, p), turn(c, a, p)].map(Math.sign);
   return signs.every((s) => s >= 0) || signs.every((s) => s <= 0);
@@ -56,13 +73,44 @@ export default {
   most: 30,
 
   create(random) {
-    const points = scatter(75, random, [20, 20, 980, 540], 62);
+    const points = scatter(75, random, BOX, 62);
+    return this.start({ points, at: points }, random);
+  },
+
+  hint: `One point per line, like <code>120,45</code>. With the first line
+    <code>name,lat,lon</code>, real places work, too.`,
+  format: ({ at }) => formatPlaces(at, 560),
+  read(text) {
+    const description = { what: "points", example: "120,45" };
+    const limits = { least: 3, most: 200, coarse: 500 };
+    const found = readPlaces(text, { ...description, ...limits });
+    // Whole numbers, so that it is always certain what is on a line.
+    const points = found.places.map((p) => p.map(Math.round));
+    const seen = new Set(points.map(String));
+    if (seen.size < points.length)
+      throw new Error(
+        `${
+          points.length - seen.size
+        } of the points are at the same place as others.`,
+      );
+    if (points.every((p) => turn(points[0], points[1], p) === 0))
+      throw new Error("All points are on one line, so there are no triangles.");
+    const at = putOnMap(found.places, BOX, 560);
+    return { instance: { points, at }, notes: found.notes };
+  },
+  /** Adds edges in a random order as long as they do not cross. */
+  start(instance, random) {
+    const { points } = instance;
     const pairs = range(points.length).flatMap((b) =>
       range(b).map((a) => [a, b]),
     );
     const edges = [];
     for (const pair of shuffled(pairs, random))
-      if (!edges.some((edge) => cross(points, edge, pair))) edges.push(pair);
+      if (
+        !edges.some((edge) => cross(points, edge, pair)) &&
+        !hasPointOn(points, pair)
+      )
+        edges.push(pair);
     const has = new Set(edges.map(key));
     const triangles = edges.flatMap(([a, b]) =>
       range(points.length)
@@ -79,11 +127,11 @@ export default {
           ),
         ),
     );
-    return { points, triangles };
+    return { ...instance, triangles };
   },
 
-  items: ({ points, triangles }) =>
-    triangles.map((t) => ({ id: key(t), at: middle(t.map((i) => points[i])) })),
+  items: ({ at, triangles }) =>
+    triangles.map((t) => ({ id: key(t), at: middle(t.map((i) => at[i])) })),
   /** Clicks on a grid, as the triangles change. */
   centers: () =>
     range(66).map((i) => ({
@@ -104,19 +152,20 @@ export default {
 
   cost: ({ points, triangles }) =>
     total(edgesOf(triangles), ({ side: [a, b] }) =>
-      exact(points[a], points[b]),
+      length(points[a], points[b]),
     ),
   numbers(state) {
     const length = Math.round(this.cost(state)).toLocaleString("en-US");
     return { "Length of all edges": length };
   },
 
-  pieces({ points, triangles }) {
+  pieces({ at: points, triangles }) {
+    const radius = 4.5 * shrink(points.length, 75);
     return [
       ...triangles.map((t) => {
         const corners = t.map((i) => points[i]);
         // Long triangles look darker, so that the picture gets lighter.
-        const opacity = Math.min(0.55, (round(points, t) / 1000) ** 1.5 * 0.4);
+        const opacity = Math.min(0.55, (around(points, t) / 1000) ** 1.5 * 0.4);
         const attrs = {
           points: corners.join(" "),
           class: "face",
@@ -147,7 +196,7 @@ export default {
       ...points.map(([cx, cy], i) => ({
         key: `point-${i}`,
         tag: "circle",
-        attrs: { cx, cy, r: 4.5, class: "dot in" },
+        attrs: { cx, cy, r: radius, class: "dot in" },
         z: 2,
       })),
     ];

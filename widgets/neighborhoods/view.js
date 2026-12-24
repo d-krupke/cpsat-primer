@@ -1,5 +1,7 @@
 // The fixed parts of the neighborhood widget, created in December 2026.
-export const VIEW = `
+import { fieldView } from "../instances/field.js";
+
+export const viewOf = ({ title, hint }) => `
   <p class="nb-title">Improve the solution with your clicks</p>
   <p class="nb-text"></p>
   <p class="nb-task"><strong>Try it:</strong> <span></span></p>
@@ -13,6 +15,7 @@ export const VIEW = `
     <label>Size of a move <input type="range" name="size" step="1">
       <output></output></label>
   </div>
+  ${fieldView(`${title} as text`, hint)}
   <details class="nb-code"><summary>See and change the code of a move</summary>
     <p class="nb-given"></p>
     <pre class="nb-output" tabindex="0" aria-label="Output" hidden></pre>

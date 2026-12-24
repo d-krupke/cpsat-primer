@@ -1,12 +1,14 @@
-// Reads and writes items as text, created in December 2026. What a table may look
-// like is described in `../instances/table.js`.
-import { integer, readTable } from "../instances/table.js";
-import { MAX_CAPACITY, MAX_ITEMS, MAX_NUMBER } from "./instance.js";
+// Reads and writes the items of a knapsack as text, created in December 2026. What a table may look
+// like is described in `table.js`.
+import { integer, readTable } from "./table.js";
+
+export const MAX_ITEMS = 5000;
+export const MAX_NUMBER = 1_000_000_000; // for weights and values
+export const MAX_CAPACITY = MAX_ITEMS * MAX_NUMBER;
 
 const ITEMS = {
   what: "items",
   example: "12,34",
-  most: MAX_ITEMS,
   columns: {
     weight: {
       a: "a weight",
@@ -37,8 +39,8 @@ export function formatItems({ weights, values, capacity }) {
 }
 
 /** The instance in `text`; its `capacity` is `undefined` if none is given. */
-export function parseItems(text) {
-  const { items, settings } = readTable(text, ITEMS);
+export function parseItems(text, most = MAX_ITEMS) {
+  const { items, settings } = readTable(text, { ...ITEMS, most });
   return {
     weights: items.map(({ weight }) => weight),
     values: items.map(({ value }) => value),

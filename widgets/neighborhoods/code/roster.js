@@ -16,7 +16,7 @@ const x = plan.map((row, p) =>
 const costs = [];
 /** How far an expression is outside of low..high. */
 function outside(expression, low, high, cost) {
-  const by = model.newIntVar(0, 20);
+  const by = model.newIntVar(0, 100);
   model.add(expression.plus(by).ge(low));
   model.add(expression.minus(by).le(high));
   costs.push(by.times(cost));

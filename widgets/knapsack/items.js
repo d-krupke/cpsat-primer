@@ -1,7 +1,7 @@
 // The items as text: typed, or taken from a file. Created in December 2026.
 // `onChange(instance, message)` reports valid items.
 import { createField } from "../instances/field.js";
-import { formatItems, parseItems } from "./csv.js";
+import { formatItems, parseItems } from "../instances/items.js";
 
 export function createItems(form, onChange) {
   const details = form.querySelector(".knapsack-items");

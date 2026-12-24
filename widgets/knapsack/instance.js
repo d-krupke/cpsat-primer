@@ -1,8 +1,6 @@
 // The knapsack problem without any user interface, created in December 2026.
 // An instance is { weights, values, capacity }, a packing a Set of item numbers.
-export const MAX_ITEMS = 5000;
-export const MAX_NUMBER = 1_000_000_000; // for weights and values
-export const MAX_CAPACITY = MAX_ITEMS * MAX_NUMBER;
+import { MAX_CAPACITY, MAX_ITEMS, MAX_NUMBER } from "../instances/items.js";
 
 /** Random items like in the example, of which about 20 in 100 can be packed. */
 export function randomInstance(size, random = Math.random) {

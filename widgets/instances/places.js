@@ -7,7 +7,6 @@ import { decimal, readTable, words } from "./table.js";
 import { isTsplib, readTsplib } from "./tsplib.js";
 
 const EARTH = 6371; // kilometers
-const SMALL = 100; // as distances are whole numbers, smaller maps are too coarse
 const LATITUDE = ["latitude", "lat"];
 const LONGITUDE = ["longitude", "lon", "lng", "long"];
 const FLAT = {
@@ -28,8 +27,9 @@ const NAME = {
 /**
  * Takes a description like `readTable`, without the columns for the coordinates.
  * Returns `places` as [x, y] with y upwards, their `names` (or undefined), the other
- * columns as `values`, the `settings`, the index of the `depot`, and `notes`:
- * sentences for the reader about what the distances are.
+ * columns as `values`, the `settings`, and `notes`: sentences for the reader about
+ * what the distances are. As they are whole numbers, maps that are smaller than
+ * `coarse` are enlarged; `factor` tells how much.
  */
 export function readPlaces(text, { columns = {}, least = 1, ...description }) {
   const read = isTsplib(text) ? fromTsplib : fromTable;
@@ -42,7 +42,7 @@ export function readPlaces(text, { columns = {}, least = 1, ...description }) {
 }
 
 function fromTsplib(text, columns, { what, most }) {
-  const { places, settings, depot, ...lists } = readTsplib(text);
+  const { places, settings, ...lists } = readTsplib(text);
   if (places.length > most)
     throw new Error(
       `These are ${places.length.toLocaleString(
@@ -54,10 +54,10 @@ function fromTsplib(text, columns, { what, most }) {
       Object.keys(columns).map((name) => [name, lists[name]?.[i]]),
     ),
   );
-  return { places, values, settings, depot, notes: [] };
+  return { places, values, settings, notes: [], factor: 1 };
 }
 
-function fromTable(text, columns, description) {
+function fromTable(text, columns, { coarse = 100, ...description }) {
   let isGlobe = false;
   const { items, settings } = readTable(text, {
     ...description,
@@ -67,33 +67,38 @@ function fromTable(text, columns, description) {
       return { ...(isGlobe ? GLOBE : FLAT), name: NAME, ...columns };
     },
   });
-  const { places, notes } = isGlobe
-    ? inMeters(project(items))
-    : enlarge(items.map(({ x, y }) => [x, y]));
+  const { places, notes, factor } = isGlobe
+    ? inMeters(project(items), coarse)
+    : enlarge(
+        items.map(({ x, y }) => [x, y]),
+        coarse,
+      );
   const names =
     items[0].name === undefined ? undefined : items.map((item) => item.name);
-  return { places, names, values: items, settings, depot: 0, notes };
+  return { places, names, values: items, settings, notes, factor };
 }
 
 const multiply = (places, factor) =>
   places.map((p) => p.map((v) => Math.round(v * factor * 1000) / 1000));
 
-function inMeters(kilometers) {
-  const isSmall = size(kilometers) < SMALL;
+function inMeters(kilometers, coarse) {
+  const isSmall = size(kilometers) < coarse;
+  const factor = isSmall ? 1000 : 1;
   return {
-    places: multiply(kilometers, isSmall ? 1000 : 1),
+    factor,
+    places: multiply(kilometers, factor),
     notes: [`Distances are in ${isSmall ? "meters" : "kilometers"}.`],
   };
 }
 
-function enlarge(places) {
+function enlarge(places, coarse) {
   const extent = size(places);
-  if (extent === 0 || extent >= SMALL) return { places, notes: [] };
-  const factor = 10 ** Math.ceil(Math.log10(SMALL / extent));
+  if (extent === 0 || extent >= coarse) return { places, notes: [], factor: 1 };
+  const factor = 10 ** Math.ceil(Math.log10(coarse / extent));
   const note = `Distances are whole numbers, so all coordinates are multiplied by ${factor.toLocaleString(
     "en-US",
   )}.`;
-  return { places: multiply(places, factor), notes: [note] };
+  return { places: multiply(places, factor), notes: [note], factor };
 }
 
 /**
@@ -126,6 +131,21 @@ const range = (places, k) => {
 export const size = (places) =>
   Math.max(...[0, 1].map((k) => range(places, k)).map(([a, b]) => b - a));
 
+const round = (v) => Math.round(v * 10) / 10;
+
+/**
+ * Where the places are in a picture of this height. If they are from there and only
+ * a few have changed, they stay where they are; others go to the box `inner`.
+ */
+export function putOnMap(places, box, height, inner = box) {
+  const [left, top, right, bottom] = box;
+  const at = places.map(([x, y]) => [round(x), round(height - y)]);
+  const isInside = ([x, y]) =>
+    x >= left && x <= right && y >= top && y <= bottom;
+  const isLarge = 2 * size(at) >= Math.max(right - left, bottom - top);
+  return isLarge && at.every(isInside) ? at : fit(places, inner);
+}
+
 /** Where the places are in a box [left, top, right, bottom], with y downwards. */
 export function fit(places, [left, top, right, bottom]) {
   const [[x1, x2], [y1, y2]] = [range(places, 0), range(places, 1)];
@@ -133,7 +153,6 @@ export function fit(places, [left, top, right, bottom]) {
     (right - left) / (x2 - x1 || 1e-9),
     (bottom - top) / (y2 - y1 || 1e-9),
   );
-  const round = (v) => Math.round(v * 10) / 10;
   return places.map(([x, y]) => [
     round((left + right) / 2 + (x - (x1 + x2) / 2) * scale),
     round((top + bottom) / 2 - (y - (y1 + y2) / 2) * scale),
@@ -145,8 +164,8 @@ export const formatPlaces = (places, height, columns = {}) =>
   [
     ["x", "y", ...Object.keys(columns)],
     ...places.map(([x, y], i) => [
-      x,
-      height - y,
+      round(x),
+      round(height - y),
       ...Object.values(columns).map((values) => values[i]),
     ]),
   ]

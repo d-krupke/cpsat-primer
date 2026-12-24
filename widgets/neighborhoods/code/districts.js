@@ -98,7 +98,8 @@ for (const [a, b, length] of pairs) {
     ])
       model.add(sum([inside(i, d), isBorder.times(-1)]).le(inside(j, d)));
 }
-// Too many or too few people cost as much as 30 units of border.
+// Everybody too many or too few costs as much as `penalty` units of border.
+const everybody = people.reduce((n, p) => n + p, 0);
 const wrong = all.map((d) => {
   const fixed = people.reduce(
     (n, p, c) => n + (!isFree.has(c) && district[c] === d ? p : 0),
@@ -108,12 +109,12 @@ const wrong = all.map((d) => {
     free.map((c) => x.get(c)[d]),
     free.map((c) => people[c]),
   ).plus(fixed);
-  const by = model.newIntVar(0, 2000);
+  const by = model.newIntVar(0, everybody);
   model.add(size.plus(by).ge(low));
   model.add(size.minus(by).le(high));
   return by;
 });
-model.minimize(weightedSum(cuts, lengths).plus(sum(wrong).times(30)));
+model.minimize(weightedSum(cuts, lengths).plus(sum(wrong).times(penalty)));
 
 const solver = new CpSolver();
 solver.parameters.maxTimeInSeconds = 2;

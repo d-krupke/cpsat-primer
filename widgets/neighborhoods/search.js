@@ -3,7 +3,10 @@
 //
 // A problem in `problems/` has
 // - `title`, `text`, a `task` for the reader, `width`, `height`, and the `size` of a move for the slider
-// - `create(random)`: a bad first state, `pieces(state)`: what `stage.js` draws
+// - `create(random)`: a bad first state of a random instance, `pieces(state)`: what
+//   `stage.js` draws, and optional `view(state)`: other `[width, height]`
+// - for the data of the reader: `hint` what to write, `format(state)` as text,
+//   `read(text)` as `{ instance, notes }`, and `start(instance, random)`: a bad state
 // - `items(state)`: what a move can free, as `{ id, at }`; a click takes the
 //   nearest ones unless there is an own `pick(state, point, size)`
 // - `cost(state)`: to be minimized, `numbers(state)`: to be shown
@@ -12,16 +15,16 @@
 // - optional `allow(state, ids)`: which of them may be free together, `centers()`:
 //   where to try moves if not at the items, `most`: the limit for a box,
 //   `remains(state, free)`: pieces that shrink while a part is destroyed
-import { nearest, randomNumbers } from "./geometry.js";
+import { nearest } from "./geometry.js";
 
 const EPSILON = 1e-7; // some costs are no integers
 
 export class Search {
   #failed = new Set(); // places without an improvement around them
 
-  constructor(problem, seed, size) {
+  constructor(problem, state, size) {
     this.problem = problem;
-    this.state = problem.create(randomNumbers(seed));
+    this.state = state;
     this.start = this.cost;
     this.moves = 0;
     this.size = size;
@@ -48,6 +51,12 @@ export class Search {
   get centers() {
     const { problem, state } = this;
     return (problem.centers ?? problem.items)(state).map(({ at }) => at);
+  }
+
+  /** Width and height of the picture. */
+  get view() {
+    const { problem, state } = this;
+    return problem.view?.(state) ?? [problem.width, problem.height];
   }
 
   resize(size) {

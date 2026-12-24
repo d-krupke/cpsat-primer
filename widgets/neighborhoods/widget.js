@@ -9,7 +9,8 @@ import { CodeRunner } from "../cpsat/client.js";
 import { createEditor } from "../cpsat/editor.js";
 import { duration, element } from "../cpsat/html.js";
 import { loadStyle } from "../cpsat/style.js";
-import { towards } from "./geometry.js";
+import { createFieldIn } from "../instances/field.js";
+import { randomNumbers, towards } from "./geometry.js";
 import budget from "./problems/budget.js";
 import districts from "./problems/districts.js";
 import knapsack from "./problems/knapsack.js";
@@ -18,7 +19,7 @@ import triangles from "./problems/triangles.js";
 import vehicles from "./problems/vehicles.js";
 import { Search } from "./search.js";
 import { createStage } from "./stage.js";
-import { describe, VIEW } from "./view.js";
+import { describe, viewOf } from "./view.js";
 
 const PROBLEMS = { roster, districts, vehicles, budget, triangles, knapsack };
 const SEED = 5; // everybody starts with the same problem
@@ -45,7 +46,7 @@ export async function mount(root) {
     createEditor("Code of a move", () => {}),
     loadStyle(new URL("widget.css", import.meta.url)),
   ]);
-  const view = element("div", "neighborhoods", VIEW);
+  const view = element("div", "neighborhoods", viewOf(problem));
   const find = (selector) => view.querySelector(selector);
   const button = (name) => find(`button[name=${name}]`);
   const [svg, slider] = [find("svg"), find("input")];
@@ -56,7 +57,7 @@ export async function mount(root) {
   const stage = createStage(svg);
   const runner = new CodeRunner();
   let search;
-  let seed = SEED;
+  let first; // the state that a reader starts with
   let isBusy = false;
   let isAutomatic = false;
   let warm; // whether the solver is ready, as a promise
@@ -66,10 +67,23 @@ export async function mount(root) {
   let corner; // where the reader began to draw a box
   let waiting; // what the reader chose during a move
 
+  function showRandomProblem(seed) {
+    first = problem.create(randomNumbers(seed));
+    field.show(problem.format(first));
+    restart();
+  }
+
+  function useInstance({ instance, notes }, source) {
+    first = problem.start(instance, randomNumbers(SEED));
+    restart();
+    const opened = source ? [`Opened ${source}.`] : [];
+    status.textContent = [...opened, ...notes].join(" ");
+  }
+
   function restart() {
     stop();
-    search = new Search(problem, seed, slider.valueAsNumber);
-    stage.reset(problem, search.state);
+    search = new Search(problem, first, slider.valueAsNumber);
+    stage.reset(problem, search.state, search.view);
     point(undefined);
     status.textContent = "";
     showNumbers();
@@ -242,8 +256,7 @@ export async function mount(root) {
     });
   svg.addEventListener("keydown", (event) => {
     if (event.ctrlKey || event.altKey || event.metaKey) return;
-    const { width, height } = problem;
-    const from = pointed ?? [width / 2, height / 2];
+    const from = pointed ?? search.view.map((length) => length / 2);
     if (event.key.startsWith("Arrow")) {
       setAutomatic(false);
       hasKeyboard = true;
@@ -263,10 +276,9 @@ export async function mount(root) {
     else runAutomatically();
   });
   button("restart").addEventListener("click", restart);
-  button("random").addEventListener("click", () => {
-    seed = Math.floor(Math.random() * 1e9);
-    restart();
-  });
+  button("random").addEventListener("click", () =>
+    showRandomProblem(Math.floor(Math.random() * 1e9)),
+  );
   button("reset").addEventListener("click", () => {
     editor.code = original;
   });
@@ -283,7 +295,12 @@ export async function mount(root) {
   );
   for (const key of ["min", "max", "value"]) slider[key] = problem.size[key];
   editor.code = original;
-  restart();
+  const field = createFieldIn(view, {
+    read: problem.read,
+    use: useInstance,
+    otherwise: "Until this is fixed, the picture keeps the previous problem.",
+  });
+  showRandomProblem(SEED);
   const given = Object.keys(problem.data(search.state, []));
   find(".nb-given").innerHTML = `It gets ${given
     .map((n) => `<code>${n}</code>`)

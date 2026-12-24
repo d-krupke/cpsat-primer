@@ -1,7 +1,7 @@
 // Tests of reading items from text, created in December 2026.
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { formatItems, parseItems } from "./csv.js";
+import { formatItems, parseItems } from "./items.js";
 
 const items = { weights: [12, 5], values: [34, 6] };
 const without = { ...items, capacity: undefined };

@@ -30,9 +30,10 @@ model.addCircuit(arcs);
 const literals = arcs.map(([, , isUsed]) => isUsed);
 const lengths = arcs.map(([a, b]) => distance(a, b));
 model.add(weightedSum(literals, lengths).le(budget));
-// The most valuable places, and among equally good tours the shortest.
+// The most valuable places, and among equally good tours the shortest. A prize
+// counts more than any length, as no tour is longer than the budget.
 const worth = arcs.map(
-  ([a, b], i) => (a === b ? 0 : 10_000 * prizes[b]) - lengths[i],
+  ([a, b], i) => (a === b ? 0 : (budget + 1) * prizes[b]) - lengths[i],
 );
 model.maximize(weightedSum(literals, worth));
 

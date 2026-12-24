@@ -1,6 +1,12 @@
 // A map in districts with short borders, created in December 2026.
 import {
-  exact,
+  formatPlaces,
+  putOnMap,
+  readPlaces,
+  shrink,
+} from "../../instances/places.js";
+import { integer as numberTo } from "../../instances/table.js";
+import {
   integer,
   isIndex,
   isListOf,
@@ -10,25 +16,31 @@ import {
   total,
   voronoi,
 } from "../geometry.js";
+import { createMap, grow, reachable, spread } from "./map.js";
 
 const [CELLS, COUNT] = [170, 6];
 const BOX = [10, 10, 820, 550];
+const INSIDE = [30, 30, 800, 530]; // for the centers of areas that are not from here
 const TOLERANCE = 0.05;
-const [BARS, BAR] = [848, 74]; // where they begin, and their distance
+const PENALTY = 30; // for everybody too many or too few, in units of border
+const BARS = 848; // where they begin
+/** The distance between two bars. */
+const barOf = (count) => Math.min(74, 520 / count);
+const show = (n) => n.toLocaleString("en-US");
 const keyOf = (a, b) => `${Math.min(a, b)}-${Math.max(a, b)}`;
-const sizes = ({ people, district }) =>
-  range(COUNT).map((d) =>
+const sizes = ({ people, district, count }) =>
+  range(count).map((d) =>
     total(range(people.length), (c) => (district[c] === d ? people[c] : 0)),
   );
 const border = ({ edges, district }) =>
   total(edges, ({ a, b, length }) =>
     district[a] === district[b] ? 0 : length,
   );
-const limits = ({ people }) => {
-  const fair = total(people) / COUNT;
+const limits = ({ people, count }) => {
+  const fair = total(people) / count;
   return [
-    Math.ceil(fair * (1 - TOLERANCE)),
-    Math.floor(fair * (1 + TOLERANCE)),
+    Math.min(Math.floor(fair), Math.ceil(fair * (1 - TOLERANCE))),
+    Math.max(Math.ceil(fair), Math.floor(fair * (1 + TOLERANCE))),
   ];
 };
 function unfair(state) {
@@ -44,7 +56,7 @@ const bars = (state, counts) =>
     tag: "rect",
     attrs: {
       x: BARS,
-      y: 40 + d * BAR,
+      y: 40 + d * barOf(state.count),
       width: Math.min(n * widthOfOne(state), 144),
       height: 22,
       rx: 3,
@@ -53,13 +65,25 @@ const bars = (state, counts) =>
     },
   }));
 
+/** Leaves about as much space around the outer places as between all of them. */
+function boxAround(places) {
+  const [xs, ys] = [0, 1].map((k) => places.map((p) => p[k]));
+  const [x1, y1] = [Math.min(...xs), Math.min(...ys)];
+  const [x2, y2] = [Math.max(...xs), Math.max(...ys)];
+  const gap = Math.sqrt(((x2 - x1 + 20) * (y2 - y1 + 20)) / places.length) / 2;
+  const space = Math.min(gap, 60);
+  return [
+    Math.max(BOX[0], x1 - space),
+    Math.max(BOX[1], y1 - space),
+    Math.min(BOX[2], x2 + space),
+    Math.min(BOX[3], y2 + space),
+  ];
+}
+
 /** Whether all areas of a district are connected. */
 function isConnected({ beside }, district, d) {
-  const own = range(CELLS).filter((c) => district[c] === d);
-  const found = new Set(own.slice(0, 1));
-  for (const c of found)
-    for (const b of beside[c]) if (district[b] === d) found.add(b);
-  return own.length > 0 && found.size === own.length;
+  const own = range(beside.length).filter((c) => district[c] === d);
+  return own.length > 0 && reachable(beside, own).size === own.length;
 }
 
 export default {
@@ -81,66 +105,104 @@ export default {
       );
       cells = voronoi(places, BOX);
     }
-    const edges = cells.flatMap(({ corners, behind }, a) =>
-      behind
-        .map((b, k) => ({
-          a,
-          b,
-          from: corners[k],
-          to: corners[(k + 1) % corners.length],
-        }))
-        .filter(({ b }) => b > a)
-        .map((edge) => ({
-          ...edge,
-          length: Math.round(exact(edge.from, edge.to)),
-        })),
+    const map = createMap(places, BOX);
+    // Two districts could begin in the same area, but not with these distances.
+    const all = places.map((at, id) => ({ at, id }));
+    const starts = scatter(COUNT, random, BOX, 220).map(
+      (point) => nearest(all, point, 1)[0],
     );
-    const beside = range(CELLS).map(() => []);
-    for (const { a, b } of edges) {
-      beside[a].push(b);
-      beside[b].push(a);
-    }
-    // Every district grows in random directions.
-    const district = range(CELLS).map(() => -1);
-    scatter(COUNT, random, BOX, 220).forEach((point, d) => {
-      const all = places.map((at, id) => ({ at, id }));
-      district[nearest(all, point, 1)[0]] = d;
-    });
-    while (district.includes(-1)) {
-      const c = integer(random, 0, CELLS - 1);
-      const open = beside[c].filter((other) => district[other] < 0);
-      if (district[c] >= 0 && open.length)
-        district[open[integer(random, 0, open.length - 1)]] = district[c];
-    }
+    const district = grow(map.beside, starts, random);
     const people = places.map(() => integer(random, 1, 9));
-    return { places, cells, edges, beside, people, district };
+    return {
+      ...map,
+      people,
+      count: COUNT,
+      penalty: PENALTY,
+      unit: 0.5,
+      district,
+    };
+  },
+
+  hint: `One area per line with the place of its center and its number of people, like
+    <code>120,45,7</code>. Everything closer to it than to other centers belongs to the
+    area. Add a line like <code># districts: 6</code>. With the first line
+    <code>name,lat,lon,people</code>, real places work, too.`,
+  format: ({ places, people, count }) =>
+    `# districts: ${count}\n${formatPlaces(places, 560, { people })}`,
+  read(text) {
+    const { places, values, settings, notes } = readPlaces(text, {
+      what: "areas",
+      example: "120,45,7",
+      least: 4,
+      most: 300,
+      columns: {
+        people: {
+          a: "a number of people",
+          names: "people population inhabitants residents persons demand".split(
+            " ",
+          ),
+          isOptional: true,
+          read: numberTo(1e8),
+        },
+      },
+      settings: { districts: numberTo(1e6) },
+    });
+    const count = settings.districts ?? Math.min(COUNT, places.length >> 1);
+    if (count < 2 || count > 8)
+      throw new Error("There have to be 2 to 8 districts.");
+    if (places.length < 2 * count)
+      throw new Error(`${count} districts need at least ${2 * count} areas.`);
+    const people = values.map((v) => v.people ?? 1);
+    if (!total(people)) throw new Error("Nobody lives in these areas.");
+    const at = putOnMap(places, BOX, 560, INSIDE);
+    const map = createMap(at, boxAround(at));
+    const isOne = reachable(map.beside, range(at.length)).size === at.length;
+    if (!isOne || new Set(at.map(String)).size < at.length)
+      throw new Error("Some areas are at the same place or too close.");
+    if (settings.districts === undefined)
+      notes.push(`Without a number of districts, there are ${count}.`);
+    // The distances of the map only matter for the picture.
+    const instance = {
+      ...map,
+      people,
+      count,
+      penalty: Math.max(1, Math.round((PENALTY * 850) / total(people))),
+      unit: (4.5 / Math.max(...people)) * shrink(at.length, CELLS),
+    };
+    return { instance, notes: notes.filter((n) => !n.startsWith("Distances")) };
+  },
+  start(instance, random) {
+    const { places, count, beside } = instance;
+    const district = grow(beside, spread(places, count, random), random);
+    return { ...instance, district };
   },
 
   items: ({ places }) => places.map((at, id) => ({ id, at })),
   /** A district without any fixed area would not know where it is. */
-  allow({ district }, ids) {
+  allow({ district, count }, ids) {
     const kept = new Set(ids);
-    for (const d of range(COUNT)) {
-      const own = range(CELLS).filter((c) => district[c] === d);
+    for (const d of range(count)) {
+      const own = range(district.length).filter((c) => district[c] === d);
       if (own.every((c) => kept.has(c)))
         kept.delete(ids.filter((c) => district[c] === d).at(-1));
     }
     return [...kept];
   },
-  answer: "a district from 0 to 5 for every area, all of them connected",
+  answer: "the number of a district for every area, all of them connected",
   isValid: (state, district) =>
-    isListOf(district, CELLS, (d) => isIndex(d, COUNT)) &&
-    range(COUNT).every((d) => isConnected(state, district, d)),
+    isListOf(district, state.places.length, (d) => isIndex(d, state.count)) &&
+    range(state.count).every((d) => isConnected(state, district, d)),
 
-  cost: (state) => border(state) + 30 * unfair(state),
+  cost: (state) => border(state) + state.penalty * unfair(state),
   numbers: (state) => ({
-    "Length of borders": border(state).toLocaleString("en-US"),
-    "People too many or few": unfair(state),
+    "Length of borders": show(border(state)),
+    "People too many or few": show(unfair(state)),
   }),
 
   pieces(state) {
-    const { places, cells, edges, people, district } = state;
+    const { places, cells, edges, people, district, unit } = state;
     const [low, high] = limits(state);
+    const least = shrink(places.length, CELLS);
     const scale = widthOfOne(state);
     return [
       ...cells.map(({ corners }, c) => ({
@@ -173,12 +235,12 @@ export default {
       ...places.map(([cx, cy], c) => ({
         key: `people-${c}`,
         tag: "circle",
-        attrs: { cx, cy, r: 1 + people[c] / 2, class: "people" },
+        attrs: { cx, cy, r: least + people[c] * unit, class: "people" },
         z: 2,
       })),
       ...bars(state, sizes(state)),
       ...sizes(state).flatMap((n, d) => {
-        const y = 40 + d * BAR;
+        const y = 40 + d * barOf(state.count);
         const isFair = n >= low && n <= high;
         return [
           {
@@ -189,7 +251,7 @@ export default {
               y: y - 13,
               class: isFair ? "left quiet" : "left wrong",
             },
-            text: `${n} people`,
+            text: `${show(n)} people`,
           },
           {
             key: `fair-${d}`,
@@ -197,7 +259,7 @@ export default {
             attrs: {
               x: BARS + low * scale,
               y: y - 3,
-              width: (high - low) * scale,
+              width: Math.max(3, (high - low) * scale),
               height: 28,
               fill: "var(--ink)",
               "fill-opacity": 0.25,
@@ -215,10 +277,11 @@ export default {
   },
 
   data(state, free) {
-    const { edges, beside, people, district } = state;
+    const { edges, beside, people, district, count, penalty } = state;
     const [low, high] = limits(state);
     const pairs = edges.map(({ a, b, length }) => [a, b, length]);
-    return { pairs, beside, people, district, free, low, high, count: COUNT };
+    const target = { low, high, count, penalty };
+    return { pairs, beside, people, district, free, ...target };
   },
   apply: (state, district) => ({ ...state, district }),
 };

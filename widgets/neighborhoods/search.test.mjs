@@ -23,7 +23,11 @@ const ANSWERS = {
   knapsack: (state) => state.isIn,
 };
 const create = (name, seed = 5) =>
-  new Search(PROBLEMS[name], seed, PROBLEMS[name].size.value);
+  new Search(
+    PROBLEMS[name],
+    PROBLEMS[name].create(randomNumbers(seed)),
+    PROBLEMS[name].size.value,
+  );
 /** A `CodeRunner` that needs no web worker. */
 const runner = {
   async run(code, onLine) {

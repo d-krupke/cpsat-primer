@@ -13,7 +13,7 @@ const NUMBERS = { CAPACITY: "capacity", COST_LIMIT: "length" };
 export const isTsplib = (text) =>
   /^\s*(NODE_COORD_SECTION|EDGE_WEIGHT_TYPE|DIMENSION)\b/m.test(text);
 
-/** `{ places, demand?, prize?, settings, depot }` with `depot` as an index. */
+/** `{ places, demand?, prize?, settings }`; the depot is the first place. */
 export function readTsplib(text) {
   const found = {}; // key -> number of the place -> values
   const settings = {};
@@ -52,13 +52,14 @@ export function readTsplib(text) {
   if (!found.places)
     throw new Error("This file has no coordinates (NODE_COORD_SECTION).");
   const ids = [...found.places.keys()];
+  if (found.places.has(depot))
+    ids.unshift(...ids.splice(ids.indexOf(depot), 1));
   const read = (key) =>
     found[key] && ids.map((id) => found[key].get(id)?.[0] ?? 0);
   return {
-    places: [...found.places.values()],
+    places: ids.map((id) => found.places.get(id)),
     demand: read("demand"),
     prize: read("prize"),
     settings,
-    depot: Math.max(0, ids.indexOf(depot)),
   };
 }

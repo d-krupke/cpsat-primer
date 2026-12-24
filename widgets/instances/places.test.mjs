@@ -1,8 +1,8 @@
 // Places from tables and benchmark files, created in December 2026. What tables may
-// look like in general is tested in `../knapsack/csv.test.mjs`.
+// look like in general is tested in `items.test.mjs`.
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { fit, formatPlaces, readPlaces, shrink } from "./places.js";
+import { fit, formatPlaces, putOnMap, readPlaces, shrink } from "./places.js";
 import { integer } from "./table.js";
 
 const read = (text, more) =>
@@ -66,10 +66,10 @@ EOF
 `;
   const demand = { a: "a demand", names: ["demand"], read: integer(99) };
   const found = read(text, { columns: { demand } });
-  assert.equal(String(found.places), "38,46,59,46,96,42");
-  assert.equal(String(found.values.map((v) => v.demand)), "7,0,16");
+  // The depot comes first, as in all examples.
+  assert.equal(String(found.places), "59,46,38,46,96,42");
+  assert.equal(String(found.values.map((v) => v.demand)), "0,7,16");
   assert.deepEqual(found.settings, { capacity: 90 });
-  assert.equal(found.depot, 1);
   assert.throws(() => read(text.replace("EUC_2D", "GEO")), /Line 5: .* GEO/);
   assert.throws(() => read(text.replace("5.9e1", "?")), /Line 9: .* not a num/);
 });
@@ -96,6 +96,18 @@ test("a picture keeps the proportions, and north is up", () => {
   const box = [0, 0, 200, 100];
   assert.equal(String(fit(places, box)), "50,100,150,100,50,0");
   assert.equal(String(fit([[3, 3]], box)), "100,50");
+});
+
+test("an edited map stays where it was", () => {
+  const box = [10, 10, 210, 90];
+  const places = [
+    [10, 90],
+    [200, 10],
+  ];
+  // It would be larger if it had to fill the box again.
+  assert.equal(String(putOnMap(places, box, 100)), "10,10,200,90");
+  places.push([300, 20]);
+  assert.deepEqual(putOnMap(places, box, 100), fit(places, box));
 });
 
 test("written places are read as the same picture", () => {
