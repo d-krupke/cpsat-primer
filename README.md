@@ -259,6 +259,7 @@ it is a strong indication that you would benefit from reading this article.
 
 ## Installation
 
+
 We are using Python 3 in this primer and assume that you have a working Python 3
 installation as well as the basic knowledge to use it. There are also interfaces
 for other languages, but Python 3 is, in my opinion, the most convenient one, as
@@ -9198,6 +9199,7 @@ enhancing both reliability and maintainability.
 
 # Building an Optimization API (DRAFT)
 
+
 In this chapter, we will create a basic optimization service that performs
 computations on a cluster rather than on the client side. This service can be
 extended with a straightforward frontend, allowing non-technical users to access
@@ -10351,6 +10353,7 @@ Here is an instance to try it out: (click to expand)
 ## Classical Optimization vs. Machine Learning (and the impact of Quantum Computing)
 
 <a name="chapters-machine-learning"></a>
+
 
 A prevalent discussion in today's landscape revolves around whether Machine
 Learning (ML) or Quantum Computing (QC) could replace classical optimization
@@ -12071,6 +12074,7 @@ remain reliable:
 ## MathOpt as a Modeling Layer
 
 <a name="chapters-mathopt"></a>
+
 
 Google OR-Tools recently introduced a new modeling layer called
 [MathOpt](https://developers.google.com/optimization/math_opt). It provides a

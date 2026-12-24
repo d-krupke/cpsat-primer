@@ -86,11 +86,12 @@
 .contents li.plain {
   grid-template-columns: 1fr;
 }
-/* The artwork comes in different shapes and paper tones: same frame for all. */
+/* Drawings on white, most of them 3:2; a wider one gets white bars, no cuts. */
 .contents img {
   width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
+  aspect-ratio: 3 / 2;
+  object-fit: contain;
+  background: #fff;
   border: 1px solid var(--line);
   border-radius: 3px;
 }

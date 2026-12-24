@@ -2,6 +2,12 @@
 
 <a name="chapters-mathopt"></a>
 
+<!-- START_SKIP_FOR_README -->
+
+![Cover Image MathOpt](https://raw.githubusercontent.com/d-krupke/cpsat-primer/main/images/logo_mathopt.webp)
+
+<!-- STOP_SKIP_FOR_README -->
+
 Google OR-Tools recently introduced a new modeling layer called
 [MathOpt](https://developers.google.com/optimization/math_opt). It provides a
 solver-agnostic API for defining and solving mathematical optimization problems,

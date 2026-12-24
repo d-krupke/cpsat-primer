@@ -50,6 +50,10 @@ article img {
   max-width: 100%;
   max-height: 30rem;
 }
+/* White backgrounds vanish on the paper, which is not perfectly white. */
+[data-theme="light"] article img {
+  mix-blend-mode: multiply;
+}
 .anchor {
   display: block;
 }

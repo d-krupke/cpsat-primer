@@ -2,6 +2,12 @@
 
 # Building an Optimization API (DRAFT)
 
+<!-- START_SKIP_FOR_README -->
+
+![Cover Image Optimization API](https://raw.githubusercontent.com/d-krupke/cpsat-primer/main/images/logo_optimization_api.webp)
+
+<!-- STOP_SKIP_FOR_README -->
+
 In this chapter, we will create a basic optimization service that performs
 computations on a cluster rather than on the client side. This service can be
 extended with a straightforward frontend, allowing non-technical users to access

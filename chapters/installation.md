@@ -6,6 +6,12 @@
 
 ## Installation
 
+<!-- START_SKIP_FOR_README -->
+
+![Cover Image Installation](https://raw.githubusercontent.com/d-krupke/cpsat-primer/main/images/logo_installation.webp)
+
+<!-- STOP_SKIP_FOR_README -->
+
 We are using Python 3 in this primer and assume that you have a working Python 3
 installation as well as the basic knowledge to use it. There are also interfaces
 for other languages, but Python 3 is, in my opinion, the most convenient one, as

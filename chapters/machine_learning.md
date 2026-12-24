@@ -2,6 +2,12 @@
 
 <a name="chapters-machine-learning"></a>
 
+<!-- START_SKIP_FOR_README -->
+
+![Cover Image Machine Learning](https://raw.githubusercontent.com/d-krupke/cpsat-primer/main/images/logo_machine_learning.webp)
+
+<!-- STOP_SKIP_FOR_README -->
+
 A prevalent discussion in today's landscape revolves around whether Machine
 Learning (ML) or Quantum Computing (QC) could replace classical optimization
 methods such as CP-SAT. In this chapter, we will explore the fundamental
