@@ -26,35 +26,50 @@ repository.
 
 To preview the changes that you make to the book:
 
-1. Install `mdbook` using the
-   [official mdBook installation guide](https://rust-lang.github.io/mdBook/guide/installation.html).
-
-2. From the root directory, run:
+1. Install [Node.js](https://nodejs.org/) and the packages the build needs:
 
    ```
-   python3 .scripts/build.py
+   (cd book && npm ci)
+   python3 -m venv .venv  # Python 3.12 or newer
+   .venv/bin/pip install --upgrade pip  # --group needs pip 25.1 or newer
+   .venv/bin/pip install --group dev
    ```
 
-3. Navigate to the `.mdbook` directory:
+2. Build the website. This also reports broken links and other mistakes:
 
    ```
-   cd .mdbook
+   .venv/bin/python -m book web
    ```
 
-4. Build the book:
+3. Look at it on <http://localhost:8000>:
 
    ```
-   mdbook build
+   python3 -m http.server -d dist/site
    ```
 
-5. To view and automatically update the book in your browser:
+GitHub does the same for every pull request and publishes the website when a
+change arrives in `main`, see `.github/workflows/deploy.yml`. Two parts are not
+built there because they take too long or need much software:
 
-   ```
-   mdbook watch --open .
-   ```
+- The solver for the interactive examples is committed in `wasm/prebuilt/`, see
+  `wasm/README.md`.
+- The PDF comes from the release `pdf`. The maintainer updates it with
 
-6. After any changes, rerun `python3 .scripts/build.py` from the root directory
-   to see the changes reflected in your browser.
+  ```
+  .venv/bin/python -m book pdf  # needs xelatex, latexmk, and biber
+  gh release upload pdf dist/latex/cpsat_primer.pdf --clobber
+  ```
+
+  and then runs the deployment again. It has to be created once with
+  `gh release create pdf --title "PDF" --notes "The primer as a PDF"`.
+
+Please do not load images, scripts, or fonts from other websites. Put images
+into `images/`, and add the license of anything that is not your own work to
+`book/web_licenses.py`.
+
+The plots of data come from `plots/`. `.venv/bin/python -m plots` draws them all
+in the book's fonts and colors: as PNG for the README, as PDF for the book, and
+as SVG for the website, where they follow the light or dark theme.
 
 ## Testing the Code Snippets
 
@@ -78,7 +93,26 @@ prose can get hidden setup lines inside the comment, closed by a line `-->`.
 Every marked block is run automatically; to check what a snippet computes, call
 `run_snippet("modelling/abs_objective")` in a test and assert on the returned
 namespace. When you add or change a snippet, please mark it, or keep its marker
-working. `tests/_snippets.py` documents the format in detail.
+working. `book/snippets.py` documents the format in detail.
+
+### Explaining Code
+
+A `#:` comment explains the next line. The website shows an (i) at the end of
+the line that opens the text; the README and the PDF leave it out, and the code
+still runs as it is:
+
+```python
+#: One decision per item, **1** if we pack it.
+xs = [model.new_bool_var(f"x_{i}") for i in range(n)]
+```
+
+The explanation is Markdown and may take several `#:` lines. If the line defines
+a variable, like `xs` here, the text also describes it wherever it is used.
+
+When readers point at a name, the website shows its type or its arguments like
+an editor. This is automatic. If a fragment uses variables from outside, their
+types are only known if its `snippet:` marker says where they come from. The
+texts for names of CP-SAT, such as `new_bool_var`, are in `book/api_notes.toml`.
 
 ## Submitting a Pull Request
 
@@ -91,10 +125,8 @@ working. `tests/_snippets.py` documents the format in detail.
    [Building the Book Locally](#building-the-book-locally) section above.
 
    ```
-   python3 .scripts/build.py
-   cd .mdbook
-   mdbook build
-   mdbook watch --open
+   python3 .scripts/build.py    # updates README.md
+   .venv/bin/python -m book web
    ```
 
 4. Commit your changes (including changes to the `README.md` file) with a clear
@@ -120,6 +152,18 @@ working. `tests/_snippets.py` documents the format in detail.
 9. Submit the pull request for review.
 
 10. Be prepared to make additional changes if requested by the maintainers.
+
+## License of Your Contribution
+
+The text and the figures of the primer are licensed under [CC BY 4.0](LICENSE),
+and the code under the [MIT license](LICENSE-CODE). Code means the snippets in
+the chapters, the examples, the evaluations, the interactive widgets, the tests,
+and the scripts.
+
+By submitting a pull request, you agree that your contribution is published
+under these licenses, and you confirm that you have the right to do so. If
+something in it is not your own work, please say so in the pull request, and
+name its source and its license.
 
 ## Testing
 

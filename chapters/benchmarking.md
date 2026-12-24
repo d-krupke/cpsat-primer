@@ -329,8 +329,11 @@ metrics, particularly when you want to ensure that gains in one metric do not
 come at the expense of unacceptable losses in another. In practice, it is often
 difficult to precisely quantify the relative importance of each metric from the
 outset. The intuitive nature of these plots offers a valuable overview, serving
-as a visual aid before you commit to a specific performance metric. The example
-below illustrates a hypothetical scenario involving a vehicle routing problem.
+as a visual aid before you commit to a specific performance metric. The
+[example below](#fig-scatter-plot) illustrates a hypothetical scenario involving
+a vehicle routing problem.
+
+<a name="fig-scatter-plot"></a>
 
 |                                                                                                                                                             ![Scatter Plot for Multi-Objectives](https://raw.githubusercontent.com/d-krupke/cpsat-primer/main/images/scatter_performance_zones.png)                                                                                                                                                              |
 | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
@@ -356,10 +359,11 @@ Changelog:
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+from matplotlib.axes import Axes
 
 
 def plot_performance_scatter(
-    ax,
+    ax: Axes,
     baseline: pd.Series,
     new_values: pd.Series,
     lower_is_better: bool = True,
@@ -410,6 +414,8 @@ def plot_performance_scatter(
     baseline = baseline.replace([np.inf, -np.inf], np.nan)
     new_values = new_values.replace([np.inf, -np.inf], np.nan)
 
+    #: The upper end of both axes, with a margin of 5% so that no point lies on
+    #: the edge.
     max_val = max(baseline.max(skipna=True), new_values.max(skipna=True)) * 1.05
     min_val = min(baseline.min(skipna=True), new_values.min(skipna=True)) * 0.95
 
@@ -418,6 +424,8 @@ def plot_performance_scatter(
 
     if lower_is_better:
         # replace NA values with max_val
+        #: The values of the old version. An instance without a result moves to
+        #: the worst end of the axis.
         baseline = baseline.fillna(max_val)
         new_values = new_values.fillna(max_val)
     else:
@@ -630,12 +638,14 @@ performance improves when the tolerance is relaxed. However, if your primary
 interest lies in **solution quality**, performance plots are likely to be more
 appropriate.
 
-In the following example, different optimality tolerances reveal a visible
-performance improvement for the strategies `AddCircuit` and
-`Miller-Tucker-Zemlin`. For the other two strategies, the impact of tolerance
-changes is minimal. This variation of the cactus plot can also be applied to
-compare solver performance across different benchmark sets, especially if you
-suspect significant variation across instance categories.
+In the [following example](#fig-cactus-tolerance), different optimality
+tolerances reveal a visible performance improvement for the strategies
+`AddCircuit` and `Miller-Tucker-Zemlin`. For the other two strategies, the
+impact of tolerance changes is minimal. This variation of the cactus plot can
+also be applied to compare solver performance across different benchmark sets,
+especially if you suspect significant variation across instance categories.
+
+<a name="fig-cactus-tolerance"></a>
 
 | ![Cactus Plot with Optimality Tolerances](https://github.com/d-krupke/cpsat-primer/blob/main/evaluations/tsp/2023-11-18_random_euclidean/PUBLIC_DATA/cactus_plot_opt_tol.png?raw=true) |
 | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
@@ -674,10 +684,12 @@ instances. Often, a logarithmic scale is used for the x-axis, especially when
 the performance ratios vary widely. However, down below we use a linear scale
 because the values are close to 1.
 
-In the example below, based on the **Capacitated Vehicle Routing Problem
-(CVRP)**, the performance plots compare three different models across a
-benchmark set. These plots offer a clear visual summary of how closely each
-model approaches the best solution.
+In the [example below](#fig-performance-plot), based on the **Capacitated
+Vehicle Routing Problem (CVRP)**, the performance plots compare three different
+models across a benchmark set. These plots offer a clear visual summary of how
+closely each model approaches the best solution.
+
+<a name="fig-performance-plot"></a>
 
 |                                                                                                                                 ![Performance Plot Objective](https://github.com/d-krupke/cpsat-primer/blob/main/images/performance_plot_objective.png?raw=true)                                                                                                                                  |
 | :-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
@@ -749,6 +761,8 @@ def plot_performance_profile(
         raise ValueError("`comparison` must be 'relative' or 'absolute'.")
 
     # 1) Compute best value per instance
+    #: The best value for each instance. `direction` is `"min"` or `"max"`,
+    #: which is also the name of the pandas function.
     best_val = data.groupby(instance_column)[metric_column].agg(direction)
 
     # 2) Pivot to get per-instance × per-strategy medians
@@ -790,6 +804,9 @@ def plot_performance_profile(
     profile = pd.DataFrame(index=all_x, columns=comp.columns, dtype=float)
 
     for x in all_x:
+        #: For each strategy, the number of instances that are at most this far
+        #: from the best. A missing result is `NaN` and never counts as `<= x`,
+        #: so it lowers the curve.
         leq = (comp <= x).sum(axis=0)
         profile.loc[x] = leq / n_instances
 
@@ -799,17 +816,17 @@ def plot_performance_profile(
         if comparison == "relative":
             # integrate ρ(τ) w.r.t. log(τ)
             log_x = np.log(all_x)
-            areas = {}
+            areas: dict[str, float] = {}
             for strat in profile.columns:
                 y = profile[strat].astype(float).values
-                areas[strat] = np.trapz(y, x=log_x)
+                areas[strat] = np.trapezoid(y, x=log_x)
             best_solver = max(areas, key=areas.get)
         else:
             # integrate ρ(Δ) w.r.t. Δ
-            areas = {}
+            areas: dict[str, float] = {}
             for strat in profile.columns:
                 y = profile[strat].astype(float).values
-                areas[strat] = np.trapz(y, x=all_x)
+                areas[strat] = np.trapezoid(y, x=all_x)
             best_solver = max(areas, key=areas.get)
 
     # 7) Create or use existing Axes
@@ -897,9 +914,12 @@ If an instance is solved within the time limit, its actual runtime is shown. If
 not, the point is plotted above the time limit on a **transformed y-axis** that
 now displays the **optimality gap** instead of runtime.
 
-An example of such a plot is shown below. Since aggregating this data into a
-line plot can be challenging, the visualization may become cluttered if too many
-instances are included or if multiple models are compared simultaneously.
+An example of such a plot is [shown below](#fig-split-plot). Since aggregating
+this data into a line plot can be challenging, the visualization may become
+cluttered if too many instances are included or if multiple models are compared
+simultaneously.
+
+<a name="fig-split-plot"></a>
 
 |                                                                                                  ![Split Plot](https://raw.githubusercontent.com/d-krupke/cpsat-primer/main/images/split_plot.png)                                                                                                   |
 | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |

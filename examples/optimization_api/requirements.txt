@@ -1,4 +1,6 @@
 fastapi
+httpx
 ortools
 redis
 rq
+uvicorn

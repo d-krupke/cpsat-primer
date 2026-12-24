@@ -139,7 +139,7 @@ def test_fixed_instance():
                 )
             )
 
-    # Total demand: 7*2 (day) + 7*1 (morning) + 7*1 (night) = 28 + 7 + 7 = 42 shifts needed
+    # Total demand: 7*2 (day) + 7*1 (morning) + 7*1 (night) = 14 + 7 + 7 = 28 shifts needed
 
     # 8 nurses * 6 shifts max = 48 shifts possible ⇒ feasible
 

@@ -1,7 +1,5 @@
 <!-- EDIT THIS PART VIA coding_patterns.md -->
 
-# Part 2: Advanced Topics
-
 <a name="06-coding-patterns"></a>
 
 ## Coding Patterns for Optimization Problems
@@ -125,6 +123,8 @@ def solve_knapsack(
     capacity: int,
     *,
     time_limit: int = 900,
+    #: With 0.01, the solver may stop as soon as the solution is proven to be at
+    #: most 1% away from the bound.
     opt_tol: float = 0.01,
 ) -> List[int]:
     # initialize the model
@@ -145,6 +145,8 @@ def solve_knapsack(
     return (
         # Return indices of selected items
         [i for i in range(n) if solver.value(x[i])]
+        #: `FEASIBLE` means that the time ran out before the solver could prove
+        #: that the solution is good enough.
         if status in [cp_model.OPTIMAL, cp_model.FEASIBLE]
         else []
     )
@@ -171,6 +173,9 @@ def solve_knapsack(
     solver.parameters.max_time_in_seconds = time_limit  # Solver time limit
     solver.parameters.relative_gap_limit = opt_tol  # Solver optimality tolerance
     for key, value in kwargs.items():
+        #: Every extra argument becomes a solver parameter, for example
+        #: `solve_knapsack(..., num_workers=8)`. A misspelled name raises an
+        #: error.
         setattr(solver.parameters, key, value)
     # ...
 ```
@@ -347,6 +352,8 @@ class KnapsackInstance(BaseModel):
     values: list[PositiveInt] = Field(..., description="The value of each item.")
     capacity: PositiveInt = Field(..., description="The capacity of the knapsack.")
 
+    #: Runs after the single fields have been checked, so both lists are
+    #: complete here.
     @model_validator(mode="after")
     def check_lengths(self):
         if len(self.weights) != len(self.values):
@@ -414,7 +421,10 @@ def solve_knapsack(
             objective=solver.objective_value,
             upper_bound=solver.best_objective_bound,
         )
-    return KnapsackSolution(selected_items=[], objective=0, upper_bound=0)
+    # Nothing found in time: no solution can be better than packing all items
+    return KnapsackSolution(
+        selected_items=[], objective=0, upper_bound=sum(instance.values)
+    )
 ```
 
 You can use the serialization and deserialization capabilities of Pydantic to
@@ -436,6 +446,7 @@ def add_test_case(instance: KnapsackInstance, config: KnapsackSolverConfig):
     Quickly generate a test case based on the instance and configuration.
     """
     test_folder = Path(__file__).parent / "test_data"
+    #: The name of the folder: the current time plus a hash of the input.
     unique_id = (
         datetime.now().strftime("%Y-%m-%d-%H-%M-%S")
         + "_"
@@ -464,6 +475,9 @@ def test_saved_test_cases():
         with open(subfolder / "solution.json") as f:
             solution = KnapsackSolution.model_validate_json(f.read())
         new_solution = solve_knapsack(instance, config)
+        #: The solver may stop before it reaches the optimum, so two runs can
+        #: have different objective values. But no solution can be better than a
+        #: proven bound.
         assert (
             new_solution.objective <= solution.upper_bound
         ), "New solution is better than the previous upper bound: One has to be wrong."
@@ -643,6 +657,8 @@ class KnapsackSolver:
 
     def _set_solution_as_hint(self):
         """Use the current solution as a hint for the next solve."""
+        #: Two hints for the same variable would make the model invalid, so the
+        #: old ones have to go first.
         self.model.clear_hints()
         for i in range(len(self.model.proto.variables)):
             var = self.model.get_int_var_from_proto_index(i)
@@ -708,7 +724,7 @@ goods' value. However, after computing and presenting the solution, we might be
 asked to find an alternative solution that does not fill the truck as much, even
 if it means accepting up to a 5% decrease in value.
 
-|                              [![xkcd grapfruit](https://imgs.xkcd.com/comics/fuck_grapefruit.png)](https://xkcd.com/388/)                              |
+|        [![xkcd grapfruit](https://raw.githubusercontent.com/d-krupke/cpsat-primer/main/images/xkcd_fck_grapefruit.png)](https://xkcd.com/388/)         |
 | :----------------------------------------------------------------------------------------------------------------------------------------------------: |
 | Which fruit is the best one? Many problems are multi-objective and there is no clear single objective. By [xkcd](https://xkcd.com/388/) (CC BY-NC 2.5) |
 
@@ -778,6 +794,8 @@ class MultiObjectiveKnapsackSolver:
         if ratio == 1.0:
             self.model.add(self._objective == self.solver.value(self._objective))
         elif ratio > 1.0:
+            #: For minimization: the objective may get worse by the given ratio.
+            #: A constraint needs a whole number, so the limit is rounded.
             self.model.add(self._objective <= floor(self.solver.objective_value * ratio))
         else:
             self.model.add(
@@ -832,6 +850,8 @@ solver = MultiObjectiveKnapsackSolver(instance, config)
 solution_1 = solver.solve()
 
 # maintain at least 95% of the current objective value
+#: This has to come before the objective is changed, because it limits the
+#: objective that is set right now.
 solver.fix_current_objective(0.95)
 # change the objective to minimize the weight
 solver.set_minimize_weight_objective()
@@ -900,6 +920,8 @@ class _ItemSelectionVars:
         return [i for i, x_i in enumerate(self.x) if solver.value(x_i)]
 
     def used_weight(self) -> cp_model.LinearExprT:
+        #: This is no number but an expression, so you can use it in constraints
+        #: before anything is solved.
         return sum(weight * x_i for weight, x_i in zip(self.instance.weights, self.x))
 
     def packed_value(self) -> cp_model.LinearExprT:
@@ -1045,9 +1067,14 @@ class _CombiVariables:
         self.bonus_vars = {}
 
     def __getitem__(self, item_pair: Tuple[int, int]) -> cp_model.IntVar:
+        #: The order doesn't matter: (3, 1) and (1, 3) get the same variable.
         i, j = sorted(item_pair)
         if (i, j) not in self.bonus_vars:
-            var = self.model.NewBoolVar(f"bonus_{i}_{j}")
+            var: cp_model.IntVar = self.model.NewBoolVar(f"bonus_{i}_{j}")
+            #: If the variable is 1, both items have to be packed. The other
+            #: direction is missing: with a positive bonus, the solver sets the
+            #: variable to 1 on its own, but with a penalty it would leave it at
+            #: 0.
             self.model.add(
                 self.item_vars.packs_item(i) + self.item_vars.packs_item(j) >= 2 * var
             )
@@ -1128,6 +1155,8 @@ isolation.
 ```python
 from ortools.sat.python import cp_model
 
+#: One unit of product 1 needs 3 units of the first component, 5 of the second,
+#: and 2 of the third.
 requirements_1 = (3, 5, 2)
 requirements_2 = (2, 1, 3)
 
@@ -1146,6 +1175,8 @@ model.add(produce_1 * requirements_1[2] + produce_2 * requirements_2[2] <= buy_3
 from cpsat_utils.piecewise import PiecewiseLinearFunction
 
 # Define the functions for the costs
+#: Pairs of amount and total cost. In between, the cost grows evenly: the first
+#: 1000 units cost 0.40 each, and the next 500 cost 1.80 each.
 costs_1 = [(0, 0), (1000, 400), (1500, 1300)]
 costs_2 = [(0, 0), (300, 300), (700, 500), (1200, 600), (1500, 1100)]
 costs_3 = [(0, 0), (200, 400), (500, 700), (1000, 900), (1500, 1500)]
@@ -1160,11 +1191,15 @@ f_gain_1 = PiecewiseLinearFunction.from_points(gain_1)
 f_gain_2 = PiecewiseLinearFunction.from_points(gain_2)
 
 # Create y >= f(x) constraints for the costs
+#: What the first component costs. A lower bound is enough because the objective
+#: pushes the costs down anyway.
 y_costs_1 = f_costs_1.add_lower_bound(model, buy_1)
 y_costs_2 = f_costs_2.add_lower_bound(model, buy_2)
 y_costs_3 = f_costs_3.add_lower_bound(model, buy_3)
 
 # Create y <= f(x) constraints for the gains
+#: What product 1 earns. An upper bound is enough because the objective pushes
+#: the gain up anyway.
 y_gain_1 = f_gain_1.add_upper_bound(model, produce_1)
 y_gain_2 = f_gain_2.add_upper_bound(model, produce_2)
 
@@ -1190,6 +1225,8 @@ def test_piecewise_linear_upper_bound_constraint():
     f = PiecewiseLinearFunction.from_points([(0, 0), (10, 10), (20, 5)])
 
     # Using the submodel
+    #: May be anything up to $f(x)$. Maximizing pushes it to the highest point
+    #: of the function, which is 10 at $x = 10$.
     y = f.add_upper_bound(model, x)
     model.maximize(y)
 

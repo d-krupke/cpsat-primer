@@ -4,8 +4,8 @@
 
 ![The CP-SAT Primer — cover](https://raw.githubusercontent.com/d-krupke/cpsat-primer/main/images/cover.webp)
 
-_By [Dominik Krupke](https://krupke.cc), TU Braunschweig, with contributions
-from Leon Lan, Michael Perk, and
+_By [Dominik Krupke](https://krupke.cc), with contributions from Leon Lan,
+Michael Perk, and
 [others](https://github.com/d-krupke/cpsat-primer/graphs/contributors)._
 
 <!-- Introduction Paragraph --->
@@ -62,21 +62,30 @@ capacity = 2000
 
 # Now we solve the problem
 model = cp_model.CpModel()
+#: One yes-or-no decision per item: **1** if we pack it, **0** if we leave it.
 xs = [model.new_bool_var(f"x_{i}") for i in range(len(weights))]
 
+#: The weight of all packed items, because an item that stays here counts 0 times
+#: its weight. The solver has not decided anything yet, so this is no number but
+#: an expression.
 accumulated_weight = sum(x * w for x, w in zip(xs, weights))
+#: Python compares nothing here. `<=` creates a constraint that the solver has to
+#: satisfy later.
 model.add(accumulated_weight <= capacity)
 accumulated_value = sum(x * v for x, v in zip(xs, values))
 model.maximize(accumulated_value)
 
 solver = cp_model.CpSolver()
+solver.parameters.log_search_progress = True  # show what CP-SAT is doing
 solver.solve(model)
 
+#: In the solution, `x` is 1 for packed items, which counts as true in Python.
 print("Optimal selection:", [i for i, x in enumerate(xs) if solver.value(x)])
 print("Total packed value:", solver.objective_value)
 ```
 
 ```
+[... solver log ...]
 Optimal selection: [2, 14, 19, 20, 29, 33, 52, 53, 54, 58, 66, 72, 76, 77, 81, 86, 93, 94, 96]
 Total packed value: 1161.0
 ```
@@ -122,25 +131,26 @@ used in CP-SAT. The first part concludes with a chapter comparing CP-SAT with
 other optimization techniques and tools, providing a broader context.
 
 The second part delves into more advanced topics, focusing on general skills
-like coding patterns and benchmarking rather than specific CP-SAT features. A
-chapter on coding patterns offers basic design patterns for creating
-maintainable algorithms with CP-SAT. Another chapter explains how to provide
-your optimization algorithm as a service by building an optimization API. There
-is also a chapter on developing powerful heuristics using CP-SAT for
-particularly difficult or large problems. The second part concludes with a
-chapter on benchmarking, offering guidance on how to scientifically benchmark
-your model and interpret the results.
+rather than specific CP-SAT features. It starts with a chapter on developing
+powerful heuristics using CP-SAT, for problems that are too difficult or too
+large to be solved directly. Once your code grows, a chapter on coding patterns
+offers basic design patterns for creating maintainable algorithms with CP-SAT.
+Another chapter explains how to provide your optimization algorithm as a service
+by building an optimization API. The second part concludes with a chapter on
+benchmarking, offering guidance on how to scientifically benchmark your model
+and interpret the results.
 
 ### Target Audience
 
-I wrote this book for my computer science students at TU Braunschweig, and it is
-used as supplementary material in my algorithm engineering courses. Initially,
-we focused on Mixed Integer Programming (MIP), with CP-SAT discussed as an
-alternative. However, we recently began using CP-SAT as the first optimization
-solver due to its high-level interface, which is much easier for beginners to
-grasp. Despite this shift, because MIP is more commonly used, the book includes
-numerous comparisons to MIP. Thus, it is designed to be beginner-friendly while
-also addressing the needs of MIP users seeking alternatives.
+I originally wrote this book for my computer science students at TU
+Braunschweig, where it was used as supplementary material in my algorithm
+engineering courses. Initially, we focused on Mixed Integer Programming (MIP),
+with CP-SAT discussed as an alternative. However, we later began using CP-SAT as
+the first optimization solver due to its high-level interface, which is much
+easier for beginners to grasp. Despite this shift, because MIP is more commonly
+used, the book includes numerous comparisons to MIP. Thus, it is designed to be
+beginner-friendly while also addressing the needs of MIP users seeking
+alternatives.
 
 Unlike other books aimed at mathematical optimization or operations research
 students, this one, aimed at computer science students, emphasizes coding over
@@ -172,17 +182,17 @@ optimization.
 
 **Part 2: Advanced Topics**
 
-7. [Coding Patterns](#06-coding-patterns): Basic design patterns for creating
-   maintainable algorithms.
-8. [(Draft) Test-Driven Development](#test-driven-optimization): How to develop
-   your optimization algorithm using test-driven development.
-9. [Building an Optimization API](#building_an_optimization_api) How to build a
-   scalable API for long running optimization jobs.
-10. [CP-SAT vs. ML vs. QC](#chapters-machine-learning): A comparison of CP-SAT
-    with Machine Learning and Quantum Computing.
-11. [Large Neighborhood Search](#09-lns): The use of CP-SAT to create more
+10. [Large Neighborhood Search](#09-lns): The use of CP-SAT to create more
     powerful heuristics.
-12. [Benchmarking your Model](#08-benchmarking): How to benchmark your model and
+11. [Coding Patterns](#06-coding-patterns): Basic design patterns for creating
+    maintainable algorithms.
+12. [(Draft) Test-Driven Development](#test-driven-optimization): How to develop
+    your optimization algorithm using test-driven development.
+13. [Building an Optimization API](#building_an_optimization_api) How to build a
+    scalable API for long running optimization jobs.
+14. [CP-SAT vs. ML vs. QC](#chapters-machine-learning): A comparison of CP-SAT
+    with Machine Learning and Quantum Computing.
+15. [Benchmarking your Model](#08-benchmarking): How to benchmark your model and
     how to interpret the results.
 
 ### Background
@@ -208,14 +218,14 @@ to coding; rather, it originates from an earlier usage of the word "program",
 which denoted a plan of action or a schedule. If this distinction is new to you,
 it is a strong indication that you would benefit from reading this article.
 
-> **About the Lead Author:** [Dr. Dominik Krupke](https://krupke.cc) is a
-> postdoctoral researcher with the
-> [Algorithms Division](https://www.ibr.cs.tu-bs.de/alg) at TU Braunschweig. He
-> specializes in practical solutions to NP-hard problems. Initially focused on
-> theoretical computer science, he now applies his expertise to solve what was
-> once deemed impossible, frequently with the help of CP-SAT. This primer on
-> CP-SAT, first developed as course material for his students, has been extended
-> in his spare time to cater to a wider audience.
+> **About the Lead Author:** [Dr. Dominik Krupke](https://krupke.cc) specializes
+> in practical solutions to NP-hard problems. Initially focused on theoretical
+> computer science, he now applies his expertise to solve what was once deemed
+> impossible, frequently with the help of CP-SAT. Most of this primer was
+> written while he was a postdoctoral researcher with the
+> [Algorithms Division](https://www.ibr.cs.tu-bs.de/alg) at TU Braunschweig.
+> First developed as course material for his students, it has been extended in
+> his spare time to cater to a wider audience.
 >
 > **Contributors:** This primer has been enriched by the contributions of
 > [several individuals](https://github.com/d-krupke/cpsat-primer/graphs/contributors).
@@ -237,7 +247,9 @@ it is a strong indication that you would benefit from reading this article.
 > **Want to use/share this content?** This tutorial can be freely used under
 > [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/). Smaller parts can
 > even be copied without any acknowledgement for non-commercial, educational
-> purposes.
+> purposes. The code, including all snippets in the text, is available under the
+> [MIT license](https://github.com/d-krupke/cpsat-primer/blob/main/LICENSE-CODE),
+> so you can also use it in commercial projects.
 
 <!-- START_SKIP_FOR_README -->
 

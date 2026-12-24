@@ -1,0 +1,26 @@
+{
+  "circuits": [],
+  "schedules": [],
+  "packings": [
+    {
+      "width": 10,
+      "height": 10,
+      "boxes": [
+        {
+          "x": 4,
+          "y": 0,
+          "width": 2,
+          "height": 3,
+          "isPacked": true
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "width": 4,
+          "height": 5,
+          "isPacked": true
+        }
+      ]
+    }
+  ]
+}

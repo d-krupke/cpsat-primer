@@ -8,8 +8,8 @@
 
 ![The CP-SAT Primer — cover](https://raw.githubusercontent.com/d-krupke/cpsat-primer/main/images/cover.webp)
 
-_By [Dominik Krupke](https://krupke.cc), TU Braunschweig, with contributions
-from Leon Lan, Michael Perk, and
+_By [Dominik Krupke](https://krupke.cc), with contributions from Leon Lan,
+Michael Perk, and
 [others](https://github.com/d-krupke/cpsat-primer/graphs/contributors)._
 
 <!-- Introduction Paragraph --->
@@ -74,6 +74,7 @@ accumulated_value = sum(x * v for x, v in zip(xs, values))
 model.maximize(accumulated_value)
 
 solver = cp_model.CpSolver()
+solver.parameters.log_search_progress = True  # show what CP-SAT is doing
 solver.solve(model)
 
 print("Optimal selection:", [i for i, x in enumerate(xs) if solver.value(x)])
@@ -81,6 +82,7 @@ print("Total packed value:", solver.objective_value)
 ```
 
 ```
+[... solver log ...]
 Optimal selection: [2, 14, 19, 20, 29, 33, 52, 53, 54, 58, 66, 72, 76, 77, 81, 86, 93, 94, 96]
 Total packed value: 1161.0
 ```
@@ -126,25 +128,26 @@ used in CP-SAT. The first part concludes with a chapter comparing CP-SAT with
 other optimization techniques and tools, providing a broader context.
 
 The second part delves into more advanced topics, focusing on general skills
-like coding patterns and benchmarking rather than specific CP-SAT features. A
-chapter on coding patterns offers basic design patterns for creating
-maintainable algorithms with CP-SAT. Another chapter explains how to provide
-your optimization algorithm as a service by building an optimization API. There
-is also a chapter on developing powerful heuristics using CP-SAT for
-particularly difficult or large problems. The second part concludes with a
-chapter on benchmarking, offering guidance on how to scientifically benchmark
-your model and interpret the results.
+rather than specific CP-SAT features. It starts with a chapter on developing
+powerful heuristics using CP-SAT, for problems that are too difficult or too
+large to be solved directly. Once your code grows, a chapter on coding patterns
+offers basic design patterns for creating maintainable algorithms with CP-SAT.
+Another chapter explains how to provide your optimization algorithm as a service
+by building an optimization API. The second part concludes with a chapter on
+benchmarking, offering guidance on how to scientifically benchmark your model
+and interpret the results.
 
 ### Target Audience
 
-I wrote this book for my computer science students at TU Braunschweig, and it is
-used as supplementary material in my algorithm engineering courses. Initially,
-we focused on Mixed Integer Programming (MIP), with CP-SAT discussed as an
-alternative. However, we recently began using CP-SAT as the first optimization
-solver due to its high-level interface, which is much easier for beginners to
-grasp. Despite this shift, because MIP is more commonly used, the book includes
-numerous comparisons to MIP. Thus, it is designed to be beginner-friendly while
-also addressing the needs of MIP users seeking alternatives.
+I originally wrote this book for my computer science students at TU
+Braunschweig, where it was used as supplementary material in my algorithm
+engineering courses. Initially, we focused on Mixed Integer Programming (MIP),
+with CP-SAT discussed as an alternative. However, we later began using CP-SAT as
+the first optimization solver due to its high-level interface, which is much
+easier for beginners to grasp. Despite this shift, because MIP is more commonly
+used, the book includes numerous comparisons to MIP. Thus, it is designed to be
+beginner-friendly while also addressing the needs of MIP users seeking
+alternatives.
 
 Unlike other books aimed at mathematical optimization or operations research
 students, this one, aimed at computer science students, emphasizes coding over
@@ -176,17 +179,17 @@ optimization.
 
 **Part 2: Advanced Topics**
 
-7. [Coding Patterns](#06-coding-patterns): Basic design patterns for creating
-   maintainable algorithms.
-8. [(Draft) Test-Driven Development](#test-driven-optimization): How to develop
-   your optimization algorithm using test-driven development.
-9. [Building an Optimization API](#building_an_optimization_api) How to build a
-   scalable API for long running optimization jobs.
-10. [CP-SAT vs. ML vs. QC](#chapters-machine-learning): A comparison of CP-SAT
-    with Machine Learning and Quantum Computing.
-11. [Large Neighborhood Search](#09-lns): The use of CP-SAT to create more
+10. [Large Neighborhood Search](#09-lns): The use of CP-SAT to create more
     powerful heuristics.
-12. [Benchmarking your Model](#08-benchmarking): How to benchmark your model and
+11. [Coding Patterns](#06-coding-patterns): Basic design patterns for creating
+    maintainable algorithms.
+12. [(Draft) Test-Driven Development](#test-driven-optimization): How to develop
+    your optimization algorithm using test-driven development.
+13. [Building an Optimization API](#building_an_optimization_api) How to build a
+    scalable API for long running optimization jobs.
+14. [CP-SAT vs. ML vs. QC](#chapters-machine-learning): A comparison of CP-SAT
+    with Machine Learning and Quantum Computing.
+15. [Benchmarking your Model](#08-benchmarking): How to benchmark your model and
     how to interpret the results.
 
 ### Background
@@ -212,14 +215,14 @@ to coding; rather, it originates from an earlier usage of the word "program",
 which denoted a plan of action or a schedule. If this distinction is new to you,
 it is a strong indication that you would benefit from reading this article.
 
-> **About the Lead Author:** [Dr. Dominik Krupke](https://krupke.cc) is a
-> postdoctoral researcher with the
-> [Algorithms Division](https://www.ibr.cs.tu-bs.de/alg) at TU Braunschweig. He
-> specializes in practical solutions to NP-hard problems. Initially focused on
-> theoretical computer science, he now applies his expertise to solve what was
-> once deemed impossible, frequently with the help of CP-SAT. This primer on
-> CP-SAT, first developed as course material for his students, has been extended
-> in his spare time to cater to a wider audience.
+> **About the Lead Author:** [Dr. Dominik Krupke](https://krupke.cc) specializes
+> in practical solutions to NP-hard problems. Initially focused on theoretical
+> computer science, he now applies his expertise to solve what was once deemed
+> impossible, frequently with the help of CP-SAT. Most of this primer was
+> written while he was a postdoctoral researcher with the
+> [Algorithms Division](https://www.ibr.cs.tu-bs.de/alg) at TU Braunschweig.
+> First developed as course material for his students, it has been extended in
+> his spare time to cater to a wider audience.
 >
 > **Contributors:** This primer has been enriched by the contributions of
 > [several individuals](https://github.com/d-krupke/cpsat-primer/graphs/contributors).
@@ -241,7 +244,9 @@ it is a strong indication that you would benefit from reading this article.
 > **Want to use/share this content?** This tutorial can be freely used under
 > [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/). Smaller parts can
 > even be copied without any acknowledgement for non-commercial, educational
-> purposes.
+> purposes. The code, including all snippets in the text, is available under the
+> [MIT license](https://github.com/d-krupke/cpsat-primer/blob/main/LICENSE-CODE),
+> so you can also use it in commercial projects.
 
 
 ---
@@ -255,6 +260,7 @@ it is a strong indication that you would benefit from reading this article.
 <a name="01-installation"></a>
 
 ## Installation
+
 
 We are using Python 3 in this primer and assume that you have a working Python 3
 installation as well as the basic knowledge to use it. There are also interfaces
@@ -2098,12 +2104,12 @@ class CvrpMultiCircuit:
         for i, j, var in arcs:
             if j == 0:
                 continue
-            demand = graph.nodes[self.vertices[j]].get(demand_label, 0)
+            demand: int = graph.nodes[self.vertices[j]].get(demand_label, 0)
             self.model.add(
                 self.cap_vars[j] >= self.cap_vars[i] + demand
             ).only_enforce_if(var)
 
-    def is_arc_used(self, u, v) -> cp_model.BoolVarT:
+    def is_arc_used(self, u: Hashable, v: Hashable) -> cp_model.BoolVarT:
         return self.arc_vars[(self.index[u], self.index[v])]
 
     def weight(self, label: str = "weight") -> cp_model.LinearExprT:
@@ -2115,7 +2121,7 @@ class CvrpMultiCircuit:
     def minimize_weight(self, label: str = "weight"):
         self.model.minimize(self.weight(label=label))
 
-    def extract_tours(self, solver: cp_model.CpSolver) -> list[list]:
+    def extract_tours(self, solver: cp_model.CpSolver) -> list[list[Hashable]]:
         # Build directed graph of selected arcs
         dg = nx.DiGraph(
             [
@@ -2127,7 +2133,8 @@ class CvrpMultiCircuit:
 
         # Eulerian circuit and split at depot
         euler = nx.eulerian_circuit(dg, source=self.depot)
-        tours, curr = [], [self.depot]
+        tours: list[list[Hashable]] = []
+        curr = [self.depot]
         for u, v in euler:
             curr.append(v)
             if v == self.depot:
@@ -2238,35 +2245,36 @@ pure integer variable, all arguments also accept an affine expression, e.g.,
 ```python
 model = cp_model.CpModel()
 
-start_var = model.new_int_var(0, 100, "start")
+# every interval below gets its own start
+start_vars = [model.new_int_var(0, 100, f"start_{i}") for i in range(4)]
 length_var = model.new_int_var(10, 20, "length")
-end_var = model.new_int_var(0, 100, "end")
+end_vars = [model.new_int_var(0, 100, f"end_{i}") for i in range(2)]
 is_present_var = model.new_bool_var("is_present")
 
 # creating an interval whose length can be influenced by a variable (more expensive)
 flexible_interval = model.new_interval_var(
-    start=start_var, size=length_var, end=end_var, name="flexible_interval"
+    start=start_vars[0], size=length_var, end=end_vars[0], name="flexible_interval"
 )
 
 # creating an interval of fixed length
 fixed_interval = model.new_fixed_size_interval_var(
-    start=start_var,
+    start=start_vars[1],
     size=10,  # needs to be a constant
     name="fixed_interval",
 )
 
 # creating an interval that can be present or not and whose length can be influenced by a variable (most expensive)
 optional_interval = model.new_optional_interval_var(
-    start=start_var,
+    start=start_vars[2],
     size=length_var,
-    end=end_var,
+    end=end_vars[1],
     is_present=is_present_var,
     name="optional_interval",
 )
 
 # creating an interval that can be present or not
 optional_fixed_interval = model.new_optional_fixed_size_interval_var(
-    start=start_var,
+    start=start_vars[3],
     size=10,  # needs to be a constant
     is_present=is_present_var,
     name="optional_fixed_interval",
@@ -2394,11 +2402,11 @@ from collections import namedtuple
 
 
 # Convert time to index and back
-def t_to_idx(hour, minute):
+def t_to_idx(hour: int, minute: int) -> int:
     return (hour - 8) * 12 + minute // 5
 
 
-def idx_to_t(time_idx):
+def idx_to_t(time_idx: int) -> str:
     hour = 8 + time_idx // 12
     minute = (time_idx % 12) * 5
     return f"{hour}:{minute:02d}"
@@ -2471,7 +2479,7 @@ interval_vars = {
     for meeting_name, meeting_info in meetings.items()
 }
 
-# Ensure that now two meetings overlap
+# Ensure that no two meetings overlap
 model.add_no_overlap(list(interval_vars.values()))
 ```
 
@@ -2495,7 +2503,10 @@ else:
     print("No feasible solution found.")
 ```
 
-Doing some quick magic with matplotlib, we can visualize the schedule.
+Doing some quick magic with matplotlib, we can visualize
+[the schedule](#fig-meeting-schedule).
+
+<a name="fig-meeting-schedule"></a>
 
 |                ![Schedule](https://raw.githubusercontent.com/d-krupke/cpsat-primer/main/images/scheduling_example.png)                |
 | :-----------------------------------------------------------------------------------------------------------------------------------: |
@@ -2599,7 +2610,10 @@ for room in rooms:
     model.add_no_overlap([interval_vars[name][room] for name in meetings])
 ```
 
-Again, doing some quick magic with matplotlib, we get the following schedule.
+Again, doing some quick magic with matplotlib, we get the
+[following schedule](#fig-meeting-rooms).
+
+<a name="fig-meeting-rooms"></a>
 
 | ![Schedule multiple rooms](https://raw.githubusercontent.com/d-krupke/cpsat-primer/main/images/scheduling_multiple_resources.png) |
 | :-------------------------------------------------------------------------------------------------------------------------------: |
@@ -2839,7 +2853,8 @@ parameters:
 ```python
 solver.parameters.use_energetic_reasoning_in_no_overlap_2d = True
 solver.parameters.use_timetabling_in_no_overlap_2d = True
-solver.parameters.use_pairwise_reasoning_in_no_overlap_2d = True
+# Old versions have `use_pairwise_reasoning_in_no_overlap_2d = True` instead.
+solver.parameters.max_pairs_pairwise_reasoning_in_no_overlap_2d = 5_000
 ```
 
 With the latest version of CP-SAT, I did not notice a significant difference in
@@ -3131,13 +3146,16 @@ supplier. Additionally, you only have a certain amount of customers willing to
 pay a certain price for your product. If you want to sell more, you will have to
 lower the price, which will decrease your profit.
 
-Let us assume such a function looks like $y=f(x)$ in the following figure.
-Unfortunately, it is a rather complex function that we cannot directly express
-in CP-SAT. However, we can approximate it with a piecewise linear function as
-shown in red. Such piecewise linear approximations are very common, and some
-solvers can even do them automatically, e.g., Gurobi. The resolution can be
-arbitrarily high, but the more segments you have, the more complex the model
-becomes. Thus, it is usually only chosen to be as high as necessary.
+Let us assume such a function looks like $y=f(x)$ in the
+[following figure](#fig-piecewise-linear). Unfortunately, it is a rather complex
+function that we cannot directly express in CP-SAT. However, we can approximate
+it with a piecewise linear function as shown in red. Such piecewise linear
+approximations are very common, and some solvers can even do them automatically,
+e.g., Gurobi. The resolution can be arbitrarily high, but the more segments you
+have, the more complex the model becomes. Thus, it is usually only chosen to be
+as high as necessary.
+
+<a name="fig-piecewise-linear"></a>
 
 |                                                                                                                     ![./images/pwla.png](https://github.com/d-krupke/cpsat-primer/blob/main/images/pwla.png)                                                                                                                      |
 | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
@@ -3147,7 +3165,9 @@ Using linear constraints (`model.add`) and reification (`.only_enforce_if`), we
 can model such a piecewise linear function in CP-SAT. For this we simply use
 boolean variables to decide for a segment, and then activate the corresponding
 linear constraint via reification. However, this has two problems in CP-SAT, as
-shown in the next figure.
+shown in the [next figure](#fig-piecewise-linear-problems).
+
+<a name="fig-piecewise-linear-problems"></a>
 
 |                                                                                                             ![./images/pwla_problems.png](https://github.com/d-krupke/cpsat-primer/blob/main/images/pwla_problems.png)                                                                                                              |
 | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
@@ -3232,9 +3252,11 @@ Let us use this code to solve an instance of the problem above.
 We have two products that each require three components. The first product
 requires 3 of component 1, 5 of component 2, and 2 of component 3. The second
 product requires 2 of component 1, 1 of component 2, and 3 of component 3. We
-can buy up to 1500 of each component for the price given in the figure below. We
-can produce up to 300 of each product and sell them for the price given in the
-figure below.
+can buy up to 1500 of each component for the price given in the
+[figure below](#fig-component-costs). We can produce up to 300 of each product
+and sell them for the price given in the [figure below](#fig-selling-prices).
+
+<a name="fig-component-costs"></a><a name="fig-selling-prices"></a>
 
 | ![./images/production_example_cost_components.png](https://github.com/d-krupke/cpsat-primer/blob/main/images/production_example_cost_components.png) | ![./images/production_example_selling_price.png](https://github.com/d-krupke/cpsat-primer/blob/main/images/production_example_selling_price.png) |
 | :--------------------------------------------------------------------------------------------------------------------------------------------------: | :----------------------------------------------------------------------------------------------------------------------------------------------: |
@@ -3366,55 +3388,45 @@ lower and upper bounds.
 An example log might look like this:
 
 ```
-Starting CP-SAT solver v9.10.4067
-Parameters: max_time_in_seconds: 30 log_search_progress: true relative_gap_limit: 0.01
-Setting number of workers to 16
+Starting CP-SAT solver v9.15.6755
+Parameters: max_time_in_seconds: 30 log_search_progress: true num_workers: 16
 
-Initial optimization model '': (model_fingerprint: 0x1d316fc2ae4c02b1)
-#Variables: 450 (#bools: 276 #ints: 6 in objective)
-  - 342 Booleans in [0,1]
-  - 12 in [0][10][20][30][40][50][60][70][80][90][100]
-  - 6 in [0][10][20][30][40][100]
-  - 6 in [0][80][100]
-  - 6 in [0][100]
-  - 6 in [0,1][34][67][100]
-  - 12 in [0,6]
-  - 18 in [0,7]
-  - 6 in [0,35]
-  - 6 in [0,36]
-  - 6 in [0,100]
-  - 12 in [21,57]
-  - 12 in [22,57]
-#kBoolOr: 30 (#literals: 72)
-#kLinear1: 33 (#enforced: 12)
-#kLinear2: 1'811
-#kLinear3: 36
-#kLinearN: 94 (#terms: 1'392)
+Initial optimization model '': (model_fingerprint: 0x9acc4307ede83c73)
+#Variables: 1'000 (#bools: 240 #ints: 480 in objective) (760 primary variables)
+  - 280 Booleans in [0,1]
+  - 240 in [0][20][30][40][60][100]
+  - 65 in [0,15]
+  - 54 in [0,30]
+  - 65 in [0,45]
+  - 56 in [0,60]
+  - 240 in [0,80]
+#kAtMostOne: 60 (#literals: 240)
+#kBoolOr: 40 (#literals: 240)
+#kLinear1: 240 (#enforced: 240)
+#kLinear3: 40
+#kLinearN: 206 (#terms: 1'280)
 
 Starting presolve at 0.00s
-  3.26e-04s  0.00e+00d  [DetectDominanceRelations]
-  6.60e-03s  0.00e+00d  [PresolveToFixPoint] #num_loops=4 #num_dual_strengthening=3
-  2.69e-05s  0.00e+00d  [ExtractEncodingFromLinear] #potential_supersets=44 #potential_subsets=12
-[Symmetry] Graph for symmetry has 2'224 nodes and 5'046 arcs.
-[Symmetry] Symmetry computation done. time: 0.000374304 dtime: 0.00068988
-[Symmetry] #generators: 2, average support size: 12
-[Symmetry] 12 orbits with sizes: 2,2,2,2,2,2,2,2,2,2,...
-[Symmetry] Found orbitope of size 6 x 2
-[SAT presolve] num removable Booleans: 0 / 309
+  2.46e-04s  0.00e+00d  [DetectDominanceRelations]
+  2.02e-03s  0.00e+00d  [PresolveToFixPoint] #num_loops=2 #num_dual_strengthening=1
+  7.52e-06s  0.00e+00d  [ExtractEncodingFromLinear] #potential_supersets=60
+  3.81e-05s  0.00e+00d  [DetectDuplicateColumns]
+  2.57e-04s  0.00e+00d  [DetectDuplicateConstraints]
+[Symmetry] Graph for symmetry has 3'276 nodes and 3'900 arcs.
+[Symmetry] Symmetry computation done. time: 0.000313848 dtime: 0.00071502
+[SAT presolve] num removable Booleans: 0 / 240
 [SAT presolve] num trivial clauses: 0
-[SAT presolve] [0s] clauses:570 literals:1152 vars:303 one_side_vars:268 simple_definition:35 singleton_clauses:0
-[SAT presolve] [3.0778e-05s] clauses:570 literals:1152 vars:303 one_side_vars:268 simple_definition:35 singleton_clauses:0
-[SAT presolve] [4.6758e-05s] clauses:570 literals:1152 vars:303 one_side_vars:268 simple_definition:35 singleton_clauses:0
-  1.10e-02s  9.68e-03d  [Probe] #probed=1'738 #new_bounds=12 #new_binary_clauses=1'111
-  2.34e-03s  0.00e+00d  [MaxClique] Merged 602(1374 literals) into 506(1960 literals) at_most_ones.
-  3.31e-04s  0.00e+00d  [DetectDominanceRelations]
-  1.89e-03s  0.00e+00d  [PresolveToFixPoint] #num_loops=2 #num_dual_strengthening=1
-  5.45e-04s  0.00e+00d  [ProcessAtMostOneAndLinear]
-  8.19e-04s  0.00e+00d  [DetectDuplicateConstraints] #without_enforcements=306
-  8.62e-05s  7.21e-06d  [DetectDominatedLinearConstraints] #relevant_constraints=114 #num_inclusions=42
-  1.94e-05s  0.00e+00d  [DetectDifferentVariables]
-  1.90e-04s  8.39e-06d  [ProcessSetPPC] #relevant_constraints=560 #num_inclusions=24
-  2.01e-05s  0.00e+00d  [FindAlmostIdenticalLinearConstraints]
+[SAT presolve] [0s] clauses:40 literals:240 vars:150 one_side_vars:150 simple_definition:0 singleton_clauses:0
+[SAT presolve] [1.083e-05s] clauses:40 literals:240 vars:150 one_side_vars:150 simple_definition:0 singleton_clauses:0
+[SAT presolve] [2.0919e-05s] clauses:40 literals:240 vars:150 one_side_vars:150 simple_definition:0 singleton_clauses:0
+  2.89e-04s  0.00e+00d  [DetectDuplicateConstraintsWithDifferentEnforcements]
+  1.96e-03s  6.42e-04d  [Probe] #probed=1'040
+  5.67e-05s  5.22e-05d  [MaxClique]
+  2.22e-04s  0.00e+00d  [DetectDominanceRelations]
+  1.25e-03s  0.00e+00d  [PresolveToFixPoint] #num_loops=1 #num_dual_strengthening=1
+  9.34e-05s  0.00e+00d  [ProcessAtMostOneAndLinear]
+  2.56e-04s  0.00e+00d  [DetectDuplicateConstraints]
+  2.44e-04s  0.00e+00d  [DetectDuplicateConstraintsWithDifferentEnforcements]
 ...
 ```
 
@@ -3531,7 +3543,7 @@ solver = cp_model.CpSolver()
 
 ```python
 class MySolutionCallback(cp_model.CpSolverSolutionCallback):
-    def __init__(self, data):
+    def __init__(self, data: object):
         cp_model.CpSolverSolutionCallback.__init__(self)
         self.data = data  # Store data in the callback.
 
@@ -3584,7 +3596,7 @@ access the solver object.
 solver = cp_model.CpSolver()
 
 
-def bound_callback(bound):
+def bound_callback(bound: float) -> None:
     print(f"New bound: {bound}")
     if bound > 100:
         solver.stop_search()
@@ -3601,10 +3613,10 @@ callback outside the local scope, providing greater flexibility.
 
 ```python
 class BoundCallback:
-    def __init__(self, solver) -> None:
+    def __init__(self, solver: cp_model.CpSolver) -> None:
         self.solver = solver
 
-    def __call__(self, bound):
+    def __call__(self, bound: float) -> None:
         print(f"New bound: {bound}")
         if bound > 200:
             print("Abort search due to bound")
@@ -3635,13 +3647,15 @@ solver.log_callback = lambda msg: print("LOG:", msg)  # (str) -> None
 ### Parallelization
 
 CP-SAT is a portfolio-solver that uses different techniques to solve the
-problem. There is some information exchange between the different workers, but
-it does not split the solution space into different parts, thus, it does not
-parallelize the branch-and-bound algorithm as MIP-solvers do. This can lead to
-some redundancy in the search, but running different techniques in parallel will
-also increase the chance of running the right technique. Predicting which
-technique will be the best for a specific problem is often hard, thus, this
-parallelization can be quite useful.
+problem. There is some information exchange between the different workers, such
+as solutions, bounds, and short clauses, but most of them search the whole
+solution space on their own. This can lead to some redundancy in the search, but
+running different techniques in parallel will also increase the chance of
+running the right technique. Predicting which technique will be the best for a
+specific problem is often hard, thus, this parallelization can be quite useful.
+Only with many workers does CP-SAT additionally use a few workers
+(`shared_tree`) that split the search tree among them, similar to the parallel
+branch-and-bound algorithm of MIP-solvers.
 
 By default, CP-SAT leverages all available cores (including hyperthreading). You
 can control the parallelization of CP-SAT by setting the number of search
@@ -3661,38 +3675,60 @@ solver.parameters.num_workers = 8  # use 8 cores
 > workers might also decrease the overall chance of one of them making progress,
 > as there are fewer directions being explored simultaneously.
 
-Here are the solvers used by CP-SAT 9.9 on different parallelization levels for
+Here are the solvers used by CP-SAT 9.15 on different parallelization levels for
 an optimization problem and no additional specifications (e.g., decision
 strategies). Each row describes the addition of various solvers with respect to
-the previous row. Note that some parameters/constraints/objectives can change
-the parallelization strategy. Also check
+the previous row, and a number in brackets is the new number of workers with
+this strategy. Note that some parameters/constraints/objectives can change the
+parallelization strategy, and that the strategies change with every version. You
+can create the lists for your version with
+[log_example.py](https://github.com/d-krupke/cpsat-primer/blob/main/examples/log_example.py).
+Also check
 [the official documentation](https://github.com/google/or-tools/blob/main/ortools/sat/docs/troubleshooting.md#improving-performance-with-multiple-workers).
 
-| # Workers | Full Problem Subsolvers                                                        | First Solution Subsolvers                                                                                                                                                                                                                                                                 | Incomplete Subsolvers                                                                                                                                                                                                                                                  | Helper Subsolvers                                                                 |
-| --------- | ------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| **1**     | `default_lp`                                                                   | No solver                                                                                                                                                                                                                                                                                 | No solver                                                                                                                                                                                                                                                              | No solver                                                                         |
-| **2**     |                                                                                |                                                                                                                                                                                                                                                                                           | +13 solvers: `feasibility_pump`, `graph_arc_lns`, `graph_cst_lns`, `graph_dec_lns`, `graph_var_lns`, `packing_precedences_lns`, `packing_rectangles_lns`, `packing_slice_lns`, `rins/rens`, `rnd_cst_lns`, `rnd_var_lns`, `scheduling_precedences_lns`, `violation_ls` | +3 solvers: `neighborhood_helper`, `synchronization_agent`, `update_gap_integral` |
-| **3**     | +1 solver: `no_lp`                                                             |                                                                                                                                                                                                                                                                                           |                                                                                                                                                                                                                                                                        |                                                                                   |
-| **4**     | +1 solver: `max_lp`                                                            |                                                                                                                                                                                                                                                                                           |                                                                                                                                                                                                                                                                        |                                                                                   |
-| **5**     |                                                                                | +1 solver: `fj_short_default`                                                                                                                                                                                                                                                             |                                                                                                                                                                                                                                                                        |                                                                                   |
-| **6**     | +1 solver: `quick_restart`                                                     |                                                                                                                                                                                                                                                                                           |                                                                                                                                                                                                                                                                        |                                                                                   |
-| **7**     | +1 solver: `reduced_costs`                                                     |                                                                                                                                                                                                                                                                                           |                                                                                                                                                                                                                                                                        |                                                                                   |
-| **8**     | +1 solver: `quick_restart_no_lp`                                               |                                                                                                                                                                                                                                                                                           |                                                                                                                                                                                                                                                                        |                                                                                   |
-| **12**    | +2 solvers: `lb_tree_search`, `pseudo_costs`                                   | +2 solvers: `fj_long_default`, `fs_random`                                                                                                                                                                                                                                                |                                                                                                                                                                                                                                                                        |                                                                                   |
-| **16**    | +3 solvers: `objective_lb_search`, `objective_shaving_search_no_lp`, `probing` | +1 solver: `fs_random_quick_restart`                                                                                                                                                                                                                                                      |                                                                                                                                                                                                                                                                        |                                                                                   |
-| **20**    | +2 solvers: `objective_shaving_search_max_lp`, `probing_max_lp`                | +1 solver: `fj_short_lin_default`                                                                                                                                                                                                                                                         |                                                                                                                                                                                                                                                                        |                                                                                   |
-| **32**    | +2 solvers: `objective_lb_search_max_lp`, `objective_lb_search_no_lp`          | +8 solvers: `fj_long_lin_default`, `fj_long_lin_random`, `fj_long_random`, `fj_short_lin_random`, `fj_short_random`, `fs_random_no_lp`, `fs_random_quick_restart_no_lp`                                                                                                                   | +1 solver: `violation_ls(3)`                                                                                                                                                                                                                                           |                                                                                   |
-| **64**    |                                                                                | +11 solvers: `fj_long_default(2)`, `fj_long_lin_default(2)`, `fj_long_lin_random(2)`, `fj_long_random(2)`, `fj_short_default(2)`, `fj_short_lin_default(2)`, `fj_short_random(2)`, `fs_random(6)`, `fs_random_no_lp(6)`, `fs_random_quick_restart(6)`, `fs_random_quick_restart_no_lp(5)` | +1 solver: `violation_ls(7)`                                                                                                                                                                                                                                           |                                                                                   |
+<!-- pdf: size=tiny -->
+
+| # Workers | Full Problem Subsolvers                                                                                    | First Solution Subsolvers                                                                                                                | Interleaved Subsolvers                                                                                                                              | Helper Subsolvers                                                                 |
+| --------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| **1**     | `main`                                                                                                     | No solver                                                                                                                                | No solver                                                                                                                                           | No solver                                                                         |
+| **2**     | `default_lp` (instead of `main`)                                                                           | +1 solver: `fj`                                                                                                                          | +9 solvers: `feasibility_pump`, `graph_arc_lns`, `graph_cst_lns`, `graph_dec_lns`, `graph_var_lns`, `ls`, `rins/rens`, `rnd_cst_lns`, `rnd_var_lns` | +3 solvers: `neighborhood_helper`, `synchronization_agent`, `update_gap_integral` |
+| **3**     | +1 solver: `core`                                                                                          |                                                                                                                                          |                                                                                                                                                     |                                                                                   |
+| **4**     | +1 solver: `no_lp`                                                                                         |                                                                                                                                          |                                                                                                                                                     |                                                                                   |
+| **5**     |                                                                                                            | +1 solver: `fs_random_no_lp`                                                                                                             |                                                                                                                                                     |                                                                                   |
+| **6**     | +1 solver: `max_lp`                                                                                        |                                                                                                                                          |                                                                                                                                                     |                                                                                   |
+| **7**     | +1 solver: `quick_restart`                                                                                 |                                                                                                                                          |                                                                                                                                                     |                                                                                   |
+| **8**     | +1 solver: `reduced_costs`                                                                                 |                                                                                                                                          |                                                                                                                                                     |                                                                                   |
+| **12**    | +2 solvers: `pseudo_costs`, `quick_restart_no_lp`                                                          | +2 solvers: `fj(2)`, `fs_random`                                                                                                         | +1 solver: `ls_lin`                                                                                                                                 |                                                                                   |
+| **16**    | +3 solvers: `lb_tree_search`, `objective_lb_search`, `probing`                                             | +1 solver: `fs_random_quick_restart_no_lp`                                                                                               | +1 solver: `lb_relax_lns`                                                                                                                           |                                                                                   |
+| **20**    | +2 solvers: `objective_shaving_max_lp`, `objective_shaving_no_lp`                                          | +2 solvers: `fj_lin`, `fs_random_quick_restart`                                                                                          | +2 solvers: `ls(2)`, `variables_shaving`                                                                                                            |                                                                                   |
+| **24**    | +2 solvers: `probing_max_lp`, `probing_no_lp`                                                              | +2 solvers: `fj(3)`, `fs_random_no_lp(2)`                                                                                                |                                                                                                                                                     |                                                                                   |
+| **32**    | +8 solvers: `shared_tree(8)`                                                                               |                                                                                                                                          |                                                                                                                                                     |                                                                                   |
+| **64**    | +24 solvers: `default_lp(7)`, `objective_lb_search_max_lp`, `objective_lb_search_no_lp`, `shared_tree(24)` | +8 solvers: `fj(5)`, `fj_lin(2)`, `fs_random(3)`, `fs_random_no_lp(3)`, `fs_random_quick_restart(2)`, `fs_random_quick_restart_no_lp(2)` | +5 solvers: `ls(4)`, `ls_lin(2)`, `variables_shaving_max_lp`, `variables_shaving_no_lp`                                                             |                                                                                   |
 
 Important steps:
 
-- With a single worker, only the default subsolver is used.
-- With two workers or more, CP-SAT starts using incomplete subsolvers, i.e.,
-  heuristics such as LNS.
-- With five workers, CP-SAT will also have a first solution subsolver.
-- With 32 workers, all 15 full problem subsolvers are used.
-- For more than 32 workers, primarily the number of first solution subsolvers is
-  increased.
+- With a single worker, there is only one subsolver, `main`. It simply uses the
+  parameters you have set.
+- With two workers or more, CP-SAT starts using interleaved subsolvers, i.e.,
+  heuristics such as LNS, and a first solution subsolver. As soon as there is a
+  solution, the workers of the first solution subsolvers switch to the
+  interleaved subsolvers.
+- With 16 workers, CP-SAT starts using the subsolvers that specialize in
+  improving the bound.
+- With 26 workers or more, some workers explore a shared search tree.
+- With even more workers, mainly the number of `shared_tree`, `default_lp`, and
+  first solution workers is increased.
+
+Your model also has an influence. For example:
+
+- Without an objective, the subsolvers that work with it do not run: `core`,
+  `lb_tree_search`, `objective_lb_search`, `objective_shaving`, `pseudo_costs`,
+  and `reduced_costs`. Further `default_lp` workers take their place, and
+  `shared_tree` already starts at 15 workers.
+- With intervals, there are additional neighborhoods for scheduling and packing
+  (`scheduling_*_lns`, `packing_*_lns`), and with circuits for routing
+  (`routing_*_lns`).
+- If the model has symmetries, `max_lp_sym` may run instead of `max_lp`.
 
 **Full problem subsolvers** are solvers that search the full problem space,
 e.g., by a branch-and-bound algorithm. Available full problem subsolvers are:
@@ -3708,12 +3744,13 @@ e.g., by a branch-and-bound algorithm. Available full problem subsolvers are:
   feasibility of the current lower bound.
   - `objective_lb_search_max_lp`: With maximal linearization.
   - `objective_lb_search_no_lp`: Without linearization.
-  - `objective_shaving_search_max_lp`: Should be quite similar to
-    `objective_lb_search_max_lp`.
-  - `objective_shaving_search_no_lp`: Should be quite similar to
-    `objective_lb_search_no_lp`.
+- `objective_shaving_max_lp`, `objective_shaving_no_lp`: The same idea as
+  `objective_lb_search`, but the objective is fixed to the current bound
+  directly in the model, which is then presolved again. This is more work for
+  each step, but the presolve can exploit the fixed objective.
 - `probing`: Fixing variables and seeing what happens.
   - `probing_max_lp`: Same as probing but with maximal linearization.
+  - `probing_no_lp`: Same as probing but without linearization.
 - `pseudo_costs`: Uses pseudo costs for branching, which are computed from
   historical changes in objective bounds following certain branching decisions.
 - `quick_restart`: Restarts the search more eagerly. Restarts rebuild the search
@@ -3725,14 +3762,17 @@ e.g., by a branch-and-bound algorithm. Available full problem subsolvers are:
   branching.
 - `core`: A strategy from the SAT-community that extracts unsatisfiable cores of
   the formula.
-- `fixed`: User-specified search strategy.
+- `shared_tree`: Multiple workers explore different parts of the same search
+  tree.
+- `fixed`: Follows a given search strategy. It only runs if you have added a
+  decision strategy or if the model contains scheduling constraints.
 
 You can modify the used subsolvers by `solver.parameters.subsolvers`,
 `solver.parameters.extra_subsolvers`, and `solver.parameters.ignore_subsolvers`.
 This can be interesting, e.g., if you are using CP-SAT especially because the
 linear relaxation is not useful (and the BnB-algorithm performing badly). There
 are even more options, but for these you can simply look into the
-[documentation](https://github.com/google/or-tools/blob/49b6301e1e1e231d654d79b6032e79809868a70e/ortools/sat/sat_parameters.proto#L513).
+[documentation](https://github.com/google/or-tools/blob/v9.15/ortools/sat/sat_parameters.proto#L742).
 Be aware that fine-tuning such a solver is not a simple task, and often you do
 more harm than good by tinkering around. However, I noticed that decreasing the
 number of search workers can actually improve the runtime for some problems.
@@ -3748,70 +3788,99 @@ You can evaluate the performance of the different strategies by looking at the
 `Solutions` and `Objective bounds` blocks in the log. Here an example:
 
 ```
-Solutions (7)             Num   Rank
-                'no_lp':    3  [1,7]
-        'quick_restart':    1  [3,3]
-  'quick_restart_no_lp':    3  [2,5]
+Solutions (44)                        Num     Rank
+                             'core':    4    [1,5]
+                       'default_lp':    2    [6,7]
+                 'lb_relax_lns_int':    2  [19,20]
+  'ls_lin_restart_compound_perturb':    2  [42,43]
+      'ls_restart_compound_perturb':    2  [41,42]
+                           'max_lp':    8   [7,44]
+                            'no_lp':    6    [0,4]
+                     'pseudo_costs':   10   [5,30]
+                    'quick_restart':    2  [28,29]
+              'quick_restart_no_lp':   48   [9,41]
+                    'reduced_costs':    2    [8,9]
 
-Objective bounds                     Num
-                  'initial_domain':    1
-             'objective_lb_search':    2
-       'objective_lb_search_no_lp':    4
-  'objective_shaving_search_no_lp':    1
+Objective bounds          Num
+           'default_lp':    1
+       'initial_domain':    1
+       'lb_tree_search':   15
+               'max_lp':   10
+  'objective_lb_search':    8
 ```
 
-For solutions, the first number is the number of solutions found by the
-strategy, the second number is the range of the ranks of the solutions. The
-value `[1,7]` indicates that the solutions found by the strategy have ranks
-between 1 and 7. In this case, it means that the strategy `no_lp` found the best
-and the worst solution.
+For solutions, the first number tells you how many solutions the strategy found,
+and the second one the range of their ranks, where a higher rank is a better
+solution. In this example, `no_lp` found the first solution, `max_lp` found the
+best one, and `quick_restart_no_lp` contributed the most. In CP-SAT 9.15, do not
+take the values literally: they add up to twice the number of solutions, and the
+ranges start one too early. Comparing the strategies with each other still
+works.
 
 For objective bounds, the number indicates how often the strategy contributed to
-the best bound. For this example, it seems that the `no_lp` strategies are the
-most successful. Note that for both cases, it is more interesting, which
-strategies do not appear in the list.
+the best bound. For this example, `lb_tree_search`, `max_lp`, and
+`objective_lb_search` are the most successful. Note that for both cases, it is
+more interesting, which strategies do not appear in the list.
 
 In the search log, you can also see at which time which subsolver contributed
-something. This log also includes the incomplete and first solution subsolvers.
+something. This log also includes the interleaved and first solution subsolvers.
 
 ```
-#1       0.01s best:43    next:[6,42]     no_lp (fixed_bools=0/155)
-#Bound   0.01s best:43    next:[7,42]     objective_shaving_search_no_lp (vars=73 csts=120)
-#2       0.01s best:33    next:[7,32]     quick_restart_no_lp (fixed_bools=0/143)
-#3       0.01s best:31    next:[7,30]     quick_restart (fixed_bools=0/123)
-#4       0.01s best:17    next:[7,16]     quick_restart_no_lp (fixed_bools=2/143)
-#5       0.01s best:16    next:[7,15]     quick_restart_no_lp (fixed_bools=22/147)
-#Bound   0.01s best:16    next:[8,15]     objective_lb_search_no_lp
-#6       0.01s best:15    next:[8,14]     no_lp (fixed_bools=41/164)
-#7       0.01s best:14    next:[8,13]     no_lp (fixed_bools=42/164)
-#Bound   0.01s best:14    next:[9,13]     objective_lb_search
-#Bound   0.02s best:14    next:[10,13]    objective_lb_search_no_lp
-#Bound   0.04s best:14    next:[11,13]    objective_lb_search_no_lp
-#Bound   0.06s best:14    next:[12,13]    objective_lb_search
-#Bound   0.25s best:14    next:[13,13]    objective_lb_search_no_lp
-#Model   0.26s var:125/126 constraints:162/162
-#Model   2.24s var:124/126 constraints:160/162
-#Model   2.58s var:123/126 constraints:158/162
-#Model   2.91s var:121/126 constraints:157/162
-#Model   2.95s var:120/126 constraints:155/162
-#Model   2.97s var:109/126 constraints:140/162
-#Model   2.98s var:103/126 constraints:135/162
-#Done    2.98s objective_lb_search_no_lp
-#Done    2.98s quick_restart_no_lp
-#Model   2.98s var:66/126 constraints:91/162
+#1       0.01s best:110   next:[111,28155] no_lp
+#2       0.01s best:1275  next:[1276,28155] core
+#Bound   0.01s best:1275  next:[1276,10419] max_lp
+#3       0.01s best:2615  next:[2616,10419] no_lp
+#4       0.01s best:2715  next:[2716,10419] no_lp
+#5       0.01s best:4043  next:[4044,10419] core
+#Bound   0.01s best:4043  next:[4044,10381] default_lp
+#Bound   0.01s best:4043  next:[4044,9550] max_lp
+#6       0.02s best:6668  next:[6669,9550] pseudo_costs
+#7       0.02s best:6697  next:[6698,9550] default_lp
+#8       0.02s best:6757  next:[6758,9550] max_lp
+#9       0.02s best:6873  next:[6874,9550] reduced_costs
+#Bound   0.02s best:6873  next:[6874,9548] max_lp
+#10      0.02s best:7077  next:[7078,9548] quick_restart_no_lp
+...
+#44      0.13s best:8447  next:[8448,8960] max_lp
+#Bound   0.14s best:8447  next:[8448,8867] objective_lb_search
+#Bound   0.16s best:8447  next:[8448,8866] objective_lb_search
+#Bound   0.17s best:8447  next:[8448,8864] objective_lb_search
+#Bound   0.19s best:8447  next:[8448,8863] lb_tree_search (nodes=55/55 rc=6 decisions=228 @root=16 restarts=0 lp_iters=[0, 0, 1'366, 470])
+#Bound   0.19s best:8447  next:[8448,8858] lb_tree_search (nodes=55/56 rc=6 decisions=245 @root=16 restarts=0 lp_iters=[0, 0, 1'563, 477])
+#Bound   0.19s best:8447  next:[8448,8846] objective_lb_search
+#Model   0.21s var:188/192 constraints:138/140
+#Model   0.23s var:186/192 constraints:136/140
+#Model   0.25s var:184/192 constraints:135/140
+#Done    0.26s max_lp
+#Bound   0.26s best:8447  next:[8448,8554] max_lp [skipped_logs=13]
 ```
 
-**Incomplete subsolvers** are solvers that do not search the full problem space,
-but work heuristically. Notable strategies are large neighborhood search (LNS)
-and feasibility pumps. The first one tries to find a better solution by changing
-only a few variables, the second one tries to make infeasible/incomplete
-solutions feasible. You can also run only the incomplete subsolvers by setting
+**Interleaved subsolvers** do not search the full problem space, but work
+heuristically. The workers that are not occupied by another subsolver take turns
+running them in small portions, which gave them their name. (In older versions
+of CP-SAT, the log calls them _incomplete subsolvers_.)
+
+- `*_lns` and `rins/rens`: Large neighborhood search (LNS) tries to find a
+  better solution by changing only a part of the current one. The names tell you
+  how this part is selected. We will build such neighborhoods ourselves in the
+  chapter on [Large Neighborhood Search](#09-lns).
+- `ls`, `ls_lin`: A local search that starts from a good solution, changes the
+  values of single variables, and repairs violated constraints. `ls_lin` uses
+  more of the linearization.
+- `feasibility_pump`: Tries to turn solutions of the linear relaxation into
+  feasible solutions.
+- `variables_shaving`: Tries to reduce the domains of variables, i.e., it does
+  not look for solutions.
+
+You can also run only the heuristics by setting
 `solver.parameters.use_lns_only = True`, but this needs to be combined with a
-time limit, as the incomplete subsolvers do not know when to stop.
+time limit, as they do not know when to stop.
 
 **First solution subsolvers** are strategies that try to find a first solution
-as fast as possible. They are often used to warm up the solver and to get a
-first impression of the problem.
+as fast as possible. `fj` stands for _feasibility jump_, a local search that
+starts from arbitrary values and jumps towards feasibility. The `fs_random`
+strategies are full searches that make random decisions. All of them stop as
+soon as there is a solution.
 
 <!-- Source on Parallelization in Gurobi and general opportunities -->
 
@@ -3989,6 +4058,9 @@ even large models can be processed quickly. This function is also available as
 <!-- snippet: parameters/complete_hint -->
 
 ```python
+import logging
+
+
 def complete_hint(
     model: cp_model.CpModel,
     time_limit: float = 10.0,
@@ -4206,7 +4278,7 @@ solver = cp_model.CpSolver()
 -->
 
 ```python
-solver.parameters.max_presolve_iterations = 3
+solver.parameters.max_presolve_iterations = 1
 ```
 
 You can also limit specific presolve techniques. For instance, you can constrain
@@ -4256,9 +4328,7 @@ the rest of the portfolio, boosting overall performance.
 Here is how you can define and add a custom subsolver:
 
 ```python
-from ortools.sat import sat_parameters_pb2
-
-packing_subsolver = sat_parameters_pb2.SatParameters()
+packing_subsolver = cp_model.SatParameters()
 packing_subsolver.name = "MyPackingSubsolver"
 packing_subsolver.use_area_energetic_reasoning_in_no_overlap_2d = True
 packing_subsolver.use_energetic_reasoning_in_no_overlap_2d = True
@@ -4277,7 +4347,7 @@ in the list of active subsolvers. If it is not shown, you probably used
 parameters incompatible with the model, causing the subsolver to be excluded.
 
 ```
-8 full problem subsolvers: [MyPackingSubsolver, default_lp, max_lp, no_lp, probing, probing_max_lp, quick_restart, quick_restart_no_lp]
+8 full problem subsolvers: [MyPackingSubsolver, core, default_lp, max_lp, no_lp, quick_restart, quick_restart_no_lp, reduced_costs]
 ```
 
 If you want to find out how the existing subsolvers are configured, you can
@@ -4390,17 +4460,25 @@ As a reminder, you activate logging with
 solver.parameters.log_search_progress = True  # Enable logging
 ```
 
+The log in this chapter is from CP-SAT 9.15 and belongs to a small production
+plan: which of 40 products do we make in which of 6 weeks, and in which lot
+sizes, to maximize the profit? You can find the model in
+[log_example.py](https://github.com/d-krupke/cpsat-primer/blob/main/examples/log_example.py)
+and create the log yourself. The times and the order of the solutions will
+differ a little on your computer. Other versions of CP-SAT may also use slightly
+different names and tables.
+
 ### Initialization
 
-The log starts with the version of CP-SAT, the parameters you set, and how many
-workers it has been using. For example, we have set a time limit via
-`max_time_in_seconds` to 30 seconds. If you are given a log, you can directly
-see under which conditions the solver was running.
+The log starts with the version of CP-SAT and the parameters you set. For
+example, we have set a time limit of 30 seconds via `max_time_in_seconds` and
+use 16 workers. If you are given a log, you can directly see under which
+conditions the solver was running. If you do not set the number of workers
+yourself, there will also be a line such as `Setting number of workers to 24`.
 
 ```
-Starting CP-SAT solver v9.10.4067
-Parameters: max_time_in_seconds: 30 log_search_progress: true relative_gap_limit: 0.01
-Setting number of workers to 16
+Starting CP-SAT solver v9.15.6755
+Parameters: max_time_in_seconds: 30 log_search_progress: true num_workers: 16
 ```
 
 ### Initial Model Description
@@ -4409,33 +4487,30 @@ The next block provides an overview of the model before presolve, detailing the
 number of variables and constraints, as well as their coefficients and domains.
 
 ```
-Initial optimization model '': (model_fingerprint: 0x1d316fc2ae4c02b1)
-#Variables: 450 (#bools: 276 #ints: 6 in objective)
-  - 342 Booleans in [0,1]
-  - 12 in [0][10][20][30][40][50][60][70][80][90][100]
-  - 6 in [0][10][20][30][40][100]
-  - 6 in [0][80][100]
-  - 6 in [0][100]
-  - 6 in [0,1][34][67][100]
-  - 12 in [0,6]
-  - 18 in [0,7]
-  - 6 in [0,35]
-  - 6 in [0,36]
-  - 6 in [0,100]
-  - 12 in [21,57]
-  - 12 in [22,57]
-#kBoolOr: 30 (#literals: 72)
-#kLinear1: 33 (#enforced: 12)
-#kLinear2: 1'811
-#kLinear3: 36
-#kLinearN: 94 (#terms: 1'392)
+Initial optimization model '': (model_fingerprint: 0x9acc4307ede83c73)
+#Variables: 1'000 (#bools: 240 #ints: 480 in objective) (760 primary variables)
+  - 280 Booleans in [0,1]
+  - 240 in [0][20][30][40][60][100]
+  - 65 in [0,15]
+  - 54 in [0,30]
+  - 65 in [0,45]
+  - 56 in [0,60]
+  - 240 in [0,80]
+#kAtMostOne: 60 (#literals: 240)
+#kBoolOr: 40 (#literals: 240)
+#kLinear1: 240 (#enforced: 240)
+#kLinear3: 40
+#kLinearN: 206 (#terms: 1'280)
 ```
 
-For example, `- 12 in [22,57]` indicates that there are 12 variables with a
-domain of `[22,57]`, meaning their values can range between 22 and 57.
+For example, `- 65 in [0,45]` indicates that there are 65 variables with a
+domain of `[0,45]`, meaning their values can range between 0 and 45. The line
+`- 240 in [0][20][30][40][60][100]` stands for the 240 variables that select a
+lot size and can only take one of these six values.
 
-Similarly, `#kLinearN: 94 (#terms: 1'392)` indicates the presence of 94 linear
-constraints with 1,392 coefficients.
+Similarly, `#kLinearN: 206 (#terms: 1'280)` indicates the presence of 206 linear
+constraints with 1,280 terms in total. The `#enforced: 240` behind `#kLinear1`
+tells you that these constraints have an `only_enforce_if`.
 
 Comparing this data to the model after presolve (coming up soon) is useful to
 ensure it aligns with your expectations. The presolve phase often reformulates
@@ -4455,7 +4530,7 @@ During this phase, the solver reformulates your model for greater efficiency.
 For instance, it may detect an affine relationship between variables, such as
 `x=2y-1`, and replace `x` with `2y-1` in all constraints. It can also identify
 and remove redundant constraints or unnecessary variables. For example, the log
-entry `rule 'presolve: 33 unused variables removed.' was applied 1 time` may
+entry `rule 'presolve: 40 unused variables removed.' was applied 1 time` may
 indicate that some variables created by your code were unnecessary or became
 redundant due to the reformulation. Multiple rounds of applying various rules
 for domain reduction, expansion, equivalence checking, substitution, and probing
@@ -4463,46 +4538,51 @@ are performed during presolve. These rules can significantly enhance the
 efficiency of your model, though they may take some time to run. However, this
 time investment usually pays off during the search phase.
 
+In our example, the 40 unused variables are indeed a mistake in the code: there
+is a variable for each product that never appears in a constraint. The 240
+affine relations are the lot sizes, which are all multiples of 10. CP-SAT
+replaces them by variables that are ten times smaller.
+
 ```
 Starting presolve at 0.00s
-  3.26e-04s  0.00e+00d  [DetectDominanceRelations]
-  6.60e-03s  0.00e+00d  [PresolveToFixPoint] #num_loops=4 #num_dual_strengthening=3
-  2.69e-05s  0.00e+00d  [ExtractEncodingFromLinear] #potential_supersets=44 #potential_subsets=12
-[Symmetry] Graph for symmetry has 2'224 nodes and 5'046 arcs.
-[Symmetry] Symmetry computation done. time: 0.000374304 dtime: 0.00068988
-[Symmetry] #generators: 2, average support size: 12
-[Symmetry] 12 orbits with sizes: 2,2,2,2,2,2,2,2,2,2,...
-[Symmetry] Found orbitope of size 6 x 2
-[SAT presolve] num removable Booleans: 0 / 309
+  2.46e-04s  0.00e+00d  [DetectDominanceRelations]
+  2.02e-03s  0.00e+00d  [PresolveToFixPoint] #num_loops=2 #num_dual_strengthening=1
+  7.52e-06s  0.00e+00d  [ExtractEncodingFromLinear] #potential_supersets=60
+  3.81e-05s  0.00e+00d  [DetectDuplicateColumns]
+  2.57e-04s  0.00e+00d  [DetectDuplicateConstraints]
+[Symmetry] Graph for symmetry has 3'276 nodes and 3'900 arcs.
+[Symmetry] Symmetry computation done. time: 0.000313848 dtime: 0.00071502
+[SAT presolve] num removable Booleans: 0 / 240
 [SAT presolve] num trivial clauses: 0
-[SAT presolve] [0s] clauses:570 literals:1152 vars:303 one_side_vars:268 simple_definition:35 singleton_clauses:0
-[SAT presolve] [3.0778e-05s] clauses:570 literals:1152 vars:303 one_side_vars:268 simple_definition:35 singleton_clauses:0
-[SAT presolve] [4.6758e-05s] clauses:570 literals:1152 vars:303 one_side_vars:268 simple_definition:35 singleton_clauses:0
-  1.10e-02s  9.68e-03d  [Probe] #probed=1'738 #new_bounds=12 #new_binary_clauses=1'111
-  2.34e-03s  0.00e+00d  [MaxClique] Merged 602(1374 literals) into 506(1960 literals) at_most_ones.
-  3.31e-04s  0.00e+00d  [DetectDominanceRelations]
-  1.89e-03s  0.00e+00d  [PresolveToFixPoint] #num_loops=2 #num_dual_strengthening=1
-  5.45e-04s  0.00e+00d  [ProcessAtMostOneAndLinear]
-  8.19e-04s  0.00e+00d  [DetectDuplicateConstraints] #without_enforcements=306
-  8.62e-05s  7.21e-06d  [DetectDominatedLinearConstraints] #relevant_constraints=114 #num_inclusions=42
+[SAT presolve] [0s] clauses:40 literals:240 vars:150 one_side_vars:150 simple_definition:0 singleton_clauses:0
+[SAT presolve] [1.083e-05s] clauses:40 literals:240 vars:150 one_side_vars:150 simple_definition:0 singleton_clauses:0
+[SAT presolve] [2.0919e-05s] clauses:40 literals:240 vars:150 one_side_vars:150 simple_definition:0 singleton_clauses:0
+  2.89e-04s  0.00e+00d  [DetectDuplicateConstraintsWithDifferentEnforcements]
+  1.96e-03s  6.42e-04d  [Probe] #probed=1'040
+  5.67e-05s  5.22e-05d  [MaxClique]
+  2.22e-04s  0.00e+00d  [DetectDominanceRelations]
+  1.25e-03s  0.00e+00d  [PresolveToFixPoint] #num_loops=1 #num_dual_strengthening=1
+  9.34e-05s  0.00e+00d  [ProcessAtMostOneAndLinear]
+  2.56e-04s  0.00e+00d  [DetectDuplicateConstraints]
+  2.44e-04s  0.00e+00d  [DetectDuplicateConstraintsWithDifferentEnforcements]
 ...
 
 Presolve summary:
-  - 54 affine relations were detected.
-  - rule 'TODO dual: make linear1 equiv' was applied 6 times.
-  - rule 'TODO dual: only one blocking constraint?' was applied 1'074 times.
-  - rule 'TODO dual: only one unspecified blocking constraint?' was applied 48 times.
-  - rule 'TODO duplicate: identical constraint with different enforcements' was applied 612 times.
-  - rule 'TODO linear2: contains a Boolean.' was applied 1'626 times.
-  - rule 'TODO symmetry: add symmetry breaking inequalities?' was applied 2 times.
-...
-  - rule 'objective: variable not used elsewhere' was applied 15 times.
-  - rule 'presolve: 33 unused variables removed.' was applied 1 time.
-  - rule 'presolve: iteration' was applied 2 times.
-  - rule 'variables with 2 values: create encoding literal' was applied 12 times.
-  - rule 'variables with 2 values: new affine relation' was applied 12 times.
-  - rule 'variables: canonicalize affine domain' was applied 30 times.
-  - rule 'variables: detect half reified value encoding' was applied 54 times.
+  - 240 affine relations were detected.
+  - rule 'TODO domination: unexploited dominations' was applied 9 times.
+  - rule 'TODO dual: only one blocking constraint?' was applied 3'870 times.
+  - rule 'affine: new relation' was applied 240 times.
+  - rule 'deductions: 330 stored' was applied 1 time.
+  - rule 'dual: make encoding equiv' was applied 810 times.
+  - rule 'linear: divide by GCD' was applied 246 times.
+  - rule 'linear: reduced variable domains' was applied 69 times.
+  - rule 'linear: remapped using affine relations' was applied 486 times.
+  - rule 'linear: simplified rhs' was applied 360 times.
+  - rule 'presolve: 40 unused variables removed.' was applied 1 time.
+  - rule 'presolve: iteration' was applied 3 times.
+  - rule 'variables: canonicalize affine domain' was applied 240 times.
+  - rule 'variables: detect fully reified value encoding' was applied 90 times.
+  - rule 'variables: detect half reified value encoding' was applied 330 times.
 ```
 
 The presolve log can be challenging to read, but it provides vital information
@@ -4516,11 +4596,12 @@ This is the most important block of the presolve phase and gives an overview of
 the model after presolve. It contains the number of variables and constraints,
 as well as coefficients and domains.
 
-`- 200 in [0,199]` will indicate that there are 200 variables with domain
-`[0,199]`, i.e., values between 0 and 199. `- 6 in [0,1][34][67][100]` will
-indicate that there are 6 variables with domain `[0,1][34][67][100]`, i.e.,
-values 0, 1, 34, 67, and 100. `#kLinearN: 3'000 (#terms: 980'948)` indicates
-that there are 3000 linear constraints with 980'948 coefficients.
+`- 65 in [0,45]` still indicates that there are 65 variables with values between
+0 and 45. The lot sizes are now listed as `- 175 in [0][2,4][6][10]`, i.e., 175
+variables with the values 0, 2, 3, 4, 6, and 10: they have been divided by 10.
+For another 65 variables, the largest lot was removed because it can never be
+used. The unused variables are gone, and there are 90 additional `#kLinear1`
+constraints.
 
 It is useful to compare this to the initial model, to see if your model was
 simplified by presolve, which indicates that you can simplify your model
@@ -4532,27 +4613,23 @@ It is also interesting to see if the presolve replaced some of your constraints
 with more efficient ones.
 
 ```
-Presolved optimization model '': (model_fingerprint: 0xb4e599720afb8c14)
-#Variables: 405 (#bools: 261 #ints: 6 in objective)
-  - 309 Booleans in [0,1]
-  - 12 in [0][2,6]
-  - 6 in [0][4,5]
-  - 6 in [0,3]
-  - 6 in [0,4]
-  - 6 in [0,6]
-  - 6 in [0,7]
-  - 12 in [0,10]
-  - 12 in [0,13]
-  - 6 in [0,100]
-  - 12 in [21,57]
-  - 12 in [22,57]
-#kAtMostOne: 452 (#literals: 1'750)
-#kBoolAnd: 36 (#enforced: 36) (#literals: 90)
-#kBoolOr: 12 (#literals: 36)
-#kLinear1: 854 (#enforced: 854)
-#kLinear2: 42
-#kLinear3: 24
-#kLinearN: 48 (#enforced: 18) (#terms: 1'046)
+Presolved optimization model '': (model_fingerprint: 0x6f0d15b94ca95d3)
+#Variables: 960 (#bools: 240 #ints: 480 in objective) (720 primary variables)
+  - 240 Booleans in [0,1]
+  - 65 in [0][2,4][6]
+  - 175 in [0][2,4][6][10]
+  - 13 in [0][5,40][45,60]
+  - 65 in [0,15]
+  - 54 in [0,30]
+  - 65 in [0,45]
+  - 56 in [0,60]
+  - 4 in [0,60][70,80]
+  - 223 in [0,80]
+#kAtMostOne: 60 (#literals: 240)
+#kBoolOr: 40 (#literals: 240)
+#kLinear1: 330 (#enforced: 330)
+#kLinear3: 40
+#kLinearN: 206 (#terms: 1'280)
 ```
 
 > [!NOTE]
@@ -4567,16 +4644,14 @@ This block serves as a prelude to the search phase and provides an overview of
 the model at the beginning of the search. Typically, this information is not
 very interesting unless the presolve phase was highly effective, essentially
 solving the model before the search phase begins. This can lead to entries that
-look very similar to that of the actual search phase, which comes next.
+look very similar to that of the actual search phase, which comes next. Here, we
+only learn that the best profit has to be between -90,420 and 118,770, which
+follows directly from the domains.
 
 ```
 Preloading model.
-#Bound   0.05s best:-inf  next:[-0.7125]  initial_domain
-[Symmetry] Graph for symmetry has 2,111 nodes and 5,096 arcs.
-[Symmetry] Symmetry computation done. time: 0.000365377 dtime: 0.00068122
-[Symmetry] #generators: 2, average support size: 12
-[Symmetry] Found orbitope of size 6 x 2
-#Model   0.05s var:405/405 constraints:1468/1468
+#Bound   0.03s best:-inf  next:[-90420,118770] initial_domain
+#Model   0.03s var:960/960 constraints:676/676
 ```
 
 ### Search Phase
@@ -4612,57 +4687,82 @@ The `COMMENT` section provides essential information about the strategies that
 led to these improvements.
 
 Events labeled `#Model` signal modifications to the model, such as fixing
-certain variables.
+certain variables. An event `#Done` names the subsolver that finished the
+search.
+
+If there are too many new bounds, CP-SAT does not show all of them.
+`[skipped_logs=11]` tells you that 11 lines are missing at this point.
 
 ```
-Starting search at 0.05s with 16 workers.
+Starting search at 0.03s with 16 workers.
 11 full problem subsolvers: [core, default_lp, lb_tree_search, max_lp, no_lp, objective_lb_search, probing, pseudo_costs, quick_restart, quick_restart_no_lp, reduced_costs]
-4 first solution subsolvers: [fj_long_default, fj_short_default, fs_random, fs_random_quick_restart]
-9 incomplete subsolvers: [feasibility_pump, graph_arc_lns, graph_cst_lns, graph_dec_lns, graph_var_lns, rins/rens, rnd_cst_lns, rnd_var_lns, violation_ls]
+5 first solution subsolvers: [fj(2), fs_random, fs_random_no_lp, fs_random_quick_restart_no_lp]
+11 interleaved subsolvers: [feasibility_pump, graph_arc_lns, graph_cst_lns, graph_dec_lns, graph_var_lns, lb_relax_lns, ls, ls_lin, rins/rens, rnd_cst_lns, rnd_var_lns]
 3 helper subsolvers: [neighborhood_helper, synchronization_agent, update_gap_integral]
-#1       0.06s best:-0    next:[1,7125]   fj_short_default(batch:1 #lin_moves:0 #lin_evals:0 #weight_updates:0)
-#2       0.07s best:1050  next:[1051,7125] fj_long_default(batch:1 #lin_moves:1'471 #lin_evals:2'102 #weight_updates:123)
-#3       0.08s best:1051  next:[1052,7125] quick_restart_no_lp (fixed_bools=0/884)
-#Bound   0.09s best:1051  next:[1052,1650] default_lp
-#4       0.10s best:1052  next:[1053,1650] quick_restart_no_lp (fixed_bools=22/898)
-#5       0.10s best:1053  next:[1054,1650] quick_restart_no_lp (fixed_bools=22/901)
-#6       0.11s best:1055  next:[1056,1650] quick_restart_no_lp (fixed_bools=22/906)
-#7       0.11s best:1056  next:[1057,1650] quick_restart_no_lp (fixed_bools=22/909)
-#8       0.11s best:1057  next:[1058,1650] quick_restart_no_lp (fixed_bools=22/913)
-#9       0.11s best:1058  next:[1059,1650] quick_restart_no_lp (fixed_bools=22/914)
-#10      0.12s best:1059  next:[1060,1650] quick_restart_no_lp (fixed_bools=26/916)
-#11      0.12s best:1060  next:[1061,1650] quick_restart_no_lp (fixed_bools=26/917)
-#12      0.12s best:1061  next:[1062,1650] quick_restart_no_lp (fixed_bools=26/918)
-#13      0.13s best:1062  next:[1063,1650] quick_restart_no_lp (fixed_bools=28/918)
-#14      0.13s best:1063  next:[1064,1650] quick_restart_no_lp (fixed_bools=28/921)
-#Bound   0.13s best:1063  next:[1064,1579] lb_tree_search
-#15      0.13s best:1064  next:[1065,1579] quick_restart_no_lp (fixed_bools=28/924)
-#Model   0.13s var:404/405 constraints:1435/1468
-#16      0.13s best:1065  next:[1066,1579] quick_restart_no_lp (fixed_bools=28/930)
-#17      0.13s best:1066  next:[1067,1579] quick_restart_no_lp (fixed_bools=28/932)
-#18      0.14s best:1067  next:[1068,1579] quick_restart_no_lp (fixed_bools=28/935)
-#19      0.14s best:1071  next:[1072,1579] quick_restart_no_lp (fixed_bools=28/946)
-#20      0.15s best:1072  next:[1073,1579] quick_restart_no_lp (fixed_bools=28/950)
-#21      0.15s best:1089  next:[1090,1579] quick_restart_no_lp (fixed_bools=28/966)
-#22      0.15s best:1090  next:[1091,1579] quick_restart_no_lp (fixed_bools=28/966)
+
+#1       0.03s best:-5695 next:[-5694,118770] fj_restart(batch:1 lin{mvs:24 evals:76} #w_updates:0 #perturb:0)
+#2       0.03s best:5498  next:[5499,118770] no_lp
+#3       0.03s best:21277 next:[21278,118770] core
+#Bound   0.03s best:21277 next:[21278,114026] reduced_costs
+#Bound   0.03s best:21277 next:[21278,62604] quick_restart
+#Bound   0.04s best:21277 next:[21278,57433] reduced_costs
+#Bound   0.04s best:21277 next:[21278,50808] max_lp
+#4       0.04s best:21927 next:[21928,50808] core
+#5       0.04s best:22190 next:[22191,50808] core
+#6       0.05s best:22814 next:[22815,50808] core
+#Bound   0.05s best:22814 next:[22815,48448] max_lp
+#Bound   0.06s best:22814 next:[22815,47346] max_lp
+#Bound   0.06s best:22814 next:[22815,47262] lb_tree_search
+#Bound   0.06s best:22814 next:[22815,46830] lb_tree_search
+#Bound   0.06s best:22814 next:[22815,46078] max_lp
+#7       0.07s best:22815 next:[22816,46078] quick_restart_no_lp
+#Bound   0.08s best:22815 next:[22816,45590] lb_tree_search
+#Bound   0.08s best:22815 next:[22816,45087] max_lp
+#8       0.10s best:33890 next:[33891,45087] quick_restart
+#Bound   0.11s best:33890 next:[33891,44793] lb_tree_search
+#Bound   0.11s best:33890 next:[33891,44671] lb_tree_search
+#9       0.11s best:37452 next:[37453,44671] reduced_costs
+#Bound   0.11s best:37452 next:[37453,44654] lb_tree_search
+#Bound   0.11s best:37452 next:[37453,44619] lb_tree_search
+#10      0.12s best:37749 next:[37750,44619] quick_restart_no_lp
+#Bound   0.15s best:37749 next:[37750,44469] lb_tree_search
+#11      0.16s best:37869 next:[37870,44469] quick_restart_no_lp
+#12      0.16s best:38081 next:[38082,44469] quick_restart_no_lp
+#13      0.18s best:38482 next:[38483,44469] graph_dec_lns (d=5.00e-01 s=22 t=0.10 p=0.00 stall=0 h=base)
+#Bound   0.21s best:38482 next:[38483,44361] lb_tree_search
+#14      0.21s best:38492 next:[38493,44361] quick_restart_no_lp
+#Bound   0.21s best:38492 next:[38493,44337] lb_tree_search
+#Bound   0.21s best:38492 next:[38493,44335] lb_tree_search
+#15      0.23s best:38503 next:[38504,44335] quick_restart_no_lp
 ...
-#Bound   8.73s best:1449  next:[1450,1528] lb_tree_search (nodes=13/18 rc=0 decisions=133 @root=28 restarts=0)
-#Model   8.99s var:390/405 constraints:1292/1468
-#Bound   9.37s best:1449  next:[1450,1527] lb_tree_search (nodes=15/20 rc=0 decisions=152 @root=28 restarts=0)
-#Bound  11.79s best:1449  next:[1450,1526] lb_tree_search (nodes=78/83 rc=0 decisions=327 @root=28 restarts=0)
-#Bound  12.40s best:1449  next:[1450,1525] lb_tree_search (nodes=96/104 rc=0 decisions=445 @root=28 restarts=0)
-#Bound  13.50s best:1449  next:[1450,1524] lb_tree_search (nodes=123/138 rc=0 decisions=624 @root=28 restarts=0)
-#Bound  15.71s best:1449  next:[1450,1523] lb_tree_search (nodes=164/180 rc=0 decisions=847 @root=29 restarts=0)
-#132    16.69s best:1450  next:[1451,1523] rnd_var_lns (d=0.88 s=657 t=0.10 p=0.54 stall=53 h=folio_rnd)
-#Bound  17.13s best:1450  next:[1451,1522] lb_tree_search (nodes=176/192 rc=0 decisions=1001 @root=30 restarts=0)
-#Model  17.85s var:389/405 constraints:1289/1468
-#Bound  19.35s best:1450  next:[1451,1521] lb_tree_search (nodes=44/44 rc=0 decisions=1112 @root=33 restarts=1)
-#Bound  20.12s best:1450  next:[1451,1520] lb_tree_search (nodes=53/53 rc=0 decisions=1176 @root=34 restarts=1)
-#Bound  22.08s best:1450  next:[1451,1519] lb_tree_search (nodes=114/114 rc=0 decisions=1369 @root=35 restarts=1)
-#Bound  23.92s best:1450  next:[1451,1518] lb_tree_search (nodes=131/131 rc=0 decisions=1517 @root=36 restarts=1)
-#Bound  25.84s best:1450  next:[1451,1517] lb_tree_search (nodes=174/174 rc=0 decisions=1754 @root=36 restarts=1)
-#Bound  29.35s best:1450  next:[1451,1515] objective_lb_search
+#Bound  10.00s best:42367 next:[42368,44083] lb_tree_search (nodes=77/77 rc=42 decisions=6245 @root=81 restarts=6 lp_iters=[0, 0, 97'605, 26'405])  [skipped_logs=8]
+#Bound  10.52s best:42367 next:[42368,44071] lb_tree_search (nodes=151/151 rc=44 decisions=6934 @root=81 restarts=6 lp_iters=[0, 0, 108'567, 27'985])  [skipped_logs=11]
+#Bound  11.90s best:42367 next:[42368,44066] lb_tree_search (nodes=216/216 rc=48 decisions=8041 @root=89 restarts=7 lp_iters=[0, 0, 123'145, 34'279])  [skipped_logs=4]
+#134    12.16s best:42368 next:[42369,44066] graph_arc_lns (d=3.91e-01 s=581 t=0.10 p=0.51 stall=45 h=stalling)
+#135    12.17s best:42384 next:[42385,44066] quick_restart_no_lp
+#136    12.19s best:42401 next:[42402,44066] quick_restart_no_lp
+#137    12.21s best:42404 next:[42405,44066] ls_restart_decay_compound_perturb(batch:1 lin{mvs:0 evals:28'401} gen{mvs:163 evals:0} comp{mvs:19 btracks:72} #w_updates:3 #perturb:0)
+#138    12.21s best:42419 next:[42420,44066] rins_pump_lns (d=2.11e-01 s=591 t=0.10 p=0.49 stall=44 h=stalling)
+#139    12.21s best:42422 next:[42423,44066] rins_pump_lns (d=2.11e-01 s=591 t=0.10 p=0.49 stall=44 h=stalling) [combined with: ls_restart_decay_com...]
+#140    12.29s best:42423 next:[42424,44066] quick_restart_no_lp
+#141    12.30s best:42424 next:[42425,44066] quick_restart_no_lp
+#Bound  12.80s best:42424 next:[42425,44064] lb_tree_search (nodes=231/231 rc=54 decisions=8990 @root=93 restarts=8 lp_iters=[0, 0, 133'717, 39'206])  [skipped_logs=1]
+#142    13.78s best:42462 next:[42463,44063] graph_arc_lns (d=2.66e-01 s=669 t=0.10 p=0.48 stall=3 h=base)
+#Bound  13.67s best:42424 next:[42425,44063] lb_tree_search (nodes=264/264 rc=64 decisions=9982 @root=95 restarts=9 lp_iters=[0, 0, 146'114, 45'736])  [skipped_logs=0]
+#Bound  14.99s best:42462 next:[42463,44061] lb_tree_search (nodes=267/267 rc=81 decisions=11135 @root=101 restarts=10 lp_iters=[0, 0, 159'095, 52'546])  [skipped_logs=1]
+#143    15.15s best:42471 next:[42472,44060] graph_var_lns (d=3.90e-01 s=727 t=0.10 p=0.51 stall=55 h=stalling)
+#Bound  16.02s best:42471 next:[42472,44055] lb_tree_search (nodes=474/474 rc=100 decisions=12889 @root=101 restarts=10 lp_iters=[0, 0, 178'648, 55'943])  [skipped_logs=5]
+#Bound  16.70s best:42471 next:[42472,44052] lb_tree_search (nodes=622/622 rc=113 decisions=14019 @root=101 restarts=10 lp_iters=[0, 0, 192'295, 58'506])  [skipped_logs=2]
+...
+#Bound  27.43s best:42471 next:[42472,44033] lb_tree_search (nodes=2271/2271 rc=343 decisions=31115 @root=104 restarts=10 lp_iters=[0, 0, 347'637, 84'416])  [skipped_logs=0]
+#Bound  28.76s best:42471 next:[42472,44031] lb_tree_search (nodes=2536/2536 rc=380 decisions=33810 @root=105 restarts=10 lp_iters=[0, 0, 372'452, 88'634])  [skipped_logs=1]
+#Bound  29.39s best:42471 next:[42472,44030] lb_tree_search (nodes=2629/2629 rc=394 decisions=35026 @root=106 restarts=10 lp_iters=[0, 0, 383'797, 89'908])  [skipped_logs=0]
 ```
+
+You can see how the roles are split in this example. At first, many different
+subsolvers contribute solutions. Later, `lb_tree_search` slowly improves the
+bound, while new solutions become rare. The search ends after 30 seconds with a
+gap of a few percent.
 
 As this log is event-driven, it can be challenging to interpret. The
 [Log Analyzer](https://cpsat-loganalyzer.krupke-algorithms.de/) helps by
@@ -4687,30 +4787,48 @@ this data, you could try to tune the various parameters of CP-SAT for your
 problem. However, note that you will probably need a lot of experience and
 experiments to gain an advantage compared to the default settings.
 
+The tables that are the easiest to use are those that tell you who was
+successful. In `LNS stats`, `Improv/Calls` shows how often a neighborhood led to
+an improvement. The tables `Solutions` and `Objective bounds` are explained in
+the chapter on [parameters](#05-parameters).
+
 ```
-Task timing                          n [     min,      max]      avg      dev     time         n [     min,      max]      avg      dev    dtime
-                     'core':         1 [  29.95s,   29.95s]   29.95s   0.00ns   29.95s         1 [  27.99s,   27.99s]   27.99s   0.00ns   27.99s
-               'default_lp':         1 [  29.94s,   29.94s]   29.94s   0.00ns   29.94s         1 [  21.11s,   21.11s]   21.11s   0.00ns   21.11s
-         'feasibility_pump':       123 [  4.51ms,  70.61ms]  38.93ms   9.87ms    4.79s       122 [  6.31ms,  41.77ms]  17.96ms   6.53ms    2.19s
-          'fj_long_default':         1 [ 10.28ms,  10.28ms]  10.28ms   0.00ns  10.28ms         1 [  2.08ms,   2.08ms]   2.08ms   0.00ns   2.08ms
-         'fj_short_default':         1 [579.83us, 579.83us] 579.83us   0.00ns 579.83us         0 [  0.00ns,   0.00ns]   0.00ns   0.00ns   0.00ns
-                'fs_random':         1 [  6.57ms,   6.57ms]   6.57ms   0.00ns   6.57ms         1 [ 20.00ns,  20.00ns]  20.00ns   0.00ns  20.00ns
-  'fs_random_quick_restart':         1 [  6.82ms,   6.82ms]   6.82ms   0.00ns   6.82ms         1 [ 20.00ns,  20.00ns]  20.00ns   0.00ns  20.00ns
-            'graph_arc_lns':       123 [  3.65ms, 430.55ms] 169.44ms 106.16ms   20.84s       123 [ 10.00ns, 119.31ms]  61.95ms  43.70ms    7.62s
+Task timing                                n [     min,      max]      avg      dev     time         n [     min,      max]      avg      dev    dtime
+                           'core':         1 [  30.15s,   30.15s]   30.15s   0.00ns   30.15s         2 [462.24us,    1.47m]   44.13s   44.13s    1.47m
+                     'default_lp':         1 [  29.97s,   29.97s]   29.97s   0.00ns   29.97s         2 [592.21us,   21.66s]   10.83s   10.83s   21.66s
+               'feasibility_pump':       148 [ 29.78us,  24.78ms]  21.21ms   4.97ms    3.14s       145 [154.13us,  22.19ms]  21.32ms   2.95ms    3.09s
+                      'fs_random':         1 [  1.07ms,   1.07ms]   1.07ms   0.00ns   1.07ms         0 [  0.00ns,   0.00ns]   0.00ns   0.00ns   0.00ns
+                  'graph_arc_lns':       131 [  3.34ms, 269.53ms] 113.49ms  91.60ms   14.87s       131 [  2.62us, 102.03ms]  56.79ms  46.74ms    7.44s
 
 ...
 
-Clauses shared            Num
-                 'core':  137
-           'default_lp':    1
-       'lb_tree_search':    4
-               'max_lp':    1
-                'no_lp':   10
-  'objective_lb_search':    3
-         'pseudo_costs':    4
-        'quick_restart':    4
-  'quick_restart_no_lp':   74
-        'reduced_costs':    2
+LNS stats           Improv/Calls  Closed  Difficulty  TimeLimit
+  'graph_arc_lns':        10/131     50%    3.11e-01       0.10
+  'graph_cst_lns':         5/122     51%    4.23e-01       0.10
+  'graph_dec_lns':        11/125     50%    5.17e-01       0.10
+  'graph_var_lns':         8/124     50%    3.44e-01       0.10
+   'lb_relax_lns':          5/31     45%    1.99e-01       0.50
+      'rins/rens':        16/126     49%    1.87e-01       0.10
+    'rnd_cst_lns':        13/124     50%    4.68e-01       0.10
+    'rnd_var_lns':        23/131     50%    5.69e-01       0.10
+
+...
+
+Clauses shared                      #Exported  #Imported  #BinaryRead  #BinaryTotal
+                           'core':          1         18            0             0
+                     'default_lp':          3         18            0             0
+                      'fs_random':          0          0            0             0
+                'fs_random_no_lp':          0          0            0             0
+  'fs_random_quick_restart_no_lp':          0          0            0             0
+                 'lb_tree_search':          0         16            0             0
+                         'max_lp':          0         21            0             0
+                          'no_lp':          2         18            0             0
+            'objective_lb_search':          3         16            0             0
+                        'probing':          0         21            0             0
+                   'pseudo_costs':          0         20            0             0
+                  'quick_restart':          0         21            0             0
+            'quick_restart_no_lp':         12          7            0             0
+                  'reduced_costs':          0         21            0             0
 ```
 
 ### Summary
@@ -4719,27 +4837,31 @@ This final block of the log contains a summary by the solver. Here you find the
 most important information, such as how successful the search was.
 
 You can find the original documentation
-[here](https://github.com/google/or-tools/blob/8768ed7a43f8899848effb71295a790f3ecbe2f2/ortools/sat/cp_model.proto#L720).
+[here](https://github.com/google/or-tools/blob/v9.15/ortools/sat/cp_model.proto#L730).
 
 ```
 CpSolverResponse summary:
 status: FEASIBLE  # The status of the search. Can be FEASIBLE, OPTIMAL, INFEASIBLE, UNKNOWN, or MODEL_INVALID.
-objective: 1450  # The value of the objective function for the best solution found.
-best_bound: 1515  # The proven bound on the objective function, i.e., the best possible value.
-integers: 416
-booleans: 857
+objective: 42471  # The value of the objective function for the best solution found.
+best_bound: 44030  # The proven bound on the objective function, i.e., the best possible value.
+integers: 960
+booleans: 390
 conflicts: 0
-branches: 370
-propagations: 13193
-integer_propagations: 6897
-restarts: 370
+branches: 0
+propagations: 0
+integer_propagations: 0
+restarts: 0
 lp_iterations: 0
-walltime: 30.4515  # The time in seconds since solver creation.
-usertime: 30.4515
-deterministic_time: 306.548
-gap_integral: 1292.47  # The integral of the gap over time. A lower value will indicate that the solver is converging faster.
-solution_fingerprint: 0xf10c47f1901c2c16  # Useful to check if two runs result in the same solution.
+walltime: 30.186  # The time in seconds since solver creation.
+usertime: 30.186
+deterministic_time: 405.603
+gap_integral: 2989.81  # The integral of the gap over time. A lower value will indicate that the solver is converging faster.
+solution_fingerprint: 0x438ad21c0b83f3a7  # Useful to check if two runs result in the same solution.
 ```
+
+Do not be surprised by the zeros: with multiple workers, the numbers from
+`conflicts` to `lp_iterations` only describe the first subsolver and not the
+whole search. You find the numbers of the other subsolvers in the tables above.
 
 <!-- This file was generated by the `.scripts/build.py` script. Do not edit it manually. -->
 <!-- ./chapters/search_core.md -->
@@ -4946,6 +5068,11 @@ and I will consider including them.
     blazingly fast for many instances.
   - [OR-Tools' Routing Solver](https://developers.google.com/optimization/routing):
     OR-Tools also comes with a dedicated solver for routing problems.
+  - [PyVRP](https://github.com/PyVRP/PyVRP): PyVRP is an open-source heuristic
+    solver for vehicle routing problems with a Python interface. It supports
+    many variants, e.g., with time windows, multiple depots, or optional
+    clients. Leon Lan, one of the co-authors of this primer, is also one of its
+    developers ([paper](https://doi.org/10.1287/ijoc.2023.0055)).
   - [OR-Tools' Network Flows](https://developers.google.com/optimization/flow):
     OR-Tools also comes with a dedicated solver for network flow problems.
   - ...
@@ -4984,10 +5111,526 @@ in many - is remarkable for a tool that is both free and open-source.
 ---
 
 <!-- This file was generated by the `.scripts/build.py` script. Do not edit it manually. -->
-<!-- ./chapters/coding_patterns.md -->
-<!-- EDIT THIS PART VIA coding_patterns.md -->
+<!-- ./chapters/lns.md -->
+<!-- EDIT THIS PART VIA lns.md -->
 
 # Part 2: Advanced Topics
+
+<a name="09-lns"></a>
+
+## Using CP-SAT for Bigger Problems with Large Neighborhood Search
+
+
+CP-SAT is great at solving small and medium-sized problems. But what if you have
+a really big problem on your hands? One option might be to use a special kind of
+algorithm known as a "meta-heuristic", like a
+[genetic algorithm](https://en.wikipedia.org/wiki/Genetic_algorithm). But these
+can be hard to set up and might not even give you good results.
+
+Sometimes you will see new algorithms with cool-sounding names in scientific
+papers. While tempting, these are often just small twists on older methods and
+might leave out key details that make them work. If you are interested, there's
+a discussion about this issue in a paper by Sörensen, called
+["Metaheuristics – The Metaphor Exposed"](http://onlinelibrary.wiley.com/doi/10.1111/itor.12001).
+
+The good news? You do not have to implement an algorithm that simulates the
+mating behavior of forest frogs to solve your problem. If you already know how
+to use CP-SAT, you can stick with it to solve big problems without adding
+unnecessary complications. Even better? This technique, called Large
+Neighborhood Search, often outperforms all other approaches.
+
+### A Familiar Example: Knapsack
+
+Let us start with a problem that we already know from the introduction, so that
+we can focus on what is new: the knapsack problem. As a quick recap, we have
+items $I$, each item $i\in I$ with a weight $w_i$ and a value $v_i$, and we want
+to pick the most valuable selection that stays within the weight limit $C$.
+
+```math
+\max \sum_{i \in I} v_i x_i
+```
+
+```math
+\text{s.t.} \sum_{i \in I} w_i x_i \leq C
+```
+
+```math
+x_i \in \{0,1\}
+```
+
+We do not really need Large Neighborhood Search for this problem: CP-SAT is able
+to solve many large instances in an instant, and there is also a dynamic
+programming approach that runs in pseudo-polynomial time. However, its simple
+structure allows us to follow every step.
+
+A simple idea for the LNS is to delete some elements from the current solution,
+compute the remaining capacity after deletion, select some additional items from
+the remaining items, and try to find the optimal solution to fill the remaining
+capacity with the deleted items and the newly selected items. Repeat this until
+you are happy with the solution quality. The number of items you delete and
+select can be fixed such that the problem can be easily solved by CP-SAT.
+
+Let us look at a single move in detail. We have 100 items and a capacity of
+$C=151$. The initial solution consists of the first ten items $I_0,\ldots,I_9$
+and has a value of 442. We delete the five items $I_0, I_6, I_7, I_8, I_9$. The
+five items that stay have a weight of 79, so there is a capacity of $151-79=72$
+left. To fill it, we allow the five deleted items and nine additional ones:
+
+| Item      | Weight | Value |   Before the move    |    After the move    |
+| :-------- | -----: | ----: | :------------------: | :------------------: |
+| $I_{0}$   |     12 |    37 |        packed        |                      |
+| $I_{6}$   |     18 |    54 |        packed        |                      |
+| $I_{7}$   |     16 |    56 |        packed        |                      |
+| $I_{8}$   |     14 |    45 |        packed        |        packed        |
+| $I_{9}$   |     12 |    39 |        packed        |        packed        |
+| $I_{11}$  |     19 |    43 |                      |                      |
+| $I_{13}$  |     19 |    66 |                      |        packed        |
+| $I_{14}$  |     20 |    54 |                      |                      |
+| $I_{38}$  |     17 |    57 |                      |        packed        |
+| $I_{47}$  |     10 |    37 |                      |        packed        |
+| $I_{57}$  |     14 |    43 |                      |                      |
+| $I_{60}$  |     16 |    48 |                      |                      |
+| $I_{73}$  |     13 |    28 |                      |                      |
+| $I_{86}$  |     15 |    35 |                      |                      |
+| **Total** |        |       | weight 72, value 231 | weight 72, value 244 |
+
+CP-SAT finds the best solution for this small knapsack problem. The deleted
+items had a value of 231, the new ones have a value of 244, so the value of the
+whole solution increases from 442 to 455. If we repeat this four more times with
+other randomly chosen items, the value increases to 509, 526, 540, and
+finally 560.
+
+Note that this move essentially considers $2^{14}=16384$ neighbored solutions.
+However, we could easily scale it up to consider $2^{1000}\sim 10^{300}$
+neighbored solutions in each iteration thanks to the implicit representation of
+the neighbored solutions and CP-SAT's ability to prune large parts of the search
+space.
+
+In code, a move is just the usual model for the knapsack problem, but only for
+the free items and the remaining capacity:
+
+```python
+import random
+
+from ortools.sat.python import cp_model
+
+
+def reoptimize(
+    weights: list[int],
+    values: list[int],
+    capacity: int,
+    packed: set[int],
+    free: set[int],
+) -> set[int]:
+    """Decide again about the items in `free`, all others stay as they are."""
+    fixed = packed - free
+    remaining_capacity = capacity - sum(weights[i] for i in fixed)
+
+    model = cp_model.CpModel()
+    x = {i: model.new_bool_var(f"x_{i}") for i in free}
+    model.add(sum(weights[i] * x[i] for i in free) <= remaining_capacity)
+    model.maximize(sum(values[i] * x[i] for i in free))
+    for i in free:
+        model.add_hint(x[i], i in packed)  # start with the current solution
+
+    solver = cp_model.CpSolver()
+    solver.parameters.max_time_in_seconds = 2.0
+    status = solver.solve(model)
+    if status not in (cp_model.OPTIMAL, cp_model.FEASIBLE):
+        return packed  # nothing found in time: keep what we have
+    return fixed | {i for i in free if solver.value(x[i])}
+```
+
+Around it, we need an instance, an initial solution, and a loop. In every
+iteration, 100 items of the solution and 900 other items are free:
+
+```python
+# A random instance
+random.seed(0)
+items = range(10_000)
+weights = [random.randint(10, 1000) for _ in items]
+values = [random.randint(1, 100) * w for w in weights]
+capacity = sum(weights) // 10
+
+
+def total_value(packed: set[int]) -> int:
+    return sum(values[i] for i in packed)
+
+
+# A bad initial solution: take everything that still fits
+packed: set[int] = set()
+remaining_capacity = capacity
+for i in items:
+    if weights[i] <= remaining_capacity:
+        packed.add(i)
+        remaining_capacity -= weights[i]
+print(f"Initial value: {total_value(packed)}")
+
+# The LNS
+for iteration in range(20):
+    free = set(random.sample(sorted(packed), 100))
+    free |= set(random.sample(sorted(set(items) - packed), 900))
+    new = reoptimize(weights, values, capacity, packed, free)
+    if total_value(new) >= total_value(packed):
+        packed = new
+    print(f"Iteration {iteration}: {total_value(packed)}")
+```
+
+```
+Initial value: 24513917
+Iteration 0: 27210586
+Iteration 1: 29599410
+Iteration 2: 31431317
+...
+Iteration 19: 45257649
+```
+
+The structure stays the same for every other problem: choose a part, solve it
+again while the rest is fixed, and keep the result if it is not worse. The hint
+gives CP-SAT the current solution to start with, so it usually has at least this
+solution even if the time limit is too short to find a better one. You can find
+a longer implementation under
+[examples/lns_knapsack.ipynb](https://github.com/d-krupke/cpsat-primer/blob/main/examples/lns_knapsack.ipynb).
+
+### What Sets Large Neighborhood Search Apart?
+
+You may wonder why we need a solver for this, as we could also just swap single
+items. Many traditional methods do exactly that: they generate several
+"neighbor" options around an existing solution and pick the best one. However,
+making each neighbor solution takes time, limiting how many you can examine.
+Even worse, small changes often get stuck in a _local optimum_: no single swap
+improves the solution anymore, but changing several items at once still would.
+
+Large Neighborhood Search (LNS) offers a more efficient approach. Instead of
+generating neighbors one by one, LNS formulates a "mini-problem" that modifies
+parts of the current solution. This often involves randomly selecting some
+variables, resetting them, and using CP-SAT (or a similar tool) to find the
+optimal new values within the context of the remaining solution. This method,
+known as "destroy and repair," allows for a broader exploration of neighbor
+solutions without constructing each one individually.
+
+When looking into the logs of CP-SAT, you may notice that it uses LNS itself to
+find better solutions.
+
+```
+9 interleaved subsolvers: [feasibility_pump, graph_arc_lns, graph_cst_lns, graph_dec_lns, graph_var_lns, ls, rins/rens, rnd_cst_lns, rnd_var_lns]
+```
+
+Why does it then not suffice to just run CP-SAT if it already solves the problem
+with LNS? The reason is that CP-SAT has to be relatively problem-agnostic. It
+has no way of knowing the structure of your problem and thus cannot use this
+information to improve the search. You on the other hand know a lot about your
+problem and can use this knowledge to implement a more efficient version.
+
+So what do we know about our problem that CP-SAT does not? For the knapsack
+problem, not much: any selection of items is about as good as any other. For
+most problems, however, some parts belong together, and this is where the
+interesting work begins.
+
+### What Belongs Together?
+
+Assume that we free ten random cities of a tour through a whole country. Hardly
+any of them are close to each other, so most of them will simply go back to
+where they were. We could solve many of these subproblems without any
+improvement. The free parts have to be able to interact with each other, for
+example, by exchanging their places or by competing for the same resource. In
+other words, simply removing a portion of the solution and then trying to fix it
+is not the most effective approach. We have to remove the right portion.
+
+#### Near in Space: The Traveling Salesman Problem
+
+In the Traveling Salesman Problem (TSP), we look for the shortest tour that
+visits all cities. The geometry of the TSP not only permits advantageous
+neighborhoods but also offers visually appealing representations.
+
+A simple neighborhood consists of the cities around a point. We remove all
+connections of these cities, which leaves some paths through the remaining
+cities. CP-SAT then connects the free cities and the ends of these paths in the
+best possible way. The paths are fixed, but the tour may use them in the
+opposite direction. Without this small freedom, many improvements would be
+impossible, for example, to remove a crossing.
+
+#### Several Tours at Once: Vehicle Routing
+
+In the capacitated vehicle routing problem, several vehicles start at a depot
+and deliver goods to all customers. Each vehicle can only carry a limited
+amount, and the total length of all routes should be as short as possible.
+
+The same idea works here: we remove a few customers that are close to each other
+from their routes. Connections between the remaining customers are kept, and
+CP-SAT decides where to insert the removed customers again. As nearby customers
+often belong to different routes, this can move customers from one vehicle to
+another, and not just change the order within a route. The capacities still
+apply to the whole routes, so a customer can only move to a vehicle that has
+enough space left or gives away another customer. If we just freed the customers
+of a single route, we could never repair a bad assignment.
+
+#### Near in a Table: Shift Rostering
+
+What if there is no map? A shift roster states who works when. In this example,
+ten people cover the early, late, and night shifts of two weeks. Nobody may work
+more than five days in a row or start earlier than on the day before, unless
+there is a free day in between. Every shift should have the right number of
+people, everybody should work about the same number of days, and as many wishes
+for a free day as possible should be granted.
+
+Here, the table itself offers natural neighborhoods. We can reoptimize a few
+people on a few consecutive days, a single person for the whole period, or
+everybody on a single day. The remaining entries become constants in the model.
+A block of several people on the same days is especially useful because these
+people can swap shifts. If you free just one person, the others already
+determine how many people are missing in each shift.
+
+### What Does the Subproblem Need to Know?
+
+So far, the fixed part was easy to handle: a remaining capacity, some paths, or
+some constants in a table. In general, the subproblem needs to know everything
+about the fixed part that limits the free part, but ideally nothing else. The
+less it needs to know, the smaller the model, and the larger the neighborhoods
+that we can afford.
+
+#### Only the Boundary: Triangulation
+
+A triangulation connects a set of points with edges that do not cross until
+there are only triangles left. We want the total length of the edges to be as
+small as possible. This minimum-weight triangulation is one of the nicest
+NP-hard problems: it was
+[an open question for decades](https://arxiv.org/abs/cs/0601002) whether it is
+hard at all, and in practice, it rarely is. An edge can only be part of an
+optimal solution if, on at least one of its sides, a certain flat isosceles
+triangle over it contains no other points. Such local properties already exclude
+most edges, and [Haas](https://arxiv.org/abs/1802.06415) used them to solve
+instances with 30 million uniformly distributed points to proven optimality in
+less than four minutes. In a follow-up,
+[Fekete et al.](https://www.ibr.cs.tu-bs.de/users/fekete/hp/publications/PDF/eurocg20_32.pdf)
+deliberately tried to construct difficult instances, but could still solve all
+of them with up to 300 points quickly. You therefore rarely need an LNS for this
+problem, but its locality makes it a perfect example for one.
+
+The neighborhood removes some triangles that are close to each other. This
+leaves a hole, and its boundary is all that the subproblem needs to know about
+the rest of the triangulation. CP-SAT gets a Boolean variable for each triangle
+that could be used in the hole and selects the best ones that fill it. It does
+not matter if there are a hundred or a million triangles outside. This is a
+common pattern for geometric problems: if you cut out a region, the outside only
+matters along its boundary.
+
+#### More Than the Boundary: Districting
+
+In districting, a map of small areas is divided into larger districts, for
+example for elections or sales representatives. Here, we need six connected
+districts with about the same number of people, and we want their borders to be
+as short as possible.
+
+The neighborhood consists of the areas around a point, which can all change
+their district, while the rest of the map is fixed. Only places where districts
+meet are interesting: in the middle of a district, there is nothing to improve.
+
+This time, the boundary is not enough. The districts have to stay connected, and
+the free areas can split the fixed part of a district into several pieces. When
+we look only at the boundary, we cannot tell if two pieces are still connected
+somewhere else on the map. We therefore compute the pieces before we build the
+model, and the subproblem has to connect them again. The total number of people
+in the fixed part of each district is also needed, but this is just a constant.
+When you design a neighborhood, always ask which constraints reach beyond the
+free part. If you forget one, the subproblem returns a solution that does not
+fit to the rest.
+
+### How Large Should a Move Be?
+
+Now we know what to free, but not how much. The following table shows this for
+the instances of the interactive examples on the website: a knapsack problem
+with 80 items and the triangulation from above. For each size, we ran the LNS
+four times until no move of this size improved the solution anymore.
+
+| Free items or triangles | Value of the knapsack (higher is better) | Length of the triangulation (lower is better) |
+| ----------------------: | ---------------------------------------: | --------------------------------------------: |
+|                       2 |                              1348 – 1351 |                               39,876 – 40,054 |
+|                       4 |                              1435 – 1465 |                               25,470 – 28,922 |
+|                       8 |                              1489 – 1493 |                                        22,462 |
+|                      30 |                              1500 – 1502 |                                        22,462 |
+
+With only two triangles, a move can at most flip the edge between them. This is
+a small neighborhood as in the traditional methods, and it gets stuck early in a
+bad local optimum. With eight triangles, we always reach the same solution, no
+matter which moves we choose. Larger moves also need fewer iterations, but each
+of them takes longer. In our routing example, a move with twelve customers often
+already reaches the time limit of two seconds.
+
+You have two main options to determine the appropriate size: conduct preliminary
+experiments or adjust the size adaptively during the search. Simply allocate a
+time limit for each iteration. If the solver does not optimize within that
+timeframe, decrease the region size. Conversely, if it does, increase the size.
+Utilizing exponential factors will help the size swiftly converge to its optimal
+dimension. However, it's essential to note that this method assumes subproblems
+are of comparable difficulty and may necessitate additional conditions.
+
+#### Moves That Pay Off Later: Tours with a Limited Length
+
+Size is not the only reason why a search can get stuck. Sometimes, a move is
+useful, but the objective does not show it.
+
+Assume that we cannot visit all places. In the orienteering problem, every place
+has a value, and we look for a tour of limited length that collects as much
+value as possible. This combines the knapsack problem with the TSP: we have to
+select the places and find a short tour through them. The neighborhood again
+consists of the places around a point, whether they are on the tour or not. For
+each of them, CP-SAT decides if the tour visits it, and in which order. The rest
+of the tour stays the same.
+
+A move that only makes the tour shorter does not collect anything, but it is
+still useful because a later move can spend the saved length on another place.
+We should therefore also accept such moves, for example, by using the length as
+a second objective. For the same reason, our loop for the knapsack problem also
+accepts solutions of equal value: they may open up new possibilities.
+
+### Combining Several Neighborhoods
+
+Until now, each problem had a single kind of neighborhood, and its place could
+simply be chosen at random. We can do better on both.
+
+First, we can choose the place more cleverly. The [image](#fig-lns-coverage)
+illustrates an optimization process for a tour that needs to traverse the green
+areas, factoring in turn costs, within an embedded graph (mesh). The
+optimization involves choosing specific regions (highlighted in red) and
+calculating the optimal tour within them. As iterations progress, the initial
+tour generally improves, although some iterations may not yield any enhancement.
+Regions in red are selected due to the high cost of the tour within them. Once
+optimized, the center of that region is added to a tabu list, preventing it from
+being chosen again.
+
+<a name="fig-lns-coverage"></a>
+
+|                                                                   ![Large Neighborhood Search Geometry Example](https://github.com/d-krupke/cpsat-primer/blob/main/images/lns_pcpp.png)                                                                   |
+| :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
+| Large Neighbordhood Search for Coverage Path Planning by repeatedly selecting a geometric region (red) and optimizing the tour within it. The red parts of the tour highlight the changes in the iteration. Read from left to right, and from up to down. |
+
+Second, we can use different kinds of neighborhoods. For the Euclidean TSP,
+geometric regions are not the only option. Multiple effective strategies exist,
+such as employing a segment from the previous tour rather than a geometric
+region. By implementing various neighborhoods and evaluating their success
+rates, you can allocate a higher selection probability to the top-performing
+ones. This is known as Adaptive Large Neighborhood Search (ALNS). It is
+demonstrated in [an animation](#fig-alns-tsp) crafted by two of my students,
+Gabriel Gehrke and Laurenz Illner. They incorporated four distinct neighborhoods
+and utilized ALNS to dynamically select the most effective one.
+
+<a name="fig-alns-tsp"></a>
+
+|                                                                             ![ALNS TSP](https://github.com/d-krupke/cpsat-primer/blob/main/images/alns_tsp_compr.gif)                                                                              |
+| :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
+| Animation of an Adaptive Large Neighborhood Search for the classical Traveling Salesman Problem. It uses four different neighborhood strategies which are selected randomly with a probability based on their success rate in previous iterations. |
+
+#### Multi-Armed Bandit: Exploration vs. Exploitation
+
+Having multiple strategies for each iteration of your Large Neighborhood Search
+(LNS) is beneficial, but how do you decide which one to use? While you could
+select a strategy at random, this approach is inefficient because it is unlikely
+to choose the best one. Alternatively, you could stick to the strategy that
+performed well in the past, but there may be a better option you have not tried
+yet. This brings us to the classic exploration vs. exploitation dilemma. On one
+hand, you want to exploit strategies that have proven successful, but on the
+other, you need to explore new strategies to discover potentially better ones.
+
+Fortunately, this issue has been widely studied as the
+[Multi-Armed Bandit Problem](https://en.wikipedia.org/wiki/Multi-armed_bandit),
+and there are numerous effective solutions available. One popular approach is
+the Upper Confidence Bound (UCB1) algorithm. I wanted to highlight this dilemma
+to make you aware that many experts have already tackled it and developed
+sophisticated strategies.
+
+CP-SAT has the same problem because it also has several LNS strategies. It
+solves it in a simple way: whenever a worker is free, it continues with the
+strategy that has used the least time so far. The following log is from a TSP
+with 250 cities. Each strategy got between 9.3 and 9.6 seconds, so those with
+quick subproblems were called more often.
+
+```
+LNS stats                Improv/Calls  Closed  Difficulty  TimeLimit
+       'graph_arc_lns':          1/79     54%    6.62e-01       0.10
+       'graph_cst_lns':          0/82     54%    6.34e-01       0.10
+       'graph_dec_lns':          0/77     52%    4.85e-01       0.10
+       'graph_var_lns':          1/78     54%    6.43e-01       0.10
+           'rins/rens':         17/57     40%    8.73e-02       0.10
+         'rnd_cst_lns':          1/87     53%    3.66e-01       0.10
+         'rnd_var_lns':          1/75     53%    6.04e-01       0.10
+    'routing_path_lns':         12/38     50%    6.31e-01       0.10
+  'routing_random_lns':         10/37     54%    8.14e-01       0.10
+```
+
+The success of a strategy plays no role in this choice. Here, `'rins/rens'` and
+the two routing strategies found 39 of the 43 improvements, but the other six
+strategies still got two thirds of the time. There might be room for performance
+improvements by employing a more advanced strategy selection algorithm. However,
+it is important to recognize the relatively low number of calls to each strategy
+in combination with diminishing and noisy returns. If you only have a few
+iterations, a more advanced algorithm may not have enough data to make reliable
+decisions.
+
+The log also shows how CP-SAT chooses the size of its neighborhoods.
+`Difficulty` is roughly the share of the problem that is free, and `Closed` is
+the share of subproblems that were solved to the end within the time limit.
+CP-SAT adjusts the former for each strategy until about half of the subproblems
+can be closed. This is the adaptive approach from the previous section.
+
+> [!TIP]
+>
+> We have found the following simple procedure effective:
+>
+> - Begin with a strategy optimized for low-hanging fruit, i.e., a relatively
+>   fast-converging method.
+> - If progress stalls, randomly select a new strategy from your predefined
+>   pool.
+>
+> Predicting the optimal strategy at each stage is challenging as the best
+> strategy changes during the search, and may not be worth the effort. This
+> simple approach exploits a working strategy until it stalls, then explores a
+> new one, automatically favoring strategies that yield progress. To avoid
+> fixation on a slowly converging method, optionally enforce a switch after a
+> predetermined number of iterations.
+
+### Building Your Own
+
+If you want to implement an LNS for your own problem, you can go through the
+same questions:
+
+1. **Initial solution:** How do you get a feasible solution? A simple greedy
+   algorithm or a short run of CP-SAT is often enough.
+2. **Neighborhood:** Which parts of a solution can interact with each other?
+   Places that are close, people on the same days, or tasks on the same machine
+   are good candidates.
+3. **Subproblem:** What does the free part need to know about the fixed part?
+   Start with your full model and fix variables, and only build a smaller model
+   if this becomes too slow.
+4. **Size:** How much can you free so that CP-SAT still solves most subproblems
+   within a few seconds?
+5. **Acceptance:** Do you also accept solutions that are equally good or that
+   improve a second objective?
+6. **Selection:** Only if a single neighborhood gets stuck, add further ones.
+
+Always check the complete solution after each move with an independent function,
+at least during development. A forgotten constraint is otherwise hard to notice
+because the objective value looks better than it should.
+
+LNS can also easily be mixed with other methods like genetic algorithms. If you
+are already using a genetic algorithm, you could supercharge it by applying
+CP-SAT to find the best possible crossover of two or more existing solutions. It
+is like genetic engineering, but without any ethical worries!
+
+**Literature:**
+
+- General Paper on LNS-variants:
+  [Pisinger and Ropke - 2010](https://backend.orbit.dtu.dk/ws/portalfiles/portal/5293785/Pisinger.pdf)
+- A generic variant (RINS), that is also used by CP-SAT:
+  [Danna et al. 2005](https://link.springer.com/article/10.1007/s10107-004-0518-7)
+- Solving huge minimum-weight triangulations to optimality:
+  [Haas - 2018](https://arxiv.org/abs/1802.06415)
+- On the search for difficult minimum-weight triangulations:
+  [Fekete et al. 2020](https://www.ibr.cs.tu-bs.de/users/fekete/hp/publications/PDF/eurocg20_32.pdf)
+
+<!-- This file was generated by the `.scripts/build.py` script. Do not edit it manually. -->
+<!-- ./chapters/coding_patterns.md -->
+<!-- EDIT THIS PART VIA coding_patterns.md -->
 
 <a name="06-coding-patterns"></a>
 
@@ -5396,7 +6039,10 @@ def solve_knapsack(
             objective=solver.objective_value,
             upper_bound=solver.best_objective_bound,
         )
-    return KnapsackSolution(selected_items=[], objective=0, upper_bound=0)
+    # Nothing found in time: no solution can be better than packing all items
+    return KnapsackSolution(
+        selected_items=[], objective=0, upper_bound=sum(instance.values)
+    )
 ```
 
 You can use the serialization and deserialization capabilities of Pydantic to
@@ -5690,7 +6336,7 @@ goods' value. However, after computing and presenting the solution, we might be
 asked to find an alternative solution that does not fill the truck as much, even
 if it means accepting up to a 5% decrease in value.
 
-|                              [![xkcd grapfruit](https://imgs.xkcd.com/comics/fuck_grapefruit.png)](https://xkcd.com/388/)                              |
+|        [![xkcd grapfruit](https://raw.githubusercontent.com/d-krupke/cpsat-primer/main/images/xkcd_fck_grapefruit.png)](https://xkcd.com/388/)         |
 | :----------------------------------------------------------------------------------------------------------------------------------------------------: |
 | Which fruit is the best one? Many problems are multi-objective and there is no clear single objective. By [xkcd](https://xkcd.com/388/) (CC BY-NC 2.5) |
 
@@ -6029,7 +6675,7 @@ class _CombiVariables:
     def __getitem__(self, item_pair: Tuple[int, int]) -> cp_model.IntVar:
         i, j = sorted(item_pair)
         if (i, j) not in self.bonus_vars:
-            var = self.model.NewBoolVar(f"bonus_{i}_{j}")
+            var: cp_model.IntVar = self.model.NewBoolVar(f"bonus_{i}_{j}")
             self.model.add(
                 self.item_vars.packs_item(i) + self.item_vars.packs_item(j) >= 2 * var
             )
@@ -6464,7 +7110,13 @@ implementation similar to the following:
 
 ```python
 class FacilityLocationModel:
-    def __init__(self, F, C, f, c):
+    def __init__(
+        self,
+        F: list[int],
+        C: list[int],
+        f: dict[int, int],
+        c: dict[int, dict[int, int]],
+    ):
         self.F, self.C, self.f, self.c = F, C, f, c
         self.model = cp_model.CpModel()
 
@@ -7077,7 +7729,12 @@ have a clean specification of what a valid and good solution looks like.
 """
 
 from collections import defaultdict
-from .data_schema import NurseRosteringInstance, NurseRosteringSolution
+from .data_schema import (
+    NurseRosteringInstance,
+    NurseRosteringSolution,
+    NurseUid,
+    Shift,
+)
 
 
 def assert_consistent_uids(
@@ -7136,7 +7793,7 @@ def assert_min_time_between_shifts(
     Assert that nurses are not assigned to shifts too close together.
     """
     shifts_by_uid = {s.uid: s for s in instance.shifts}
-    nurse_to_shifts = defaultdict(list)
+    nurse_to_shifts: defaultdict[NurseUid, list[Shift]] = defaultdict(list)
     for shift_uid, nurse_uids in solution.nurses_at_shifts.items():
         for nurse_uid in nurse_uids:
             nurse_to_shifts[nurse_uid].append(shifts_by_uid[shift_uid])
@@ -7766,7 +8423,12 @@ class MinTimeBetweenShifts(ShiftAssignmentModule):
                 )
                 model.add(no_colliding_selected).only_enforce_if(shift_i_selected)
 
-    def build(self, instance, model, nurse_shift_vars):
+    def build(
+        self,
+        instance: NurseRosteringInstance,
+        model: cp_model.CpModel,
+        nurse_shift_vars: list[NurseDecisionVars],
+    ) -> cp_model.LinearExprT:
         """
         Enforce minimum rest time between any two shifts for a nurse.
         """
@@ -8003,7 +8665,12 @@ extracting the solution.
 ```python
 from ortools.sat.python import cp_model
 from .nurse_vars import NurseDecisionVars
-from .data_schema import NurseRosteringInstance, NurseRosteringSolution
+from .data_schema import (
+    NurseRosteringInstance,
+    NurseRosteringSolution,
+    NurseUid,
+    ShiftUid,
+)
 from .modules import (
     ShiftAssignmentModule,
     NoBlockedShiftsModule,
@@ -8061,7 +8728,7 @@ class NurseRosteringModel:
         elif status not in (cp_model.OPTIMAL, cp_model.FEASIBLE):
             raise ValueError("Solver failed to find a feasible solution.")
 
-        nurses_at_shifts = {}
+        nurses_at_shifts: dict[ShiftUid, list[NurseUid]] = {}
         for nurse_model in self.nurse_vars:
             for shift_uid in nurse_model.extract(solver):
                 nurses_at_shifts.setdefault(shift_uid, []).append(nurse_model.nurse.uid)
@@ -8100,7 +8767,7 @@ def test_fixed_instance():
                 )
             )
 
-    # Total demand: 7*2 (day) + 7*1 (morning) + 7*1 (night) = 28 + 7 + 7 = 42 shifts needed
+    # Total demand: 7*2 (day) + 7*1 (morning) + 7*1 (night) = 14 + 7 + 7 = 28 shifts needed
 
     nurses = [
         Nurse(
@@ -8335,7 +9002,7 @@ from collections import Counter
 from hypothesis import given, strategies as st
 
 @given(st.lists(st.integers()))
-def test_sort_properties(xs):
+def test_sort_properties(xs: list[int]):
     sorted_xs = sorted(xs)
 
     # Property 1: Sorting does not change the length
@@ -8357,6 +9024,8 @@ to the smallest counterexample.
 
 <details>
 <summary>Here would be the inputs that hypothesis tested automatically:</summary>
+
+<!-- pdf: size=tiny, columns=2 -->
 
 - `[]`
 - `[0]`
@@ -8473,8 +9142,8 @@ false infeasibilities but suffices for this illustrative example.
 ```python
 from datetime import datetime, timedelta
 from hypothesis import given, strategies as st
-from hypothesis.strategies import composite
-from nurserostering.data_schema import NurseRosteringInstance, Shift, Nurse
+from hypothesis.strategies import DrawFn, SearchStrategy, composite
+from nurserostering.data_schema import NurseRosteringInstance, Nurse, Shift, ShiftUid
 from nurserostering.solver import NurseRosteringModel
 from nurserostering.validation import assert_solution_is_feasible
 
@@ -8488,7 +9157,7 @@ _dt_jan_2025 = st.datetimes(
 )
 
 @composite
-def shift_strategy(draw):
+def shift_strategy(draw: DrawFn) -> Shift:
     """
     Build a Shift with end_time > start_time.
     """
@@ -8510,7 +9179,9 @@ def shift_strategy(draw):
         demand=demand,
     )
 
-def _subset_of_uids(shift_uids, max_size=5):
+def _subset_of_uids(
+    shift_uids: list[ShiftUid], max_size: int = 5
+) -> SearchStrategy[set[ShiftUid]]:
     """
     Produce a strategy for a set subset of the given shift_uids.
     """
@@ -8521,7 +9192,7 @@ def _subset_of_uids(shift_uids, max_size=5):
     )
 
 @composite
-def nurse_strategy(draw, shift_uids):
+def nurse_strategy(draw: DrawFn, shift_uids: list[ShiftUid]) -> Nurse:
     """
     Build a Nurse whose preferred/blocked sets are subsets of the provided shift_uids.
     """
@@ -8545,7 +9216,7 @@ def nurse_strategy(draw, shift_uids):
     )
 
 @composite
-def instance_strategy(draw):
+def instance_strategy(draw: DrawFn) -> NurseRosteringInstance:
     """
     Build a NurseRosteringInstance that passes all schema validators:
     - Unique nurse/shift UIDs (handled by defaults).
@@ -8554,14 +9225,16 @@ def instance_strategy(draw):
     """
     # Make and sort shifts by start_time
     num_shifts = draw(st.integers(min_value=10, max_value=20))
-    shifts = [draw(shift_strategy()) for _ in range(num_shifts)]
+    shifts: list[Shift] = [draw(shift_strategy()) for _ in range(num_shifts)]
     shifts.sort(key=lambda s: s.start_time)
 
     shift_uids = [s.uid for s in shifts]
 
     # Build nurses referencing these shift_uids
     num_nurses = draw(st.integers(min_value=5, max_value=10))
-    nurses = [draw(nurse_strategy(shift_uids)) for _ in range(num_nurses)]
+    nurses: list[Nurse] = [
+        draw(nurse_strategy(shift_uids)) for _ in range(num_nurses)
+    ]
 
     staff_weight = draw(st.integers(min_value=0, max_value=5))
 
@@ -8575,7 +9248,7 @@ def instance_strategy(draw):
 # --- Property test ---
 
 @given(instance=instance_strategy())
-def test_solver_finds_feasible_solution(instance):
+def test_solver_finds_feasible_solution(instance: NurseRosteringInstance):
     model = NurseRosteringModel(instance)
     try:
         solution = model.solve(max_time_in_seconds=10.0)
@@ -8629,6 +9302,7 @@ enhancing both reliability and maintainability.
 <a name="building_an_optimization_api"></a>
 
 # Building an Optimization API (DRAFT)
+
 
 In this chapter, we will create a basic optimization service that performs
 computations on a cluster rather than on the client side. This service can be
@@ -9353,7 +10027,8 @@ def send_webhook(job_request: TspJobRequest, job_status: TspJobStatus) -> None:
         try:
             # Send a POST request to the webhook URL
             response = httpx.post(
-                url=f"{job_request.webhook_url}", json=job_status.model_dump_json()
+                url=f"{job_request.webhook_url}",
+                json=job_status.model_dump(mode="json"),
             )
             response.raise_for_status()  # Raise an error for bad responses
         except httpx.HTTPStatusError as e:
@@ -9416,7 +10091,9 @@ For a larger project, we would move the routes to separate files, but for this e
 
 from uuid import UUID
 from fastapi import FastAPI, APIRouter, HTTPException, Depends
+from rq import Queue
 
+from db import TspJobDbConnection
 from models import TspJobRequest, TspJobStatus
 from solver import TspSolution
 from config import get_db_connection, get_task_queue
@@ -9443,8 +10120,8 @@ queue for asynchronous processing.
 @tsp_solver_v1_router.post("/jobs", response_model=TspJobStatus)
 def post_job(
     job_request: TspJobRequest,
-    db_connection=Depends(get_db_connection),
-    task_queue=Depends(get_task_queue),
+    db_connection: TspJobDbConnection = Depends(get_db_connection),
+    task_queue: Queue = Depends(get_task_queue),
 ):
     """
     Submit a new job to solve a TSP instance.
@@ -9466,7 +10143,10 @@ task ID.
 
 ```python
 @tsp_solver_v1_router.get("/jobs/{task_id}", response_model=TspJobStatus)
-def get_job(task_id: UUID, db_connection=Depends(get_db_connection)):
+def get_job(
+    task_id: UUID,
+    db_connection: TspJobDbConnection = Depends(get_db_connection),
+):
     """
     Return the status of a job.
     """
@@ -9481,7 +10161,10 @@ available.
 
 ```python
 @tsp_solver_v1_router.get("/jobs/{task_id}/solution", response_model=TspSolution)
-def get_solution(task_id: UUID, db_connection=Depends(get_db_connection)):
+def get_solution(
+    task_id: UUID,
+    db_connection: TspJobDbConnection = Depends(get_db_connection),
+):
     """
     Return the solution of a job, if available.
     """
@@ -9496,7 +10179,10 @@ the job if it is already running.
 
 ```python
 @tsp_solver_v1_router.delete("/jobs/{task_id}")
-def cancel_job(task_id: UUID, db_connection=Depends(get_db_connection)):
+def cancel_job(
+    task_id: UUID,
+    db_connection: TspJobDbConnection = Depends(get_db_connection),
+):
     """
     Deletes/cancels a job. This will *not* immediately stop the job if it is running.
     """
@@ -9507,7 +10193,7 @@ The `list_jobs` endpoint returns a list of all jobs and their statuses.
 
 ```python
 @tsp_solver_v1_router.get("/jobs", response_model=list[TspJobStatus])
-def list_jobs(db_connection=Depends(get_db_connection)):
+def list_jobs(db_connection: TspJobDbConnection = Depends(get_db_connection)):
     """
     List all jobs.
     """
@@ -9772,6 +10458,7 @@ Here is an instance to try it out: (click to expand)
 
 <a name="chapters-machine-learning"></a>
 
+
 A prevalent discussion in today's landscape revolves around whether Machine
 Learning (ML) or Quantum Computing (QC) could replace classical optimization
 methods such as CP-SAT. In this chapter, we will explore the fundamental
@@ -9848,8 +10535,11 @@ certain optimization problems, and in simpler cases (like the Knapsack Problem)
 it often succeeds by automatically writing Python code that calls an external
 solver (e.g., HiGHs). Although this approach may work for small instances, it
 generally runs much slower than a dedicated solver and can introduce subtle
-errors. In the example below, ChatGPT took around 10 seconds, whereas a
-specialized solver would have solved the same instance almost instantly:
+errors. In the [example below](#fig-chatgpt-knapsack), ChatGPT took around 10
+seconds, whereas a specialized solver would have solved the same instance almost
+instantly:
+
+<a name="fig-chatgpt-knapsack"></a>
 
 | ![ChatGPT Optimization](https://raw.githubusercontent.com/d-krupke/cpsat-primer/main/images/chatgpt-knapsack_1.png) | ![ChatGPT Optimization Analysis](https://raw.githubusercontent.com/d-krupke/cpsat-primer/main/images/chatgpt-knapsack_2.png) |
 | :-----------------------------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------------------------------: |
@@ -10586,8 +11276,11 @@ metrics, particularly when you want to ensure that gains in one metric do not
 come at the expense of unacceptable losses in another. In practice, it is often
 difficult to precisely quantify the relative importance of each metric from the
 outset. The intuitive nature of these plots offers a valuable overview, serving
-as a visual aid before you commit to a specific performance metric. The example
-below illustrates a hypothetical scenario involving a vehicle routing problem.
+as a visual aid before you commit to a specific performance metric. The
+[example below](#fig-scatter-plot) illustrates a hypothetical scenario involving
+a vehicle routing problem.
+
+<a name="fig-scatter-plot"></a>
 
 |                                                                                                                                                             ![Scatter Plot for Multi-Objectives](https://raw.githubusercontent.com/d-krupke/cpsat-primer/main/images/scatter_performance_zones.png)                                                                                                                                                              |
 | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
@@ -10613,10 +11306,11 @@ Changelog:
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+from matplotlib.axes import Axes
 
 
 def plot_performance_scatter(
-    ax,
+    ax: Axes,
     baseline: pd.Series,
     new_values: pd.Series,
     lower_is_better: bool = True,
@@ -10887,12 +11581,14 @@ performance improves when the tolerance is relaxed. However, if your primary
 interest lies in **solution quality**, performance plots are likely to be more
 appropriate.
 
-In the following example, different optimality tolerances reveal a visible
-performance improvement for the strategies `AddCircuit` and
-`Miller-Tucker-Zemlin`. For the other two strategies, the impact of tolerance
-changes is minimal. This variation of the cactus plot can also be applied to
-compare solver performance across different benchmark sets, especially if you
-suspect significant variation across instance categories.
+In the [following example](#fig-cactus-tolerance), different optimality
+tolerances reveal a visible performance improvement for the strategies
+`AddCircuit` and `Miller-Tucker-Zemlin`. For the other two strategies, the
+impact of tolerance changes is minimal. This variation of the cactus plot can
+also be applied to compare solver performance across different benchmark sets,
+especially if you suspect significant variation across instance categories.
+
+<a name="fig-cactus-tolerance"></a>
 
 | ![Cactus Plot with Optimality Tolerances](https://github.com/d-krupke/cpsat-primer/blob/main/evaluations/tsp/2023-11-18_random_euclidean/PUBLIC_DATA/cactus_plot_opt_tol.png?raw=true) |
 | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
@@ -10931,10 +11627,12 @@ instances. Often, a logarithmic scale is used for the x-axis, especially when
 the performance ratios vary widely. However, down below we use a linear scale
 because the values are close to 1.
 
-In the example below, based on the **Capacitated Vehicle Routing Problem
-(CVRP)**, the performance plots compare three different models across a
-benchmark set. These plots offer a clear visual summary of how closely each
-model approaches the best solution.
+In the [example below](#fig-performance-plot), based on the **Capacitated
+Vehicle Routing Problem (CVRP)**, the performance plots compare three different
+models across a benchmark set. These plots offer a clear visual summary of how
+closely each model approaches the best solution.
+
+<a name="fig-performance-plot"></a>
 
 |                                                                                                                                 ![Performance Plot Objective](https://github.com/d-krupke/cpsat-primer/blob/main/images/performance_plot_objective.png?raw=true)                                                                                                                                  |
 | :-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
@@ -11056,17 +11754,17 @@ def plot_performance_profile(
         if comparison == "relative":
             # integrate ρ(τ) w.r.t. log(τ)
             log_x = np.log(all_x)
-            areas = {}
+            areas: dict[str, float] = {}
             for strat in profile.columns:
                 y = profile[strat].astype(float).values
-                areas[strat] = np.trapz(y, x=log_x)
+                areas[strat] = np.trapezoid(y, x=log_x)
             best_solver = max(areas, key=areas.get)
         else:
             # integrate ρ(Δ) w.r.t. Δ
-            areas = {}
+            areas: dict[str, float] = {}
             for strat in profile.columns:
                 y = profile[strat].astype(float).values
-                areas[strat] = np.trapz(y, x=all_x)
+                areas[strat] = np.trapezoid(y, x=all_x)
             best_solver = max(areas, key=areas.get)
 
     # 7) Create or use existing Axes
@@ -11154,9 +11852,12 @@ If an instance is solved within the time limit, its actual runtime is shown. If
 not, the point is plotted above the time limit on a **transformed y-axis** that
 now displays the **optimality gap** instead of runtime.
 
-An example of such a plot is shown below. Since aggregating this data into a
-line plot can be challenging, the visualization may become cluttered if too many
-instances are included or if multiple models are compared simultaneously.
+An example of such a plot is [shown below](#fig-split-plot). Since aggregating
+this data into a line plot can be challenging, the visualization may become
+cluttered if too many instances are included or if multiple models are compared
+simultaneously.
+
+<a name="fig-split-plot"></a>
 
 |                                                                                                  ![Split Plot](https://raw.githubusercontent.com/d-krupke/cpsat-primer/main/images/split_plot.png)                                                                                                   |
 | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
@@ -11473,320 +12174,11 @@ remain reliable:
 > glad to explore their potential.
 
 <!-- This file was generated by the `.scripts/build.py` script. Do not edit it manually. -->
-<!-- ./chapters/lns.md -->
-<!-- EDIT THIS PART VIA lns.md -->
-
-<a name="09-lns"></a>
-
-## Using CP-SAT for Bigger Problems with Large Neighborhood Search
-
-
-CP-SAT is great at solving small and medium-sized problems. But what if you have
-a really big problem on your hands? One option might be to use a special kind of
-algorithm known as a "meta-heuristic", like a
-[genetic algorithm](https://en.wikipedia.org/wiki/Genetic_algorithm). But these
-can be hard to set up and might not even give you good results.
-
-Sometimes you will see new algorithms with cool-sounding names in scientific
-papers. While tempting, these are often just small twists on older methods and
-might leave out key details that make them work. If you are interested, there's
-a discussion about this issue in a paper by Sörensen, called
-["Metaheuristics – The Metaphor Exposed"](http://onlinelibrary.wiley.com/doi/10.1111/itor.12001).
-
-The good news? You do not have to implement an algorithm that simulates the
-mating behavior of forest frogs to solve your problem. If you already know how
-to use CP-SAT, you can stick with it to solve big problems without adding
-unnecessary complications. Even better? This technique, called Large
-Neighborhood Search, often outperforms all other approaches.
-
-### What Sets Large Neighborhood Search Apart?
-
-Many traditional methods generate several "neighbor" options around an existing
-solution and pick the best one. However, making each neighbor solution takes
-time, limiting how many you can examine.
-
-Large Neighborhood Search (LNS) offers a more efficient approach. Instead of
-generating neighbors one by one, LNS formulates a "mini-problem" that modifies
-parts of the current solution. This often involves randomly selecting some
-variables, resetting them, and using CP-SAT (or a similar tool) to find the
-optimal new values within the context of the remaining solution. This method,
-known as "destroy and repair," allows for a broader exploration of neighbor
-solutions without constructing each one individually.
-
-Moreover, LNS can easily be mixed with other methods like genetic algorithms. If
-you are already using a genetic algorithm, you could supercharge it by applying
-CP-SAT to find the best possible crossover of two or more existing solutions. It
-is like genetic engineering, but without any ethical worries!
-
-When looking into the logs of CP-SAT, you may notice that it uses LNS itself to
-find better solutions.
-
-```
-8 incomplete subsolvers: [feasibility_pump, graph_arc_lns, graph_cst_lns, graph_dec_lns, graph_var_lns, rins/rens, rnd_cst_lns, rnd_var_lns]
-```
-
-Why does it not suffice to just run CP-SAT if it already solves the problem with
-LNS? The reason is that CP-SAT has to be relatively problem-agnostic. It has no
-way of knowing the structure of your problem and thus cannot use this
-information to improve the search. You on the other hand know a lot about your
-problem and can use this knowledge to implement a more efficient version.
-
-**Literature:**
-
-- General Paper on LNS-variants:
-  [Pisinger and Ropke - 2010](https://backend.orbit.dtu.dk/ws/portalfiles/portal/5293785/Pisinger.pdf)
-- A generic variant (RINS), that is also used by CP-SAT:
-  [Danna et al. 2005](https://link.springer.com/article/10.1007/s10107-004-0518-7)
-
-We will now look into some examples to see this approach in action.
-
-#### Example 1: Knapsack
-
-You are given a knapsack that can carry a certain weight limit $C$, and you have
-various items $I$ you can put into it. Each item $i\in I$ has a weight $w_i$ and
-a value $v_i$. The goal is to pick items to maximize the total value while
-staying within the weight limit.
-
-```math
-\max \sum_{i \in I} v_i x_i
-```
-
-```math
-\text{s.t.} \sum_{i \in I} w_i x_i \leq C
-```
-
-```math
-x_i \in \\{0,1\\}
-```
-
-This is one of the simplest NP-hard problems and can be solved with a dynamic
-programming approach in pseudo-polynomial time. CP-SAT is also able to solve
-many large instances of this problem in an instant. However, its simple
-structure makes it a good example to demonstrate the use of Large Neighborhood
-Search, even if the algorithm will not be of much use for this problem.
-
-A simple idea for the LNS is to delete some elements from the current solution,
-compute the remaining capacity after deletion, select some additional items from
-the remaining items, and try to find the optimal solution to fill the remaining
-capacity with the deleted items and the newly selected items. Repeat this until
-you are happy with the solution quality. The number of items you delete and
-select can be fixed such that the problem can be easily solved by CP-SAT. You
-can find a full implementation under
-[examples/lns_knapsack.ipynb](https://github.com/d-krupke/cpsat-primer/blob/main/examples/lns_knapsack.ipynb).
-
-Let us look only on an example here:
-
-Instance: $C=151$,
-$I=I_{0}(w=12, v=37),I_{1}(w=16, v=49),I_{2}(w=20, v=53),I_{3}(w=11, v=14),I_{4}(w=19, v=42),$
-$\quad I_{5}(w=13, v=53),I_{6}(w=18, v=54),I_{7}(w=16, v=56),I_{8}(w=14, v=45),I_{9}(w=12, v=39),$
-$\quad I_{10}(w=11, v=42),I_{11}(w=19, v=43),I_{12}(w=12, v=43),I_{13}(w=19, v=66),I_{14}(w=20, v=54),$
-$\quad I_{15}(w=13, v=54),I_{16}(w=12, v=33),I_{17}(w=12, v=38),I_{18}(w=14, v=43),I_{19}(w=15, v=28),$
-$\quad I_{20}(w=11, v=47),I_{21}(w=10, v=31),I_{22}(w=20, v=97),I_{23}(w=10, v=35),I_{24}(w=19, v=56),$
-$\quad I_{25}(w=11, v=33),I_{26}(w=12, v=38),I_{27}(w=15, v=45),I_{28}(w=17, v=58),I_{29}(w=11, v=48),$
-$\quad I_{30}(w=15, v=32),I_{31}(w=17, v=67),I_{32}(w=15, v=43),I_{33}(w=16, v=41),I_{34}(w=18, v=42),$
-$\quad I_{35}(w=14, v=44),I_{36}(w=20, v=45),I_{37}(w=13, v=50),I_{38}(w=17, v=57),I_{39}(w=17, v=33),$
-$\quad I_{40}(w=17, v=49),I_{41}(w=12, v=21),I_{42}(w=14, v=37),I_{43}(w=20, v=74),I_{44}(w=14, v=55),$
-$\quad I_{45}(w=10, v=25),I_{46}(w=16, v=26),I_{47}(w=10, v=37),I_{48}(w=18, v=63),I_{49}(w=16, v=39),$
-$\quad I_{50}(w=16, v=57),I_{51}(w=16, v=47),I_{52}(w=10, v=43),I_{53}(w=12, v=30),I_{54}(w=12, v=40),$
-$\quad I_{55}(w=19, v=48),I_{56}(w=12, v=39),I_{57}(w=14, v=43),I_{58}(w=17, v=35),I_{59}(w=19, v=51),$
-$\quad I_{60}(w=16, v=48),I_{61}(w=19, v=72),I_{62}(w=16, v=45),I_{63}(w=19, v=88),I_{64}(w=15, v=20),$
-$\quad I_{65}(w=17, v=49),I_{66}(w=14, v=40),I_{67}(w=14, v=27),I_{68}(w=19, v=51),I_{69}(w=10, v=37),$
-$\quad I_{70}(w=15, v=42),I_{71}(w=13, v=29),I_{72}(w=20, v=87),I_{73}(w=13, v=28),I_{74}(w=15, v=38),$
-$\quad I_{75}(w=19, v=77),I_{76}(w=13, v=35),I_{77}(w=17, v=55),I_{78}(w=13, v=39),I_{79}(w=10, v=26),$
-$\quad I_{80}(w=15, v=32),I_{81}(w=12, v=40),I_{82}(w=11, v=21),I_{83}(w=18, v=82),I_{84}(w=13, v=41),$
-$\quad I_{85}(w=12, v=27),I_{86}(w=15, v=35),I_{87}(w=18, v=48),I_{88}(w=15, v=64),I_{89}(w=19, v=62),$
-$\quad I_{90}(w=20, v=64),I_{91}(w=13, v=45),I_{92}(w=19, v=64),I_{93}(w=18, v=83),I_{94}(w=11, v=38),$
-$\quad I_{95}(w=10, v=30),I_{96}(w=18, v=65),I_{97}(w=19, v=56),I_{98}(w=12, v=41),I_{99}(w=17, v=36)$
-
-Initial solution of value 442:
-$\\{I_{0}, I_{1}, I_{2}, I_{3}, I_{4}, I_{5}, I_{6}, I_{7}, I_{8}, I_{9}\\}$
-
-We will now repeatedly delete 5 items from the current solution and try to fill
-the newly gained capacity with an optimal solution built from the deleted items
-and 10 additional items. Note that this approach essentially considers
-$2^{5+10}=32768$ neighbored solutions in each iteration. However, we could
-easily scale it up to consider $2^{100+900}\sim 10^{300}$ neighbored solutions
-in each iteration thanks to the implicit representation of the neighbored
-solutions and CP-SAT ability to prune large parts of the search space.
-
-**Round 1 of LNS algorithm:**
-
-- Deleting the following 5 items from the solution:
-  $\\{I_{0}, I_{7}, I_{8}, I_{9}, I_{6}\\}$
-- Repairing solution by considering the following subproblem:
-  - Subproblem: $C=72$,
-    $I=\\{I_{6},I_{9},I_{86},I_{13},I_{47},I_{73},I_{0},I_{8},I_{7},I_{38},I_{57},I_{11},I_{60},I_{14}\\}$
-- Computed the following solution of value 244 for the subproblem:
-  $\\{I_{8}, I_{9}, I_{13}, I_{38}, I_{47}\\}$
-- Combining
-  $\\{I_{1}, I_{2}, I_{3}, I_{4}, I_{5}\\}\cup \\{I_{8}, I_{9}, I_{13}, I_{38}, I_{47}\\}$
-- New solution of value 455:
-  $\\{I_{1}, I_{2}, I_{3}, I_{4}, I_{5}, I_{8}, I_{9}, I_{13}, I_{38}, I_{47}\\}$
-
-**Round 2 of LNS algorithm:**
-
-- Deleting the following 5 items from the solution:
-  $\\{I_{3}, I_{13}, I_{2}, I_{9}, I_{1}\\}$
-- Repairing solution by considering the following subproblem:
-  - Subproblem: $C=78$,
-    $I=\\{I_{13},I_{9},I_{84},I_{41},I_{15},I_{42},I_{74},I_{16},I_{3},I_{1},I_{2},I_{67},I_{50},I_{89},I_{43}\\}$
-- Computed the following solution of value 275 for the subproblem:
-  $\\{I_{1}, I_{15}, I_{43}, I_{50}, I_{84}\\}$
-- Combining
-  $\\{I_{4}, I_{5}, I_{8}, I_{38}, I_{47}\\}\cup \\{I_{1}, I_{15}, I_{43}, I_{50}, I_{84}\\}$
-- New solution of value 509:
-  $\\{I_{1}, I_{4}, I_{5}, I_{8}, I_{15}, I_{38}, I_{43}, I_{47}, I_{50}, I_{84}\\}$
-
-**Round 3 of LNS algorithm:**
-
-- Deleting the following 5 items from the solution:
-  $\\{I_{8}, I_{43}, I_{84}, I_{1}, I_{50}\\}$
-- Repairing solution by considering the following subproblem:
-  - Subproblem: $C=79$,
-    $I=\\{I_{84},I_{76},I_{34},I_{16},I_{37},I_{20},I_{8},I_{43},I_{50},I_{1},I_{12},I_{35},I_{53}\\}$
-- Computed the following solution of value 283 for the subproblem:
-  $\\{I_{8}, I_{12}, I_{20}, I_{37}, I_{50}, I_{84}\\}$
-- Combining
-  $\\{I_{4}, I_{5}, I_{15}, I_{38}, I_{47}\\}\cup \\{I_{8}, I_{12}, I_{20}, I_{37}, I_{50}, I_{84}\\}$
-- New solution of value 526:
-  $\\{I_{4}, I_{5}, I_{8}, I_{12}, I_{15}, I_{20}, I_{37}, I_{38}, I_{47}, I_{50}, I_{84}\\}$
-
-**Round 4 of LNS algorithm:**
-
-- Deleting the following 5 items from the solution:
-  $\\{I_{37}, I_{4}, I_{20}, I_{5}, I_{15}\\}$
-- Repairing solution by considering the following subproblem:
-  - Subproblem: $C=69$,
-    $I=\\{I_{37},I_{4},I_{20},I_{15},I_{82},I_{41},I_{56},I_{76},I_{85},I_{5},I_{32},I_{57},I_{7},I_{67}\\}$
-- Computed the following solution of value 260 for the subproblem:
-  $\\{I_{5}, I_{7}, I_{15}, I_{20}, I_{37}\\}$
-- Combining
-  $\\{I_{8}, I_{12}, I_{38}, I_{47}, I_{50}, I_{84}\\}\cup \\{I_{5}, I_{7}, I_{15}, I_{20}, I_{37}\\}$
-- New solution of value 540:
-  $\\{I_{5}, I_{7}, I_{8}, I_{12}, I_{15}, I_{20}, I_{37}, I_{38}, I_{47}, I_{50}, I_{84}\\}$
-
-**Round 5 of LNS algorithm:**
-
-- Deleting the following 5 items from the solution:
-  $\\{I_{38}, I_{12}, I_{20}, I_{47}, I_{37}\\}$
-- Repairing solution by considering the following subproblem:
-  - Subproblem: $C=66$,
-    $I=\\{I_{20},I_{47},I_{37},I_{86},I_{58},I_{56},I_{54},I_{38},I_{12},I_{39},I_{68},I_{75},I_{66},I_{2},I_{99}\\}$
-- Computed the following solution of value 254 for the subproblem:
-  $\\{I_{12}, I_{20}, I_{37}, I_{47}, I_{75}\\}$
-- Combining
-  $\\{I_{5}, I_{7}, I_{8}, I_{15}, I_{50}, I_{84}\\}\cup \\{I_{12}, I_{20}, I_{37}, I_{47}, I_{75}\\}$
-- New solution of value 560:
-  $\\{I_{5}, I_{7}, I_{8}, I_{12}, I_{15}, I_{20}, I_{37}, I_{47}, I_{50}, I_{75}, I_{84}\\}$
-
-#### Example 2: Different Neighborhoods for the Traveling Salesman Problem
-
-Simply removing a portion of the solution and then trying to fix it is not the
-most effective approach. In this section, we will explore various neighborhoods
-for the Traveling Salesman Problem (TSP). The geometry of TSP not only permits
-advantageous neighborhoods but also offers visually appealing representations.
-When you have several neighborhood strategies, they can be dynamically
-integrated using an Adaptive Large Neighborhood Search (ALNS).
-
-The image illustrates an optimization process for a tour that needs to traverse
-the green areas, factoring in turn costs, within an embedded graph (mesh). The
-optimization involves choosing specific regions (highlighted in red) and
-calculating the optimal tour within them. As iterations progress, the initial
-tour generally improves, although some iterations may not yield any enhancement.
-Regions in red are selected due to the high cost of the tour within them. Once
-optimized, the center of that region is added to a tabu list, preventing it from
-being chosen again.
-
-|                                                                   ![Large Neighborhood Search Geometry Example](https://github.com/d-krupke/cpsat-primer/blob/main/images/lns_pcpp.png)                                                                   |
-| :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
-| Large Neighbordhood Search for Coverage Path Planning by repeatedly selecting a geometric region (red) and optimizing the tour within it. The red parts of the tour highlight the changes in the iteration. Read from left to right, and from up to down. |
-
-How can you determine the appropriate size of a region to select? You have two
-main options: conduct preliminary experiments or adjust the size adaptively
-during the search. Simply allocate a time limit for each iteration. If the
-solver does not optimize within that timeframe, decrease the region size.
-Conversely, if it does, increase the size. Utilizing exponential factors will
-help the size swiftly converge to its optimal dimension. However, it's essential
-to note that this method assumes subproblems are of comparable difficulty and
-may necessitate additional conditions.
-
-For the Euclidean TSP, as opposed to a mesh, optimizing regions is not
-straightforward. Multiple effective strategies exist, such as employing a
-segment from the previous tour rather than a geometric region. By implementing
-various neighborhoods and evaluating their success rates, you can allocate a
-higher selection probability to the top-performing ones. This approach is
-demonstrated in an animation crafted by two of my students, Gabriel Gehrke and
-Laurenz Illner. They incorporated four distinct neighborhoods and utilized ALNS
-to dynamically select the most effective one.
-
-|                                                                                                                                                                         ![ALNS TSP](https://github.com/d-krupke/cpsat-primer/blob/main/images/alns_tsp_compr.gif)                                                                                                                                                                         |
-| :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
-| Animation of an Adaptive Large Neighborhood Search for the classical Traveling Salesman Problem. It uses four different neighborhood strategies which are selected randomly with a probability based on their success rate in previous iterations. If you check the logs of the latest (v9.8) version of CP-SAT, it also rates the performance of its LNS-strategies and uses the best performing strategies more often (UCB1-algorithm). |
-
-#### Multi-Armed Bandit: Exploration vs. Exploitation
-
-Having multiple strategies for each iteration of your Large Neighborhood Search
-(LNS) is beneficial, but how do you decide which one to use? While you could
-select a strategy at random, this approach is inefficient because it is unlikely
-to choose the best one. Alternatively, you could stick to the strategy that
-performed well in the past, but there may be a better option you have not tried
-yet. This brings us to the classic exploration vs. exploitation dilemma. On one
-hand, you want to exploit strategies that have proven successful, but on the
-other, you need to explore new strategies to discover potentially better ones.
-
-Fortunately, this issue has been widely studied as the
-[Multi-Armed Bandit Problem](https://en.wikipedia.org/wiki/Multi-armed_bandit),
-and there are numerous effective solutions available. One popular approach is
-the Upper Confidence Bound (UCB1) algorithm. I wanted to highlight this dilemma
-to make you aware that many experts have already tackled it and developed
-sophisticated strategies.
-
-In practice, CP-SAT schedules its LNS strategies using a simple round-robin
-method, as reflected by their equal number of calls in the logs. Whenever a
-worker thread finishes its work, it will execute an iteration with the next
-strategy in the list, leading to a fair distribution of calls. In this case, we
-can see that the `'routing_path_lns'` strategy was the most successful,
-improving the incumbent solution 41 times out of 65 calls. There might be room
-for performance improvements by employing a more advanced strategy selection
-algorithm. However, it is important to recognize the relatively low number of
-calls to each strategy in combination with diminishing and noisy returns. If you
-only have a few iterations, a more advanced algorithm may not have enough data
-to make reliable decisions.
-
-```
-LNS stats                Improv/Calls  Closed  Difficulty  TimeLimit
-       'graph_arc_lns':          5/65     49%        0.26       0.10
-       'graph_cst_lns':          4/65     54%        0.47       0.10
-       'graph_dec_lns':          3/65     49%        0.26       0.10
-       'graph_var_lns':          4/66     55%        0.56       0.10
-           'rins/rens':         23/66     39%        0.03       0.10
-         'rnd_cst_lns':         12/66     50%        0.19       0.10
-         'rnd_var_lns':          6/66     52%        0.36       0.10
-    'routing_path_lns':         41/65     48%        0.10       0.10
-  'routing_random_lns':         24/65     52%        0.26       0.10
-```
-
-> [!TIP]
->
-> We have found the following simple procedure effective:
->
-> - Begin with a strategy optimized for low-hanging fruit, i.e., a relatively
->   fast-converging method.
-> - If progress stalls, randomly select a new strategy from your predefined
->   pool.
->
-> Predicting the optimal strategy at each stage is challenging as the best
-> strategy changes during the search, and may not be worth the effort. This
-> simple approach exploits a working strategy until it stalls, then explores a
-> new one, automatically favoring strategies that yield progress. To avoid
-> fixation on a slowly converging method, optionally enforce a switch after a
-> predetermined number of iterations.
-
-<!-- This file was generated by the `.scripts/build.py` script. Do not edit it manually. -->
 <!-- ./chapters/mathopt.md -->
 ## MathOpt as a Modeling Layer
 
 <a name="chapters-mathopt"></a>
+
 
 Google OR-Tools recently introduced a new modeling layer called
 [MathOpt](https://developers.google.com/optimization/math_opt). It provides a

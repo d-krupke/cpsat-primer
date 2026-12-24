@@ -1,0 +1,2 @@
+# Checked by checksum, so Git must not change line endings (December 2026).
+wasm/prebuilt/** -text -diff linguist-generated

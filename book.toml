@@ -1,0 +1,278 @@
+# Structure of the primer: chapter order, parts, titles, and summaries.
+#
+# Created in December 2026 for the new book generator (`book/`), which turns the chapters into the README, the website, and a PDF. The live
+# book is still built by `.scripts/build.py` and does not read this file.
+#
+# To add a chapter: create `chapters/<id>.md` and add a `[[chapters]]` entry at
+# the position where it should appear. `source = "latex"` marks a chapter whose
+# text is maintained in LaTeX; `manuscript` then names its folder.
+
+title = "The CP-SAT Primer"
+subtitle = "Using and Understanding Google OR-Tools’ CP-SAT Solver"
+author = "Dominik Krupke"
+live_url = "https://d-krupke.github.io/cpsat-primer/"
+repository = "https://github.com/d-krupke/cpsat-primer"
+# Google finds this file on the website and knows that the site is ours.
+google_verification = "googlef189f87bd09b0f17.html"
+# The PDF takes fonts, math, and callouts from the preamble of this manuscript.
+pdf_style = "manuscripts/cpsat_search_core"
+
+# To build only some chapters, e.g. while working on one of them, add
+# `trial = ["intro"]` here; links to all others then go to the live book.
+
+[[chapters]]
+id = "intro"
+title = "Introduction"
+summary = "What CP-SAT can do, whom this book is for, and a first model that packs a knapsack in a few lines."
+
+[[chapters]]
+id = "installation"
+part = "The Basics"
+title = "Installation"
+summary = "Install CP-SAT and check which hardware it benefits from."
+
+[[chapters]]
+id = "example"
+part = "The Basics"
+title = "Example"
+summary = "A short example, from the mathematical notation to running Python code."
+
+[[chapters]]
+id = "modelling"
+part = "The Basics"
+title = "Basic Modeling"
+summary = "Variables, objectives, and the constraints you need for most models."
+
+[[chapters]]
+id = "advanced_modelling"
+part = "The Basics"
+title = "Advanced Modeling"
+summary = "Circuits, intervals, automata, reservoirs, and piecewise linear functions."
+
+[[chapters]]
+id = "parameters"
+part = "The Basics"
+title = "Parameters"
+summary = "Time limits, parallelization, hints, assumptions, and other ways to steer the solver."
+
+[[chapters]]
+id = "understanding_the_log"
+part = "The Basics"
+title = "Understanding the Log"
+summary = "Read the solver log to see how CP-SAT copes with your problem."
+
+[[chapters]]
+id = "search_core"
+part = "The Basics"
+title = "How CP-SAT Reasons: The Search Core"
+summary = "How propagation, clause learning, and linear relaxations work together inside the solver."
+source = "latex"
+manuscript = "manuscripts/cpsat_search_core"
+
+[[chapters]]
+id = "big_picture"
+part = "The Basics"
+title = "Alternatives"
+summary = "Other optimization techniques and tools, and when they fit better than CP-SAT."
+
+[[chapters]]
+id = "mathopt"
+api_notes = false # its `model.add…` belongs to MathOpt, not to CP-SAT
+part = "The Basics"
+title = "MathOpt"
+summary = "One modeling layer for CP-SAT and for MIP solvers such as Gurobi or HiGHS."
+
+[[chapters]]
+id = "lns"
+part = "Advanced Topics"
+title = "Large Neighborhood Search"
+summary = "Use CP-SAT inside a heuristic for instances that are too large to solve directly."
+
+[[chapters]]
+id = "coding_patterns"
+part = "Advanced Topics"
+title = "Coding Patterns"
+summary = "Design patterns that keep optimization code maintainable."
+
+[[chapters]]
+id = "test_driven_optimization"
+part = "Advanced Topics"
+title = "Test-Driven Development"
+summary = "Develop an optimization algorithm step by step, with tests to rely on."
+
+[[chapters]]
+id = "building_an_optimization_api"
+part = "Advanced Topics"
+title = "Building an Optimization API"
+summary = "Offer long-running optimization jobs as a scalable service."
+
+[[chapters]]
+id = "machine_learning"
+part = "Advanced Topics"
+title = "CP-SAT vs. ML vs. QC"
+summary = "How CP-SAT compares with machine learning and quantum computing."
+
+[[chapters]]
+id = "benchmarking"
+part = "Advanced Topics"
+title = "Benchmarking your Model"
+summary = "Compare models scientifically and interpret the results."
+
+[[chapters]]
+id = "declarative_modeling"
+part = "Further Material"
+title = "Declarative Modeling with CP-SAT"
+summary = "A separate text on designing models, available as a PDF."
+
+# Addresses that the website had in the past, so that old links keep working.
+[redirects]
+"chapters/machine_learning.html" = "machine_learning.html"
+"00_intro.html" = "intro.html"
+"01_installation.html" = "installation.html"
+"02_example.html" = "example.html"
+"03_big_picture.html" = "big_picture.html"
+"04_modelling.html" = "modelling.html"
+"04B_advanced_modelling.html" = "advanced_modelling.html"
+"05_parameters.html" = "parameters.html"
+"06_coding_patterns.html" = "coding_patterns.html"
+"07_under_the_hood.html" = "search_core.html"
+"under_the_hood.html" = "search_core.html"
+"08_benchmarking.html" = "benchmarking.html"
+"09_lns.html" = "lns.html"
+"print.html" = "index.html"
+
+# Temporary: markers that would normally stand in the chapter itself. They are
+# added while loading, so the chapters keep working with `.scripts/build.py`.
+[[insert]]
+chapter = "intro"
+before = "![The CP-SAT Primer — cover]"
+text = "<!-- only: readme -->"  # website and PDF start with the cover
+
+[[insert]]
+chapter = "intro"
+before = "_By [Dominik Krupke]"
+text = "<!-- /only -->"
+
+[[insert]]
+chapter = "intro"
+before = "```python\nfrom ortools.sat.python import cp_model  # pip install"
+text = "<!-- widget: knapsack -->"
+
+[[insert]]
+chapter = "intro"
+before = "How long did CP-SAT take?"
+text = "<!-- /widget -->"
+
+# The website and the PDF show the parts themselves; there, the heading of a part
+# would take the place of the chapter's own title.
+[[insert]]
+chapter = "installation"
+before = "# Part 1: The Basics"
+text = "<!-- only: readme -->"
+
+[[insert]]
+chapter = "installation"
+before = "<a name=\"01-installation\"></a>"
+text = "<!-- /only -->"
+
+[[insert]]
+chapter = "lns"
+before = "# Part 2: Advanced Topics"
+text = "<!-- only: readme -->"
+
+[[insert]]
+chapter = "lns"
+before = "<a name=\"09-lns\"></a>"
+text = "<!-- /only -->"
+
+# Examples that readers can run and change, see `widgets/example/widget.js`.
+[[insert]]
+chapter = "example"
+before = "```python\nfrom ortools.sat.python import cp_model"
+text = "<!-- widget: example/first_model -->"
+
+[[insert]]
+chapter = "example"
+before = "Pretty easy, right?"
+text = "<!-- /widget -->"
+
+[[insert]]
+chapter = "advanced_modelling"
+before = "```python\nfrom ortools.sat.python import cp_model\n\n# Directed graph with weighted edges"
+text = "<!-- widget: example/circuit -->"
+
+[[insert]]
+chapter = "advanced_modelling"
+before = "This constraint can be adapted for paths by adding"
+text = "<!-- /widget -->"
+
+[[insert]]
+chapter = "advanced_modelling"
+before = "<a name=\"fig-meeting-schedule\"></a>"
+text = "<!-- widget: example/meetings -->"
+
+[[insert]]
+chapter = "advanced_modelling"
+before = "#### Scheduling for Multiple Resources with Optional Intervals"
+text = "<!-- /widget -->"
+
+[[insert]]
+chapter = "advanced_modelling"
+before = "<a name=\"fig-meeting-rooms\"></a>"
+text = "<!-- widget: example/meetings_with_rooms -->"
+
+[[insert]]
+chapter = "advanced_modelling"
+before = "> [!TIP]\n>\n> You could easily extend this model to schedule"
+text = "<!-- /widget -->"
+
+[[insert]]
+chapter = "advanced_modelling"
+before = "|                       ![./images/dense_packing.png]"
+text = "<!-- widget: example/packing_with_rotations -->\n\n<!-- /widget -->"
+
+[[insert]]
+chapter = "parameters"
+before = "```python\nfrom ortools.sat.python import cp_model\n\nmodel = cp_model.CpModel()\n\n# Integer variables"
+text = "<!-- widget: example/assumptions -->"
+
+[[insert]]
+chapter = "parameters"
+before = "This produces the following output:"
+text = "<!-- /widget -->"
+
+# Readers click on a solution, see `widgets/lns/` and `widgets/neighborhoods/`.
+[[insert]]
+chapter = "lns"
+before = "Let us look at a single move in detail."
+text = "<!-- widget: neighborhoods/knapsack -->\n\n<!-- /widget -->"
+
+[[insert]]
+chapter = "lns"
+before = "#### Several Tours at Once: Vehicle Routing"
+text = "<!-- widget: lns -->\n\n<!-- /widget -->"
+
+[[insert]]
+chapter = "lns"
+before = "#### Near in a Table: Shift Rostering"
+text = "<!-- widget: neighborhoods/vehicles -->\n\n<!-- /widget -->"
+
+[[insert]]
+chapter = "lns"
+before = "### What Does the Subproblem Need to Know?"
+text = "<!-- widget: neighborhoods/roster -->\n\n<!-- /widget -->"
+
+[[insert]]
+chapter = "lns"
+before = "#### More Than the Boundary: Districting"
+text = "<!-- widget: neighborhoods/triangles -->\n\n<!-- /widget -->"
+
+[[insert]]
+chapter = "lns"
+before = "### How Large Should a Move Be?"
+text = "<!-- widget: neighborhoods/districts -->\n\n<!-- /widget -->"
+
+[[insert]]
+chapter = "lns"
+before = "### Combining Several Neighborhoods"
+text = "<!-- widget: neighborhoods/budget -->\n\n<!-- /widget -->"

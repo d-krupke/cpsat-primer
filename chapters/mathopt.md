@@ -2,6 +2,12 @@
 
 <a name="chapters-mathopt"></a>
 
+<!-- START_SKIP_FOR_README -->
+
+![Cover Image MathOpt](https://raw.githubusercontent.com/d-krupke/cpsat-primer/main/images/logo_mathopt.webp)
+
+<!-- STOP_SKIP_FOR_README -->
+
 Google OR-Tools recently introduced a new modeling layer called
 [MathOpt](https://developers.google.com/optimization/math_opt). It provides a
 solver-agnostic API for defining and solving mathematical optimization problems,
@@ -151,6 +157,7 @@ specify whether you want to maximize or minimize it.
 
 ```python
 model.set_objective(3 * x + 4 * y + 2 * z, is_maximize=True)  # Maximize
+#: A model has only one objective, so this replaces the one from the line above.
 model.set_objective(x + 2 * z, is_maximize=False)  # Minimize
 ```
 
@@ -405,6 +412,8 @@ if not result.has_primal_feasible_solution():
     raise RuntimeError("[SetCover] No feasible solution found.")
 
 vals = result.variable_values()
+#: The names of the chosen subsets. MathOpt returns every value as a `float`,
+#: which may be slightly off, so it's rounded first.
 chosen = [s for s in subsets if int(round(vals.get(z[s], 0.0)))]
 total_cost = sum(cost[s] for s in chosen)
 print(f"[SetCover] Minimum total cost: {total_cost}")

@@ -116,6 +116,8 @@ model.minimize(sum(dgraph[(u, v)] * x for (u, v), x in edge_vars.items()))
 solver = cp_model.CpSolver()
 status = solver.solve(model)
 if status in (cp_model.OPTIMAL, cp_model.FEASIBLE):
+    #: The selected edges, in the order of `dgraph` and not in the order of
+    #: travel.
     tour = [(u, v) for (u, v), x in edge_vars.items() if solver.value(x)]
     print("Tour:", tour)
 
@@ -146,6 +148,7 @@ target_vertex = 3
 
 # Add zero-cost loops for vertices not being the source or target
 for v in [1, 2]:
+    #: A vertex that uses its loop counts as skipped, and that costs nothing.
     dgraph[(v, v)] = 0
 
 # Initialize CP-SAT model and variables
@@ -153,6 +156,9 @@ model = cp_model.CpModel()
 edge_vars = {(u, v): model.new_bool_var(f"e_{u}_{v}") for (u, v) in dgraph}
 
 # Define the circuit including a pseudo-edge from target to source
+#: All edges plus one that leads from the target back to the source, because the
+#: constraint only accepts closed tours. The `1` in place of a variable means
+#: that this edge is always used.
 circuit = [(u, v, var) for (u, v), var in edge_vars.items()] + [
     (target_vertex, source_vertex, 1)
 ]
@@ -165,6 +171,7 @@ model.minimize(sum(dgraph[(u, v)] * x for (u, v), x in edge_vars.items()))
 solver = cp_model.CpSolver()
 status = solver.solve(model)
 if status in (cp_model.OPTIMAL, cp_model.FEASIBLE):
+    #: The selected edges without the loops of the skipped vertices (`u != v`).
     path = [(u, v) for (u, v), x in edge_vars.items() if solver.value(x) and u != v]
     print("Path:", path)
 
@@ -246,19 +253,25 @@ class CvrpMultiCircuit:
         self.model.add_multiple_circuit(arcs)
 
         # Capacity variables and constraints
+        #: The load that the vehicle has delivered when it leaves the vertex.
+        #: The upper bound makes sure that no tour exceeds the capacity.
         self.cap_vars = [
             self.model.new_int_var(0, capacity, f"cap_{i}")
             for i in range(len(self.vertices))
         ]
         for i, j, var in arcs:
+            #: Vertex 0 is the depot. A tour ends there, so its load isn't
+            #: passed on.
             if j == 0:
                 continue
-            demand = graph.nodes[self.vertices[j]].get(demand_label, 0)
+            demand: int = graph.nodes[self.vertices[j]].get(demand_label, 0)
+            #: If this arc is used, the load grows by the demand of the customer
+            #: it leads to.
             self.model.add(
                 self.cap_vars[j] >= self.cap_vars[i] + demand
             ).only_enforce_if(var)
 
-    def is_arc_used(self, u, v) -> cp_model.BoolVarT:
+    def is_arc_used(self, u: Hashable, v: Hashable) -> cp_model.BoolVarT:
         return self.arc_vars[(self.index[u], self.index[v])]
 
     def weight(self, label: str = "weight") -> cp_model.LinearExprT:
@@ -270,7 +283,7 @@ class CvrpMultiCircuit:
     def minimize_weight(self, label: str = "weight"):
         self.model.minimize(self.weight(label=label))
 
-    def extract_tours(self, solver: cp_model.CpSolver) -> list[list]:
+    def extract_tours(self, solver: cp_model.CpSolver) -> list[list[Hashable]]:
         # Build directed graph of selected arcs
         dg = nx.DiGraph(
             [
@@ -281,8 +294,11 @@ class CvrpMultiCircuit:
         )
 
         # Eulerian circuit and split at depot
+        #: All selected arcs in the order of travel. This is one long trip that
+        #: passes the depot between the tours, so it's cut apart there.
         euler = nx.eulerian_circuit(dg, source=self.depot)
-        tours, curr = [], [self.depot]
+        tours: list[list[Hashable]] = []
+        curr = [self.depot]
         for u, v in euler:
             curr.append(v)
             if v == self.depot:
@@ -393,35 +409,36 @@ pure integer variable, all arguments also accept an affine expression, e.g.,
 ```python
 model = cp_model.CpModel()
 
-start_var = model.new_int_var(0, 100, "start")
+# every interval below gets its own start
+start_vars = [model.new_int_var(0, 100, f"start_{i}") for i in range(4)]
 length_var = model.new_int_var(10, 20, "length")
-end_var = model.new_int_var(0, 100, "end")
+end_vars = [model.new_int_var(0, 100, f"end_{i}") for i in range(2)]
 is_present_var = model.new_bool_var("is_present")
 
 # creating an interval whose length can be influenced by a variable (more expensive)
 flexible_interval = model.new_interval_var(
-    start=start_var, size=length_var, end=end_var, name="flexible_interval"
+    start=start_vars[0], size=length_var, end=end_vars[0], name="flexible_interval"
 )
 
 # creating an interval of fixed length
 fixed_interval = model.new_fixed_size_interval_var(
-    start=start_var,
+    start=start_vars[1],
     size=10,  # needs to be a constant
     name="fixed_interval",
 )
 
 # creating an interval that can be present or not and whose length can be influenced by a variable (most expensive)
 optional_interval = model.new_optional_interval_var(
-    start=start_var,
+    start=start_vars[2],
     size=length_var,
-    end=end_var,
+    end=end_vars[1],
     is_present=is_present_var,
     name="optional_interval",
 )
 
 # creating an interval that can be present or not
 optional_fixed_interval = model.new_optional_fixed_size_interval_var(
-    start=start_var,
+    start=start_vars[3],
     size=10,  # needs to be a constant
     is_present=is_present_var,
     name="optional_fixed_interval",
@@ -549,11 +566,13 @@ from collections import namedtuple
 
 
 # Convert time to index and back
-def t_to_idx(hour, minute):
+def t_to_idx(hour: int, minute: int) -> int:
+    #: Every hour has 12 slots of 5 minutes, and 8:00 is slot 0. So 9:30 becomes
+    #: 18.
     return (hour - 8) * 12 + minute // 5
 
 
-def idx_to_t(time_idx):
+def idx_to_t(time_idx: int) -> str:
     hour = 8 + time_idx // 12
     minute = (time_idx % 12) * 5
     return f"{hour}:{minute:02d}"
@@ -569,6 +588,8 @@ Then let us create a few meetings we want to schedule.
 
 ```python
 # Meeting definitions
+#: The meetings by name. Every pair in `start_times` is a range of slots in
+#: which the meeting may start, and `duration` is the number of slots it takes.
 meetings = {
     "meeting_a": MeetingInfo(
         start_times=[
@@ -626,7 +647,7 @@ interval_vars = {
     for meeting_name, meeting_info in meetings.items()
 }
 
-# Ensure that now two meetings overlap
+# Ensure that no two meetings overlap
 model.add_no_overlap(list(interval_vars.values()))
 ```
 
@@ -650,7 +671,10 @@ else:
     print("No feasible solution found.")
 ```
 
-Doing some quick magic with matplotlib, we can visualize the schedule.
+Doing some quick magic with matplotlib, we can visualize
+[the schedule](#fig-meeting-schedule).
+
+<a name="fig-meeting-schedule"></a>
 
 |                ![Schedule](https://raw.githubusercontent.com/d-krupke/cpsat-primer/main/images/scheduling_example.png)                |
 | :-----------------------------------------------------------------------------------------------------------------------------------: |
@@ -674,6 +698,8 @@ meetings = {
     "meeting_a": MeetingInfo(
         start_times=[
             [t_to_idx(8, 0), t_to_idx(12, 0)],
+            #: Both ends are the same, so 16:00 is the only possible start in
+            #: the afternoon.
             [t_to_idx(16, 0), t_to_idx(16, 0)],
         ],
         duration=120 // 5,
@@ -721,6 +747,7 @@ start_time_vars = {
 }
 
 rooms = ["room_a", "room_b"]
+#: `room_vars["meeting_a"]["room_b"]` is 1 if meeting A takes place in room B.
 room_vars = {
     name: {room: model.new_bool_var(f"{name}_in_{room}") for room in rooms}
     for name in meetings
@@ -731,6 +758,8 @@ interval_vars = {
     name: {
         # We need a separate interval for each room
         room: model.new_optional_fixed_size_interval_var(
+            #: The intervals of a meeting share one start time, no matter how
+            #: many rooms there are.
             start=start_time_vars[name],
             size=info.duration,
             is_present=room_vars[name][room],
@@ -754,7 +783,10 @@ for room in rooms:
     model.add_no_overlap([interval_vars[name][room] for name in meetings])
 ```
 
-Again, doing some quick magic with matplotlib, we get the following schedule.
+Again, doing some quick magic with matplotlib, we get the
+[following schedule](#fig-meeting-rooms).
+
+<a name="fig-meeting-rooms"></a>
 
 | ![Schedule multiple rooms](https://raw.githubusercontent.com/d-krupke/cpsat-primer/main/images/scheduling_multiple_resources.png) |
 | :-------------------------------------------------------------------------------------------------------------------------------: |
@@ -867,6 +899,8 @@ bottom_left_y_vars = [
     model.new_int_var(0, container.height, name=f"y1_{i}")
     for i, box in enumerate(rectangles)
 ]
+#: The right edges of the rectangles. Their upper bound keeps every rectangle
+#: inside the container, whether it is rotated or not.
 upper_right_x_vars = [
     model.new_int_var(0, container.width, name=f"x2_{i}")
     for i, box in enumerate(rectangles)
@@ -893,6 +927,8 @@ for i, box in enumerate(rectangles):
     width_vars.append(model.new_int_var_from_domain(domain, name=f"width_{i}"))
     height_vars.append(model.new_int_var_from_domain(domain, name=f"height_{i}"))
     # There are two possible assignments for width and height
+    #: Either the rectangle keeps its size and `rotated` is 0, or width and
+    #: height are swapped and `rotated` is 1.
     model.add_allowed_assignments(
         [width_vars[i], height_vars[i], rotated_vars[i]],
         [(box.width, box.height, 0), (box.height, box.width, 1)],
@@ -938,6 +974,8 @@ function.
 
 ```python
 # Maximize the number of packed rectangles
+#: Every value is 1 in this example, so this counts the packed rectangles. With
+#: other values, valuable rectangles would come first.
 model.maximize(sum(box.value * x for x, box in zip(packed_vars, rectangles)))
 ```
 
@@ -994,7 +1032,8 @@ parameters:
 ```python
 solver.parameters.use_energetic_reasoning_in_no_overlap_2d = True
 solver.parameters.use_timetabling_in_no_overlap_2d = True
-solver.parameters.use_pairwise_reasoning_in_no_overlap_2d = True
+# Old versions have `use_pairwise_reasoning_in_no_overlap_2d = True` instead.
+solver.parameters.max_pairs_pairwise_reasoning_in_no_overlap_2d = 5_000
 ```
 
 With the latest version of CP-SAT, I did not notice a significant difference in
@@ -1031,6 +1070,7 @@ The state machine from the example can be modeled as follows:
 ```python
 model = cp_model.CpModel()
 
+#: The four inputs that the automaton reads one after the other.
 transition_variables = [model.new_int_var(0, 2, f"transition_{i}") for i in range(4)]
 transition_triples = [
     (0, 0, 1),  # If in state 0 and the transition value is 0, go to state 1
@@ -1171,6 +1211,9 @@ as integers for each hour of the day.
 
 ```python
 # a positive number means we need more nurses, a negative number means we need fewer nurses.
+#: How the number of needed nurses changes at every hour. It starts with 3,
+#: rises to 5 at hour 4, and drops to 4 at hour 8, to 3 at hour 10, and to 0 at
+#: the end.
 demand_change_at_t = [3, 0, 0, 0, 2, 0, 0, 0, -1, 0, -1, 0, -3]
 demand_change_times = list(range(len(demand_change_at_t)))  # [0, 1, ..., 12]
 ```
@@ -1182,6 +1225,8 @@ maximum shift length.
 max_shift_length = 5
 
 # begin and end of the availability of each nurse
+#: When each nurse can start at the earliest and has to stop at the latest. `2
+#: *` repeats the list, so there are 18 nurses.
 nurse_availabilities = 2 * [
     (0, 7),
     (0, 4),
@@ -1246,6 +1291,8 @@ times = demand_change_times
 demands = [
     -demand for demand in demand_change_at_t
 ]  # an increase in demand lowers the reservoir
+#: Tells for every change whether it takes place. The changes in demand always
+#: do.
 actives = [1] * len(demand_change_times)
 
 times += list(shifts_begin)
@@ -1260,6 +1307,7 @@ model.add_reservoir_constraint_with_active(
     times=times,
     level_changes=demands,
     min_level=0,
+    #: There may be at most 2 more nurses than needed at any time.
     max_level=2,
     actives=actives,
 )
@@ -1286,13 +1334,16 @@ supplier. Additionally, you only have a certain amount of customers willing to
 pay a certain price for your product. If you want to sell more, you will have to
 lower the price, which will decrease your profit.
 
-Let us assume such a function looks like $y=f(x)$ in the following figure.
-Unfortunately, it is a rather complex function that we cannot directly express
-in CP-SAT. However, we can approximate it with a piecewise linear function as
-shown in red. Such piecewise linear approximations are very common, and some
-solvers can even do them automatically, e.g., Gurobi. The resolution can be
-arbitrarily high, but the more segments you have, the more complex the model
-becomes. Thus, it is usually only chosen to be as high as necessary.
+Let us assume such a function looks like $y=f(x)$ in the
+[following figure](#fig-piecewise-linear). Unfortunately, it is a rather complex
+function that we cannot directly express in CP-SAT. However, we can approximate
+it with a piecewise linear function as shown in red. Such piecewise linear
+approximations are very common, and some solvers can even do them automatically,
+e.g., Gurobi. The resolution can be arbitrarily high, but the more segments you
+have, the more complex the model becomes. Thus, it is usually only chosen to be
+as high as necessary.
+
+<a name="fig-piecewise-linear"></a>
 
 |                                                                                                                     ![./images/pwla.png](https://github.com/d-krupke/cpsat-primer/blob/main/images/pwla.png)                                                                                                                      |
 | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
@@ -1302,7 +1353,9 @@ Using linear constraints (`model.add`) and reification (`.only_enforce_if`), we
 can model such a piecewise linear function in CP-SAT. For this we simply use
 boolean variables to decide for a segment, and then activate the corresponding
 linear constraint via reification. However, this has two problems in CP-SAT, as
-shown in the next figure.
+shown in the [next figure](#fig-piecewise-linear-problems).
+
+<a name="fig-piecewise-linear-problems"></a>
 
 |                                                                                                             ![./images/pwla_problems.png](https://github.com/d-krupke/cpsat-primer/blob/main/images/pwla_problems.png)                                                                                                              |
 | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
@@ -1387,9 +1440,11 @@ Let us use this code to solve an instance of the problem above.
 We have two products that each require three components. The first product
 requires 3 of component 1, 5 of component 2, and 2 of component 3. The second
 product requires 2 of component 1, 1 of component 2, and 3 of component 3. We
-can buy up to 1500 of each component for the price given in the figure below. We
-can produce up to 300 of each product and sell them for the price given in the
-figure below.
+can buy up to 1500 of each component for the price given in the
+[figure below](#fig-component-costs). We can produce up to 300 of each product
+and sell them for the price given in the [figure below](#fig-selling-prices).
+
+<a name="fig-component-costs"></a><a name="fig-selling-prices"></a>
 
 | ![./images/production_example_cost_components.png](https://github.com/d-krupke/cpsat-primer/blob/main/images/production_example_cost_components.png) | ![./images/production_example_selling_price.png](https://github.com/d-krupke/cpsat-primer/blob/main/images/production_example_selling_price.png) |
 | :--------------------------------------------------------------------------------------------------------------------------------------------------: | :----------------------------------------------------------------------------------------------------------------------------------------------: |
@@ -1399,6 +1454,8 @@ We want to maximize the profit, i.e., the selling price minus the costs for
 buying the components. We can model this as follows:
 
 ```python
+#: One unit of product 1 needs 3 units of the first component, 5 of the second,
+#: and 2 of the third.
 requirements_1 = (3, 5, 2)
 requirements_2 = (2, 1, 3)
 
@@ -1419,6 +1476,8 @@ model.add(produce_1 * requirements_1[2] + produce_2 * requirements_2[2] <= buy_3
 from cpsat_utils.piecewise import PiecewiseLinearFunction
 
 # Define the functions for the costs
+#: Pairs of amount and total cost. In between, the cost grows evenly: the first
+#: 1000 units cost 0.40 each, and the next 500 cost 1.80 each.
 costs_1 = [(0, 0), (1000, 400), (1500, 1300)]
 costs_2 = [(0, 0), (300, 300), (700, 500), (1200, 600), (1500, 1100)]
 costs_3 = [(0, 0), (200, 400), (500, 700), (1000, 900), (1500, 1500)]
@@ -1433,11 +1492,15 @@ f_gain_1 = PiecewiseLinearFunction.from_points(gain_1)
 f_gain_2 = PiecewiseLinearFunction.from_points(gain_2)
 
 # Create y>=f(x) constraints for the costs
+#: What the first component costs. A lower bound is enough because the objective
+#: pushes the costs down anyway.
 y_costs_1 = f_costs_1.add_lower_bound(model, buy_1)
 y_costs_2 = f_costs_2.add_lower_bound(model, buy_2)
 y_costs_3 = f_costs_3.add_lower_bound(model, buy_3)
 
 # Create y<=f(x) constraints for the gain
+#: What product 1 earns. An upper bound is enough because the objective pushes
+#: the gain up anyway.
 y_gain_1 = f_gain_1.add_upper_bound(model, produce_1)
 y_gain_2 = f_gain_2.add_upper_bound(model, produce_2)
 

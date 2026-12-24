@@ -1,0 +1,136 @@
+/* Examples without Python code are folded, created in December 2026. */
+.example-folded {
+  margin-bottom: 1.8rem;
+}
+.example-folded summary {
+  color: var(--link);
+  cursor: pointer;
+}
+.example-folded[open] summary {
+  margin-bottom: 0.8rem;
+}
+@media print {
+  .example-folded {
+    display: none;
+  }
+}
+
+/* Charts: lines and texts in the colors of the page, one color per resource. */
+.example-chart {
+  margin-bottom: 1.2rem;
+  font: 0.88rem/1.45 var(--sans);
+}
+.example-chart svg {
+  display: block;
+  overflow: visible;
+}
+.example-chart.stale svg {
+  opacity: 0.35;
+}
+.example-chart .example-caption {
+  margin: 0.5rem 0 0;
+  color: var(--slate);
+  text-align: center;
+}
+.example-chart text {
+  fill: var(--slate);
+  font: 13px var(--sans);
+  text-anchor: middle;
+}
+.example-chart :is(.task, .node, .inside, .cost) {
+  dominant-baseline: central;
+}
+.example-chart .task {
+  fill: var(--ink);
+  text-anchor: end;
+}
+.example-chart .grid {
+  stroke: var(--line);
+}
+.example-chart .machine-0 {
+  --color: var(--link);
+}
+.example-chart .machine-1 {
+  --color: var(--tip);
+}
+.example-chart .machine-2 {
+  --color: var(--book);
+}
+.example-chart .machine-3 {
+  --color: var(--tune);
+}
+.example-chart .bar {
+  fill: color-mix(in srgb, var(--color) 40%, var(--paper));
+  stroke: var(--color);
+}
+.example-chart line.possible {
+  stroke: var(--warning);
+  stroke-width: 2;
+}
+.example-chart circle.possible {
+  fill: var(--warning);
+}
+.example-chart .container {
+  fill: none;
+  stroke: var(--slate);
+}
+.example-chart .inside {
+  fill: var(--ink);
+}
+
+.example-chart .edge path {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1.5;
+}
+.example-chart .edge .tip {
+  fill: var(--line);
+  stroke: none;
+}
+.example-chart .edge.used path {
+  stroke: var(--link);
+  stroke-width: 3.5;
+}
+.example-chart .edge.used .tip {
+  fill: var(--link);
+  stroke: none;
+}
+.example-chart .cost {
+  stroke: var(--paper);
+  stroke-width: 5;
+  paint-order: stroke;
+}
+.example-chart .cost.used {
+  fill: var(--link);
+  font-weight: 700;
+}
+.example-chart circle:not(.possible) {
+  fill: var(--paper);
+  stroke: var(--slate);
+  stroke-width: 1.5;
+}
+.example-chart .node {
+  fill: var(--ink);
+}
+
+.example-chart .entry {
+  display: inline-block;
+  margin-inline: 0.7rem;
+}
+.example-chart .key {
+  display: inline-block;
+  width: 0.8rem;
+  height: 0.8rem;
+  border: 1px solid var(--color);
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--color) 40%, var(--paper));
+  vertical-align: -0.08rem;
+}
+.example-chart .key.possible {
+  width: 1.4rem;
+  height: 0;
+  border: 0;
+  border-top: 2px solid var(--warning);
+  border-radius: 0;
+  vertical-align: 0.25rem;
+}

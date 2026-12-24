@@ -1,44 +1,64 @@
+# Builds the website with `book/` and publishes it on GitHub Pages. Pull requests
+# are only built and tested. The solver (`wasm/prebuilt/`) and the PDF are made on
+# the maintainer's computer, see CONTRIBUTING.md.
 name: Deploy
 on:
   push:
     branches:
       - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Install dependencies
+        run: |
+          npm ci --prefix book --ignore-scripts
+          python -m pip install --upgrade pip
+          pip install --group dev playwright
+          playwright install --with-deps chromium
+      - name: Get the PDF
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download pdf --pattern cpsat_primer.pdf --dir dist/latex ||
+            echo "::warning::No PDF in the release 'pdf', the website will not offer one."
+      - name: Build the website
+        run: python -m book web
+      - name: Test the website and the solver
+        run: |
+          pytest tests/test_wasm_prebuilt.py
+          pytest tests/browser -k chromium
+      - uses: actions/upload-pages-artifact@v5
+        if:
+          github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        with:
+          path: dist/site
+
   deploy:
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
-      contents: write # To push a branch
       pages: write # To push to a GitHub Pages site
-      id-token: write # To update the deployment status
+      id-token: write # To prove that the deployment comes from this workflow
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
     steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - name: Install latest mdbook
-        run: |
-          tag=$(curl 'https://api.github.com/repos/rust-lang/mdbook/releases/latest' | jq -r '.tag_name')
-          url="https://github.com/rust-lang/mdbook/releases/download/${tag}/mdbook-${tag}-x86_64-unknown-linux-gnu.tar.gz"
-          mkdir mdbook
-          curl -sSL $url | tar -xz --directory=./mdbook
-          echo `pwd`/mdbook >> $GITHUB_PATH
-      - name: Build Book
-        run: |
-          # This assumes your book is in the root of your repository.
-          # Just add a `cd` here if you need to change to another directory.
-          python3 .scripts/build.py
-          cd .mdbook
-          mdbook build
-          cp googlef189f87bd09b0f17.html book/
-          cd ..
-          python3 .scripts/seo_postprocess.py .mdbook/book
-      - name: Setup Pages
-        uses: actions/configure-pages@v4
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          # Upload entire repository
-          path: ".mdbook/book"
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+      - id: deployment
+        uses: actions/deploy-pages@v5

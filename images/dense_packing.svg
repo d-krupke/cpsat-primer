@@ -1,0 +1,604 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 259.2 259.2" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <g id="dense_packing-figure_1">
+  <g id="dense_packing-patch_1">
+   <path d="M 0 259.2
+L 259.2 259.2
+L 259.2 0
+L 0 0
+L 0 259.2
+z
+" style="fill: none"/>
+  </g>
+  <g id="dense_packing-axes_1">
+   <g id="dense_packing-patch_2">
+    <path d="M 4.253703 254.946297
+L 25.562573 254.946297
+L 25.562573 143.388093
+L 4.253703 143.388093
+z
+" clip-path="url(#dense_packing-p5ff26b00e8)" style="fill: var(--link, #24597a); fill-opacity: 0.28; stroke: var(--link, #24597a); stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="dense_packing-patch_3">
+    <path d="M 4.253703 143.388093
+L 40.604129 143.388093
+L 40.604129 55.645685
+L 4.253703 55.645685
+z
+" clip-path="url(#dense_packing-p5ff26b00e8)" style="fill: var(--link, #24597a); fill-opacity: 0.28; stroke: var(--link, #24597a); stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="dense_packing-patch_4">
+    <path d="M 4.253703 55.645685
+L 79.461481 55.645685
+L 79.461481 40.604129
+L 4.253703 40.604129
+z
+" clip-path="url(#dense_packing-p5ff26b00e8)" style="fill: var(--link, #24597a); fill-opacity: 0.28; stroke: var(--link, #24597a); stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="dense_packing-patch_5">
+    <path d="M 4.253703 40.604129
+L 45.617981 40.604129
+L 45.617981 28.069499
+L 4.253703 28.069499
+z
+" clip-path="url(#dense_packing-p5ff26b00e8)" style="fill: var(--link, #24597a); fill-opacity: 0.28; stroke: var(--link, #24597a); stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="dense_packing-patch_6">
+    <path d="M 4.253703 28.069499
+L 11.774481 28.069499
+L 11.774481 6.760629
+L 4.253703 6.760629
+z
+" clip-path="url(#dense_packing-p5ff26b00e8)" style="fill: var(--link, #24597a); fill-opacity: 0.28; stroke: var(--link, #24597a); stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="dense_packing-patch_7">
+    <path d="M 4.253703 6.760629
+L 15.53487 6.760629
+L 15.53487 4.253703
+L 4.253703 4.253703
+z
+" clip-path="url(#dense_packing-p5ff26b00e8)" style="fill: var(--link, #24597a); fill-opacity: 0.28; stroke: var(--link, #24597a); stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="dense_packing-patch_8">
+    <path d="M 11.774481 28.069499
+L 33.083351 28.069499
+L 33.083351 18.041796
+L 11.774481 18.041796
+z
+" clip-path="url(#dense_packing-p5ff26b00e8)" style="fill: var(--link, #24597a); fill-opacity: 0.28; stroke: var(--link, #24597a); stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="dense_packing-patch_9">
+    <path d="M 11.774481 18.041796
+L 15.53487 18.041796
+L 15.53487 6.760629
+L 11.774481 6.760629
+z
+" clip-path="url(#dense_packing-p5ff26b00e8)" style="fill: var(--link, #24597a); fill-opacity: 0.28; stroke: var(--link, #24597a); stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="dense_packing-patch_10">
+    <path d="M 15.53487 18.041796
+L 33.083351 18.041796
+L 33.083351 4.253703
+L 15.53487 4.253703
+z
+" clip-path="url(#dense_packing-p5ff26b00e8)" style="fill: var(--link, #24597a); fill-opacity: 0.28; stroke: var(--link, #24597a); stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="dense_packing-patch_11">
+    <path d="M 25.562573 254.946297
+L 64.419926 254.946297
+L 64.419926 209.82163
+L 25.562573 209.82163
+z
+" clip-path="url(#dense_packing-p5ff26b00e8)" style="fill: var(--link, #24597a); fill-opacity: 0.28; stroke: var(--link, #24597a); stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="dense_packing-patch_12">
+    <path d="M 25.562573 209.82163
+L 40.604129 209.82163
+L 40.604129 143.388093
+L 25.562573 143.388093
+z
+" clip-path="url(#dense_packing-p5ff26b00e8)" style="fill: var(--link, #24597a); fill-opacity: 0.28; stroke: var(--link, #24597a); stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="dense_packing-patch_13">
+    <path d="M 33.083351 28.069499
+L 45.617981 28.069499
+L 45.617981 15.53487
+L 33.083351 15.53487
+z
+" clip-path="url(#dense_packing-p5ff26b00e8)" style="fill: var(--link, #24597a); fill-opacity: 0.28; stroke: var(--link, #24597a); stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="dense_packing-patch_14">
+    <path d="M 33.083351 15.53487
+L 65.673389 15.53487
+L 65.673389 4.253703
+L 33.083351 4.253703
+z
+" clip-path="url(#dense_packing-p5ff26b00e8)" style="fill: var(--link, #24597a); fill-opacity: 0.28; stroke: var(--link, #24597a); stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="dense_packing-patch_15">
+    <path d="M 40.604129 209.82163
+L 64.419926 209.82163
+L 64.419926 55.645685
+L 40.604129 55.645685
+z
+" clip-path="url(#dense_packing-p5ff26b00e8)" style="fill: var(--link, #24597a); fill-opacity: 0.28; stroke: var(--link, #24597a); stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="dense_packing-patch_16">
+    <path d="M 45.617981 40.604129
+L 65.673389 40.604129
+L 65.673389 15.53487
+L 45.617981 15.53487
+z
+" clip-path="url(#dense_packing-p5ff26b00e8)" style="fill: var(--link, #24597a); fill-opacity: 0.28; stroke: var(--link, #24597a); stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="dense_packing-patch_17">
+    <path d="M 64.419926 254.946297
+L 99.516889 254.946297
+L 99.516889 155.922722
+L 64.419926 155.922722
+z
+" clip-path="url(#dense_packing-p5ff26b00e8)" style="fill: var(--link, #24597a); fill-opacity: 0.28; stroke: var(--link, #24597a); stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="dense_packing-patch_18">
+    <path d="M 64.419926 155.922722
+L 122.079222 155.922722
+L 122.079222 139.627704
+L 64.419926 139.627704
+z
+" clip-path="url(#dense_packing-p5ff26b00e8)" style="fill: var(--link, #24597a); fill-opacity: 0.28; stroke: var(--link, #24597a); stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="dense_packing-patch_19">
+    <path d="M 64.419926 139.627704
+L 152.162333 139.627704
+L 152.162333 117.06537
+L 64.419926 117.06537
+z
+" clip-path="url(#dense_packing-p5ff26b00e8)" style="fill: var(--link, #24597a); fill-opacity: 0.28; stroke: var(--link, #24597a); stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="dense_packing-patch_20">
+    <path d="M 64.419926 117.06537
+L 75.701092 117.06537
+L 75.701092 61.913
+L 64.419926 61.913
+z
+" clip-path="url(#dense_packing-p5ff26b00e8)" style="fill: var(--link, #24597a); fill-opacity: 0.28; stroke: var(--link, #24597a); stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="dense_packing-patch_21">
+    <path d="M 64.419926 61.913
+L 102.023815 61.913
+L 102.023815 55.645685
+L 64.419926 55.645685
+z
+" clip-path="url(#dense_packing-p5ff26b00e8)" style="fill: var(--link, #24597a); fill-opacity: 0.28; stroke: var(--link, #24597a); stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="dense_packing-patch_22">
+    <path d="M 65.673389 40.604129
+L 79.461481 40.604129
+L 79.461481 34.336814
+L 65.673389 34.336814
+z
+" clip-path="url(#dense_packing-p5ff26b00e8)" style="fill: var(--link, #24597a); fill-opacity: 0.28; stroke: var(--link, #24597a); stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="dense_packing-patch_23">
+    <path d="M 65.673389 34.336814
+L 114.558444 34.336814
+L 114.558444 4.253703
+L 65.673389 4.253703
+z
+" clip-path="url(#dense_packing-p5ff26b00e8)" style="fill: var(--link, #24597a); fill-opacity: 0.28; stroke: var(--link, #24597a); stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="dense_packing-patch_24">
+    <path d="M 75.701092 117.06537
+L 114.558444 117.06537
+L 114.558444 107.037667
+L 75.701092 107.037667
+z
+" clip-path="url(#dense_packing-p5ff26b00e8)" style="fill: var(--link, #24597a); fill-opacity: 0.28; stroke: var(--link, #24597a); stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="dense_packing-patch_25">
+    <path d="M 75.701092 107.037667
+L 102.023815 107.037667
+L 102.023815 61.913
+L 75.701092 61.913
+z
+" clip-path="url(#dense_packing-p5ff26b00e8)" style="fill: var(--link, #24597a); fill-opacity: 0.28; stroke: var(--link, #24597a); stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="dense_packing-patch_26">
+    <path d="M 79.461481 55.645685
+L 114.558444 55.645685
+L 114.558444 34.336814
+L 79.461481 34.336814
+z
+" clip-path="url(#dense_packing-p5ff26b00e8)" style="fill: var(--link, #24597a); fill-opacity: 0.28; stroke: var(--link, #24597a); stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="dense_packing-patch_27">
+    <path d="M 99.516889 254.946297
+L 107.037667 254.946297
+L 107.037667 211.075093
+L 99.516889 211.075093
+z
+" clip-path="url(#dense_packing-p5ff26b00e8)" style="fill: var(--link, #24597a); fill-opacity: 0.28; stroke: var(--link, #24597a); stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="dense_packing-patch_28">
+    <path d="M 99.516889 211.075093
+L 114.558444 211.075093
+L 114.558444 173.471204
+L 99.516889 173.471204
+z
+" clip-path="url(#dense_packing-p5ff26b00e8)" style="fill: var(--link, #24597a); fill-opacity: 0.28; stroke: var(--link, #24597a); stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="dense_packing-patch_29">
+    <path d="M 99.516889 173.471204
+L 122.079222 173.471204
+L 122.079222 155.922722
+L 99.516889 155.922722
+z
+" clip-path="url(#dense_packing-p5ff26b00e8)" style="fill: var(--link, #24597a); fill-opacity: 0.28; stroke: var(--link, #24597a); stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="dense_packing-patch_30">
+    <path d="M 102.023815 107.037667
+L 114.558444 107.037667
+L 114.558444 55.645685
+L 102.023815 55.645685
+z
+" clip-path="url(#dense_packing-p5ff26b00e8)" style="fill: var(--link, #24597a); fill-opacity: 0.28; stroke: var(--link, #24597a); stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="dense_packing-patch_31">
+    <path d="M 107.037667 254.946297
+L 128.346537 254.946297
+L 128.346537 228.623575
+L 107.037667 228.623575
+z
+" clip-path="url(#dense_packing-p5ff26b00e8)" style="fill: var(--link, #24597a); fill-opacity: 0.28; stroke: var(--link, #24597a); stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="dense_packing-patch_32">
+    <path d="M 107.037667 228.623575
+L 114.558444 228.623575
+L 114.558444 211.075093
+L 107.037667 211.075093
+z
+" clip-path="url(#dense_packing-p5ff26b00e8)" style="fill: var(--link, #24597a); fill-opacity: 0.28; stroke: var(--link, #24597a); stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="dense_packing-patch_33">
+    <path d="M 114.558444 228.623575
+L 128.346537 228.623575
+L 128.346537 173.471204
+L 114.558444 173.471204
+z
+" clip-path="url(#dense_packing-p5ff26b00e8)" style="fill: var(--link, #24597a); fill-opacity: 0.28; stroke: var(--link, #24597a); stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="dense_packing-patch_34">
+    <path d="M 114.558444 117.06537
+L 135.867315 117.06537
+L 135.867315 16.788333
+L 114.558444 16.788333
+z
+" clip-path="url(#dense_packing-p5ff26b00e8)" style="fill: var(--link, #24597a); fill-opacity: 0.28; stroke: var(--link, #24597a); stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="dense_packing-patch_35">
+    <path d="M 114.558444 16.788333
+L 184.752371 16.788333
+L 184.752371 4.253703
+L 114.558444 4.253703
+z
+" clip-path="url(#dense_packing-p5ff26b00e8)" style="fill: var(--link, #24597a); fill-opacity: 0.28; stroke: var(--link, #24597a); stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="dense_packing-patch_36">
+    <path d="M 122.079222 173.471204
+L 128.346537 173.471204
+L 128.346537 139.627704
+L 122.079222 139.627704
+z
+" clip-path="url(#dense_packing-p5ff26b00e8)" style="fill: var(--link, #24597a); fill-opacity: 0.28; stroke: var(--link, #24597a); stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="dense_packing-patch_37">
+    <path d="M 128.346537 254.946297
+L 254.946297 254.946297
+L 254.946297 233.637427
+L 128.346537 233.637427
+z
+" clip-path="url(#dense_packing-p5ff26b00e8)" style="fill: var(--link, #24597a); fill-opacity: 0.28; stroke: var(--link, #24597a); stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="dense_packing-patch_38">
+    <path d="M 128.346537 233.637427
+L 137.120778 233.637427
+L 137.120778 182.245445
+L 128.346537 182.245445
+z
+" clip-path="url(#dense_packing-p5ff26b00e8)" style="fill: var(--link, #24597a); fill-opacity: 0.28; stroke: var(--link, #24597a); stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="dense_packing-patch_39">
+    <path d="M 128.346537 182.245445
+L 140.881167 182.245445
+L 140.881167 139.627704
+L 128.346537 139.627704
+z
+" clip-path="url(#dense_packing-p5ff26b00e8)" style="fill: var(--link, #24597a); fill-opacity: 0.28; stroke: var(--link, #24597a); stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="dense_packing-patch_40">
+    <path d="M 135.867315 117.06537
+L 221.102797 117.06537
+L 221.102797 93.249574
+L 135.867315 93.249574
+z
+" clip-path="url(#dense_packing-p5ff26b00e8)" style="fill: var(--link, #24597a); fill-opacity: 0.28; stroke: var(--link, #24597a); stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="dense_packing-patch_41">
+    <path d="M 135.867315 93.249574
+L 198.540463 93.249574
+L 198.540463 24.30911
+L 135.867315 24.30911
+z
+" clip-path="url(#dense_packing-p5ff26b00e8)" style="fill: var(--link, #24597a); fill-opacity: 0.28; stroke: var(--link, #24597a); stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="dense_packing-patch_42">
+    <path d="M 135.867315 24.30911
+L 184.752371 24.30911
+L 184.752371 16.788333
+L 135.867315 16.788333
+z
+" clip-path="url(#dense_packing-p5ff26b00e8)" style="fill: var(--link, #24597a); fill-opacity: 0.28; stroke: var(--link, #24597a); stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="dense_packing-patch_43">
+    <path d="M 137.120778 233.637427
+L 152.162333 233.637427
+L 152.162333 183.498908
+L 137.120778 183.498908
+z
+" clip-path="url(#dense_packing-p5ff26b00e8)" style="fill: var(--link, #24597a); fill-opacity: 0.28; stroke: var(--link, #24597a); stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="dense_packing-patch_44">
+    <path d="M 137.120778 183.498908
+L 140.881167 183.498908
+L 140.881167 182.245445
+L 137.120778 182.245445
+z
+" clip-path="url(#dense_packing-p5ff26b00e8)" style="fill: var(--link, #24597a); fill-opacity: 0.28; stroke: var(--link, #24597a); stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="dense_packing-patch_45">
+    <path d="M 140.881167 183.498908
+L 152.162333 183.498908
+L 152.162333 139.627704
+L 140.881167 139.627704
+z
+" clip-path="url(#dense_packing-p5ff26b00e8)" style="fill: var(--link, #24597a); fill-opacity: 0.28; stroke: var(--link, #24597a); stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="dense_packing-patch_46">
+    <path d="M 152.162333 233.637427
+L 197.287 233.637427
+L 197.287 207.314704
+L 152.162333 207.314704
+z
+" clip-path="url(#dense_packing-p5ff26b00e8)" style="fill: var(--link, #24597a); fill-opacity: 0.28; stroke: var(--link, #24597a); stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="dense_packing-patch_47">
+    <path d="M 152.162333 207.314704
+L 170.964278 207.314704
+L 170.964278 128.346537
+L 152.162333 128.346537
+z
+" clip-path="url(#dense_packing-p5ff26b00e8)" style="fill: var(--link, #24597a); fill-opacity: 0.28; stroke: var(--link, #24597a); stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="dense_packing-patch_48">
+    <path d="M 152.162333 128.346537
+L 178.485056 128.346537
+L 178.485056 117.06537
+L 152.162333 117.06537
+z
+" clip-path="url(#dense_packing-p5ff26b00e8)" style="fill: var(--link, #24597a); fill-opacity: 0.28; stroke: var(--link, #24597a); stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="dense_packing-patch_49">
+    <path d="M 170.964278 207.314704
+L 189.766223 207.314704
+L 189.766223 144.641556
+L 170.964278 144.641556
+z
+" clip-path="url(#dense_packing-p5ff26b00e8)" style="fill: var(--link, #24597a); fill-opacity: 0.28; stroke: var(--link, #24597a); stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="dense_packing-patch_50">
+    <path d="M 170.964278 144.641556
+L 178.485056 144.641556
+L 178.485056 128.346537
+L 170.964278 128.346537
+z
+" clip-path="url(#dense_packing-p5ff26b00e8)" style="fill: var(--link, #24597a); fill-opacity: 0.28; stroke: var(--link, #24597a); stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="dense_packing-patch_51">
+    <path d="M 178.485056 144.641556
+L 189.766223 144.641556
+L 189.766223 117.06537
+L 178.485056 117.06537
+z
+" clip-path="url(#dense_packing-p5ff26b00e8)" style="fill: var(--link, #24597a); fill-opacity: 0.28; stroke: var(--link, #24597a); stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="dense_packing-patch_52">
+    <path d="M 184.752371 24.30911
+L 222.35626 24.30911
+L 222.35626 15.53487
+L 184.752371 15.53487
+z
+" clip-path="url(#dense_packing-p5ff26b00e8)" style="fill: var(--link, #24597a); fill-opacity: 0.28; stroke: var(--link, #24597a); stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="dense_packing-patch_53">
+    <path d="M 184.752371 15.53487
+L 231.130501 15.53487
+L 231.130501 4.253703
+L 184.752371 4.253703
+z
+" clip-path="url(#dense_packing-p5ff26b00e8)" style="fill: var(--link, #24597a); fill-opacity: 0.28; stroke: var(--link, #24597a); stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="dense_packing-patch_54">
+    <path d="M 189.766223 207.314704
+L 197.287 207.314704
+L 197.287 206.061241
+L 189.766223 206.061241
+z
+" clip-path="url(#dense_packing-p5ff26b00e8)" style="fill: var(--link, #24597a); fill-opacity: 0.28; stroke: var(--link, #24597a); stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="dense_packing-patch_55">
+    <path d="M 189.766223 206.061241
+L 209.82163 206.061241
+L 209.82163 137.120778
+L 189.766223 137.120778
+z
+" clip-path="url(#dense_packing-p5ff26b00e8)" style="fill: var(--link, #24597a); fill-opacity: 0.28; stroke: var(--link, #24597a); stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="dense_packing-patch_56">
+    <path d="M 189.766223 137.120778
+L 221.102797 137.120778
+L 221.102797 128.346537
+L 189.766223 128.346537
+z
+" clip-path="url(#dense_packing-p5ff26b00e8)" style="fill: var(--link, #24597a); fill-opacity: 0.28; stroke: var(--link, #24597a); stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="dense_packing-patch_57">
+    <path d="M 189.766223 128.346537
+L 211.075093 128.346537
+L 211.075093 117.06537
+L 189.766223 117.06537
+z
+" clip-path="url(#dense_packing-p5ff26b00e8)" style="fill: var(--link, #24597a); fill-opacity: 0.28; stroke: var(--link, #24597a); stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="dense_packing-patch_58">
+    <path d="M 197.287 233.637427
+L 254.946297 233.637427
+L 254.946297 206.061241
+L 197.287 206.061241
+z
+" clip-path="url(#dense_packing-p5ff26b00e8)" style="fill: var(--link, #24597a); fill-opacity: 0.28; stroke: var(--link, #24597a); stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="dense_packing-patch_59">
+    <path d="M 198.540463 93.249574
+L 221.102797 93.249574
+L 221.102797 56.899148
+L 198.540463 56.899148
+z
+" clip-path="url(#dense_packing-p5ff26b00e8)" style="fill: var(--link, #24597a); fill-opacity: 0.28; stroke: var(--link, #24597a); stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="dense_packing-patch_60">
+    <path d="M 198.540463 56.899148
+L 254.946297 56.899148
+L 254.946297 24.30911
+L 198.540463 24.30911
+z
+" clip-path="url(#dense_packing-p5ff26b00e8)" style="fill: var(--link, #24597a); fill-opacity: 0.28; stroke: var(--link, #24597a); stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="dense_packing-patch_61">
+    <path d="M 209.82163 206.061241
+L 254.946297 206.061241
+L 254.946297 164.696963
+L 209.82163 164.696963
+z
+" clip-path="url(#dense_packing-p5ff26b00e8)" style="fill: var(--link, #24597a); fill-opacity: 0.28; stroke: var(--link, #24597a); stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="dense_packing-patch_62">
+    <path d="M 209.82163 164.696963
+L 223.609723 164.696963
+L 223.609723 137.120778
+L 209.82163 137.120778
+z
+" clip-path="url(#dense_packing-p5ff26b00e8)" style="fill: var(--link, #24597a); fill-opacity: 0.28; stroke: var(--link, #24597a); stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="dense_packing-patch_63">
+    <path d="M 211.075093 128.346537
+L 221.102797 128.346537
+L 221.102797 123.332685
+L 211.075093 123.332685
+z
+" clip-path="url(#dense_packing-p5ff26b00e8)" style="fill: var(--link, #24597a); fill-opacity: 0.28; stroke: var(--link, #24597a); stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="dense_packing-patch_64">
+    <path d="M 211.075093 123.332685
+L 223.609723 123.332685
+L 223.609723 117.06537
+L 211.075093 117.06537
+z
+" clip-path="url(#dense_packing-p5ff26b00e8)" style="fill: var(--link, #24597a); fill-opacity: 0.28; stroke: var(--link, #24597a); stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="dense_packing-patch_65">
+    <path d="M 221.102797 137.120778
+L 223.609723 137.120778
+L 223.609723 123.332685
+L 221.102797 123.332685
+z
+" clip-path="url(#dense_packing-p5ff26b00e8)" style="fill: var(--link, #24597a); fill-opacity: 0.28; stroke: var(--link, #24597a); stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="dense_packing-patch_66">
+    <path d="M 221.102797 117.06537
+L 254.946297 117.06537
+L 254.946297 56.899148
+L 221.102797 56.899148
+z
+" clip-path="url(#dense_packing-p5ff26b00e8)" style="fill: var(--link, #24597a); fill-opacity: 0.28; stroke: var(--link, #24597a); stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="dense_packing-patch_67">
+    <path d="M 222.35626 24.30911
+L 254.946297 24.30911
+L 254.946297 19.295259
+L 222.35626 19.295259
+z
+" clip-path="url(#dense_packing-p5ff26b00e8)" style="fill: var(--link, #24597a); fill-opacity: 0.28; stroke: var(--link, #24597a); stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="dense_packing-patch_68">
+    <path d="M 222.35626 19.295259
+L 231.130501 19.295259
+L 231.130501 15.53487
+L 222.35626 15.53487
+z
+" clip-path="url(#dense_packing-p5ff26b00e8)" style="fill: var(--link, #24597a); fill-opacity: 0.28; stroke: var(--link, #24597a); stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="dense_packing-patch_69">
+    <path d="M 223.609723 164.696963
+L 232.383964 164.696963
+L 232.383964 137.120778
+L 223.609723 137.120778
+z
+" clip-path="url(#dense_packing-p5ff26b00e8)" style="fill: var(--link, #24597a); fill-opacity: 0.28; stroke: var(--link, #24597a); stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="dense_packing-patch_70">
+    <path d="M 223.609723 137.120778
+L 239.904741 137.120778
+L 239.904741 117.06537
+L 223.609723 117.06537
+z
+" clip-path="url(#dense_packing-p5ff26b00e8)" style="fill: var(--link, #24597a); fill-opacity: 0.28; stroke: var(--link, #24597a); stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="dense_packing-patch_71">
+    <path d="M 231.130501 19.295259
+L 254.946297 19.295259
+L 254.946297 4.253703
+L 231.130501 4.253703
+z
+" clip-path="url(#dense_packing-p5ff26b00e8)" style="fill: var(--link, #24597a); fill-opacity: 0.28; stroke: var(--link, #24597a); stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="dense_packing-patch_72">
+    <path d="M 232.383964 164.696963
+L 254.946297 164.696963
+L 254.946297 157.176185
+L 232.383964 157.176185
+z
+" clip-path="url(#dense_packing-p5ff26b00e8)" style="fill: var(--link, #24597a); fill-opacity: 0.28; stroke: var(--link, #24597a); stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="dense_packing-patch_73">
+    <path d="M 232.383964 157.176185
+L 239.904741 157.176185
+L 239.904741 137.120778
+L 232.383964 137.120778
+z
+" clip-path="url(#dense_packing-p5ff26b00e8)" style="fill: var(--link, #24597a); fill-opacity: 0.28; stroke: var(--link, #24597a); stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="dense_packing-patch_74">
+    <path d="M 239.904741 157.176185
+L 254.946297 157.176185
+L 254.946297 117.06537
+L 239.904741 117.06537
+z
+" clip-path="url(#dense_packing-p5ff26b00e8)" style="fill: var(--link, #24597a); fill-opacity: 0.28; stroke: var(--link, #24597a); stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="dense_packing-p5ff26b00e8">
+   <rect x="3.00024" y="3.00024" width="253.19952" height="253.19952"/>
+  </clipPath>
+ </defs>
+</svg>

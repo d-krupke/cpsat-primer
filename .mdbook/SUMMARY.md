@@ -22,11 +22,11 @@
 
 # Part 2: Advanced Topics
 
+- [Large Neighborhood Search](./lns.md)
 - [Coding Patterns](./coding_patterns.md)
 - [Test-Driven Development](./test_driven_optimization.md)
 - [Building an Optimization API](./building_an_optimization_api.md)
 - [CP-SAT vs. ML vs. QC](./machine_learning.md)
-- [Large Neighborhood Search](./lns.md)
 - [Benchmarking your Model](./benchmarking.md)
 
 ---

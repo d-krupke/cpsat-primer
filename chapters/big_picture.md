@@ -166,6 +166,11 @@ and I will consider including them.
     blazingly fast for many instances.
   - [OR-Tools' Routing Solver](https://developers.google.com/optimization/routing):
     OR-Tools also comes with a dedicated solver for routing problems.
+  - [PyVRP](https://github.com/PyVRP/PyVRP): PyVRP is an open-source heuristic
+    solver for vehicle routing problems with a Python interface. It supports
+    many variants, e.g., with time windows, multiple depots, or optional
+    clients. Leon Lan, one of the co-authors of this primer, is also one of its
+    developers ([paper](https://doi.org/10.1287/ijoc.2023.0055)).
   - [OR-Tools' Network Flows](https://developers.google.com/optimization/flow):
     OR-Tools also comes with a dedicated solver for network flow problems.
   - ...

@@ -1,0 +1,114 @@
+% Frame of the PDF edition, filled in by book/latex.py. Created in December 2026.
+% Fonts, math, code colours, and the platypus callouts are taken over from the
+% manuscript named by `pdf_style` in book.toml; this file only adds what a whole book needs.
+\documentclass[11pt,a4paper,oneside,openany]{book}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\input{manuscript_preamble.tex}
+
+\hypersetup{colorlinks,linkcolor=bookpetrol,urlcolor=bookpetrol,citecolor=bookpetrol,
+  pdftitle={<< title >>},pdfauthor={<< author >>}}
+\definecolor{bookpetrol}{HTML}{1D4B66}
+\definecolor{booktv}{HTML}{8A3B3B}
+\setcounter{tocdepth}{1}
+% Room for two-digit section numbers such as 16.10 in the table of contents.
+\makeatletter\renewcommand*\l@section{\@dottedtocline{1}{1.5em}{2.9em}}\makeatother
+\graphicspath{{./}{<< manuscript >>/}}
+
+\usepackage[export]{adjustbox}
+\usepackage{array}
+\usepackage{multicol}
+\usepackage{needspace}
+\usepackage{pdflscape}
+\usepackage[normalem]{ulem}
+\usepackage{fvextra}
+\usepackage{qrcode}
+<< pygments >>
+
+% Symbols in code that the monospace font of the manuscript does not have.
+\newfontfamily\symbolfont{DejaVuSansMono.ttf}[Scale=0.872]
+\newcommand{\codesymbol}[1]{{\symbolfont #1}}
+\setlength{\emergencystretch}{3em}
+
+% Links: to the web as they are, inside of the book with number and page.
+\newcommand{\weblink}[2]{\href{#1}{#2}}
+\newcommand{\seepage}[1]{(\cref{#1}, p.~\pageref{#1})}
+
+% Code of the Markdown chapters; same look as the listings of the manuscript.
+\newtcolorbox{codelisting}{enhanced, breakable, sharp corners, boxrule=0.4pt,
+  colback=codebg, colframe=codeframe, left=4pt, right=4pt, top=0pt, bottom=0pt,
+  before skip=8pt, after skip=8pt}
+\newtcolorbox{codeoutput}{enhanced, breakable, frame hidden, sharp corners,
+  colback=white, borderline west={2pt}{0pt}{codeframe}, left=8pt, right=0pt,
+  top=0pt, bottom=0pt, before skip=8pt, after skip=8pt}
+
+\NewDocumentEnvironment{platypusvideo}{o O{Video}}
+  {\begin{tcolorbox}[platypusbase={booktv}{video}{#2}]}{\end{tcolorbox}}
+\newtcolorbox{sidenote}{enhanced, breakable, frame hidden, sharp corners,
+  colback=white, borderline west={2pt}{0pt}{codeframe}, left=10pt, right=0pt,
+  top=0pt, bottom=0pt, before skip=8pt, after skip=8pt,
+  before upper={\setlength{\parskip}{6pt}\setlength{\parindent}{0pt}}}
+
+\newcommand{\bookimage}[1]{{\centering
+  \includegraphics[max width=\linewidth,max totalheight=0.4\textheight]{#1}\par}}
+\newcommand{\captionedimage}[2]{\begin{center}#1\par\smallskip\small #2\end{center}}
+% A figure at its place in the text: width, picture, caption, labels. The empty
+% option keeps the caption out of the list of figures, which the book lacks.
+\makeatletter
+\newcommand{\numberedimage}[4]{\begin{minipage}[t]{#1\linewidth}%
+  \vspace{0pt}#2\def\@captype{figure}\caption[]{#3}#4\end{minipage}}
+\makeatother
+\newcommand{\sectionbreak}{\begin{center}\rule{0.3\linewidth}{0.4pt}\end{center}}
+
+% Columns with a share of the line; a long table is one small table per row.
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{\dimexpr#1\linewidth-2\tabcolsep}}
+\newenvironment{longrows}{\par\medskip\setlength{\parindent}{0pt}%
+  \setlength{\parskip}{0pt}\offinterlineskip}{\par\medskip}
+
+% Folded on the website; a PDF has to show it.
+\newcommand{\foldedpart}[1]{\par\needspace{8\baselineskip}\medskip\noindent\textbf{#1}\par\nopagebreak}
+
+% An interactive element of the website; the static version stands above it.
+% The thin box separates the hint from the text around it. It is a line and not a
+% frame because viewers drop parts of such a thin frame.
+\newtcolorbox{webhint}{enhanced, sharp corners, frame hidden, boxrule=0pt,
+  borderline={0.4pt}{0pt}{black}, colback=white, left=6pt, right=6pt, top=6pt, bottom=6pt,
+  before skip=12pt, after skip=14pt}
+% #1: link, #2: the same as text
+\newcommand{\webwidget}[2]{\begin{webhint}%
+  \begin{minipage}{1.8cm}\qrcode[height=1.4cm]{#1}\end{minipage}%
+  \begin{minipage}{\dimexpr\linewidth-1.8cm}\raggedright\small This example is
+  interactive on the web:\\[2pt]
+  {\footnotesize\weblink{#1}{\nolinkurl{#2}}}\end{minipage}\end{webhint}}
+
+% How such an element looks after some use, if it has no static version.
+\newcommand{\widgetpreview}[1]{{\par\medskip\centering
+  \includegraphics[max width=0.8\linewidth,max totalheight=0.7\textheight]{#1}\par}
+  \nopagebreak\smallskip\noindent{\small A click on the web destroys the orange
+  part and lets CP-SAT rebuild it in the best way.}\par\nopagebreak\smallskip}
+
+% Running heads in normal case; long section titles do not fit in capitals.
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\setlength{\headheight}{14pt}
+\fancyhead[L]{\small\itshape\nouppercase{\leftmark}}
+\fancyhead[R]{\small\thepage}
+
+% A box that fits on no page makes LaTeX add empty pages forever.
+\AddToHook{shipout/before}{\ifnum\value{page}>2000
+  \PackageError{book}{More than 2000 pages, something does not fit on a page}{}\fi}
+
+\begin{document}
+\frontmatter
+\begin{titlepage}
+\begin{tikzpicture}[remember picture,overlay]
+  % chapters/cover/cover.tex, compiled by book/latex.py for the shape of A4.
+  \node[inner sep=0pt] at (current page.center)
+    {\includegraphics[width=\paperwidth,height=\paperheight]{cover.pdf}};
+\end{tikzpicture}
+\end{titlepage}
+\tableofcontents
+\mainmatter
+
+<< body >>
+\end{document}

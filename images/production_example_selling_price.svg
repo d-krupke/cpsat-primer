@@ -1,0 +1,388 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 259.2 201.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <g id="production_example_selling_price-figure_1">
+  <g id="production_example_selling_price-patch_1">
+   <path d="M 0 201.6
+L 259.2 201.6
+L 259.2 0
+L 0 0
+L 0 201.6
+z
+" style="fill: none"/>
+  </g>
+  <g id="production_example_selling_price-axes_1">
+   <g id="production_example_selling_price-patch_2">
+    <path d="M 42.70024 164.79976
+L 208.91851 164.79976
+L 208.91851 27.40024
+L 42.70024 27.40024
+L 42.70024 164.79976
+z
+" style="fill: none"/>
+   </g>
+   <g id="production_example_selling_price-matplotlib.axis_1">
+    <g id="production_example_selling_price-xtick_1">
+     <g id="production_example_selling_price-line2d_1">
+      <path d="M 42.70024 164.79976
+L 42.70024 27.40024
+" clip-path="url(#production_example_selling_price-p39bbd2d83a)" style="fill: none; stroke: var(--line, #ccd7de); stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="production_example_selling_price-line2d_2">
+      <defs>
+       <path id="production_example_selling_price-mef5dff0e7e" d="M 0 0
+L 0 3.5
+" style="stroke: var(--line, #ccd7de); stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#production_example_selling_price-mef5dff0e7e" x="42.70024" y="164.79976" style="fill: var(--line, #ccd7de); stroke: var(--line, #ccd7de); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="production_example_selling_price-text_1">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--slate, #3f4a52)" x="42.70024" y="180.73976" transform="rotate(-0 42.70024 180.73976)">0</text>
+     </g>
+    </g>
+    <g id="production_example_selling_price-xtick_2">
+     <g id="production_example_selling_price-line2d_3">
+      <path d="M 70.403285 164.79976
+L 70.403285 27.40024
+" clip-path="url(#production_example_selling_price-p39bbd2d83a)" style="fill: none; stroke: var(--line, #ccd7de); stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="production_example_selling_price-line2d_4">
+      <g>
+       <use xlink:href="#production_example_selling_price-mef5dff0e7e" x="70.403285" y="164.79976" style="fill: var(--line, #ccd7de); stroke: var(--line, #ccd7de); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="production_example_selling_price-text_2">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--slate, #3f4a52)" x="70.403285" y="180.73976" transform="rotate(-0 70.403285 180.73976)">50</text>
+     </g>
+    </g>
+    <g id="production_example_selling_price-xtick_3">
+     <g id="production_example_selling_price-line2d_5">
+      <path d="M 98.10633 164.79976
+L 98.10633 27.40024
+" clip-path="url(#production_example_selling_price-p39bbd2d83a)" style="fill: none; stroke: var(--line, #ccd7de); stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="production_example_selling_price-line2d_6">
+      <g>
+       <use xlink:href="#production_example_selling_price-mef5dff0e7e" x="98.10633" y="164.79976" style="fill: var(--line, #ccd7de); stroke: var(--line, #ccd7de); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="production_example_selling_price-text_3">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--slate, #3f4a52)" x="98.10633" y="180.73976" transform="rotate(-0 98.10633 180.73976)">100</text>
+     </g>
+    </g>
+    <g id="production_example_selling_price-xtick_4">
+     <g id="production_example_selling_price-line2d_7">
+      <path d="M 125.809375 164.79976
+L 125.809375 27.40024
+" clip-path="url(#production_example_selling_price-p39bbd2d83a)" style="fill: none; stroke: var(--line, #ccd7de); stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="production_example_selling_price-line2d_8">
+      <g>
+       <use xlink:href="#production_example_selling_price-mef5dff0e7e" x="125.809375" y="164.79976" style="fill: var(--line, #ccd7de); stroke: var(--line, #ccd7de); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="production_example_selling_price-text_4">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--slate, #3f4a52)" x="125.809375" y="180.73976" transform="rotate(-0 125.809375 180.73976)">150</text>
+     </g>
+    </g>
+    <g id="production_example_selling_price-xtick_5">
+     <g id="production_example_selling_price-line2d_9">
+      <path d="M 153.51242 164.79976
+L 153.51242 27.40024
+" clip-path="url(#production_example_selling_price-p39bbd2d83a)" style="fill: none; stroke: var(--line, #ccd7de); stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="production_example_selling_price-line2d_10">
+      <g>
+       <use xlink:href="#production_example_selling_price-mef5dff0e7e" x="153.51242" y="164.79976" style="fill: var(--line, #ccd7de); stroke: var(--line, #ccd7de); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="production_example_selling_price-text_5">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--slate, #3f4a52)" x="153.51242" y="180.73976" transform="rotate(-0 153.51242 180.73976)">200</text>
+     </g>
+    </g>
+    <g id="production_example_selling_price-xtick_6">
+     <g id="production_example_selling_price-line2d_11">
+      <path d="M 181.215465 164.79976
+L 181.215465 27.40024
+" clip-path="url(#production_example_selling_price-p39bbd2d83a)" style="fill: none; stroke: var(--line, #ccd7de); stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="production_example_selling_price-line2d_12">
+      <g>
+       <use xlink:href="#production_example_selling_price-mef5dff0e7e" x="181.215465" y="164.79976" style="fill: var(--line, #ccd7de); stroke: var(--line, #ccd7de); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="production_example_selling_price-text_6">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--slate, #3f4a52)" x="181.215465" y="180.73976" transform="rotate(-0 181.215465 180.73976)">250</text>
+     </g>
+    </g>
+    <g id="production_example_selling_price-xtick_7">
+     <g id="production_example_selling_price-line2d_13">
+      <path d="M 208.91851 164.79976
+L 208.91851 27.40024
+" clip-path="url(#production_example_selling_price-p39bbd2d83a)" style="fill: none; stroke: var(--line, #ccd7de); stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="production_example_selling_price-line2d_14">
+      <g>
+       <use xlink:href="#production_example_selling_price-mef5dff0e7e" x="208.91851" y="164.79976" style="fill: var(--line, #ccd7de); stroke: var(--line, #ccd7de); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="production_example_selling_price-text_7">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--slate, #3f4a52)" x="208.91851" y="180.73976" transform="rotate(-0 208.91851 180.73976)">300</text>
+     </g>
+    </g>
+    <g id="production_example_selling_price-text_8">
+     <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--slate, #3f4a52)" x="125.809375" y="196.13976" transform="rotate(-0 125.809375 196.13976)">units sold</text>
+    </g>
+   </g>
+   <g id="production_example_selling_price-matplotlib.axis_2">
+    <g id="production_example_selling_price-ytick_1">
+     <g id="production_example_selling_price-line2d_15">
+      <path d="M 42.70024 164.79976
+L 208.91851 164.79976
+" clip-path="url(#production_example_selling_price-p39bbd2d83a)" style="fill: none; stroke: var(--line, #ccd7de); stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="production_example_selling_price-line2d_16"/>
+     <g id="production_example_selling_price-text_9">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: end; fill: var(--slate, #3f4a52)" x="39.20024" y="169.26976" transform="rotate(-0 39.20024 169.26976)">0</text>
+     </g>
+    </g>
+    <g id="production_example_selling_price-ytick_2">
+     <g id="production_example_selling_price-line2d_17">
+      <path d="M 42.70024 132.085589
+L 208.91851 132.085589
+" clip-path="url(#production_example_selling_price-p39bbd2d83a)" style="fill: none; stroke: var(--line, #ccd7de); stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="production_example_selling_price-line2d_18"/>
+     <g id="production_example_selling_price-text_10">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: end; fill: var(--slate, #3f4a52)" x="39.20024" y="136.555589" transform="rotate(-0 39.20024 136.555589)">500</text>
+     </g>
+    </g>
+    <g id="production_example_selling_price-ytick_3">
+     <g id="production_example_selling_price-line2d_19">
+      <path d="M 42.70024 99.371417
+L 208.91851 99.371417
+" clip-path="url(#production_example_selling_price-p39bbd2d83a)" style="fill: none; stroke: var(--line, #ccd7de); stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="production_example_selling_price-line2d_20"/>
+     <g id="production_example_selling_price-text_11">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: end; fill: var(--slate, #3f4a52)" x="39.20024" y="103.841417" transform="rotate(-0 39.20024 103.841417)">1,000</text>
+     </g>
+    </g>
+    <g id="production_example_selling_price-ytick_4">
+     <g id="production_example_selling_price-line2d_21">
+      <path d="M 42.70024 66.657246
+L 208.91851 66.657246
+" clip-path="url(#production_example_selling_price-p39bbd2d83a)" style="fill: none; stroke: var(--line, #ccd7de); stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="production_example_selling_price-line2d_22"/>
+     <g id="production_example_selling_price-text_12">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: end; fill: var(--slate, #3f4a52)" x="39.20024" y="71.127246" transform="rotate(-0 39.20024 71.127246)">1,500</text>
+     </g>
+    </g>
+    <g id="production_example_selling_price-ytick_5">
+     <g id="production_example_selling_price-line2d_23">
+      <path d="M 42.70024 33.943074
+L 208.91851 33.943074
+" clip-path="url(#production_example_selling_price-p39bbd2d83a)" style="fill: none; stroke: var(--line, #ccd7de); stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="production_example_selling_price-line2d_24"/>
+     <g id="production_example_selling_price-text_13">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: end; fill: var(--slate, #3f4a52)" x="39.20024" y="38.413074" transform="rotate(-0 39.20024 38.413074)">2,000</text>
+     </g>
+    </g>
+    <g id="production_example_selling_price-text_14">
+     <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--slate, #3f4a52)" x="11.94024" y="96.1" transform="rotate(-90 11.94024 96.1)">total selling price</text>
+    </g>
+   </g>
+   <g id="production_example_selling_price-patch_3">
+    <path d="M 42.70024 164.79976
+L 208.91851 164.79976
+" style="fill: none; stroke: var(--line, #ccd7de); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="production_example_selling_price-line2d_25">
+    <path d="M 42.70024 164.79976
+L 49.348971 159.009352
+L 55.997702 153.055372
+L 63.200493 146.434024
+L 70.403285 139.649105
+L 78.714199 131.647219
+L 88.133234 122.389108
+L 101.430695 109.133326
+L 118.052522 92.579955
+L 126.363436 84.486469
+L 133.012167 78.166091
+L 139.106837 72.539254
+L 144.647446 67.599414
+L 149.633994 63.3204
+L 154.066481 59.669499
+L 158.498968 56.175625
+L 162.377394 53.270607
+L 166.255821 50.509531
+L 170.134247 47.912025
+L 174.012673 45.491177
+L 177.337039 43.567584
+L 180.661404 41.787933
+L 183.98577 40.171853
+L 187.310135 38.7128
+L 190.080439 37.633233
+L 192.850744 36.677979
+L 195.621048 35.860125
+L 198.391353 35.173127
+L 201.161657 34.636615
+L 203.931962 34.244045
+L 206.702266 34.015045
+L 208.91851 33.943074
+" style="fill: none; stroke: var(--link, #24597a); stroke-opacity: 0.45; stroke-width: 1.4; stroke-linecap: square"/>
+   </g>
+   <g id="production_example_selling_price-line2d_26">
+    <path d="M 42.70024 164.79976
+L 98.10633 112.457086
+L 153.51242 60.114411
+L 208.91851 33.943074
+" style="fill: none; stroke: var(--link, #24597a); stroke-width: 1.4; stroke-linecap: square"/>
+    <defs>
+     <path id="production_example_selling_price-me2f0976334" d="M 0 2
+C 0.530406 2 1.03916 1.789267 1.414214 1.414214
+C 1.789267 1.03916 2 0.530406 2 0
+C 2 -0.530406 1.789267 -1.03916 1.414214 -1.414214
+C 1.03916 -1.789267 0.530406 -2 0 -2
+C -0.530406 -2 -1.03916 -1.789267 -1.414214 -1.414214
+C -1.789267 -1.03916 -2 -0.530406 -2 0
+C -2 0.530406 -1.789267 1.03916 -1.414214 1.414214
+C -1.03916 1.789267 -0.530406 2 0 2
+z
+" style="stroke: var(--link, #24597a)"/>
+    </defs>
+    <g>
+     <use xlink:href="#production_example_selling_price-me2f0976334" x="42.70024" y="164.79976" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+     <use xlink:href="#production_example_selling_price-me2f0976334" x="98.10633" y="112.457086" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+     <use xlink:href="#production_example_selling_price-me2f0976334" x="153.51242" y="60.114411" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+     <use xlink:href="#production_example_selling_price-me2f0976334" x="208.91851" y="33.943074" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="production_example_selling_price-text_15">
+    <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: start; fill: var(--ink, #1b1b1d)" x="216.91851" y="37.183074" transform="rotate(-0 216.91851 37.183074)">product 1</text>
+   </g>
+   <g id="production_example_selling_price-line2d_27">
+    <path d="M 42.70024 164.79976
+L 44.916484 159.689806
+L 47.132727 154.815395
+L 49.348971 150.183068
+L 51.565214 145.766655
+L 53.781458 141.572698
+L 55.997702 137.581569
+L 58.213945 133.793268
+L 60.430189 130.194709
+L 62.646432 126.77935
+L 64.862676 123.54719
+L 67.07892 120.478601
+L 69.295163 117.573582
+L 71.511407 114.825592
+L 74.281711 111.593432
+L 77.052016 108.583728
+L 79.82232 105.783395
+L 82.592625 103.172804
+L 85.362929 100.745412
+L 88.133234 98.488135
+L 90.903538 96.394428
+L 93.673843 94.444663
+L 96.444147 92.638841
+L 99.768513 90.636733
+L 103.092878 88.811283
+L 106.417243 87.136317
+L 109.741609 85.598751
+L 113.620035 83.969585
+L 117.498461 82.484362
+L 121.930949 80.959881
+L 126.363436 79.579343
+L 131.349984 78.172634
+L 136.890593 76.765925
+L 142.985263 75.359215
+L 150.188055 73.854363
+L 158.498968 72.264455
+L 167.363943 70.720346
+L 175.674856 69.411779
+L 182.877648 68.404182
+L 188.972318 67.684471
+L 194.512927 67.161044
+L 199.499475 66.827359
+L 203.931962 66.663789
+L 208.364449 66.650703
+L 208.91851 66.657246
+" style="fill: none; stroke: var(--warning, #b05a00); stroke-opacity: 0.45; stroke-width: 1.4; stroke-linecap: square"/>
+   </g>
+   <g id="production_example_selling_price-line2d_28">
+    <path d="M 42.70024 164.79976
+L 87.025112 99.371417
+L 125.809375 79.742914
+L 153.51242 73.20008
+L 208.91851 66.657246
+" style="fill: none; stroke: var(--warning, #b05a00); stroke-width: 1.4; stroke-linecap: square"/>
+    <defs>
+     <path id="production_example_selling_price-mf305fabe14" d="M 0 2
+C 0.530406 2 1.03916 1.789267 1.414214 1.414214
+C 1.789267 1.03916 2 0.530406 2 0
+C 2 -0.530406 1.789267 -1.03916 1.414214 -1.414214
+C 1.03916 -1.789267 0.530406 -2 0 -2
+C -0.530406 -2 -1.03916 -1.789267 -1.414214 -1.414214
+C -1.789267 -1.03916 -2 -0.530406 -2 0
+C -2 0.530406 -1.789267 1.03916 -1.414214 1.414214
+C -1.03916 1.789267 -0.530406 2 0 2
+z
+" style="stroke: var(--warning, #b05a00)"/>
+    </defs>
+    <g>
+     <use xlink:href="#production_example_selling_price-mf305fabe14" x="42.70024" y="164.79976" style="fill: var(--warning, #b05a00); stroke: var(--warning, #b05a00)"/>
+     <use xlink:href="#production_example_selling_price-mf305fabe14" x="87.025112" y="99.371417" style="fill: var(--warning, #b05a00); stroke: var(--warning, #b05a00)"/>
+     <use xlink:href="#production_example_selling_price-mf305fabe14" x="125.809375" y="79.742914" style="fill: var(--warning, #b05a00); stroke: var(--warning, #b05a00)"/>
+     <use xlink:href="#production_example_selling_price-mf305fabe14" x="153.51242" y="73.20008" style="fill: var(--warning, #b05a00); stroke: var(--warning, #b05a00)"/>
+     <use xlink:href="#production_example_selling_price-mf305fabe14" x="208.91851" y="66.657246" style="fill: var(--warning, #b05a00); stroke: var(--warning, #b05a00)"/>
+    </g>
+   </g>
+   <g id="production_example_selling_price-text_16">
+    <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: start; fill: var(--ink, #1b1b1d)" x="216.91851" y="69.897246" transform="rotate(-0 216.91851 69.897246)">product 2</text>
+   </g>
+   <g id="production_example_selling_price-legend_1">
+    <g id="production_example_selling_price-line2d_29">
+     <path d="M 44.714062 12.44024
+L 54.714062 12.44024
+L 64.714062 12.44024
+" style="fill: none; stroke: var(--slate, #3f4a52); stroke-opacity: 0.45; stroke-width: 1.4; stroke-linecap: square"/>
+    </g>
+    <g id="production_example_selling_price-text_17">
+     <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: start; fill: var(--ink, #1b1b1d)" x="70.714062" y="15.94024" transform="rotate(-0 70.714062 15.94024)">original</text>
+    </g>
+    <g id="production_example_selling_price-line2d_30">
+     <path d="M 116.175 12.44024
+L 126.175 12.44024
+L 136.175 12.44024
+" style="fill: none; stroke: var(--slate, #3f4a52); stroke-width: 1.4; stroke-linecap: square"/>
+     <defs>
+      <path id="production_example_selling_price-mcc76a3229b" d="M 0 2
+C 0.530406 2 1.03916 1.789267 1.414214 1.414214
+C 1.789267 1.03916 2 0.530406 2 0
+C 2 -0.530406 1.789267 -1.03916 1.414214 -1.414214
+C 1.03916 -1.789267 0.530406 -2 0 -2
+C -0.530406 -2 -1.03916 -1.789267 -1.414214 -1.414214
+C -1.789267 -1.03916 -2 -0.530406 -2 0
+C -2 0.530406 -1.789267 1.03916 -1.414214 1.414214
+C -1.03916 1.789267 -0.530406 2 0 2
+z
+" style="stroke: var(--slate, #3f4a52)"/>
+     </defs>
+     <g>
+      <use xlink:href="#production_example_selling_price-mcc76a3229b" x="126.175" y="12.44024" style="fill: var(--slate, #3f4a52); stroke: var(--slate, #3f4a52)"/>
+     </g>
+    </g>
+    <g id="production_example_selling_price-text_18">
+     <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: start; fill: var(--ink, #1b1b1d)" x="142.175" y="15.94024" transform="rotate(-0 142.175 15.94024)">linear segments</text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="production_example_selling_price-p39bbd2d83a">
+   <rect x="42.70024" y="27.40024" width="166.21827" height="137.39952"/>
+  </clipPath>
+ </defs>
+</svg>

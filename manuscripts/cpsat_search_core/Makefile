@@ -5,7 +5,7 @@
 #   make markdown   regenerate the primer chapter + images from the LaTeX
 #                   (rebuilds the PDF first so \cref numbers match)
 #   make primer     ... then rebuild the primer's README.md and .mdbook/*.md
-#                   (this is what you commit; pre-commit also runs build.py)
+#                   (this is what you commit; pre-commit also runs .scripts/build.py)
 #   make preview    ... then `mdbook build` and open a self-contained preview
 #
 # Other targets:
@@ -49,12 +49,14 @@ markdown: $(MAIN).aux
 	python3 md_build/build_assets.py
 	python3 md_build/latex_to_md.py
 
+# A fresh checkout has the PDF but not the .aux, so build the PDF again then.
 $(MAIN).aux: $(PDF)
+	@test -f $@ || $(MAKE) --always-make $(PDF)
 
 # Stage 2: regenerate the primer's README.md and .mdbook/*.md from all chapters
-# (build.py needs no LaTeX; pre-commit runs it too, so this is mostly for preview).
+# (.scripts/build.py needs no LaTeX; pre-commit runs it too, so this is mostly for preview).
 primer: markdown
-	cd $(ROOT) && python3 build.py
+	cd $(ROOT) && python3 .scripts/build.py
 
 # Stage 3: build the website and open a fully self-contained local preview.
 preview: primer

@@ -1,0 +1,22 @@
+{% extends "base.html.j2" %}
+{% block title %}Page not found | {{ config.title }}{% endblock %}
+{# GitHub Pages shows this page at any address, so links must not be relative. #}
+{% block address %}
+<meta name="robots" content="noindex">
+<base href="{{ config.live_url }}">
+{% endblock %}
+{% block kind %}home{% endblock %}
+{% block body %}
+<main id="main">
+  <section class="missing">
+    <h1>Page not found</h1>
+    <p class="subtitle">There is no page at this address. It may have moved.</p>
+    <p class="actions">
+      <a class="primary" href="index.html">All chapters</a>
+      <button data-open-search>Search</button>
+      <a href="{{ config.repository }}/issues">Report a broken link</a>
+    </p>
+  </section>
+  {% include "footer.html.j2" %}
+</main>
+{% endblock %}

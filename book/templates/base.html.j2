@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ config.title }}{% endblock %}</title>
+<meta name="description" content="{{ info.summary if info else config.subtitle }}">
+{% block address %}
+<link rel="canonical" href="{{ live_link(info) if info else config.live_url }}">
+{% endblock %}
+<link rel="stylesheet" href="static/katex/katex.min.css">
+<link rel="stylesheet" href="static/code.css">
+{% for name in ["base", "chapter", "text", "notes", "full-code", "home", "search"] %}
+<link rel="stylesheet" href="static/{{ name }}.css">
+{% endfor %}
+<script>
+  document.documentElement.dataset.theme =
+    localStorage.getItem("theme") ||
+    (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+</script>
+<script type="module" src="static/site.js"></script>
+<script type="module" src="static/full-code.js"></script>
+<script type="module" src="static/notes.js"></script>
+</head>
+<body class="{% block kind %}{% endblock %}">
+<a class="skip" href="#main">Skip to content</a>
+{% block body %}{% endblock %}
+<dialog id="search" aria-label="Search the primer">
+  <form method="dialog"><button>Close</button></form>
+  <div id="search-ui"></div>
+</dialog>
+</body>
+</html>

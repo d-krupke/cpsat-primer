@@ -1,0 +1,254 @@
+/* Look of the knapsack example, created in December 2026.
+   Colors and typefaces are the website's, see `book/static/base.css`. */
+[data-widget="knapsack"] [hidden] {
+  display: none;
+}
+.knapsack {
+  margin: 0 0 1.8rem;
+  padding: 1rem 0 0.8rem;
+  border-block: 1px solid var(--line);
+  font: 0.88rem/1.45 var(--sans);
+}
+.knapsack p {
+  margin: 0 0 0.8rem;
+}
+.knapsack .knapsack-title {
+  margin-bottom: 0.2rem;
+  font: 700 1.1rem var(--serif);
+}
+.knapsack fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.knapsack .knapsack-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 0.9rem;
+  align-items: center;
+  margin-bottom: 0.8rem;
+}
+.knapsack input[type="number"] {
+  width: 6.2rem;
+  padding: 0.25rem 0.4rem;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--paper);
+  color: inherit;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+.knapsack input:invalid {
+  border-color: var(--warning);
+}
+.knapsack button {
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.knapsack button:hover:enabled {
+  border-color: var(--link);
+}
+.knapsack :disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.knapsack fieldset:disabled :disabled {
+  opacity: 1;
+}
+.knapsack .knapsack-solve {
+  min-width: 10.5rem;
+  border-color: var(--petrol);
+  background: var(--petrol);
+  color: #fff;
+}
+
+/* Keeps its size from the first run on, so that nothing moves while solving. */
+[data-widget="knapsack"] .cpsat-output.used:not(.expanded) {
+  height: 14rem;
+}
+
+.knapsack:not(.paused) .knapsack-paused,
+.knapsack.paused .knapsack-chart {
+  display: none;
+}
+.knapsack svg {
+  display: block;
+  width: 100%;
+  height: 240px;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.knapsack svg:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+.knapsack svg.dragging {
+  cursor: grabbing;
+}
+.solving .knapsack svg {
+  cursor: progress;
+}
+.knapsack svg text {
+  fill: var(--slate);
+  font: 13px var(--sans);
+}
+.knapsack .grid {
+  stroke: var(--line);
+}
+.knapsack circle {
+  fill: var(--paper);
+  stroke: var(--slate);
+  stroke-width: 1.2;
+}
+.knapsack circle.packed {
+  r: 6.5px; /* the ring in the color of the paper takes some of it */
+  fill: var(--link);
+  stroke: var(--paper);
+  stroke-width: 1.5;
+}
+.knapsack circle.pointed {
+  stroke: var(--warning);
+  stroke-width: 3;
+}
+.knapsack .knapsack-item {
+  min-height: 1.45em;
+  color: var(--slate);
+  text-align: center;
+}
+
+.knapsack-result {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  gap: 1.6rem;
+  align-items: center;
+  margin-bottom: 0.8rem;
+}
+.knapsack .knapsack-result .knapsack-row {
+  margin: 0;
+}
+.knapsack-platypus {
+  position: relative;
+}
+.knapsack-platypus img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+/* Coins vanish behind the front seam of the backpack. The outline and the look
+   of the coins are Axel Wickman's, see `coins.js`. */
+.knapsack-coins {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  clip-path: polygon(
+    0 -10%,
+    100% -10%,
+    100% 22%,
+    79% 24%,
+    71% 26%,
+    62% 24.5%,
+    58% 22%,
+    55% 21%,
+    0 21%
+  );
+}
+.knapsack-coins span {
+  position: absolute;
+  translate: -50% -50%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #fff1bf, #d6ab61 55%, #a67b41);
+  box-shadow:
+    inset 0 0 0 1px #906735,
+    0 1px 0 #805a30;
+}
+
+.knapsack-bar {
+  height: 0.6rem;
+  margin-bottom: 0.7rem;
+  border-radius: 3px;
+  background: var(--line);
+  overflow: hidden;
+}
+.knapsack-bar div {
+  height: 100%;
+  background: var(--link);
+}
+.too-heavy .knapsack-bar div {
+  background: var(--warning);
+}
+.knapsack-totals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.2rem;
+  font-variant-numeric: tabular-nums;
+}
+.knapsack .knapsack-status {
+  min-height: 2.9em;
+}
+
+.knapsack summary {
+  padding: 0.25rem 0;
+  color: var(--link);
+  cursor: pointer;
+}
+.knapsack textarea {
+  display: block;
+  width: 100%;
+  max-width: 28rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--paper);
+  color: inherit;
+  font: 0.75rem/1.55 var(--mono);
+  resize: vertical;
+}
+.knapsack textarea[aria-invalid] {
+  border-color: var(--warning);
+}
+.knapsack .knapsack-error {
+  padding-left: 0.7rem;
+  border-left: 3px solid var(--warning);
+}
+.knapsack .knapsack-error:empty {
+  display: none;
+}
+/* While a file is held over the example. */
+.knapsack.dropping {
+  outline: 2px dashed var(--link);
+  outline-offset: 0.6rem;
+}
+.knapsack .knapsack-credit {
+  margin: 0.8rem 0 0;
+  color: var(--slate);
+  font-size: 0.8rem;
+}
+
+@media (max-width: 30rem) {
+  .knapsack input[type="number"] {
+    width: 5.2rem;
+  }
+  .knapsack-result {
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    gap: 0.9rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .knapsack circle {
+    transition: fill 0.25s;
+  }
+  .knapsack-bar div {
+    transition: width 0.25s;
+  }
+}
+@media print {
+  .knapsack {
+    display: none;
+  }
+}

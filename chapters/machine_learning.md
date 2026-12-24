@@ -2,6 +2,12 @@
 
 <a name="chapters-machine-learning"></a>
 
+<!-- START_SKIP_FOR_README -->
+
+![Cover Image Machine Learning](https://raw.githubusercontent.com/d-krupke/cpsat-primer/main/images/logo_machine_learning.webp)
+
+<!-- STOP_SKIP_FOR_README -->
+
 A prevalent discussion in today's landscape revolves around whether Machine
 Learning (ML) or Quantum Computing (QC) could replace classical optimization
 methods such as CP-SAT. In this chapter, we will explore the fundamental
@@ -78,8 +84,11 @@ certain optimization problems, and in simpler cases (like the Knapsack Problem)
 it often succeeds by automatically writing Python code that calls an external
 solver (e.g., HiGHs). Although this approach may work for small instances, it
 generally runs much slower than a dedicated solver and can introduce subtle
-errors. In the example below, ChatGPT took around 10 seconds, whereas a
-specialized solver would have solved the same instance almost instantly:
+errors. In the [example below](#fig-chatgpt-knapsack), ChatGPT took around 10
+seconds, whereas a specialized solver would have solved the same instance almost
+instantly:
+
+<a name="fig-chatgpt-knapsack"></a>
 
 | ![ChatGPT Optimization](https://raw.githubusercontent.com/d-krupke/cpsat-primer/main/images/chatgpt-knapsack_1.png) | ![ChatGPT Optimization Analysis](https://raw.githubusercontent.com/d-krupke/cpsat-primer/main/images/chatgpt-knapsack_2.png) |
 | :-----------------------------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------------------------------: |

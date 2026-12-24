@@ -1,0 +1,33 @@
+/* Puts the parts of `editor.js` on top of each other, created in December 2026.
+   Colors and typefaces are the website's. */
+.editor {
+  overflow-x: auto;
+  color: var(--ink);
+}
+.editor:focus-within {
+  border-color: var(--link);
+}
+.editor > div {
+  display: grid;
+  width: max-content;
+  min-width: 100%;
+}
+.editor :is(pre, textarea) {
+  grid-area: 1 / 1;
+  margin: 0;
+  padding: 0.9rem 1rem;
+  border: 0;
+  overflow: hidden;
+  font: 0.75rem/1.55 var(--mono);
+  tab-size: 4;
+  white-space: pre;
+}
+.editor textarea {
+  width: 100%;
+  height: 100%;
+  outline: 0;
+  resize: none;
+  background: none;
+  color: transparent;
+  caret-color: var(--ink);
+}
