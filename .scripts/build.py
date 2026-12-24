@@ -211,7 +211,7 @@ def replace_param_boxes(content: str) -> str:
 def convert_for_mdbook(content):
     footer = """
 ---
-*The **CP-SAT Primer** is maintained by [Dominik Krupke](https://github.com/d-krupke) and is licensed under the [CC BY 4.0 license](https://creativecommons.org/licenses/by/4.0/). [Contributions are welcome](https://github.com/d-krupke/cpsat-primer/pulls).*
+*The **CP-SAT Primer** is maintained by [Dominik Krupke](https://github.com/d-krupke) and is licensed under the [CC BY 4.0 license](https://creativecommons.org/licenses/by/4.0/), its code under the [MIT license](https://github.com/d-krupke/cpsat-primer/blob/main/LICENSE-CODE). [Contributions are welcome](https://github.com/d-krupke/cpsat-primer/pulls).*
 
 *If you find the primer helpful, consider leaving a ⭐ on [GitHub (750⭐)](https://github.com/d-krupke/cpsat-primer) or [sharing your feedback/experience](https://www.linkedin.com/in/dominik-krupke-9869b2241/). Your support helps improve and sustain this free resource.*
     """

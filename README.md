@@ -244,7 +244,9 @@ it is a strong indication that you would benefit from reading this article.
 > **Want to use/share this content?** This tutorial can be freely used under
 > [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/). Smaller parts can
 > even be copied without any acknowledgement for non-commercial, educational
-> purposes.
+> purposes. The code, including all snippets in the text, is available under the
+> [MIT license](https://github.com/d-krupke/cpsat-primer/blob/main/LICENSE-CODE),
+> so you can also use it in commercial projects.
 
 
 ---

@@ -151,6 +151,18 @@ texts for names of CP-SAT, such as `new_bool_var`, are in `book/api_notes.toml`.
 
 10. Be prepared to make additional changes if requested by the maintainers.
 
+## License of Your Contribution
+
+The text and the figures of the primer are licensed under [CC BY 4.0](LICENSE),
+and the code under the [MIT license](LICENSE-CODE). Code means the snippets in
+the chapters, the examples, the evaluations, the interactive widgets, the tests,
+and the scripts.
+
+By submitting a pull request, you agree that your contribution is published
+under these licenses, and you confirm that you have the right to do so. If
+something in it is not your own work, please say so in the pull request, and
+name its source and its license.
+
 ## Testing
 
 CP-SAT is under rapid development, and its behavior can change from time to

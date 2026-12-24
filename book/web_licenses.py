@@ -7,9 +7,11 @@ website gets another library, font, or foreign image, add it here.
 from pathlib import Path
 
 INTRODUCTION = """\
-The text, the figures, and the code of the CP-SAT Primer are licensed under CC BY 4.0,
-see https://creativecommons.org/licenses/by/4.0/, unless they say otherwise. This
-website also contains the following works of others under their own licenses.
+The text and the figures of the CP-SAT Primer are licensed under CC BY 4.0, see
+https://creativecommons.org/licenses/by/4.0/, and the code under the MIT license, see
+https://github.com/d-krupke/cpsat-primer/blob/main/LICENSE-CODE, unless they say
+otherwise. This website also contains the following works of others under their own
+licenses.
 
 xkcd 388, "Fuck Grapefruit", by Randall Munroe, https://xkcd.com/388/
   Shown unchanged in the chapter "Coding Patterns".
