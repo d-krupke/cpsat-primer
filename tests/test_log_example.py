@@ -30,10 +30,10 @@ def subsolvers_of_table(workers: int) -> dict[str, dict[str, str]]:
     """Add up the rows of the table; a later `fj(2)` replaces an earlier `fj`."""
     result: dict[str, dict[str, str]] = {kind: {} for kind in KINDS}
     text = (ROOT / "chapters/parameters.md").read_text()
-    for row, cells in re.findall(r"^\| \*\*(\d+)\*\* \|(.*)\|$", text, re.M):
+    for row, cells in re.findall(r"^\| \*\*(\d+)\*\* +\|(.*)\|$", text, re.M):
         # The single worker runs `main`, which is not a part of the portfolio.
         if 1 < int(row) <= workers:
-            for kind, cell in zip(KINDS, cells.split(" | "), strict=True):
+            for kind, cell in zip(KINDS, cells.split("|"), strict=True):
                 cell = cell.split(" (instead")[0]
                 for name in re.findall(r"`(.+?)`", cell):
                     result[kind][name.split("(")[0]] = name
