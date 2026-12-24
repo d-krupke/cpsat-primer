@@ -5,13 +5,14 @@ the real chapters. Nothing here needs Node or LaTeX.
 """
 
 from dataclasses import replace
+from datetime import date
 from pathlib import Path
 
 import pytest
 
 from book.callouts import CALLOUTS, Callout
 from book.config import ROOT, BookConfig, ChapterInfo, load_config
-from book.latex import a4_cover, read_log, write_sources
+from book.latex import a4_cover, cover_with_date, read_log, write_sources
 from book.latex_render import LatexRenderer
 from book.model import Book, load_book
 from book.parse import for_output
@@ -204,6 +205,16 @@ def test_cover_is_reshaped_from_its_source():
     assert "paperwidth=6.3636in,paperheight=9in" in a4_cover(source)
     with pytest.raises(ValueError, match="page size"):
         a4_cover("no geometry")
+
+
+def test_cover_says_when_the_pdf_was_built():
+    """Readers keep the file for years; the date tells them how old theirs is."""
+    source = (ROOT / "chapters" / "cover" / "cover.tex").read_text(encoding="utf-8")
+    dated = cover_with_date(source, date(2026, 3, 7))
+    address = r"\newcommand{\coverURL}{d-krupke.github.io/cpsat-primer"
+    assert rf"{address}\\ Built on 7 March 2026}}" in dated
+    with pytest.raises(ValueError, match="address"):
+        cover_with_date("no address", date(2026, 3, 7))
 
 
 def test_templates_compile():

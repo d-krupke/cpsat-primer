@@ -7,6 +7,7 @@ so nothing is lost on a detour through Markdown.
 
 import re
 import subprocess
+from datetime import date
 from pathlib import Path
 
 from pygments.formatters.latex import LatexFormatter
@@ -133,11 +134,21 @@ def cover_with_art(source: str, art: str) -> str:
     return source.replace(before, rf"\newcommand{{\coverArt}}{{{art}}}")
 
 
-def write_cover(target: Path) -> None:
+def cover_with_date(source: str, built: date) -> str:
+    """The cover with the day of the build below the address of the website."""
+    address = re.compile(r"(\\newcommand\{\\coverURL\}\{[^{}]+)\}")
+    if not address.search(source):
+        raise ValueError("cover.tex no longer names the website's address as expected")
+    day = f"{built.day} {built:%B %Y}"
+    return address.sub(lambda m: rf"{m[1]}\\ Built on {day}}}", source, count=1)
+
+
+def write_cover(target: Path, built: date) -> None:
+    """The cover for the PDF; the original stays as it is for the other outputs."""
     folder = ROOT / "chapters" / "cover"
     source = (folder / "cover.tex").read_text(encoding="utf-8")
     art = "jetpack_platypus.jpg"
-    text = cover_with_art(a4_cover(source), art)
+    text = cover_with_date(cover_with_art(a4_cover(source), art), built)
     (target / "cover.tex").write_text(text, encoding="utf-8")
     write_image(folder / "jetpack_platypus.png", target / art)
 
@@ -162,7 +173,7 @@ def build_pdf(book: Book, target: Path) -> dict[str, int]:
     """Compile the PDF. LaTeX's own files stay, which makes the next run faster."""
     target.mkdir(parents=True, exist_ok=True)
     images = write_sources(book, target)
-    write_cover(target)
+    write_cover(target, date.today())
     _run_latex("cover.tex", target)
     log = _run_latex("cpsat_primer.tex", target)
     problems, overfull = read_log(log)
