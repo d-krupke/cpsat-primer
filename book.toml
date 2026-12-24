@@ -163,6 +163,28 @@ chapter = "intro"
 before = "How long did CP-SAT take?"
 text = "<!-- /widget -->"
 
+# The website and the PDF show the parts themselves; there, the heading of a part
+# would take the place of the chapter's own title.
+[[insert]]
+chapter = "installation"
+before = "# Part 1: The Basics"
+text = "<!-- only: readme -->"
+
+[[insert]]
+chapter = "installation"
+before = "<a name=\"01-installation\"></a>"
+text = "<!-- /only -->"
+
+[[insert]]
+chapter = "lns"
+before = "# Part 2: Advanced Topics"
+text = "<!-- only: readme -->"
+
+[[insert]]
+chapter = "lns"
+before = "<a name=\"09-lns\"></a>"
+text = "<!-- /only -->"
+
 # Examples that readers can run and change, see `widgets/example/widget.js`.
 [[insert]]
 chapter = "example"

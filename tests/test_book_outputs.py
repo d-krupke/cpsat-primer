@@ -199,6 +199,17 @@ def test_pdf_without_the_manuscript_chapter(tmp_path: Path):
     assert (tmp_path / "images" / "platypus_tip.png").is_file()
 
 
+def test_no_chapter_shows_its_title_twice():
+    """The heading of a part once took the chapter's title; the real one followed."""
+    book = load_book(load_config())
+    for chapter in book.built:
+        for output in ("web", "pdf"):
+            tokens = for_output(chapter.tokens, output)
+            kinds = [t.type for t in tokens if t.type != "anchors"]
+            first = kinds.index("heading_open")
+            assert kinds[first + 3] != "heading_open", (chapter.info.id, output)
+
+
 def test_cover_is_reshaped_from_its_source():
     """The PDF uses the real cover; a changed page size there must be noticed."""
     source = (ROOT / "chapters" / "cover" / "cover.tex").read_text(encoding="utf-8")
