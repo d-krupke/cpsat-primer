@@ -18,7 +18,7 @@ make preview     # ... then `mdbook build` and open a self-contained local previ
 Each target builds on the previous one. The usual loop while editing the
 manuscript is `make preview` (does everything and opens the result); when you are
 happy, commit the regenerated `chapters/search_core.md` and
-`images/search_core/*.svg` — the primer's own `build.py` (run by pre-commit and
+`images/search_core/*.svg` — the primer's own `.scripts/build.py` (run by pre-commit and
 CI) turns them into the README and the website, and needs no LaTeX.
 
 The two stages can also be run directly:
@@ -61,7 +61,7 @@ semantic content for the Markdown target.
      the mdbook markdown parser doesn't eat `\!`/`\{` before MathJax runs;
    - `\cref`/`\cite`/`\srcl…` → links; `\code`/`\emph`/`\textbf` → Markdown;
    - platypus callouts → `> [!NOTE]` / `[!WARNING]` / `:reference:` / `:log:` /
-     `:tune:` box tokens (the last two were added to the top-level `build.py`);
+     `:tune:` box tokens (the last two were added to `.scripts/build.py`);
    - assembled into one chapter: abstract + PDF link are visible in the flat
      `README.md`; the full body is wrapped in `START/STOP_SKIP_FOR_README` so it
      only appears on the mdbook website.
