@@ -2,8 +2,9 @@
 
 Created in December 2026. A widget is a folder `widgets/<name>/` whose
 `widget.js` exports `mount(element)`. `widgets/cpsat/` is not a widget: it runs
-CP-SAT for all of them and gets the solver built by `wasm/build.sh`. Widgets may
-use it, but it must not know any of them; the tests check that.
+CP-SAT for all of them and gets the solver built by `wasm/build.sh`. Neither is
+`widgets/instances/`: it reads the data that readers bring. Widgets may use both,
+but these must not know any widget; the tests check that.
 
 In `<!-- widget: name/argument -->`, the argument chooses the example. It stands
 for the file `widgets/<name>/code/<argument>.js`.
@@ -13,11 +14,13 @@ import shutil
 from collections.abc import Iterable
 from pathlib import Path
 
+SHARED = ("cpsat", "instances")
+
 
 def copy_widgets(
     names: Iterable[str], source: Path, solver: Path, target: Path
 ) -> list[str]:
-    """Copy the named widgets and CP-SAT to `target`; return what is missing."""
+    """Copy the named widgets and what they share to `target`; return what is missing."""
     used = set(names)
     if not used:
         return []
@@ -31,7 +34,8 @@ def copy_widgets(
             _copy(source / name, target / name)
         else:
             problems.append(f"no widgets/{name}/widget.js")
-    _copy(source / "cpsat", target / "cpsat")
+    for name in SHARED:
+        _copy(source / name, target / name)
     if (solver / "cpsat.mjs").is_file():
         _copy(solver, target / "cpsat")
     else:

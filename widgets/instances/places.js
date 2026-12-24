@@ -1,0 +1,149 @@
+// Reads places from the text or file of a reader: tables with x and y or with
+// latitude and longitude, and TSPLIB files. Created in December 2026.
+//
+// The coordinates stay what they are, as the distances depend on them; `fit` tells
+// where the places are in a picture.
+import { decimal, readTable, words } from "./table.js";
+import { isTsplib, readTsplib } from "./tsplib.js";
+
+const EARTH = 6371; // kilometers
+const SMALL = 100; // as distances are whole numbers, smaller maps are too coarse
+const LATITUDE = ["latitude", "lat"];
+const LONGITUDE = ["longitude", "lon", "lng", "long"];
+const FLAT = {
+  x: { a: "x", names: ["x", "xcoord", "xcoordinate"], read: decimal(1e7) },
+  y: { a: "y", names: ["y", "ycoord", "ycoordinate"], read: decimal(1e7) },
+};
+const GLOBE = {
+  latitude: { a: "a latitude", names: LATITUDE, read: decimal(90) },
+  longitude: { a: "a longitude", names: LONGITUDE, read: decimal(180) },
+};
+const NAME = {
+  isOptional: true,
+  isText: true,
+  names: ["name", "city", "place", "label", "town"],
+  read: words,
+};
+
+/**
+ * Takes a description like `readTable`, without the columns for the coordinates.
+ * Returns `places` as [x, y] with y upwards, their `names` (or undefined), the other
+ * columns as `values`, the `settings`, the index of the `depot`, and `notes`:
+ * sentences for the reader about what the distances are.
+ */
+export function readPlaces(text, { columns = {}, least = 1, ...description }) {
+  const read = isTsplib(text) ? fromTsplib : fromTable;
+  const result = read(text, columns, description);
+  if (result.places.length < least)
+    throw new Error(`At least ${least} ${description.what} are necessary.`);
+  if (least > 1 && size(result.places) === 0)
+    throw new Error(`All ${description.what} are at the same place.`);
+  return result;
+}
+
+function fromTsplib(text, columns, { what, most }) {
+  const { places, settings, depot, ...lists } = readTsplib(text);
+  if (places.length > most)
+    throw new Error(
+      `These are ${places.length.toLocaleString(
+        "en-US",
+      )} ${what}, but at most ${most} are possible here.`,
+    );
+  const values = places.map((_, i) =>
+    Object.fromEntries(
+      Object.keys(columns).map((name) => [name, lists[name]?.[i]]),
+    ),
+  );
+  return { places, values, settings, depot, notes: [] };
+}
+
+function fromTable(text, columns, description) {
+  let isGlobe = false;
+  const { items, settings } = readTable(text, {
+    ...description,
+    columns(header) {
+      const has = (names) => names.some((name) => header?.includes(name));
+      isGlobe = has(LATITUDE) && has(LONGITUDE);
+      return { ...(isGlobe ? GLOBE : FLAT), name: NAME, ...columns };
+    },
+  });
+  const { places, notes } = isGlobe
+    ? inMeters(project(items))
+    : enlarge(items.map(({ x, y }) => [x, y]));
+  const names =
+    items[0].name === undefined ? undefined : items.map((item) => item.name);
+  return { places, names, values: items, settings, depot: 0, notes };
+}
+
+const multiply = (places, factor) =>
+  places.map((p) => p.map((v) => Math.round(v * factor * 1000) / 1000));
+
+function inMeters(kilometers) {
+  const isSmall = size(kilometers) < SMALL;
+  return {
+    places: multiply(kilometers, isSmall ? 1000 : 1),
+    notes: [`Distances are in ${isSmall ? "meters" : "kilometers"}.`],
+  };
+}
+
+function enlarge(places) {
+  const extent = size(places);
+  if (extent === 0 || extent >= SMALL) return { places, notes: [] };
+  const factor = 10 ** Math.ceil(Math.log10(SMALL / extent));
+  const note = `Distances are whole numbers, so all coordinates are multiplied by ${factor.toLocaleString(
+    "en-US",
+  )}.`;
+  return { places: multiply(places, factor), notes: [note] };
+}
+
+/** Kilometers on a flat map, good enough for a country or a continent. */
+function project(items) {
+  const radians = (degrees) => (degrees * Math.PI) / 180;
+  const middle =
+    items.reduce((sum, { latitude }) => sum + latitude, 0) / items.length;
+  const shorter = Math.cos(radians(middle));
+  return items.map(({ latitude, longitude }) => [
+    EARTH * radians(longitude) * shorter,
+    EARTH * radians(latitude),
+  ]);
+}
+
+const range = (places, k) => {
+  const all = places.map((p) => p[k]);
+  return [Math.min(...all), Math.max(...all)];
+};
+
+/** The longer side of a map. */
+export const size = (places) =>
+  Math.max(...[0, 1].map((k) => range(places, k)).map(([a, b]) => b - a));
+
+/** Where the places are in a box [left, top, right, bottom], with y downwards. */
+export function fit(places, [left, top, right, bottom]) {
+  const [[x1, x2], [y1, y2]] = [range(places, 0), range(places, 1)];
+  const scale = Math.min(
+    (right - left) / (x2 - x1 || 1e-9),
+    (bottom - top) / (y2 - y1 || 1e-9),
+  );
+  const round = (v) => Math.round(v * 10) / 10;
+  return places.map(([x, y]) => [
+    round((left + right) / 2 + (x - (x1 + x2) / 2) * scale),
+    round((top + bottom) / 2 - (y - (y1 + y2) / 2) * scale),
+  ]);
+}
+
+/** The opposite of `readPlaces` for a picture, where y goes downwards. */
+export const formatPlaces = (places, height, columns = {}) =>
+  [
+    ["x", "y", ...Object.keys(columns)],
+    ...places.map(([x, y], i) => [
+      x,
+      height - y,
+      ...Object.values(columns).map((values) => values[i]),
+    ]),
+  ]
+    .map((cells) => `${cells.join()}\n`)
+    .join("");
+
+/** How much smaller dots have to be if there are more than `usual`. */
+export const shrink = (count, usual) =>
+  Math.max(0.3, Math.min(1, Math.sqrt(usual / count)));

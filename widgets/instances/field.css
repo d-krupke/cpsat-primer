@@ -1,0 +1,38 @@
+/* The text field for data of the reader, see `field.js`. Created in December 2026. */
+.instance {
+  margin-bottom: 0.8rem;
+}
+.instance summary {
+  padding: 0.25rem 0;
+  color: var(--link);
+  cursor: pointer;
+}
+.instance textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 34rem;
+  margin-bottom: 0.6rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--paper);
+  color: inherit;
+  font: 0.75rem/1.55 var(--mono);
+  resize: vertical;
+}
+.instance textarea[aria-invalid] {
+  border-color: var(--warning);
+}
+.instance .instance-error {
+  padding-left: 0.7rem;
+  border-left: 3px solid var(--warning);
+}
+.instance .instance-error:empty {
+  display: none;
+}
+/* While a file is held over the example. */
+:has(> .instance).dropping {
+  outline: 2px dashed var(--link);
+  outline-offset: 0.6rem;
+}
