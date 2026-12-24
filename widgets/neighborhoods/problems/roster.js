@@ -26,10 +26,10 @@ const broken = ({ plan, wishes }) =>
 
 export default {
   title: "Shift roster",
-  text: `Early, late, and night shifts for two weeks. Click to plan a few days of
-    a few people again, or draw a box. A click on a name plans this person again,
-    a click on a day everybody on that day. Rings are wishes for a free day; the
-    numbers below show whether enough people are there.`,
+  text: `Click to plan a few days of a few people again, or draw a box. A click on a
+    name plans this person again, a click on a day everybody on that day. E, L,
+    and N are early, late, and night shifts, rings are wishes for a free day, and
+    the numbers below show whether enough people are there.`,
   width: LEFT + DAYS * WIDE + 10,
   height: below + 3 * 24 + 6,
   size: { min: 2, max: 7, value: 4 },

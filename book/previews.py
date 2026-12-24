@@ -25,44 +25,24 @@ WIDGETS = ROOT / "widgets"
 WIDTH = 1000
 SETTLED = "!document.querySelector('.old, .new, .same, .solving')"
 
-# Marker in the chapter: number of moves, by the name of the problem in the gallery.
-# Few enough that something is left to improve.
+# Marker in the chapter: number of moves. Few enough that something is left to improve.
 MOVES = {
-    "lns": {"": 45},
-    "neighborhoods/knapsack": {"": 5},
-    "neighborhoods": {
-        "roster": 7,
-        "districts": 14,
-        "vehicles": 14,
-        "budget": 8,
-        "triangles": 12,
-    },
+    "lns": 45,
+    "neighborhoods/knapsack": 5,
+    "neighborhoods/roster": 7,
+    "neighborhoods/districts": 14,
+    "neighborhoods/vehicles": 14,
+    "neighborhoods/budget": 8,
+    "neighborhoods/triangles": 12,
 }
 
-# Puts copies of the pictures on an otherwise empty page: one over the whole width,
-# and with several, the others in two columns below it.
-SHEET = """(pictures) => {
+# Puts a copy of the picture on an otherwise empty page and returns its height.
+SHEET = """(svg, width) => {
   const sheet = document.createElement("div");
-  sheet.id = "sheet";
-  sheet.style = `width: ${pictures.width}px; display: grid; gap: 18px 24px;
-    grid-template-columns: 1fr 1fr; background: white`;
-  pictures.list.forEach(({ html, title, scope }, i) => {
-    const part = document.createElement("div");
-    part.className = scope;
-    part.style = `margin: 0; padding: 0; border: 0;
-      ${i ? "" : "grid-column: 1 / 3"}`;
-    part.innerHTML = html;
-    part.querySelector("svg").style.margin = 0;
-    if (title) {
-      const name = document.createElement("p");
-      name.textContent = title;
-      name.style = "margin: 0 0 6px; font-size: 21px; font-weight: 600";
-      part.prepend(name);
-    }
-    if (i) for (const text of part.querySelectorAll("text"))
-      text.style.fontSize = "24px";
-    sheet.append(part);
-  });
+  sheet.className = svg.closest("[data-widget]").lastElementChild.className;
+  sheet.style = `width: ${width}px; margin: 0; padding: 0; border: 0`;
+  sheet.append(svg.cloneNode(true));
+  sheet.firstChild.style.margin = 0;
   document.body.replaceChildren(sheet);
   document.documentElement.style = "background: white";
   document.body.style = "margin: 0; background: white; display: block";
@@ -102,14 +82,6 @@ def _play(root, moves: int) -> None:
     page.wait_for_timeout(500)
 
 
-def _picture(root, title: str) -> dict[str, str]:
-    return {
-        "html": root.locator("svg").evaluate("e => e.outerHTML"),
-        "scope": root.evaluate("e => e.lastElementChild.className"),
-        "title": title,
-    }
-
-
 def write_preview(browser, url: str, marker: str) -> Path:
     page = browser.new_page(
         viewport={"width": 1200, "height": 900},
@@ -122,16 +94,8 @@ def write_preview(browser, url: str, marker: str) -> Path:
     root = page.locator(f"[data-widget={name}]{which}")
     root.evaluate("e => e.scrollIntoView({ block: 'center' })")
     root.locator("svg *").first.wait_for(state="attached")
-    pictures = []
-    for problem, moves in MOVES[marker].items():
-        title = ""
-        if problem:
-            tab = root.locator(f"nav button[name={problem}]")
-            title = tab.inner_text()
-            tab.click()
-        _play(root, moves)
-        pictures.append(_picture(root, title))
-    height = page.evaluate(SHEET, {"list": pictures, "width": WIDTH})
+    _play(root, MOVES[marker])
+    height = root.locator("svg").evaluate(SHEET, WIDTH)
     page.emulate_media(media="screen")  # widgets are hidden on paper
     target = preview_of(marker)
     target.parent.mkdir(exist_ok=True)

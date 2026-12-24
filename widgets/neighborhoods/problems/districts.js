@@ -46,9 +46,8 @@ function isConnected({ beside }, district, d) {
 
 export default {
   title: "Districts",
-  text: `Six districts should have about the same number of people (the bars on the
-    right), short borders, and be connected. Click, and CP-SAT decides again which
-    district the areas there belong to.`,
+  text: `Click or draw a box, and CP-SAT decides again which district the areas there
+    belong to. The bars on the right show the number of people in each district.`,
   width: 1000,
   height: 560,
   size: { min: 4, max: 26, value: 14 },

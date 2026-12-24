@@ -20,9 +20,9 @@ const length = ({ places }, tour) =>
 
 export default {
   title: "Delivery routes",
-  text: `Vehicles start at the square and may deliver ${CAPACITY} units each; larger
-    dots need more. Click, and the customers there are taken off their routes and
-    distributed again.`,
+  text: `Click or draw a box, and the customers there are taken off their routes and
+    distributed again. Vehicles start at the square and may deliver ${CAPACITY}
+    units each; larger dots need more.`,
   width: 1000,
   height: 560,
   size: { min: 2, max: 12, value: 7 },

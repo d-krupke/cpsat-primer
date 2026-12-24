@@ -8,7 +8,7 @@ from contextlib import contextmanager
 
 import pytest
 
-GALLERY = ["roster", "districts", "vehicles", "budget", "triangles"]
+PROBLEMS = ["knapsack", "roster", "districts", "vehicles", "budget", "triangles"]
 MOVING = ".neighborhoods :is(.old, .new, .solving)"
 KEYS = """svg => svg.innerHTML.replace(/ (style|class)="[^"]*"/g, "")
   .split("><").sort().join()"""
@@ -22,13 +22,9 @@ def widget(browser, url: str, name: str = "roster", **options):
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.goto(f"{url}/lns.html")
-    only = name not in GALLERY
-    argument = f"[data-argument={name}]" if only else ":not([data-argument])"
-    root = page.locator(f"[data-widget=neighborhoods]{argument}")
+    root = page.locator(f"[data-widget=neighborhoods][data-argument={name}]")
     root.evaluate("e => e.scrollIntoView({ block: 'center' })")
     root.locator(".nb-numbers dd").first.wait_for()
-    if not only:
-        root.locator(f"nav button[name={name}]").click()
     root.locator("svg").evaluate("e => e.scrollIntoView({ block: 'center' })")
     yield root
     assert errors == []
@@ -55,7 +51,7 @@ def middle(root) -> dict[str, float]:
     return {"x": box["width"] * 0.4, "y": box["height"] * 0.4}
 
 
-@pytest.mark.parametrize("name", [*GALLERY, "knapsack"])
+@pytest.mark.parametrize("name", PROBLEMS)
 def test_a_click_improves_every_problem(browser, url, name):
     """Nothing broken stays on the picture."""
     with widget(browser, url, name) as root:
@@ -103,28 +99,45 @@ def test_a_failed_move_restores_the_picture(browser, url):
         assert code.input_value() == original
 
 
-def test_changed_code_stays_with_its_problem(browser, url):
-    """Looking at another problem in between loses nothing."""
+def test_every_problem_has_its_section(browser, url):
+    """The heading above introduces it, and the widget says what to do."""
+    page = browser.new_page()
+    page.goto(f"{url}/lns.html")
+    found = page.locator("[data-widget=neighborhoods]").evaluate_all(
+        """all => all.map(e => {
+          let above = e.previousElementSibling;
+          while (!/^H\\d$/.test(above.tagName)) above = above.previousElementSibling;
+          return [e.dataset.argument, above.id];
+        })"""
+    )
+    assert [name for name, _ in found] == PROBLEMS
+    assert len({heading for _, heading in found}) == len(PROBLEMS)
+    page.close()
+
+
+def test_changed_code_is_used_by_its_problem_only(browser, url):
+    """Two widgets on the page do not get in each other's way."""
     with widget(browser, url) as root:
         root.locator("summary").click()
         code = root.get_by_label("Code of a move")
-        changed = 'console.log("mine");\n' + code.input_value()
-        code.fill(changed)
-        root.get_by_role("button", name="Districts").click()
-        assert "district" in code.input_value()
-        root.get_by_role("button", name="Shift roster").click()
-        assert code.input_value() == changed
+        code.fill('console.log("mine");\n' + code.input_value())
         root.locator("svg").click(position=middle(root))
         root.locator(".nb-output").get_by_text("mine").wait_for()
+        other = root.page.locator("[data-argument=districts]")
+        other.evaluate("e => e.scrollIntoView({ block: 'center' })")
+        other.locator("svg").click()
+        wait_for_moves(other, 1)
+        assert moves(root) == 1
+        assert "mine" not in other.get_by_label("Code of a move").input_value()
 
 
-def test_quick_clicks_and_another_problem_during_a_move(browser, url):
-    """Neither breaks anything, and no late move changes the next problem."""
+def test_quick_clicks_and_a_restart_during_a_move(browser, url):
+    """Neither breaks anything, and no late move changes the new start."""
     with widget(browser, url, "triangles") as root:
         for i in range(8):
             position = {"x": 80 + 40 * i, "y": 60 + 20 * i}
             root.locator("svg").click(position=position)
-        root.get_by_role("button", name="Delivery routes").click()
+        root.get_by_role("button", name="Start over").click()
         root.page.wait_for_timeout(500)
         assert moves(root) == 0
         root.locator("svg").click(position=middle(root))

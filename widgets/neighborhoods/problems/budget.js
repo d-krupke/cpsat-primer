@@ -19,11 +19,9 @@ const prize = ({ prizes, tour }) => total(tour, (c) => prizes[c]);
 
 export default {
   title: "Tour with a budget",
-  text: `The tour starts and ends at the square and may only be
-    ${BUDGET.toLocaleString(
-      "en-US",
-    )} long, too short for all places. Larger dots are worth more.
-    Click, and CP-SAT decides which places there to visit and in which order.`,
+  text: `Click or draw a box, and CP-SAT decides which places there to visit and in
+    which order. The tour starts and ends at the square and may only be
+    ${BUDGET.toLocaleString("en-US")} long. Larger dots are worth more.`,
   width: 1000,
   height: 590,
   size: { min: 3, max: 18, value: 10 },

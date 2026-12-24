@@ -13,8 +13,12 @@
 // everything it prints arrives line by line. It runs in a web worker and cannot
 // touch the page. Only run code that the reader can see: never take it from a
 // link, for example. The solver (2.4 MB compressed) is downloaded with the first
-// `run` and stays loaded until something is stopped or fails.
+// `run` and stays loaded until something is stopped or fails. A page can have many
+// widgets, so only the last few keep it; the others load it again when needed.
+const LOADED = 3;
+
 export class CodeRunner {
+  static #loaded = []; // runners with a worker, the last used one at the end
   #worker;
   #reject;
 
@@ -25,6 +29,7 @@ export class CodeRunner {
       this.#worker ??= new Worker(new URL("worker.js", import.meta.url), {
         type: "module",
       });
+      this.#keep();
       // Without a message, the browser could not even load the worker's files.
       const offline =
         "CP-SAT could not be loaded. Check your connection and try again.";
@@ -46,9 +51,23 @@ export class CodeRunner {
     this.#fail(new DOMException("Stopped.", "AbortError"));
   }
 
-  #fail(error) {
+  /** Remember this runner as the last used one and unload the oldest idle ones. */
+  #keep() {
+    const others = CodeRunner.#loaded.filter((runner) => runner !== this);
+    CodeRunner.#loaded = [...others, this];
+    const idle = others.filter((runner) => !runner.#reject);
+    for (const runner of idle.slice(0, Math.max(0, others.length + 1 - LOADED)))
+      runner.#unload();
+  }
+
+  #unload() {
     this.#worker?.terminate();
     this.#worker = undefined;
+    CodeRunner.#loaded = CodeRunner.#loaded.filter((runner) => runner !== this);
+  }
+
+  #fail(error) {
+    this.#unload();
     this.#reject?.(error);
     this.#reject = undefined;
   }

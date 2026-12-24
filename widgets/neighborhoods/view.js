@@ -1,7 +1,6 @@
 // The fixed parts of the neighborhood widget, created in December 2026.
 export const VIEW = `
-  <p class="nb-title"></p>
-  <nav class="nb-row" aria-label="Problems"></nav>
+  <p class="nb-title">Improve the solution with your clicks</p>
   <p class="nb-text"></p>
   <svg role="application" tabindex="0"></svg>
   <dl class="nb-numbers"></dl>

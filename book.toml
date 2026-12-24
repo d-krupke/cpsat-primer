@@ -232,5 +232,25 @@ text = "<!-- widget: neighborhoods/knapsack -->\n\n<!-- /widget -->"
 
 [[insert]]
 chapter = "lns"
+before = "#### Example 4: Districting"
+text = "<!-- widget: neighborhoods/roster -->\n\n<!-- /widget -->"
+
+[[insert]]
+chapter = "lns"
+before = "#### Example 5: Vehicle Routing"
+text = "<!-- widget: neighborhoods/districts -->\n\n<!-- /widget -->"
+
+[[insert]]
+chapter = "lns"
+before = "#### Example 6: Tours with a Limited Length"
+text = "<!-- widget: neighborhoods/vehicles -->\n\n<!-- /widget -->"
+
+[[insert]]
+chapter = "lns"
+before = "#### Example 7: Minimum-Weight Triangulation"
+text = "<!-- widget: neighborhoods/budget -->\n\n<!-- /widget -->"
+
+[[insert]]
+chapter = "lns"
 before = "#### Multi-Armed Bandit: Exploration vs. Exploitation"
-text = "<!-- widget: neighborhoods -->\n\n<!-- /widget -->"
+text = "<!-- widget: neighborhoods/triangles -->\n\n<!-- /widget -->"

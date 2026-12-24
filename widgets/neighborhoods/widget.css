@@ -39,9 +39,6 @@
   align-items: center;
   margin-bottom: 0.6rem;
 }
-nav.nb-row {
-  gap: 0.4rem;
-}
 .neighborhoods button {
   padding: 0.3rem 0.7rem;
   border: 1px solid var(--line);
@@ -50,7 +47,7 @@ nav.nb-row {
 .neighborhoods button:hover {
   border-color: var(--link);
 }
-.neighborhoods button:is([aria-current="true"], [name="auto"]) {
+.neighborhoods button[name="auto"] {
   border-color: var(--petrol);
   background: var(--petrol);
   color: #fff;

@@ -11766,6 +11766,77 @@ and utilized ALNS to dynamically select the most effective one.
 | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
 | Animation of an Adaptive Large Neighborhood Search for the classical Traveling Salesman Problem. It uses four different neighborhood strategies which are selected randomly with a probability based on their success rate in previous iterations. If you check the logs of the latest (v9.8) version of CP-SAT, it also rates the performance of its LNS-strategies and uses the best performing strategies more often (UCB1-algorithm). |
 
+#### Example 3: Shift Rostering
+
+A shift roster states who works when. In this example, ten people cover the
+early, late, and night shifts of two weeks. Nobody may work more than five days
+in a row or start earlier than on the day before, unless there is a free day in
+between. Every shift should have the right number of people, everybody should
+work about the same number of days, and as many wishes for a free day as
+possible should be granted.
+
+There is no geometry here, but the table itself offers natural neighborhoods. We
+can reoptimize a few people on a few consecutive days, a single person for the
+whole period, or everybody on a single day. The remaining entries become
+constants in the model. A block of several people on the same days is especially
+useful because these people can swap shifts. If you free just one person, the
+others already determine how many people are missing in each shift.
+
+#### Example 4: Districting
+
+In districting, a map of small areas is divided into larger districts, for
+example for elections or sales representatives. Here, we need six connected
+districts with about the same number of people, and we want their borders to be
+as short as possible.
+
+The neighborhood consists of the areas around a point, which can all change
+their district, while the rest of the map is fixed. Only places where districts
+meet are interesting: in the middle of a district, there is nothing to improve.
+The difficult part is that the districts have to stay connected. The free areas
+can split the fixed part of a district into several pieces, so the subproblem
+has to connect these pieces again.
+
+#### Example 5: Vehicle Routing
+
+In the capacitated vehicle routing problem, several vehicles start at a depot
+and deliver goods to all customers. Each vehicle can only carry a limited
+amount, and the total length of all routes should be as short as possible.
+
+The neighborhood removes a few customers that are close to each other from their
+routes. Connections between the remaining customers are kept, and CP-SAT decides
+where to insert the removed customers again. As nearby customers often belong to
+different routes, this can move customers from one vehicle to another, and not
+just change the order within a route. The capacities still apply to the whole
+routes, so a customer can only move to a vehicle that has enough space left or
+gives away another customer.
+
+#### Example 6: Tours with a Limited Length
+
+Sometimes we cannot visit all places. In the orienteering problem, every place
+has a value, and we look for a tour of limited length that collects as much
+value as possible. This combines the knapsack problem with the TSP: we have to
+select the places and find a short tour through them.
+
+The neighborhood again consists of the places around a point, whether they are
+on the tour or not. For each of them, CP-SAT decides if the tour visits it, and
+in which order. The rest of the tour stays the same. A move that only makes the
+tour shorter does not collect anything, but it is still useful because a later
+move can spend the saved length on another place. We should therefore also
+accept such moves, for example by using the length as a second objective.
+
+#### Example 7: Minimum-Weight Triangulation
+
+A triangulation connects a set of points with edges that do not cross until
+there are only triangles left. We want the total length of the edges to be as
+small as possible, which is an NP-hard problem.
+
+The neighborhood removes some triangles that are close to each other. This
+leaves a hole, and its boundary is all that the subproblem needs to know about
+the rest of the triangulation. CP-SAT gets a Boolean variable for each triangle
+that could be used in the hole and selects the best ones that fill it. This is a
+common pattern for geometric problems: if you cut out a region, the outside only
+matters along its boundary.
+
 #### Multi-Armed Bandit: Exploration vs. Exploitation
 
 Having multiple strategies for each iteration of your Large Neighborhood Search

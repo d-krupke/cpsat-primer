@@ -47,9 +47,8 @@ const area = (points, triangles) =>
 
 export default {
   title: "Triangulation",
-  text: `Edges connect the points to triangles, at first in a random way. Click, and
-    CP-SAT removes the triangles there and fills the hole again with the shortest
-    possible edges.`,
+  text: `Click or draw a box, and CP-SAT removes the triangles there and fills the
+    hole again with the shortest possible edges.`,
   width: 1000,
   height: 560,
   size: { min: 2, max: 30, value: 14 },

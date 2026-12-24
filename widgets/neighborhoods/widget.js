@@ -1,10 +1,10 @@
 // Problems that get better with every click, created in December 2026.
 //
-// `<!-- widget: neighborhoods/roster -->` shows one problem, without a name the
-// reader can switch between those in `GALLERY`. `search.js` knows the solution and
-// explains what a problem is, `stage.js` draws it, and `code/` has what CP-SAT
-// runs for a move; this file connects them. To add a problem, write
-// `problems/<name>.js` and `code/<name>.js` and add its name below.
+// `<!-- widget: neighborhoods/roster -->` shows the problem `roster`; the chapter
+// introduces it. `search.js` knows the solution and explains what a problem is,
+// `stage.js` draws it, and `code/` has what CP-SAT runs for a move; this file
+// connects them. To add a problem, write `problems/<name>.js` and `code/<name>.js`,
+// add its name below, and put its marker into a chapter with `book.toml`.
 import { CodeRunner } from "../cpsat/client.js";
 import { createEditor } from "../cpsat/editor.js";
 import { duration, element } from "../cpsat/html.js";
@@ -21,8 +21,7 @@ import { createStage } from "./stage.js";
 import { describe, VIEW } from "./view.js";
 
 const PROBLEMS = { roster, districts, vehicles, budget, triangles, knapsack };
-const GALLERY = ["roster", "districts", "vehicles", "budget", "triangles"];
-const SEED = 5; // everybody starts with the same problems
+const SEED = 5; // everybody starts with the same problem
 const PAUSE = 160; // milliseconds to see what the next automatic move changes
 const BOX = 12; // a shorter way of the pointer is a click
 const WARM_UP = `import { CpModel, CpSolver } from "cpsat";
@@ -39,15 +38,13 @@ async function load(name) {
 }
 
 export async function mount(root) {
-  const only = root.dataset.argument;
-  const names = only ? [only] : GALLERY;
-  const [editor, , ...originals] = await Promise.all([
-    createEditor("Code of a move", () => (codes[current] = editor.code)),
+  const name = root.dataset.argument;
+  const problem = PROBLEMS[name];
+  const [original, editor] = await Promise.all([
+    load(name),
+    createEditor("Code of a move", () => {}),
     loadStyle(new URL("widget.css", import.meta.url)),
-    ...names.map(load),
   ]);
-  const original = Object.fromEntries(names.map((n, i) => [n, originals[i]]));
-  const codes = { ...original }; // with the changes of the reader
   const view = element("div", "neighborhoods", VIEW);
   const find = (selector) => view.querySelector(selector);
   const button = (name) => find(`button[name=${name}]`);
@@ -58,7 +55,6 @@ export async function mount(root) {
 
   const stage = createStage(svg);
   const runner = new CodeRunner();
-  let current; // name of the problem
   let search;
   let seed = SEED;
   let isBusy = false;
@@ -70,34 +66,8 @@ export async function mount(root) {
   let corner; // where the reader began to draw a box
   let waiting; // what the reader chose during a move
 
-  function open(name) {
-    current = name;
-    const { title, text, size } = PROBLEMS[name];
-    for (const tab of view.querySelectorAll("nav button"))
-      tab.setAttribute("aria-current", tab.name === name);
-    find(".nb-title").textContent = only
-      ? `${title}: improve it with your clicks`
-      : "More problems to improve with your clicks";
-    find(".nb-text").textContent = text;
-    svg.setAttribute(
-      "aria-label",
-      `${title}. Arrow keys choose a place, space improves the solution there.`,
-    );
-    for (const key of ["min", "max", "value"]) slider[key] = size[key];
-    editor.code = codes[name];
-    output.hidden = true;
-    restart();
-    const given = Object.keys(search.problem.data(search.state, []));
-    find(".nb-given").innerHTML = `It gets ${given
-      .map((n) => `<code>${n}</code>`)
-      .join(", ")} as constants.
-      Your next move uses your changes. Lines that it prints before the answer
-      appear below.`;
-  }
-
   function restart() {
     stop();
-    const problem = PROBLEMS[current];
     search = new Search(problem, seed, slider.valueAsNumber);
     stage.reset(problem, search.state);
     point(undefined);
@@ -173,14 +143,14 @@ export async function mount(root) {
       svg.classList.remove("solving");
       stage.mark([]);
       if (!isShown && result.isChanged) stage.destroy(free, place);
-      await stage.build(own.problem, own.state);
+      await stage.build(problem, own.state);
       return true;
     } catch (error) {
       if (own === search) {
         isBusy = false;
         svg.classList.remove("solving");
         status.textContent = `The move did not work: ${error.message}`;
-        stage.build(own.problem, own.state);
+        stage.build(problem, own.state);
       }
       return false;
     } finally {
@@ -271,7 +241,7 @@ export async function mount(root) {
     });
   svg.addEventListener("keydown", (event) => {
     if (event.ctrlKey || event.altKey || event.metaKey) return;
-    const { width, height } = search.problem;
+    const { width, height } = problem;
     const from = pointed ?? [width / 2, height / 2];
     if (event.key.startsWith("Arrow")) {
       setAutomatic(false);
@@ -297,21 +267,25 @@ export async function mount(root) {
     restart();
   });
   button("reset").addEventListener("click", () => {
-    editor.code = codes[current] = original[current];
+    editor.code = original;
   });
   slider.addEventListener("input", () => {
     search.resize(slider.valueAsNumber);
     showNumbers();
   });
-  for (const name of names) {
-    const tab = element("button", "");
-    [tab.type, tab.name] = ["button", name];
-    tab.textContent = PROBLEMS[name].title;
-    tab.addEventListener("click", () => {
-      if (name !== current) open(name);
-    });
-    find("nav").append(tab);
-  }
-  find("nav").hidden = Boolean(only);
-  open(names[0]);
+
+  find(".nb-text").textContent = problem.text;
+  svg.setAttribute(
+    "aria-label",
+    `${problem.title}. Arrow keys choose a place, space improves the solution there.`,
+  );
+  for (const key of ["min", "max", "value"]) slider[key] = problem.size[key];
+  editor.code = original;
+  restart();
+  const given = Object.keys(problem.data(search.state, []));
+  find(".nb-given").innerHTML = `It gets ${given
+    .map((n) => `<code>${n}</code>`)
+    .join(", ")} as constants.
+    Your next move uses your changes. Lines that it prints before the answer
+    appear below.`;
 }
