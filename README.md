@@ -11708,7 +11708,7 @@ When looking into the logs of CP-SAT, you may notice that it uses LNS itself to
 find better solutions.
 
 ```
-8 incomplete subsolvers: [feasibility_pump, graph_arc_lns, graph_cst_lns, graph_dec_lns, graph_var_lns, rins/rens, rnd_cst_lns, rnd_var_lns]
+9 interleaved subsolvers: [feasibility_pump, graph_arc_lns, graph_cst_lns, graph_dec_lns, graph_var_lns, ls, rins/rens, rnd_cst_lns, rnd_var_lns]
 ```
 
 Why does it then not suffice to just run CP-SAT if it already solves the problem
@@ -11922,34 +11922,33 @@ the Upper Confidence Bound (UCB1) algorithm. I wanted to highlight this dilemma
 to make you aware that many experts have already tackled it and developed
 sophisticated strategies.
 
-CP-SAT has the same problem because it also has several LNS strategies. In older
-versions, it scheduled them using a simple round-robin method, as reflected by
-their equal number of calls in the following log. Whenever a worker thread
-finishes its work, it will execute an iteration with the next strategy in the
-list, leading to a fair distribution of calls. Newer versions (we checked
-version 9.15) balance the time spent on each strategy instead of the number of
-calls, but they still do not prefer the successful ones.
+CP-SAT has the same problem because it also has several LNS strategies. It
+solves it in a simple way: whenever a worker is free, it continues with the
+strategy that has used the least time so far. The following log is from a TSP
+with 250 cities. Each strategy got between 9.3 and 9.6 seconds, so those with
+quick subproblems were called more often.
 
 ```
 LNS stats                Improv/Calls  Closed  Difficulty  TimeLimit
-       'graph_arc_lns':          5/65     49%        0.26       0.10
-       'graph_cst_lns':          4/65     54%        0.47       0.10
-       'graph_dec_lns':          3/65     49%        0.26       0.10
-       'graph_var_lns':          4/66     55%        0.56       0.10
-           'rins/rens':         23/66     39%        0.03       0.10
-         'rnd_cst_lns':         12/66     50%        0.19       0.10
-         'rnd_var_lns':          6/66     52%        0.36       0.10
-    'routing_path_lns':         41/65     48%        0.10       0.10
-  'routing_random_lns':         24/65     52%        0.26       0.10
+       'graph_arc_lns':          1/79     54%    6.62e-01       0.10
+       'graph_cst_lns':          0/82     54%    6.34e-01       0.10
+       'graph_dec_lns':          0/77     52%    4.85e-01       0.10
+       'graph_var_lns':          1/78     54%    6.43e-01       0.10
+           'rins/rens':         17/57     40%    8.73e-02       0.10
+         'rnd_cst_lns':          1/87     53%    3.66e-01       0.10
+         'rnd_var_lns':          1/75     53%    6.04e-01       0.10
+    'routing_path_lns':         12/38     50%    6.31e-01       0.10
+  'routing_random_lns':         10/37     54%    8.14e-01       0.10
 ```
 
-In this case, we can see that the `'routing_path_lns'` strategy was the most
-successful, improving the incumbent solution 41 times out of 65 calls. There
-might be room for performance improvements by employing a more advanced strategy
-selection algorithm. However, it is important to recognize the relatively low
-number of calls to each strategy in combination with diminishing and noisy
-returns. If you only have a few iterations, a more advanced algorithm may not
-have enough data to make reliable decisions.
+The success of a strategy plays no role in this choice. Here, `'rins/rens'` and
+the two routing strategies found 39 of the 43 improvements, but the other six
+strategies still got two thirds of the time. There might be room for performance
+improvements by employing a more advanced strategy selection algorithm. However,
+it is important to recognize the relatively low number of calls to each strategy
+in combination with diminishing and noisy returns. If you only have a few
+iterations, a more advanced algorithm may not have enough data to make reliable
+decisions.
 
 The log also shows how CP-SAT chooses the size of its neighborhoods.
 `Difficulty` is roughly the share of the problem that is free, and `Closed` is
