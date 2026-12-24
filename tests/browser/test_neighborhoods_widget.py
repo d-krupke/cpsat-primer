@@ -8,7 +8,7 @@ from contextlib import contextmanager
 
 import pytest
 
-PROBLEMS = ["knapsack", "roster", "districts", "vehicles", "budget", "triangles"]
+PROBLEMS = ["knapsack", "vehicles", "roster", "triangles", "districts", "budget"]
 MOVING = ".neighborhoods :is(.old, .new, .solving)"
 KEYS = """svg => svg.innerHTML.replace(/ (style|class)="[^"]*"/g, "")
   .split("><").sort().join()"""

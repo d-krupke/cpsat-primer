@@ -11538,48 +11538,7 @@ to use CP-SAT, you can stick with it to solve big problems without adding
 unnecessary complications. Even better? This technique, called Large
 Neighborhood Search, often outperforms all other approaches.
 
-### What Sets Large Neighborhood Search Apart?
-
-Many traditional methods generate several "neighbor" options around an existing
-solution and pick the best one. However, making each neighbor solution takes
-time, limiting how many you can examine.
-
-Large Neighborhood Search (LNS) offers a more efficient approach. Instead of
-generating neighbors one by one, LNS formulates a "mini-problem" that modifies
-parts of the current solution. This often involves randomly selecting some
-variables, resetting them, and using CP-SAT (or a similar tool) to find the
-optimal new values within the context of the remaining solution. This method,
-known as "destroy and repair," allows for a broader exploration of neighbor
-solutions without constructing each one individually.
-
-Moreover, LNS can easily be mixed with other methods like genetic algorithms. If
-you are already using a genetic algorithm, you could supercharge it by applying
-CP-SAT to find the best possible crossover of two or more existing solutions. It
-is like genetic engineering, but without any ethical worries!
-
-When looking into the logs of CP-SAT, you may notice that it uses LNS itself to
-find better solutions.
-
-```
-8 incomplete subsolvers: [feasibility_pump, graph_arc_lns, graph_cst_lns, graph_dec_lns, graph_var_lns, rins/rens, rnd_cst_lns, rnd_var_lns]
-```
-
-Why does it not suffice to just run CP-SAT if it already solves the problem with
-LNS? The reason is that CP-SAT has to be relatively problem-agnostic. It has no
-way of knowing the structure of your problem and thus cannot use this
-information to improve the search. You on the other hand know a lot about your
-problem and can use this knowledge to implement a more efficient version.
-
-**Literature:**
-
-- General Paper on LNS-variants:
-  [Pisinger and Ropke - 2010](https://backend.orbit.dtu.dk/ws/portalfiles/portal/5293785/Pisinger.pdf)
-- A generic variant (RINS), that is also used by CP-SAT:
-  [Danna et al. 2005](https://link.springer.com/article/10.1007/s10107-004-0518-7)
-
-We will now look into some examples to see this approach in action.
-
-#### Example 1: Knapsack
+### A First Example: Knapsack
 
 You are given a knapsack that can carry a certain weight limit $C$, and you have
 various items $I$ you can put into it. Each item $i\in I$ has a weight $w_i$ and
@@ -11718,7 +11677,36 @@ solutions and CP-SAT ability to prune large parts of the search space.
 - New solution of value 560:
   $\\{I_{5}, I_{7}, I_{8}, I_{12}, I_{15}, I_{20}, I_{37}, I_{47}, I_{50}, I_{75}, I_{84}\\}$
 
-#### Example 2: Different Neighborhoods for the Traveling Salesman Problem
+### What Sets Large Neighborhood Search Apart?
+
+Many traditional methods generate several "neighbor" options around an existing
+solution and pick the best one. However, making each neighbor solution takes
+time, limiting how many you can examine.
+
+Large Neighborhood Search (LNS) offers a more efficient approach. Instead of
+generating neighbors one by one, LNS formulates a "mini-problem" that modifies
+parts of the current solution. This often involves randomly selecting some
+variables, resetting them, and using CP-SAT (or a similar tool) to find the
+optimal new values within the context of the remaining solution. This method,
+known as "destroy and repair," allows for a broader exploration of neighbor
+solutions without constructing each one individually.
+
+When looking into the logs of CP-SAT, you may notice that it uses LNS itself to
+find better solutions.
+
+```
+8 incomplete subsolvers: [feasibility_pump, graph_arc_lns, graph_cst_lns, graph_dec_lns, graph_var_lns, rins/rens, rnd_cst_lns, rnd_var_lns]
+```
+
+Why does it not suffice to just run CP-SAT if it already solves the problem with
+LNS? The reason is that CP-SAT has to be relatively problem-agnostic. It has no
+way of knowing the structure of your problem and thus cannot use this
+information to improve the search. You on the other hand know a lot about your
+problem and can use this knowledge to implement a more efficient version.
+
+### What Belongs Together?
+
+#### Near in Space: The Traveling Salesman Problem
 
 Simply removing a portion of the solution and then trying to fix it is not the
 most effective approach. In this section, we will explore various neighborhoods
@@ -11726,6 +11714,92 @@ for the Traveling Salesman Problem (TSP). The geometry of TSP not only permits
 advantageous neighborhoods but also offers visually appealing representations.
 When you have several neighborhood strategies, they can be dynamically
 integrated using an Adaptive Large Neighborhood Search (ALNS).
+
+#### Several Tours at Once: Vehicle Routing
+
+In the capacitated vehicle routing problem, several vehicles start at a depot
+and deliver goods to all customers. Each vehicle can only carry a limited
+amount, and the total length of all routes should be as short as possible.
+
+The neighborhood removes a few customers that are close to each other from their
+routes. Connections between the remaining customers are kept, and CP-SAT decides
+where to insert the removed customers again. As nearby customers often belong to
+different routes, this can move customers from one vehicle to another, and not
+just change the order within a route. The capacities still apply to the whole
+routes, so a customer can only move to a vehicle that has enough space left or
+gives away another customer.
+
+#### Near in a Table: Shift Rostering
+
+A shift roster states who works when. In this example, ten people cover the
+early, late, and night shifts of two weeks. Nobody may work more than five days
+in a row or start earlier than on the day before, unless there is a free day in
+between. Every shift should have the right number of people, everybody should
+work about the same number of days, and as many wishes for a free day as
+possible should be granted.
+
+There is no geometry here, but the table itself offers natural neighborhoods. We
+can reoptimize a few people on a few consecutive days, a single person for the
+whole period, or everybody on a single day. The remaining entries become
+constants in the model. A block of several people on the same days is especially
+useful because these people can swap shifts. If you free just one person, the
+others already determine how many people are missing in each shift.
+
+### What Does the Subproblem Need to Know?
+
+#### Only the Boundary: Triangulation
+
+A triangulation connects a set of points with edges that do not cross until
+there are only triangles left. We want the total length of the edges to be as
+small as possible, which is an NP-hard problem.
+
+The neighborhood removes some triangles that are close to each other. This
+leaves a hole, and its boundary is all that the subproblem needs to know about
+the rest of the triangulation. CP-SAT gets a Boolean variable for each triangle
+that could be used in the hole and selects the best ones that fill it. This is a
+common pattern for geometric problems: if you cut out a region, the outside only
+matters along its boundary.
+
+#### More Than the Boundary: Districting
+
+In districting, a map of small areas is divided into larger districts, for
+example for elections or sales representatives. Here, we need six connected
+districts with about the same number of people, and we want their borders to be
+as short as possible.
+
+The neighborhood consists of the areas around a point, which can all change
+their district, while the rest of the map is fixed. Only places where districts
+meet are interesting: in the middle of a district, there is nothing to improve.
+The difficult part is that the districts have to stay connected. The free areas
+can split the fixed part of a district into several pieces, so the subproblem
+has to connect these pieces again.
+
+### How Large Should a Move Be?
+
+How can you determine the appropriate size of a region to select? You have two
+main options: conduct preliminary experiments or adjust the size adaptively
+during the search. Simply allocate a time limit for each iteration. If the
+solver does not optimize within that timeframe, decrease the region size.
+Conversely, if it does, increase the size. Utilizing exponential factors will
+help the size swiftly converge to its optimal dimension. However, it's essential
+to note that this method assumes subproblems are of comparable difficulty and
+may necessitate additional conditions.
+
+#### Moves That Pay Off Later: Tours with a Limited Length
+
+Sometimes we cannot visit all places. In the orienteering problem, every place
+has a value, and we look for a tour of limited length that collects as much
+value as possible. This combines the knapsack problem with the TSP: we have to
+select the places and find a short tour through them.
+
+The neighborhood again consists of the places around a point, whether they are
+on the tour or not. For each of them, CP-SAT decides if the tour visits it, and
+in which order. The rest of the tour stays the same. A move that only makes the
+tour shorter does not collect anything, but it is still useful because a later
+move can spend the saved length on another place. We should therefore also
+accept such moves, for example by using the length as a second objective.
+
+### Combining Several Neighborhoods
 
 The [image](#fig-lns-coverage) illustrates an optimization process for a tour
 that needs to traverse the green areas, factoring in turn costs, within an
@@ -11742,15 +11816,6 @@ list, preventing it from being chosen again.
 | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
 | Large Neighbordhood Search for Coverage Path Planning by repeatedly selecting a geometric region (red) and optimizing the tour within it. The red parts of the tour highlight the changes in the iteration. Read from left to right, and from up to down. |
 
-How can you determine the appropriate size of a region to select? You have two
-main options: conduct preliminary experiments or adjust the size adaptively
-during the search. Simply allocate a time limit for each iteration. If the
-solver does not optimize within that timeframe, decrease the region size.
-Conversely, if it does, increase the size. Utilizing exponential factors will
-help the size swiftly converge to its optimal dimension. However, it's essential
-to note that this method assumes subproblems are of comparable difficulty and
-may necessitate additional conditions.
-
 For the Euclidean TSP, as opposed to a mesh, optimizing regions is not
 straightforward. Multiple effective strategies exist, such as employing a
 segment from the previous tour rather than a geometric region. By implementing
@@ -11765,77 +11830,6 @@ and utilized ALNS to dynamically select the most effective one.
 |                                                                                                                                                                         ![ALNS TSP](https://github.com/d-krupke/cpsat-primer/blob/main/images/alns_tsp_compr.gif)                                                                                                                                                                         |
 | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
 | Animation of an Adaptive Large Neighborhood Search for the classical Traveling Salesman Problem. It uses four different neighborhood strategies which are selected randomly with a probability based on their success rate in previous iterations. If you check the logs of the latest (v9.8) version of CP-SAT, it also rates the performance of its LNS-strategies and uses the best performing strategies more often (UCB1-algorithm). |
-
-#### Example 3: Shift Rostering
-
-A shift roster states who works when. In this example, ten people cover the
-early, late, and night shifts of two weeks. Nobody may work more than five days
-in a row or start earlier than on the day before, unless there is a free day in
-between. Every shift should have the right number of people, everybody should
-work about the same number of days, and as many wishes for a free day as
-possible should be granted.
-
-There is no geometry here, but the table itself offers natural neighborhoods. We
-can reoptimize a few people on a few consecutive days, a single person for the
-whole period, or everybody on a single day. The remaining entries become
-constants in the model. A block of several people on the same days is especially
-useful because these people can swap shifts. If you free just one person, the
-others already determine how many people are missing in each shift.
-
-#### Example 4: Districting
-
-In districting, a map of small areas is divided into larger districts, for
-example for elections or sales representatives. Here, we need six connected
-districts with about the same number of people, and we want their borders to be
-as short as possible.
-
-The neighborhood consists of the areas around a point, which can all change
-their district, while the rest of the map is fixed. Only places where districts
-meet are interesting: in the middle of a district, there is nothing to improve.
-The difficult part is that the districts have to stay connected. The free areas
-can split the fixed part of a district into several pieces, so the subproblem
-has to connect these pieces again.
-
-#### Example 5: Vehicle Routing
-
-In the capacitated vehicle routing problem, several vehicles start at a depot
-and deliver goods to all customers. Each vehicle can only carry a limited
-amount, and the total length of all routes should be as short as possible.
-
-The neighborhood removes a few customers that are close to each other from their
-routes. Connections between the remaining customers are kept, and CP-SAT decides
-where to insert the removed customers again. As nearby customers often belong to
-different routes, this can move customers from one vehicle to another, and not
-just change the order within a route. The capacities still apply to the whole
-routes, so a customer can only move to a vehicle that has enough space left or
-gives away another customer.
-
-#### Example 6: Tours with a Limited Length
-
-Sometimes we cannot visit all places. In the orienteering problem, every place
-has a value, and we look for a tour of limited length that collects as much
-value as possible. This combines the knapsack problem with the TSP: we have to
-select the places and find a short tour through them.
-
-The neighborhood again consists of the places around a point, whether they are
-on the tour or not. For each of them, CP-SAT decides if the tour visits it, and
-in which order. The rest of the tour stays the same. A move that only makes the
-tour shorter does not collect anything, but it is still useful because a later
-move can spend the saved length on another place. We should therefore also
-accept such moves, for example by using the length as a second objective.
-
-#### Example 7: Minimum-Weight Triangulation
-
-A triangulation connects a set of points with edges that do not cross until
-there are only triangles left. We want the total length of the edges to be as
-small as possible, which is an NP-hard problem.
-
-The neighborhood removes some triangles that are close to each other. This
-leaves a hole, and its boundary is all that the subproblem needs to know about
-the rest of the triangulation. CP-SAT gets a Boolean variable for each triangle
-that could be used in the hole and selects the best ones that fill it. This is a
-common pattern for geometric problems: if you cut out a region, the outside only
-matters along its boundary.
 
 #### Multi-Armed Bandit: Exploration vs. Exploitation
 
@@ -11895,6 +11889,22 @@ LNS stats                Improv/Calls  Closed  Difficulty  TimeLimit
 > new one, automatically favoring strategies that yield progress. To avoid
 > fixation on a slowly converging method, optionally enforce a switch after a
 > predetermined number of iterations.
+
+### Building Your Own
+
+Moreover, LNS can easily be mixed with other methods like genetic algorithms. If
+you are already using a genetic algorithm, you could supercharge it by applying
+CP-SAT to find the best possible crossover of two or more existing solutions. It
+is like genetic engineering, but without any ethical worries!
+
+**Literature:**
+
+- General Paper on LNS-variants:
+  [Pisinger and Ropke - 2010](https://backend.orbit.dtu.dk/ws/portalfiles/portal/5293785/Pisinger.pdf)
+- A generic variant (RINS), that is also used by CP-SAT:
+  [Danna et al. 2005](https://link.springer.com/article/10.1007/s10107-004-0518-7)
+
+We will now look into some examples to see this approach in action.
 
 <!-- This file was generated by the `.scripts/build.py` script. Do not edit it manually. -->
 <!-- ./chapters/mathopt.md -->

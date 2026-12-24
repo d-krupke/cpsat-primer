@@ -219,38 +219,38 @@ chapter = "parameters"
 before = "This produces the following output:"
 text = "<!-- /widget -->"
 
-# Readers click on a tour, see `widgets/lns/widget.js`.
+# Readers click on a solution, see `widgets/lns/` and `widgets/neighborhoods/`.
 [[insert]]
 chapter = "lns"
-before = "For the Euclidean TSP, as opposed to a mesh"
-text = "<!-- widget: lns -->\n\n<!-- /widget -->"
-
-[[insert]]
-chapter = "lns"
-before = "#### Example 2: Different Neighborhoods for the Traveling Salesman Problem"
+before = "### What Sets Large Neighborhood Search Apart?"
 text = "<!-- widget: neighborhoods/knapsack -->\n\n<!-- /widget -->"
 
 [[insert]]
 chapter = "lns"
-before = "#### Example 4: Districting"
-text = "<!-- widget: neighborhoods/roster -->\n\n<!-- /widget -->"
+before = "#### Several Tours at Once: Vehicle Routing"
+text = "<!-- widget: lns -->\n\n<!-- /widget -->"
 
 [[insert]]
 chapter = "lns"
-before = "#### Example 5: Vehicle Routing"
-text = "<!-- widget: neighborhoods/districts -->\n\n<!-- /widget -->"
-
-[[insert]]
-chapter = "lns"
-before = "#### Example 6: Tours with a Limited Length"
+before = "#### Near in a Table: Shift Rostering"
 text = "<!-- widget: neighborhoods/vehicles -->\n\n<!-- /widget -->"
 
 [[insert]]
 chapter = "lns"
-before = "#### Example 7: Minimum-Weight Triangulation"
-text = "<!-- widget: neighborhoods/budget -->\n\n<!-- /widget -->"
+before = "### What Does the Subproblem Need to Know?"
+text = "<!-- widget: neighborhoods/roster -->\n\n<!-- /widget -->"
 
 [[insert]]
 chapter = "lns"
-before = "#### Multi-Armed Bandit: Exploration vs. Exploitation"
+before = "#### More Than the Boundary: Districting"
 text = "<!-- widget: neighborhoods/triangles -->\n\n<!-- /widget -->"
+
+[[insert]]
+chapter = "lns"
+before = "### How Large Should a Move Be?"
+text = "<!-- widget: neighborhoods/districts -->\n\n<!-- /widget -->"
+
+[[insert]]
+chapter = "lns"
+before = "### Combining Several Neighborhoods"
+text = "<!-- widget: neighborhoods/budget -->\n\n<!-- /widget -->"
