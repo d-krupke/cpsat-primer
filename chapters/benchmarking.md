@@ -359,10 +359,11 @@ Changelog:
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+from matplotlib.axes import Axes
 
 
 def plot_performance_scatter(
-    ax,
+    ax: Axes,
     baseline: pd.Series,
     new_values: pd.Series,
     lower_is_better: bool = True,
@@ -815,14 +816,14 @@ def plot_performance_profile(
         if comparison == "relative":
             # integrate ρ(τ) w.r.t. log(τ)
             log_x = np.log(all_x)
-            areas = {}
+            areas: dict[str, float] = {}
             for strat in profile.columns:
                 y = profile[strat].astype(float).values
                 areas[strat] = np.trapezoid(y, x=log_x)
             best_solver = max(areas, key=areas.get)
         else:
             # integrate ρ(Δ) w.r.t. Δ
-            areas = {}
+            areas: dict[str, float] = {}
             for strat in profile.columns:
                 y = profile[strat].astype(float).values
                 areas[strat] = np.trapezoid(y, x=all_x)

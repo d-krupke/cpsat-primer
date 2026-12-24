@@ -117,3 +117,22 @@ def test_full_code_runs(name: str, tmp_path):
         env={**os.environ, "MPLBACKEND": "agg"},
     )
     assert result.returncode == 0, result.stderr
+
+
+def test_arguments_have_type_hints():
+    """Without them, the cards on the website could not tell what is passed."""
+    untyped = []
+    for chapter in load_book(load_config()).built:
+        for token in python_blocks(chapter):
+            try:
+                tree = ast.parse(token.content)
+            except SyntaxError:  # a fragment with placeholders
+                continue
+            untyped += [
+                f"{chapter.info.path}: {node.name}({arg.arg})"
+                for node in ast.walk(tree)
+                if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))
+                for arg in [*node.args.args, *node.args.kwonlyargs]
+                if arg.annotation is None and arg.arg not in ("self", "cls")
+            ]
+    assert untyped == []

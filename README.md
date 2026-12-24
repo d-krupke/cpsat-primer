@@ -2100,12 +2100,12 @@ class CvrpMultiCircuit:
         for i, j, var in arcs:
             if j == 0:
                 continue
-            demand = graph.nodes[self.vertices[j]].get(demand_label, 0)
+            demand: int = graph.nodes[self.vertices[j]].get(demand_label, 0)
             self.model.add(
                 self.cap_vars[j] >= self.cap_vars[i] + demand
             ).only_enforce_if(var)
 
-    def is_arc_used(self, u, v) -> cp_model.BoolVarT:
+    def is_arc_used(self, u: Hashable, v: Hashable) -> cp_model.BoolVarT:
         return self.arc_vars[(self.index[u], self.index[v])]
 
     def weight(self, label: str = "weight") -> cp_model.LinearExprT:
@@ -2117,7 +2117,7 @@ class CvrpMultiCircuit:
     def minimize_weight(self, label: str = "weight"):
         self.model.minimize(self.weight(label=label))
 
-    def extract_tours(self, solver: cp_model.CpSolver) -> list[list]:
+    def extract_tours(self, solver: cp_model.CpSolver) -> list[list[Hashable]]:
         # Build directed graph of selected arcs
         dg = nx.DiGraph(
             [
@@ -2129,7 +2129,8 @@ class CvrpMultiCircuit:
 
         # Eulerian circuit and split at depot
         euler = nx.eulerian_circuit(dg, source=self.depot)
-        tours, curr = [], [self.depot]
+        tours: list[list[Hashable]] = []
+        curr = [self.depot]
         for u, v in euler:
             curr.append(v)
             if v == self.depot:
@@ -2397,11 +2398,11 @@ from collections import namedtuple
 
 
 # Convert time to index and back
-def t_to_idx(hour, minute):
+def t_to_idx(hour: int, minute: int) -> int:
     return (hour - 8) * 12 + minute // 5
 
 
-def idx_to_t(time_idx):
+def idx_to_t(time_idx: int) -> str:
     hour = 8 + time_idx // 12
     minute = (time_idx % 12) * 5
     return f"{hour}:{minute:02d}"
@@ -3548,7 +3549,7 @@ solver = cp_model.CpSolver()
 
 ```python
 class MySolutionCallback(cp_model.CpSolverSolutionCallback):
-    def __init__(self, data):
+    def __init__(self, data: object):
         cp_model.CpSolverSolutionCallback.__init__(self)
         self.data = data  # Store data in the callback.
 
@@ -3601,7 +3602,7 @@ access the solver object.
 solver = cp_model.CpSolver()
 
 
-def bound_callback(bound):
+def bound_callback(bound: float) -> None:
     print(f"New bound: {bound}")
     if bound > 100:
         solver.stop_search()
@@ -3618,10 +3619,10 @@ callback outside the local scope, providing greater flexibility.
 
 ```python
 class BoundCallback:
-    def __init__(self, solver) -> None:
+    def __init__(self, solver: cp_model.CpSolver) -> None:
         self.solver = solver
 
-    def __call__(self, bound):
+    def __call__(self, bound: float) -> None:
         print(f"New bound: {bound}")
         if bound > 200:
             print("Abort search due to bound")
@@ -6052,7 +6053,7 @@ class _CombiVariables:
     def __getitem__(self, item_pair: Tuple[int, int]) -> cp_model.IntVar:
         i, j = sorted(item_pair)
         if (i, j) not in self.bonus_vars:
-            var = self.model.NewBoolVar(f"bonus_{i}_{j}")
+            var: cp_model.IntVar = self.model.NewBoolVar(f"bonus_{i}_{j}")
             self.model.add(
                 self.item_vars.packs_item(i) + self.item_vars.packs_item(j) >= 2 * var
             )
@@ -6487,7 +6488,13 @@ implementation similar to the following:
 
 ```python
 class FacilityLocationModel:
-    def __init__(self, F, C, f, c):
+    def __init__(
+        self,
+        F: list[int],
+        C: list[int],
+        f: dict[int, int],
+        c: dict[int, dict[int, int]],
+    ):
         self.F, self.C, self.f, self.c = F, C, f, c
         self.model = cp_model.CpModel()
 
@@ -7100,7 +7107,12 @@ have a clean specification of what a valid and good solution looks like.
 """
 
 from collections import defaultdict
-from .data_schema import NurseRosteringInstance, NurseRosteringSolution
+from .data_schema import (
+    NurseRosteringInstance,
+    NurseRosteringSolution,
+    NurseUid,
+    Shift,
+)
 
 
 def assert_consistent_uids(
@@ -7159,7 +7171,7 @@ def assert_min_time_between_shifts(
     Assert that nurses are not assigned to shifts too close together.
     """
     shifts_by_uid = {s.uid: s for s in instance.shifts}
-    nurse_to_shifts = defaultdict(list)
+    nurse_to_shifts: defaultdict[NurseUid, list[Shift]] = defaultdict(list)
     for shift_uid, nurse_uids in solution.nurses_at_shifts.items():
         for nurse_uid in nurse_uids:
             nurse_to_shifts[nurse_uid].append(shifts_by_uid[shift_uid])
@@ -7789,7 +7801,12 @@ class MinTimeBetweenShifts(ShiftAssignmentModule):
                 )
                 model.add(no_colliding_selected).only_enforce_if(shift_i_selected)
 
-    def build(self, instance, model, nurse_shift_vars):
+    def build(
+        self,
+        instance: NurseRosteringInstance,
+        model: cp_model.CpModel,
+        nurse_shift_vars: list[NurseDecisionVars],
+    ) -> cp_model.LinearExprT:
         """
         Enforce minimum rest time between any two shifts for a nurse.
         """
@@ -8026,7 +8043,12 @@ extracting the solution.
 ```python
 from ortools.sat.python import cp_model
 from .nurse_vars import NurseDecisionVars
-from .data_schema import NurseRosteringInstance, NurseRosteringSolution
+from .data_schema import (
+    NurseRosteringInstance,
+    NurseRosteringSolution,
+    NurseUid,
+    ShiftUid,
+)
 from .modules import (
     ShiftAssignmentModule,
     NoBlockedShiftsModule,
@@ -8084,7 +8106,7 @@ class NurseRosteringModel:
         elif status not in (cp_model.OPTIMAL, cp_model.FEASIBLE):
             raise ValueError("Solver failed to find a feasible solution.")
 
-        nurses_at_shifts = {}
+        nurses_at_shifts: dict[ShiftUid, list[NurseUid]] = {}
         for nurse_model in self.nurse_vars:
             for shift_uid in nurse_model.extract(solver):
                 nurses_at_shifts.setdefault(shift_uid, []).append(nurse_model.nurse.uid)
@@ -8358,7 +8380,7 @@ from collections import Counter
 from hypothesis import given, strategies as st
 
 @given(st.lists(st.integers()))
-def test_sort_properties(xs):
+def test_sort_properties(xs: list[int]):
     sorted_xs = sorted(xs)
 
     # Property 1: Sorting does not change the length
@@ -8498,8 +8520,8 @@ false infeasibilities but suffices for this illustrative example.
 ```python
 from datetime import datetime, timedelta
 from hypothesis import given, strategies as st
-from hypothesis.strategies import composite
-from nurserostering.data_schema import NurseRosteringInstance, Shift, Nurse
+from hypothesis.strategies import DrawFn, SearchStrategy, composite
+from nurserostering.data_schema import NurseRosteringInstance, Nurse, Shift, ShiftUid
 from nurserostering.solver import NurseRosteringModel
 from nurserostering.validation import assert_solution_is_feasible
 
@@ -8513,7 +8535,7 @@ _dt_jan_2025 = st.datetimes(
 )
 
 @composite
-def shift_strategy(draw):
+def shift_strategy(draw: DrawFn) -> Shift:
     """
     Build a Shift with end_time > start_time.
     """
@@ -8535,7 +8557,9 @@ def shift_strategy(draw):
         demand=demand,
     )
 
-def _subset_of_uids(shift_uids, max_size=5):
+def _subset_of_uids(
+    shift_uids: list[ShiftUid], max_size: int = 5
+) -> SearchStrategy[set[ShiftUid]]:
     """
     Produce a strategy for a set subset of the given shift_uids.
     """
@@ -8546,7 +8570,7 @@ def _subset_of_uids(shift_uids, max_size=5):
     )
 
 @composite
-def nurse_strategy(draw, shift_uids):
+def nurse_strategy(draw: DrawFn, shift_uids: list[ShiftUid]) -> Nurse:
     """
     Build a Nurse whose preferred/blocked sets are subsets of the provided shift_uids.
     """
@@ -8570,7 +8594,7 @@ def nurse_strategy(draw, shift_uids):
     )
 
 @composite
-def instance_strategy(draw):
+def instance_strategy(draw: DrawFn) -> NurseRosteringInstance:
     """
     Build a NurseRosteringInstance that passes all schema validators:
     - Unique nurse/shift UIDs (handled by defaults).
@@ -8579,14 +8603,16 @@ def instance_strategy(draw):
     """
     # Make and sort shifts by start_time
     num_shifts = draw(st.integers(min_value=10, max_value=20))
-    shifts = [draw(shift_strategy()) for _ in range(num_shifts)]
+    shifts: list[Shift] = [draw(shift_strategy()) for _ in range(num_shifts)]
     shifts.sort(key=lambda s: s.start_time)
 
     shift_uids = [s.uid for s in shifts]
 
     # Build nurses referencing these shift_uids
     num_nurses = draw(st.integers(min_value=5, max_value=10))
-    nurses = [draw(nurse_strategy(shift_uids)) for _ in range(num_nurses)]
+    nurses: list[Nurse] = [
+        draw(nurse_strategy(shift_uids)) for _ in range(num_nurses)
+    ]
 
     staff_weight = draw(st.integers(min_value=0, max_value=5))
 
@@ -8600,7 +8626,7 @@ def instance_strategy(draw):
 # --- Property test ---
 
 @given(instance=instance_strategy())
-def test_solver_finds_feasible_solution(instance):
+def test_solver_finds_feasible_solution(instance: NurseRosteringInstance):
     model = NurseRosteringModel(instance)
     try:
         solution = model.solve(max_time_in_seconds=10.0)
@@ -9442,7 +9468,9 @@ For a larger project, we would move the routes to separate files, but for this e
 
 from uuid import UUID
 from fastapi import FastAPI, APIRouter, HTTPException, Depends
+from rq import Queue
 
+from db import TspJobDbConnection
 from models import TspJobRequest, TspJobStatus
 from solver import TspSolution
 from config import get_db_connection, get_task_queue
@@ -9469,8 +9497,8 @@ queue for asynchronous processing.
 @tsp_solver_v1_router.post("/jobs", response_model=TspJobStatus)
 def post_job(
     job_request: TspJobRequest,
-    db_connection=Depends(get_db_connection),
-    task_queue=Depends(get_task_queue),
+    db_connection: TspJobDbConnection = Depends(get_db_connection),
+    task_queue: Queue = Depends(get_task_queue),
 ):
     """
     Submit a new job to solve a TSP instance.
@@ -9492,7 +9520,10 @@ task ID.
 
 ```python
 @tsp_solver_v1_router.get("/jobs/{task_id}", response_model=TspJobStatus)
-def get_job(task_id: UUID, db_connection=Depends(get_db_connection)):
+def get_job(
+    task_id: UUID,
+    db_connection: TspJobDbConnection = Depends(get_db_connection),
+):
     """
     Return the status of a job.
     """
@@ -9507,7 +9538,10 @@ available.
 
 ```python
 @tsp_solver_v1_router.get("/jobs/{task_id}/solution", response_model=TspSolution)
-def get_solution(task_id: UUID, db_connection=Depends(get_db_connection)):
+def get_solution(
+    task_id: UUID,
+    db_connection: TspJobDbConnection = Depends(get_db_connection),
+):
     """
     Return the solution of a job, if available.
     """
@@ -9522,7 +9556,10 @@ the job if it is already running.
 
 ```python
 @tsp_solver_v1_router.delete("/jobs/{task_id}")
-def cancel_job(task_id: UUID, db_connection=Depends(get_db_connection)):
+def cancel_job(
+    task_id: UUID,
+    db_connection: TspJobDbConnection = Depends(get_db_connection),
+):
     """
     Deletes/cancels a job. This will *not* immediately stop the job if it is running.
     """
@@ -9533,7 +9570,7 @@ The `list_jobs` endpoint returns a list of all jobs and their statuses.
 
 ```python
 @tsp_solver_v1_router.get("/jobs", response_model=list[TspJobStatus])
-def list_jobs(db_connection=Depends(get_db_connection)):
+def list_jobs(db_connection: TspJobDbConnection = Depends(get_db_connection)):
     """
     List all jobs.
     """
@@ -10645,10 +10682,11 @@ Changelog:
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+from matplotlib.axes import Axes
 
 
 def plot_performance_scatter(
-    ax,
+    ax: Axes,
     baseline: pd.Series,
     new_values: pd.Series,
     lower_is_better: bool = True,
@@ -11092,14 +11130,14 @@ def plot_performance_profile(
         if comparison == "relative":
             # integrate ρ(τ) w.r.t. log(τ)
             log_x = np.log(all_x)
-            areas = {}
+            areas: dict[str, float] = {}
             for strat in profile.columns:
                 y = profile[strat].astype(float).values
                 areas[strat] = np.trapezoid(y, x=log_x)
             best_solver = max(areas, key=areas.get)
         else:
             # integrate ρ(Δ) w.r.t. Δ
-            areas = {}
+            areas: dict[str, float] = {}
             for strat in profile.columns:
                 y = profile[strat].astype(float).values
                 areas[strat] = np.trapezoid(y, x=all_x)
@@ -11614,7 +11652,13 @@ import random
 from ortools.sat.python import cp_model
 
 
-def reoptimize(weights, values, capacity, packed, free):
+def reoptimize(
+    weights: list[int],
+    values: list[int],
+    capacity: int,
+    packed: set[int],
+    free: set[int],
+) -> set[int]:
     """Decide again about the items in `free`, all others stay as they are."""
     fixed = packed - free
     remaining_capacity = capacity - sum(weights[i] for i in fixed)
@@ -11646,12 +11690,12 @@ values = [random.randint(1, 100) * w for w in weights]
 capacity = sum(weights) // 10
 
 
-def total_value(packed):
+def total_value(packed: set[int]) -> int:
     return sum(values[i] for i in packed)
 
 
 # A bad initial solution: take everything that still fits
-packed = set()
+packed: set[int] = set()
 remaining_capacity = capacity
 for i in items:
     if weights[i] <= remaining_capacity:

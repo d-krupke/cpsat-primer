@@ -104,7 +104,13 @@ import random
 from ortools.sat.python import cp_model
 
 
-def reoptimize(weights, values, capacity, packed, free):
+def reoptimize(
+    weights: list[int],
+    values: list[int],
+    capacity: int,
+    packed: set[int],
+    free: set[int],
+) -> set[int]:
     """Decide again about the items in `free`, all others stay as they are."""
     fixed = packed - free
     remaining_capacity = capacity - sum(weights[i] for i in fixed)
@@ -136,12 +142,12 @@ values = [random.randint(1, 100) * w for w in weights]
 capacity = sum(weights) // 10
 
 
-def total_value(packed):
+def total_value(packed: set[int]) -> int:
     return sum(values[i] for i in packed)
 
 
 # A bad initial solution: take everything that still fits
-packed = set()
+packed: set[int] = set()
 remaining_capacity = capacity
 for i in items:
     if weights[i] <= remaining_capacity:

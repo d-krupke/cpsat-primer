@@ -1072,7 +1072,7 @@ class _CombiVariables:
         #: The order doesn't matter: (3, 1) and (1, 3) get the same variable.
         i, j = sorted(item_pair)
         if (i, j) not in self.bonus_vars:
-            var = self.model.NewBoolVar(f"bonus_{i}_{j}")
+            var: cp_model.IntVar = self.model.NewBoolVar(f"bonus_{i}_{j}")
             #: If the variable is 1, both items have to be packed. The other
             #: direction is missing: with a positive bonus, the solver sets the
             #: variable to 1 on its own, but with a penalty it would leave it at

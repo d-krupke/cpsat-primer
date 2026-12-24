@@ -264,14 +264,14 @@ class CvrpMultiCircuit:
             #: passed on.
             if j == 0:
                 continue
-            demand = graph.nodes[self.vertices[j]].get(demand_label, 0)
+            demand: int = graph.nodes[self.vertices[j]].get(demand_label, 0)
             #: If this arc is used, the load grows by the demand of the customer
             #: it leads to.
             self.model.add(
                 self.cap_vars[j] >= self.cap_vars[i] + demand
             ).only_enforce_if(var)
 
-    def is_arc_used(self, u, v) -> cp_model.BoolVarT:
+    def is_arc_used(self, u: Hashable, v: Hashable) -> cp_model.BoolVarT:
         return self.arc_vars[(self.index[u], self.index[v])]
 
     def weight(self, label: str = "weight") -> cp_model.LinearExprT:
@@ -283,7 +283,7 @@ class CvrpMultiCircuit:
     def minimize_weight(self, label: str = "weight"):
         self.model.minimize(self.weight(label=label))
 
-    def extract_tours(self, solver: cp_model.CpSolver) -> list[list]:
+    def extract_tours(self, solver: cp_model.CpSolver) -> list[list[Hashable]]:
         # Build directed graph of selected arcs
         dg = nx.DiGraph(
             [
@@ -297,7 +297,8 @@ class CvrpMultiCircuit:
         #: All selected arcs in the order of travel. This is one long trip that
         #: passes the depot between the tours, so it's cut apart there.
         euler = nx.eulerian_circuit(dg, source=self.depot)
-        tours, curr = [], [self.depot]
+        tours: list[list[Hashable]] = []
+        curr = [self.depot]
         for u, v in euler:
             curr.append(v)
             if v == self.depot:
@@ -565,13 +566,13 @@ from collections import namedtuple
 
 
 # Convert time to index and back
-def t_to_idx(hour, minute):
+def t_to_idx(hour: int, minute: int) -> int:
     #: Every hour has 12 slots of 5 minutes, and 8:00 is slot 0. So 9:30 becomes
     #: 18.
     return (hour - 8) * 12 + minute // 5
 
 
-def idx_to_t(time_idx):
+def idx_to_t(time_idx: int) -> str:
     hour = 8 + time_idx // 12
     minute = (time_idx % 12) * 5
     return f"{hour}:{minute:02d}"

@@ -216,7 +216,7 @@ solver = cp_model.CpSolver()
 
 ```python
 class MySolutionCallback(cp_model.CpSolverSolutionCallback):
-    def __init__(self, data):
+    def __init__(self, data: object):
         cp_model.CpSolverSolutionCallback.__init__(self)
         self.data = data  # Store data in the callback.
 
@@ -273,7 +273,7 @@ access the solver object.
 solver = cp_model.CpSolver()
 
 
-def bound_callback(bound):
+def bound_callback(bound: float) -> None:
     print(f"New bound: {bound}")
     #: When minimizing, the bound rises during the search: no solution can cost
     #: less than this.
@@ -292,12 +292,12 @@ callback outside the local scope, providing greater flexibility.
 
 ```python
 class BoundCallback:
-    def __init__(self, solver) -> None:
+    def __init__(self, solver: cp_model.CpSolver) -> None:
         self.solver = solver
 
     #: This lets you use an object like a function: `solver.best_bound_callback
     #: = BoundCallback(solver)`.
-    def __call__(self, bound):
+    def __call__(self, bound: float) -> None:
         print(f"New bound: {bound}")
         if bound > 200:
             print("Abort search due to bound")
