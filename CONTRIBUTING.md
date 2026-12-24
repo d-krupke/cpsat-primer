@@ -30,7 +30,9 @@ To preview the changes that you make to the book:
 
    ```
    (cd book && npm ci)
-   python3 -m venv .venv && .venv/bin/pip install --group dev
+   python3 -m venv .venv  # Python 3.12 or newer
+   .venv/bin/pip install --upgrade pip  # --group needs pip 25.1 or newer
+   .venv/bin/pip install --group dev
    ```
 
 2. Build the website. This also reports broken links and other mistakes:
