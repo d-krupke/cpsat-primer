@@ -11538,13 +11538,13 @@ to use CP-SAT, you can stick with it to solve big problems without adding
 unnecessary complications. Even better? This technique, called Large
 Neighborhood Search, often outperforms all other approaches.
 
-### A First Example: Knapsack
+### A Familiar Example: Knapsack
 
-Let us start with a problem that is simple enough to follow every step. You are
-given a knapsack that can carry a certain weight limit $C$, and you have various
-items $I$ you can put into it. Each item $i\in I$ has a weight $w_i$ and a value
-$v_i$. The goal is to pick items to maximize the total value while staying
-within the weight limit.
+Let us start with a problem that we already know from the
+[coding patterns](#06-coding-patterns), so that we can focus on what is new: the
+knapsack problem. As a quick recap, we have items $I$, each item $i\in I$ with a
+weight $w_i$ and a value $v_i$, and we want to pick the most valuable selection
+that stays within the weight limit $C$.
 
 ```math
 \max \sum_{i \in I} v_i x_i
@@ -11558,11 +11558,10 @@ within the weight limit.
 x_i \in \{0,1\}
 ```
 
-This is one of the simplest NP-hard problems and can be solved with a dynamic
-programming approach in pseudo-polynomial time. CP-SAT is also able to solve
-many large instances of this problem in an instant. However, its simple
-structure makes it a good example to demonstrate the use of Large Neighborhood
-Search, even if the algorithm will not be of much use for this problem.
+We do not really need Large Neighborhood Search for this problem: CP-SAT is able
+to solve many large instances in an instant, and there is also a dynamic
+programming approach that runs in pseudo-polynomial time. However, its simple
+structure allows us to follow every step.
 
 A simple idea for the LNS is to delete some elements from the current solution,
 compute the remaining capacity after deletion, select some additional items from
