@@ -73,8 +73,14 @@ def plain_text(token: Token) -> str:
     return "".join(t.content for t in walk([token]) if t.type in kinds)
 
 
-def slugify(text: str) -> str:
-    """Heading ids as mdBook generates them, so existing deep links still work."""
+def heading_id(heading: Token) -> str:
+    """The id as mdBook generates it, so existing deep links still work."""
+    # mdBook got formulas as `\\( x \\)`, so their spaces became hyphens, too.
+    text = "".join(
+        f"( {t.content} )" if t.type == "math_inline" else plain_text(t)
+        for t in walk([heading])
+        if not t.children
+    )
     kept = re.sub(r"[^\w\s-]", "", text.strip().lower())
     return re.sub(r"\s", "-", kept)
 

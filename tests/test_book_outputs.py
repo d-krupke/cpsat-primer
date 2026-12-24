@@ -82,6 +82,12 @@ def test_heading_ids_match_mdbook(tmp_path: Path):
     assert 'id="x"' in web and 'id="x-1"' in web
 
 
+def test_heading_ids_with_math_match_mdbook(tmp_path: Path):
+    """mdBook saw a formula as `\\( ... \\)`, and its spaces became hyphens."""
+    web = _web(_book(tmp_path, "## A\n\n### 2.4 One for $3x + 6y \\\\le z$"))
+    assert 'id="24-one-for--3x--6y-le-z-"' in web
+
+
 def test_outputs_do_not_influence_each_other(tmp_path: Path):
     """The PDF once shortened the headings of the pages built after it."""
     text = "## The Long Title\n\n### B\n\n| x |\n| - |\n| 1 |"

@@ -21,10 +21,10 @@ from .highlight import MARK_END, MARK_START, highlight_code
 from .model import (
     Book,
     Chapter,
+    heading_id,
     is_badge,
     local_image,
     plain_text,
-    slugify,
     widget_anchor,
 )
 
@@ -67,7 +67,7 @@ class WebRenderer(RendererHTML):
 
     def heading_open(self, tokens, idx, options, env) -> str:
         token, inline = tokens[idx], tokens[idx + 1]
-        slug = unique = slugify(plain_text(inline))
+        slug = unique = heading_id(inline)
         number = 1
         while unique in self._ids:
             unique = f"{slug}-{number}"
