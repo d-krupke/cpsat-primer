@@ -2,7 +2,7 @@
 // A tour is a list of all city numbers, a city is a place [x, y] on the map.
 export const WIDTH = 1000;
 export const HEIGHT = 560;
-const BORDER = 22;
+export const BORDER = 22;
 const GAP = 38; // between two cities, so that every one can be clicked
 
 /** Numbers from 0 to 1 that are the same for everybody with the same seed. */
@@ -29,6 +29,22 @@ export function randomTour(count, random) {
   for (let i = count - 1; i > 0; i--) {
     const j = Math.floor(random() * (i + 1));
     [tour[i], tour[j]] = [tour[j], tour[i]];
+  }
+  return tour;
+}
+
+/** A better start: always go to the nearest city that is left. */
+export function greedyTour(cities) {
+  const left = new Set(cities.keys());
+  const tour = [];
+  let city = 0;
+  while (left.delete(city)) {
+    tour.push(city);
+    let least = Infinity;
+    for (const other of left) {
+      const far = exact(cities[tour.at(-1)], cities[other]);
+      if (far < least) [city, least] = [other, far];
+    }
   }
   return tour;
 }

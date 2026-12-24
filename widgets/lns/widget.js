@@ -6,12 +6,15 @@ import { CodeRunner } from "../cpsat/client.js";
 import { createEditor } from "../cpsat/editor.js";
 import { duration, element } from "../cpsat/html.js";
 import { loadStyle } from "../cpsat/style.js";
+import { createFieldIn } from "../instances/field.js";
+import { CAPITALS } from "./capitals.js";
+import { formatCities, randomProblem, readCities } from "./cities.js";
 import { createMap } from "./map.js";
 import { Search } from "./search.js";
 import {
   cityTowards,
+  greedyTour,
   nearestCities,
-  randomCities,
   randomNumbers,
   randomTour,
 } from "./tour.js";
@@ -19,6 +22,7 @@ import { format, SIZES, VIEW } from "./view.js";
 
 const CITIES = 80;
 const SEED = 7; // everybody starts with the same map
+const MESSY = 150; // more cities in a random order are only a mess
 const PAUSE = 160; // milliseconds to see what the next automatic move changes
 
 const pause = (time) => new Promise((resolve) => setTimeout(resolve, time));
@@ -42,8 +46,9 @@ export async function mount(root) {
 
   const map = createMap(svg);
   const runner = new CodeRunner();
+  let problem; // of `cities.js`
+  let firstTour;
   let search;
-  let seed = SEED;
   let isBusy = false;
   let isAutomatic = false;
   let warm; // whether the solver is ready, as a promise
@@ -51,13 +56,38 @@ export async function mount(root) {
   let pointed; // the city whose neighborhood is marked
   let waiting; // the city of a click during a move
 
+  /** Cities that are not from the reader. */
+  function showRandomCities(seed) {
+    const numbers = randomNumbers(seed);
+    problem = randomProblem(CITIES, numbers);
+    firstTour = randomTour(CITIES, numbers);
+    field.show(formatCities(problem));
+    restart();
+  }
+
+  function useCities({ notes, ...ownProblem }, source) {
+    problem = ownProblem;
+    const count = problem.cities.length;
+    const isMessy = count > MESSY;
+    firstTour = isMessy
+      ? greedyTour(problem.cities)
+      : randomTour(count, randomNumbers(SEED));
+    restart();
+    const sentences = [...notes];
+    if (source)
+      sentences.unshift(`Opened ${source} with ${format(count)} cities.`);
+    if (isMessy)
+      sentences.push(
+        "As there are many, the tour always went to the nearest city.",
+      );
+    status.textContent = sentences.join(" ");
+  }
+
   function restart() {
     stop();
-    const random = randomNumbers(seed);
-    const cities = randomCities(CITIES, random);
-    const tour = randomTour(CITIES, random);
-    search = new Search(runner, cities, tour, slider.valueAsNumber);
-    map.reset(cities, tour);
+    const { cities, at, names } = problem;
+    search = new Search(runner, cities, firstTour, slider.valueAsNumber);
+    map.reset(at, firstTour, names);
     point(undefined);
     status.textContent = "";
     showNumbers();
@@ -114,7 +144,7 @@ export async function mount(root) {
         : "CP-SAT found nothing shorter in time. Try fewer cities per move.";
     const stuck = `With ${search.size} cities per move, there is nothing shorter around
       any city. The tour is a local optimum.`;
-    return search.size < SIZES.max
+    return search.size < Math.min(SIZES.max, search.cities.length)
       ? `${stuck} More cities per move may help.`
       : stuck;
   }
@@ -198,8 +228,7 @@ export async function mount(root) {
     }
   }
 
-  const cityAt = (event) =>
-    nearestCities(search.cities, map.locate(event), 1)[0];
+  const cityAt = (event) => nearestCities(problem.at, map.locate(event), 1)[0];
   for (const type of ["pointermove", "pointerdown", "focus"])
     svg.addEventListener(type, warmUp, { once: true });
   svg.addEventListener("pointermove", (event) => {
@@ -214,7 +243,7 @@ export async function mount(root) {
     if (event.key.startsWith("Arrow")) {
       setAutomatic(false);
       const from = pointed ?? 0;
-      point(cityTowards(search.cities, from, event.key));
+      point(cityTowards(problem.at, from, event.key));
     } else if (event.key === " " || event.key === "Enter") {
       choose(pointed ?? 0);
     } else return;
@@ -230,15 +259,20 @@ export async function mount(root) {
     else runAutomatically();
   });
   button("restart").addEventListener("click", restart);
-  button("random").addEventListener("click", () => {
-    seed = Math.floor(Math.random() * 1e9);
-    restart();
-  });
+  button("random").addEventListener("click", () =>
+    showRandomCities(Math.floor(Math.random() * 1e9)),
+  );
+  button("capitals").addEventListener("click", () => field.load(CAPITALS));
   button("reset").addEventListener("click", () => (editor.code = original));
   slider.addEventListener("input", () => {
     search.resize(slider.valueAsNumber);
     point(pointed);
     showNumbers();
   });
-  restart();
+  const field = createFieldIn(view, {
+    read: readCities,
+    use: useCities,
+    otherwise: "Until this is fixed, the map keeps the previous cities.",
+  });
+  showRandomCities(SEED);
 }

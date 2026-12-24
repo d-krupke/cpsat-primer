@@ -4,6 +4,7 @@
 // click break away while the solver works, and as soon as it is done, the new
 // ones are drawn from city to city.
 import { add } from "../cpsat/svg.js";
+import { shrink } from "../instances/places.js";
 import { edgeKey, edgesOf, exact, HEIGHT, rebuild, WIDTH } from "./tour.js";
 
 // Milliseconds
@@ -11,6 +12,8 @@ const BREAK = 220; // of one connection
 const SPREAD = 80; // until the farthest one breaks, too
 const DRAW = 520; // of all connections that are built
 const HOLD = 180; // to see which ones are new
+
+const USUAL = 80; // cities; with more, everything is drawn smaller
 
 const limit = (share) => Math.min(1, Math.max(0, share));
 const easeIn = (share) => share * share;
@@ -28,7 +31,7 @@ function place(line, [x1, y1], [x2, y2]) {
 
 export function createMap(svg) {
   svg.setAttribute("viewBox", `0 0 ${WIDTH} ${HEIGHT}`);
-  let cities = [];
+  let cities = []; // as places on the map
   let tour = [];
   let dots = [];
   let layer; // of the lines, below the cities
@@ -60,14 +63,16 @@ export function createMap(svg) {
   }
 
   /** Show another problem without any animation. */
-  function reset(newCities, newTour) {
+  function reset(newCities, newTour, names) {
     stop();
     [cities, tour] = [newCities, newTour];
     svg.replaceChildren();
+    svg.style.setProperty("--dot", shrink(cities.length, USUAL));
     layer = add(svg, "g", {});
     lines = new Map();
     for (const [a, b] of edgesOf(tour)) connect(a, b);
     dots = cities.map(([cx, cy]) => add(svg, "circle", { cx, cy }));
+    names?.forEach((name, i) => (add(dots[i], "title", {}).textContent = name));
   }
 
   /** Let the connections of the `free` cities break, first at the first city. */
@@ -123,7 +128,7 @@ export function createMap(svg) {
     const draw = (time) => {
       const share = easeOut(limit(time / DRAW));
       for (const { line, ends, begin, end, length } of drawing) {
-        const own = limit((share * length - begin) / (end - begin));
+        const own = limit((share * length - begin) / (end - begin || 1e-9));
         place(line, ends[0], between(...ends, own));
       }
     };

@@ -4,6 +4,7 @@
 """
 
 from contextlib import contextmanager
+from math import cos, sin
 
 import pytest
 
@@ -96,7 +97,7 @@ def test_a_failed_move_restores_the_tour(browser, url):
     """The connections are already destroyed when the code turns out wrong."""
     with tour(browser, url) as root:
         before = sorted(map(sorted_ends, root.locator("svg").evaluate(LINES)))
-        root.locator("summary").click()
+        root.locator(".lns-code summary").click()
         root.get_by_label("Code of a move").fill("throw new Error('mine')")
         root.locator("svg").click()
         root.get_by_text("The move did not work: mine").wait_for()
@@ -167,7 +168,7 @@ def test_without_a_pointer(browser, url):
 def test_changed_code(browser, url):
     """The next click uses it, and mistakes in it are explained."""
     with tour(browser, url) as root:
-        root.locator("summary").click()
+        root.locator(".lns-code summary").click()
         code = root.get_by_label("Code of a move")
         original = code.input_value()
         code.fill(
@@ -192,3 +193,47 @@ def test_paper_and_phone(browser, url, media):
         assert root.locator("svg").is_visible() == (media == "screen")
         wide = "document.documentElement.scrollWidth > innerWidth"
         assert not root.page.evaluate(wide)
+
+
+def test_real_cities(browser, url):
+    """The map shows Europe with real distances, and starting over keeps it."""
+    with tour(browser, url) as root:
+        root.get_by_role("button", name="European capitals").click()
+        assert root.locator("circle").count() == 44
+        assert root.get_by_text("Distances are in kilometers.").is_visible()
+        root.locator("svg").click()
+        wait_for_moves(root, 1)
+        root.get_by_role("button", name="Start over").click()
+        assert root.locator("circle").count() == 44
+        assert is_one_tour(root)
+        root.get_by_role("button", name="New cities").click()
+        assert root.locator("circle").count() == 80
+
+
+def test_own_cities(browser, url):
+    """Typed or from a file; mistakes keep the last map and are explained."""
+    with tour(browser, url) as root:
+        root.locator(".instance summary").click()
+        text = root.get_by_label("Cities as text")
+        assert len(text.input_value().splitlines()) == 81
+        text.fill("1,1\n5,1\n5,4\n1,4\n3,6")
+        assert root.locator("circle").count() == 5
+        assert root.get_by_text("multiplied by 100").is_visible()
+        text.fill("1,1\n5,1\n5,four")
+        assert root.get_by_text("Line 3").is_visible()
+        assert root.locator("circle").count() == 5
+
+        # Thousand cities on a circle, one of them twice.
+        ring = [(500 * cos(i / 80), 500 * sin(i / 80)) for i in range(999)]
+        rows = [f"{i} {x:.3f} {y:.3f}" for i, (x, y) in enumerate([ring[0], *ring])]
+        header = "NAME: ring\nEDGE_WEIGHT_TYPE: EUC_2D\nNODE_COORD_SECTION\n"
+        content = (header + "\n".join(rows) + "\nEOF\n").encode()
+        file = {"name": "ring.tsp", "mimeType": "", "buffer": content}
+        root.locator("input[type=file]").set_input_files(file)
+        root.get_by_text("Opened ring.tsp with 1,000 cities.").wait_for()
+        assert root.get_by_text("always went to the nearest city").is_visible()
+        root.get_by_label("Cities per move").fill("20")
+        root.locator("svg").click(position={"x": 200, "y": 150})
+        wait_for_moves(root, 1)
+        settled = "!document.querySelector('.lns :is(.old, .same, .new, .solving)')"
+        root.page.wait_for_function(settled)

@@ -5,6 +5,7 @@ import { test } from "node:test";
 import {
   cityTowards,
   edgesOf,
+  greedyTour,
   isTour,
   nearestCities,
   randomCities,
@@ -30,6 +31,12 @@ test("more cities than fit with the usual distance are no endless loop", () => {
 test("the length includes the way back", () => {
   assert.equal(tourLength(SQUARE, [0, 1, 2, 3]), 400);
   assert.equal(tourLength(SQUARE, [0, 2, 1, 3]), 482);
+});
+
+test("the better start always goes to the nearest city", () => {
+  const places = [[0, 0], [9, 0], [2, 0], [5, 0], [2, 0]]; // prettier-ignore
+  assert.deepEqual(greedyTour(places), [0, 2, 4, 3, 1]);
+  assert.ok(isTour(greedyTour(randomCities(300, randomNumbers(2))), 300));
 });
 
 test("only complete tours count, whatever changed code may print", () => {

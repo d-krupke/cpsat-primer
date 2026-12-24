@@ -2,6 +2,7 @@
    Colors and typefaces are the website's, see `book/static/base.css`. */
 .lns {
   --destroyed: #cc2222;
+  --dot: 1; /* smaller if there are many cities */
   margin: 0 0 1.8rem;
   padding: 1rem 0 0.8rem;
   border-block: 1px solid var(--line);
@@ -43,7 +44,7 @@
 }
 .lns line {
   stroke: var(--link);
-  stroke-width: 2.4px;
+  stroke-width: calc(2.4px * max(0.5, var(--dot)));
   stroke-linecap: round;
   vector-effect: non-scaling-stroke;
 }
@@ -60,7 +61,7 @@
   stroke: var(--link);
 }
 .lns line:is(.old, .new) {
-  stroke-width: 3.2px;
+  stroke-width: calc(3.2px * max(0.5, var(--dot)));
 }
 /* Shows that the solver is at work, unless it is done before anybody looks. */
 .lns .solving circle.free {
@@ -72,19 +73,19 @@
   }
 }
 .lns circle {
-  r: 6px;
+  r: calc(6px * var(--dot));
   fill: var(--paper);
   stroke: var(--slate);
-  stroke-width: 1.4px;
+  stroke-width: calc(1.4px * max(0.5, var(--dot)));
   vector-effect: non-scaling-stroke;
 }
 .lns circle.free {
-  r: 8px;
+  r: calc(8px * var(--dot));
   fill: var(--warning);
   stroke: var(--paper);
 }
 .lns circle.center {
-  r: 11px;
+  r: calc(11px * var(--dot));
 }
 
 .lns-numbers {
@@ -142,7 +143,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-.lns summary {
+.lns-code summary {
   padding: 0.25rem 0;
   color: var(--link);
   cursor: pointer;
@@ -161,16 +162,16 @@
 
 @media (max-width: 30rem) {
   .lns circle {
-    r: 9px;
+    r: calc(9px * var(--dot));
   }
   .lns circle.free {
-    r: 13px;
+    r: calc(13px * var(--dot));
   }
   .lns circle.center {
-    r: 17px;
+    r: calc(17px * var(--dot));
   }
   .lns line {
-    stroke-width: 1.7px;
+    stroke-width: calc(1.7px * max(0.5, var(--dot)));
   }
 }
 @media (prefers-reduced-motion: no-preference) {

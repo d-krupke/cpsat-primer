@@ -1,4 +1,7 @@
 // The fixed parts of the neighborhood search, created in December 2026.
+import { fieldView } from "../instances/field.js";
+import { FORMAT } from "./cities.js";
+
 export const SIZES = { min: 4, start: 10, max: 20 };
 
 export const VIEW = `
@@ -20,10 +23,12 @@ export const VIEW = `
     <button type="button" name="auto">Run automatically</button>
     <button type="button" name="restart">Start over</button>
     <button type="button" name="random">New cities</button>
+    <button type="button" name="capitals">European capitals</button>
     <label>Cities per move <input type="range" name="size" step="1"
       min="${SIZES.min}" max="${SIZES.max}" value="${SIZES.start}">
       <output></output></label>
   </div>
+  ${fieldView("Cities as text", FORMAT)}
   <details class="lns-code"><summary>See and change the code of a move</summary>
     <p>Your next click uses it. Lines that it prints before the tour appear
       below.</p>

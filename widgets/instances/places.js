@@ -96,16 +96,25 @@ function enlarge(places) {
   return { places: multiply(places, factor), notes: [note] };
 }
 
-/** Kilometers on a flat map, good enough for a country or a continent. */
+/**
+ * Kilometers on a flat map around the middle of all places: right from there, and
+ * about 3 % too long at the borders of a continent (azimuthal equidistant).
+ */
 function project(items) {
   const radians = (degrees) => (degrees * Math.PI) / 180;
-  const middle =
-    items.reduce((sum, { latitude }) => sum + latitude, 0) / items.length;
-  const shorter = Math.cos(radians(middle));
-  return items.map(({ latitude, longitude }) => [
-    EARTH * radians(longitude) * shorter,
-    EARTH * radians(latitude),
-  ]);
+  const middle = (name) =>
+    radians(items.reduce((sum, item) => sum + item[name], 0) / items.length);
+  const { sin, cos } = Math;
+  const [north, east] = [middle("latitude"), middle("longitude")];
+  return items.map(({ latitude, longitude }) => {
+    const [up, right] = [radians(latitude), radians(longitude) - east];
+    const x = cos(up) * sin(right);
+    const y = cos(north) * sin(up) - sin(north) * cos(up) * cos(right);
+    const z = sin(north) * sin(up) + cos(north) * cos(up) * cos(right);
+    const flat = Math.hypot(x, y);
+    const scale = (EARTH * Math.atan2(flat, z)) / (flat || 1);
+    return [x * scale, y * scale];
+  });
 }
 
 const range = (places, k) => {
