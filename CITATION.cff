@@ -5,8 +5,7 @@ message: "You are free to use material from this primer. If so, please cite or r
 title: "The CP-SAT Primer: Using and Understanding Google OR-Tools' CP-SAT Solver"
 abstract: "The CP-SAT Primer: Using and Understanding Google OR-Tools' CP-SAT Solver"
 authors:
-  - affiliation: "TU Braunschweig"
-    family-names: Krupke
+  - family-names: Krupke
     given-names: Dominik
     orcid: "https://orcid.org/0000-0003-1573-3496"
   - family-names: Lan

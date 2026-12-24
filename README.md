@@ -8,8 +8,8 @@
 
 ![The CP-SAT Primer — cover](https://raw.githubusercontent.com/d-krupke/cpsat-primer/main/images/cover.webp)
 
-_By [Dominik Krupke](https://krupke.cc), TU Braunschweig, with contributions
-from Leon Lan, Michael Perk, and
+_By [Dominik Krupke](https://krupke.cc), with contributions from Leon Lan,
+Michael Perk, and
 [others](https://github.com/d-krupke/cpsat-primer/graphs/contributors)._
 
 <!-- Introduction Paragraph --->
@@ -139,14 +139,15 @@ and interpret the results.
 
 ### Target Audience
 
-I wrote this book for my computer science students at TU Braunschweig, and it is
-used as supplementary material in my algorithm engineering courses. Initially,
-we focused on Mixed Integer Programming (MIP), with CP-SAT discussed as an
-alternative. However, we recently began using CP-SAT as the first optimization
-solver due to its high-level interface, which is much easier for beginners to
-grasp. Despite this shift, because MIP is more commonly used, the book includes
-numerous comparisons to MIP. Thus, it is designed to be beginner-friendly while
-also addressing the needs of MIP users seeking alternatives.
+I originally wrote this book for my computer science students at TU
+Braunschweig, where it was used as supplementary material in my algorithm
+engineering courses. Initially, we focused on Mixed Integer Programming (MIP),
+with CP-SAT discussed as an alternative. However, we later began using CP-SAT as
+the first optimization solver due to its high-level interface, which is much
+easier for beginners to grasp. Despite this shift, because MIP is more commonly
+used, the book includes numerous comparisons to MIP. Thus, it is designed to be
+beginner-friendly while also addressing the needs of MIP users seeking
+alternatives.
 
 Unlike other books aimed at mathematical optimization or operations research
 students, this one, aimed at computer science students, emphasizes coding over
@@ -214,14 +215,14 @@ to coding; rather, it originates from an earlier usage of the word "program",
 which denoted a plan of action or a schedule. If this distinction is new to you,
 it is a strong indication that you would benefit from reading this article.
 
-> **About the Lead Author:** [Dr. Dominik Krupke](https://krupke.cc) is a
-> postdoctoral researcher with the
-> [Algorithms Division](https://www.ibr.cs.tu-bs.de/alg) at TU Braunschweig. He
-> specializes in practical solutions to NP-hard problems. Initially focused on
-> theoretical computer science, he now applies his expertise to solve what was
-> once deemed impossible, frequently with the help of CP-SAT. This primer on
-> CP-SAT, first developed as course material for his students, has been extended
-> in his spare time to cater to a wider audience.
+> **About the Lead Author:** [Dr. Dominik Krupke](https://krupke.cc) specializes
+> in practical solutions to NP-hard problems. Initially focused on theoretical
+> computer science, he now applies his expertise to solve what was once deemed
+> impossible, frequently with the help of CP-SAT. Most of this primer was
+> written while he was a postdoctoral researcher with the
+> [Algorithms Division](https://www.ibr.cs.tu-bs.de/alg) at TU Braunschweig.
+> First developed as course material for his students, it has been extended in
+> his spare time to cater to a wider audience.
 >
 > **Contributors:** This primer has been enriched by the contributions of
 > [several individuals](https://github.com/d-krupke/cpsat-primer/graphs/contributors).
