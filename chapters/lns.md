@@ -30,11 +30,10 @@ Neighborhood Search, often outperforms all other approaches.
 
 ### A Familiar Example: Knapsack
 
-Let us start with a problem that we already know from the
-[coding patterns](#06-coding-patterns), so that we can focus on what is new: the
-knapsack problem. As a quick recap, we have items $I$, each item $i\in I$ with a
-weight $w_i$ and a value $v_i$, and we want to pick the most valuable selection
-that stays within the weight limit $C$.
+Let us start with a problem that we already know from the introduction, so that
+we can focus on what is new: the knapsack problem. As a quick recap, we have
+items $I$, each item $i\in I$ with a weight $w_i$ and a value $v_i$, and we want
+to pick the most valuable selection that stays within the weight limit $C$.
 
 ```math
 \max \sum_{i \in I} v_i x_i
