@@ -465,6 +465,7 @@ if __name__ == "__main__":
             ),
             MarkdownFile("./chapters/search_core.md", "search_core.md"),
             MarkdownFile("./chapters/big_picture.md", "big_picture.md"),
+            MarkdownFile("./chapters/lns.md", "lns.md"),
             MarkdownFile("./chapters/coding_patterns.md", "coding_patterns.md"),
             MarkdownFile(
                 "./chapters/test_driven_optimization.md", "test_driven_optimization.md"
@@ -475,7 +476,6 @@ if __name__ == "__main__":
             ),
             MarkdownFile("chapters/machine_learning.md", "machine_learning.md"),
             MarkdownFile("./chapters/benchmarking.md", "benchmarking.md"),
-            MarkdownFile("./chapters/lns.md", "lns.md"),
             MarkdownFile("./chapters/mathopt.md", "mathopt.md"),
             MarkdownFile(
                 "./chapters/declarative_modeling.md", "declarative_modeling.md"

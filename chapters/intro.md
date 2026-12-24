@@ -131,14 +131,14 @@ used in CP-SAT. The first part concludes with a chapter comparing CP-SAT with
 other optimization techniques and tools, providing a broader context.
 
 The second part delves into more advanced topics, focusing on general skills
-like coding patterns and benchmarking rather than specific CP-SAT features. A
-chapter on coding patterns offers basic design patterns for creating
-maintainable algorithms with CP-SAT. Another chapter explains how to provide
-your optimization algorithm as a service by building an optimization API. There
-is also a chapter on developing powerful heuristics using CP-SAT for
-particularly difficult or large problems. The second part concludes with a
-chapter on benchmarking, offering guidance on how to scientifically benchmark
-your model and interpret the results.
+rather than specific CP-SAT features. It starts with a chapter on developing
+powerful heuristics using CP-SAT, for problems that are too difficult or too
+large to be solved directly. Once your code grows, a chapter on coding patterns
+offers basic design patterns for creating maintainable algorithms with CP-SAT.
+Another chapter explains how to provide your optimization algorithm as a service
+by building an optimization API. The second part concludes with a chapter on
+benchmarking, offering guidance on how to scientifically benchmark your model
+and interpret the results.
 
 ### Target Audience
 
@@ -181,17 +181,17 @@ optimization.
 
 **Part 2: Advanced Topics**
 
-7. [Coding Patterns](#06-coding-patterns): Basic design patterns for creating
-   maintainable algorithms.
-8. [(Draft) Test-Driven Development](#test-driven-optimization): How to develop
-   your optimization algorithm using test-driven development.
-9. [Building an Optimization API](#building_an_optimization_api) How to build a
-   scalable API for long running optimization jobs.
-10. [CP-SAT vs. ML vs. QC](#chapters-machine-learning): A comparison of CP-SAT
-    with Machine Learning and Quantum Computing.
-11. [Large Neighborhood Search](#09-lns): The use of CP-SAT to create more
+10. [Large Neighborhood Search](#09-lns): The use of CP-SAT to create more
     powerful heuristics.
-12. [Benchmarking your Model](#08-benchmarking): How to benchmark your model and
+11. [Coding Patterns](#06-coding-patterns): Basic design patterns for creating
+    maintainable algorithms.
+12. [(Draft) Test-Driven Development](#test-driven-optimization): How to develop
+    your optimization algorithm using test-driven development.
+13. [Building an Optimization API](#building_an_optimization_api) How to build a
+    scalable API for long running optimization jobs.
+14. [CP-SAT vs. ML vs. QC](#chapters-machine-learning): A comparison of CP-SAT
+    with Machine Learning and Quantum Computing.
+15. [Benchmarking your Model](#08-benchmarking): How to benchmark your model and
     how to interpret the results.
 
 ### Background

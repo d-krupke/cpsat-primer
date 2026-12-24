@@ -83,6 +83,12 @@ title = "MathOpt"
 summary = "One modeling layer for CP-SAT and for MIP solvers such as Gurobi or HiGHS."
 
 [[chapters]]
+id = "lns"
+part = "Advanced Topics"
+title = "Large Neighborhood Search"
+summary = "Use CP-SAT inside a heuristic for instances that are too large to solve directly."
+
+[[chapters]]
 id = "coding_patterns"
 part = "Advanced Topics"
 title = "Coding Patterns"
@@ -105,12 +111,6 @@ id = "machine_learning"
 part = "Advanced Topics"
 title = "CP-SAT vs. ML vs. QC"
 summary = "How CP-SAT compares with machine learning and quantum computing."
-
-[[chapters]]
-id = "lns"
-part = "Advanced Topics"
-title = "Large Neighborhood Search"
-summary = "Use CP-SAT inside a heuristic for instances that are too large to solve directly."
 
 [[chapters]]
 id = "benchmarking"

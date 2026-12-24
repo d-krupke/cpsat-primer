@@ -1,5 +1,7 @@
 <!-- EDIT THIS PART VIA lns.md -->
 
+# Part 2: Advanced Topics
+
 <a name="09-lns"></a>
 
 ## Using CP-SAT for Bigger Problems with Large Neighborhood Search

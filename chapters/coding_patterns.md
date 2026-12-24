@@ -1,7 +1,5 @@
 <!-- EDIT THIS PART VIA coding_patterns.md -->
 
-# Part 2: Advanced Topics
-
 <a name="06-coding-patterns"></a>
 
 ## Coding Patterns for Optimization Problems
