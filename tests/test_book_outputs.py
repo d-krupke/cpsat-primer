@@ -212,7 +212,7 @@ def test_cover_says_when_the_pdf_was_built():
     source = (ROOT / "chapters" / "cover" / "cover.tex").read_text(encoding="utf-8")
     dated = cover_with_date(source, date(2026, 3, 7))
     address = r"\newcommand{\coverURL}{d-krupke.github.io/cpsat-primer"
-    assert rf"{address}\\ Built on 7 March 2026}}" in dated
+    assert rf"{address}\\ Version 7 March 2026}}" in dated
     with pytest.raises(ValueError, match="address"):
         cover_with_date("no address", date(2026, 3, 7))
 

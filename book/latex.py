@@ -140,7 +140,7 @@ def cover_with_date(source: str, built: date) -> str:
     if not address.search(source):
         raise ValueError("cover.tex no longer names the website's address as expected")
     day = f"{built.day} {built:%B %Y}"
-    return address.sub(lambda m: rf"{m[1]}\\ Built on {day}}}", source, count=1)
+    return address.sub(lambda m: rf"{m[1]}\\ Version {day}}}", source, count=1)
 
 
 def write_cover(target: Path, built: date) -> None:
