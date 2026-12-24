@@ -23,6 +23,7 @@ export default {
   text: `Click or draw a box, and the customers there are taken off their routes and
     distributed again. Vehicles start at the square and may deliver ${CAPACITY}
     units each; larger dots need more.`,
+  task: `Click where the routes of several vehicles meet, and then where there is only one. Which moves help more?`,
   width: 1000,
   height: 560,
   size: { min: 2, max: 12, value: 7 },

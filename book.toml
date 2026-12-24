@@ -222,7 +222,7 @@ text = "<!-- /widget -->"
 # Readers click on a solution, see `widgets/lns/` and `widgets/neighborhoods/`.
 [[insert]]
 chapter = "lns"
-before = "### What Sets Large Neighborhood Search Apart?"
+before = "Let us look at a single move in detail."
 text = "<!-- widget: neighborhoods/knapsack -->\n\n<!-- /widget -->"
 
 [[insert]]

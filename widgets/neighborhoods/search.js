@@ -2,7 +2,7 @@
 // a problem, which moves are left to try, and how to make one with CP-SAT.
 //
 // A problem in `problems/` has
-// - `title`, `text`, `width`, `height`, and the `size` of a move for the slider
+// - `title`, `text`, a `task` for the reader, `width`, `height`, and the `size` of a move for the slider
 // - `create(random)`: a bad first state, `pieces(state)`: what `stage.js` draws
 // - `items(state)`: what a move can free, as `{ id, at }`; a click takes the
 //   nearest ones unless there is an own `pick(state, point, size)`

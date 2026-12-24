@@ -275,6 +275,7 @@ export async function mount(root) {
   });
 
   find(".nb-text").textContent = problem.text;
+  find(".nb-task span").textContent = problem.task;
   svg.setAttribute(
     "aria-label",
     `${problem.title}. Arrow keys choose a place, space improves the solution there.`,

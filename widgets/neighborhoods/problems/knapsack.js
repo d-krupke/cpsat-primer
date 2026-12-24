@@ -12,6 +12,7 @@ export default {
   text: `Every dot is an item, further right it is heavier and further up more
     valuable. Filled ones are packed. Click or draw a box, and CP-SAT decides again
     about the items in it, while the others stay where they are.`,
+  task: `Improve it with a few moves of your own, then let it run automatically. How far away were you?`,
   width: 1000,
   height: 560,
   size: { min: 2, max: 30, value: 8 },

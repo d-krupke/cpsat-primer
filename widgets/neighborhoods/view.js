@@ -2,6 +2,7 @@
 export const VIEW = `
   <p class="nb-title">Improve the solution with your clicks</p>
   <p class="nb-text"></p>
+  <p class="nb-task"><strong>Try it:</strong> <span></span></p>
   <svg role="application" tabindex="0"></svg>
   <dl class="nb-numbers"></dl>
   <p class="nb-status" role="status"></p>

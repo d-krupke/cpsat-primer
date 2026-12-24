@@ -112,6 +112,11 @@ def test_every_problem_has_its_section(browser, url):
     )
     assert [name for name, _ in found] == PROBLEMS
     assert len({heading for _, heading in found}) == len(PROBLEMS)
+    for name in PROBLEMS:
+        root = page.locator(f"[data-argument={name}]")
+        root.evaluate("e => e.scrollIntoView()")
+        root.locator(".nb-task", has_text="Try it: ").wait_for()
+        assert root.locator(".nb-task span").inner_text()
     page.close()
 
 

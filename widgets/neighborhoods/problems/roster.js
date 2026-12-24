@@ -30,6 +30,7 @@ export default {
     name plans this person again, a click on a day everybody on that day. E, L,
     and N are early, late, and night shifts, rings are wishes for a free day, and
     the numbers below show whether enough people are there.`,
+  task: `Only click on names until nothing improves anymore. Then free several people at once.`,
   width: LEFT + DAYS * WIDE + 10,
   height: below + 3 * 24 + 6,
   size: { min: 2, max: 7, value: 4 },

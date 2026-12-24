@@ -6,6 +6,8 @@ export const VIEW = `
   <p>This tour visits all cities in a random order. Click anywhere, and CP-SAT
     connects the cities around your click in the best possible way while the rest
     of the tour stays as it is.</p>
+  <p><strong>Try it:</strong> Look for places where the tour crosses itself. How few
+    moves do you need until all crossings are gone?</p>
   <svg role="application" tabindex="0" aria-label="Map with a tour. Arrow keys
     choose a city, space improves the tour around it."></svg>
   <dl class="lns-numbers">

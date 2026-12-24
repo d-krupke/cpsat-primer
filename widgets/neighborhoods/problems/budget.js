@@ -22,6 +22,7 @@ export default {
   text: `Click or draw a box, and CP-SAT decides which places there to visit and in
     which order. The tour starts and ends at the square and may only be
     ${BUDGET.toLocaleString("en-US")} long. Larger dots are worth more.`,
+  task: `Watch the length. Some moves collect nothing, but make room for the next place.`,
   width: 1000,
   height: 590,
   size: { min: 3, max: 18, value: 10 },

@@ -49,6 +49,7 @@ export default {
   title: "Triangulation",
   text: `Click or draw a box, and CP-SAT removes the triangles there and fills the
     hole again with the shortest possible edges.`,
+  task: `Set the size to 2 and let it run automatically until it is stuck. Then increase the size.`,
   width: 1000,
   height: 560,
   size: { min: 2, max: 30, value: 14 },

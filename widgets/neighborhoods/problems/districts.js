@@ -48,6 +48,7 @@ export default {
   title: "Districts",
   text: `Click or draw a box, and CP-SAT decides again which district the areas there
     belong to. The bars on the right show the number of people in each district.`,
+  task: `Click in the middle of a district, and then where three districts meet.`,
   width: 1000,
   height: 560,
   size: { min: 4, max: 26, value: 14 },
