@@ -162,10 +162,6 @@
   stroke: var(--warning);
   stroke-dasharray: 5 4;
 }
-.neighborhoods .bar {
-  transition: width 0.5s;
-}
-
 .neighborhoods .edge {
   stroke: var(--link);
   stroke-width: 2.6px;
@@ -299,6 +295,13 @@
   }
   .neighborhoods :is(.old, .new) {
     transition: none;
+  }
+  .neighborhoods .bar {
+    transition: width 0.6s;
+  }
+  /* As quick as the pieces break */
+  .neighborhoods .bar.less {
+    transition: width 0.3s;
   }
 }
 /* The picture is much smaller on a phone, but not what has to be read. */

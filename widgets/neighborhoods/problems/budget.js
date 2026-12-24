@@ -13,8 +13,23 @@ import { edge, edgesOf } from "./routes.js";
 
 const HOME = 0;
 const BUDGET = 2400;
-const length = ({ places }, tour) =>
-  total(edgesOf(tour), ([a, b]) => distance(places[a], places[b]));
+const lengthOf = ({ places }, edges) =>
+  total(edges, ([a, b]) => distance(places[a], places[b]));
+const length = (state, tour) => lengthOf(state, edgesOf(tour));
+/** How much of the budget these connections use. */
+const usedBar = (state, edges) => ({
+  key: "used",
+  tag: "rect",
+  attrs: {
+    x: 30,
+    y: 564,
+    width: (940 * lengthOf(state, edges)) / BUDGET,
+    height: 12,
+    rx: 3,
+    fill: "var(--link)",
+    class: "bar",
+  },
+});
 const prize = ({ prizes, tour }) => total(tour, (c) => prizes[c]);
 
 export default {
@@ -55,7 +70,6 @@ export default {
   pieces(state) {
     const { places, prizes, tour } = state;
     const [x, y] = places[HOME];
-    const share = length(state, tour) / BUDGET;
     return [
       {
         key: "room",
@@ -69,19 +83,7 @@ export default {
           fill: "var(--line)",
         },
       },
-      {
-        key: "used",
-        tag: "rect",
-        attrs: {
-          x: 30,
-          y: 564,
-          width: 940 * share,
-          height: 12,
-          rx: 3,
-          fill: "var(--link)",
-          class: "bar",
-        },
-      },
+      usedBar(state, edgesOf(tour)),
       ...edgesOf(tour).map(([a, b]) => edge(places, a, b, "var(--link)", HOME)),
       {
         key: "home",
@@ -108,6 +110,13 @@ export default {
       }),
     ];
   },
+
+  remains: (state, free) => [
+    usedBar(
+      state,
+      edgesOf(state.tour).filter((ends) => !ends.some((c) => free.includes(c))),
+    ),
+  ],
 
   data: (state, free) => ({ ...state, free }),
   apply: (state, tour) => ({ ...state, tour }),

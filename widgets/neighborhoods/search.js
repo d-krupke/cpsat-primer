@@ -10,7 +10,8 @@
 // - `data(state, free)`: the constants for its code in `code/`, `answer`: what this
 //   code has to print, `isValid(state, answer, free)`, `apply(state, answer, free)`
 // - optional `allow(state, ids)`: which of them may be free together, `centers()`:
-//   where to try moves if not at the items, `most`: the limit for a box
+//   where to try moves if not at the items, `most`: the limit for a box,
+//   `remains(state, free)`: pieces that shrink while a part is destroyed
 import { nearest, randomNumbers } from "./geometry.js";
 
 const EPSILON = 1e-7; // some costs are no integers

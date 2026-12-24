@@ -100,6 +100,24 @@ test("answers that break a rule are refused", () => {
   assert.ok(!triangles.isValid(state, [], ids)); // leaves a hole
 });
 
+for (const name of ["knapsack", "budget", "districts"])
+  test(`${name}: bars shrink with what is destroyed`, () => {
+    // They are the same pieces, so that the picture can change them.
+    const search = create(name);
+    const { problem, state } = search;
+    const all = new Map(problem.pieces(state).map((p) => [p.key, p]));
+    const width = (pieces) =>
+      pieces.reduce((sum, { attrs }) => sum + attrs.width, 0);
+    const free = problem.items(state).slice(0, 40);
+    const rest = problem.remains(
+      state,
+      free.map(({ id }) => id),
+    );
+    const before = rest.map(({ key }) => all.get(key));
+    assert.ok(width(rest) > 0 && width(rest) < width(before));
+    assert.deepEqual(problem.remains(state, []), before);
+  });
+
 test("a box frees what is in it, up to a limit", () => {
   const search = create("knapsack");
   assert.equal(search.pickBox([0, 0, 1000, 600]).length, 80);

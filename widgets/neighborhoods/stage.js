@@ -58,7 +58,8 @@ export function createStage(svg) {
       element.classList.toggle("free", breaks(piece, free));
   }
 
-  function destroy(ids, point) {
+  /** Break what is free; `remaining` pieces only change until all is rebuilt. */
+  function destroy(ids, point, remaining = []) {
     const free = new Set(ids);
     origin = point;
     const ends = [];
@@ -87,6 +88,11 @@ export function createStage(svg) {
       ends.push(animation.finished.then(() => element.remove()));
     }
     broken = Promise.all(ends);
+    for (const piece of remaining) {
+      const { element } = shown.get(piece.key);
+      element.classList.add("less");
+      update(element, { attrs: { width: piece.attrs.width } });
+    }
   }
 
   async function build(problem, state) {

@@ -122,12 +122,13 @@ export async function mount(root) {
     const own = search;
     const free = pick();
     if (!free.length) return false;
+    const remaining = problem.remains?.(own.state, free);
     isBusy = true;
     if (!isLoaded) status.textContent = "Loading the solver…";
     // Without a click, only show moves that change something.
     const isShown = !isAutomatic;
     stage.mark(isShown ? [] : free);
-    if (isShown) stage.destroy(free, place);
+    if (isShown) stage.destroy(free, place, remaining);
     svg.classList.add("solving");
     try {
       await warmUp();
@@ -142,7 +143,7 @@ export async function mount(root) {
       isBusy = false; // the next click need not wait for the animation
       svg.classList.remove("solving");
       stage.mark([]);
-      if (!isShown && result.isChanged) stage.destroy(free, place);
+      if (!isShown && result.isChanged) stage.destroy(free, place, remaining);
       await stage.build(problem, own.state);
       return true;
     } catch (error) {

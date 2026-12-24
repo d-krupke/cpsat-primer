@@ -14,6 +14,7 @@ import {
 const [CELLS, COUNT] = [170, 6];
 const BOX = [10, 10, 820, 550];
 const TOLERANCE = 0.05;
+const [BARS, BAR] = [848, 74]; // where they begin, and their distance
 const keyOf = (a, b) => `${Math.min(a, b)}-${Math.max(a, b)}`;
 const sizes = ({ people, district }) =>
   range(COUNT).map((d) =>
@@ -34,6 +35,23 @@ function unfair(state) {
   const [low, high] = limits(state);
   return total(sizes(state), (n) => Math.max(0, low - n, n - high));
 }
+
+/** The bars with the people of every district, and how wide one person is. */
+const widthOfOne = (state) => 130 / (limits(state)[1] * 1.5);
+const bars = (state, counts) =>
+  counts.map((n, d) => ({
+    key: `bar-${d}`,
+    tag: "rect",
+    attrs: {
+      x: BARS,
+      y: 40 + d * BAR,
+      width: Math.min(n * widthOfOne(state), 144),
+      height: 22,
+      rx: 3,
+      class: "bar",
+      fill: `var(--c${d})`,
+    },
+  }));
 
 /** Whether all areas of a district are connected. */
 function isConnected({ beside }, district, d) {
@@ -123,8 +141,7 @@ export default {
   pieces(state) {
     const { places, cells, edges, people, district } = state;
     const [low, high] = limits(state);
-    const [left, scale] = [848, 130 / (high * 1.5)];
-    const bar = 74;
+    const scale = widthOfOne(state);
     return [
       ...cells.map(({ corners }, c) => ({
         key: `area-${c}-${district[c]}`,
@@ -159,28 +176,16 @@ export default {
         attrs: { cx, cy, r: 1 + people[c] / 2, class: "people" },
         z: 2,
       })),
+      ...bars(state, sizes(state)),
       ...sizes(state).flatMap((n, d) => {
-        const y = 40 + d * bar;
+        const y = 40 + d * BAR;
         const isFair = n >= low && n <= high;
         return [
-          {
-            key: `bar-${d}`,
-            tag: "rect",
-            attrs: {
-              x: left,
-              y,
-              width: Math.min(n * scale, 144),
-              height: 22,
-              rx: 3,
-              class: "bar",
-              fill: `var(--c${d})`,
-            },
-          },
           {
             key: `count-${d}`,
             tag: "text",
             attrs: {
-              x: left,
+              x: BARS,
               y: y - 13,
               class: isFair ? "left quiet" : "left wrong",
             },
@@ -190,7 +195,7 @@ export default {
             key: `fair-${d}`,
             tag: "rect",
             attrs: {
-              x: left + low * scale,
+              x: BARS + low * scale,
               y: y - 3,
               width: (high - low) * scale,
               height: 28,
@@ -202,6 +207,11 @@ export default {
         ];
       }),
     ];
+  },
+
+  remains(state, free) {
+    const district = state.district.map((d, c) => (free.includes(c) ? -1 : d));
+    return bars(state, sizes({ ...state, district }));
   },
 
   data(state, free) {

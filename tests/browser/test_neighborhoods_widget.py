@@ -62,6 +62,29 @@ def test_a_click_improves_every_problem(browser, url, name):
         settle(root)
 
 
+@pytest.mark.parametrize("name", ["knapsack", "budget", "districts"])
+def test_bars_shrink_and_grow_again(browser, url, name):
+    """Destroyed parts use nothing until the solver, late here, rebuilds them."""
+    # Drawn widths, not attributes: the change has to be animated by the browser.
+    width = """e => [...e.querySelectorAll('.bar')]
+      .reduce((sum, bar) => sum + bar.getBBox().width, 0)"""
+    late = []
+    with widget(browser, url, name) as root:
+        svg = root.locator("svg")
+        before = svg.evaluate(width)
+        root.page.route("**/*.wasm", late.append)
+        svg.click()
+        root.page.wait_for_timeout(600)
+        destroyed = svg.evaluate(width)
+        assert destroyed < 0.97 * before
+        late[0].continue_()
+        wait_for_moves(root, 1)
+        settle(root)
+        root.page.wait_for_timeout(700)
+        assert svg.evaluate(width) > destroyed
+        assert root.locator(".less").count() == 0
+
+
 def test_a_box_chooses_what_is_in_it(browser, url):
     """It is drawn while the pointer moves and gone afterwards."""
     with widget(browser, url, "knapsack") as root:

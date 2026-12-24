@@ -6,6 +6,20 @@ const place = ({ weight, value }) => [LEFT + weight * 11, BOTTOM - value * 5.6];
 const packed = ({ items, isIn }) => items.filter((_, i) => isIn[i]);
 const weight = (state) => total(packed(state), (item) => item.weight);
 const value = (state) => total(packed(state), (item) => item.value);
+/** How much of the capacity is used. */
+const usedBar = (state) => ({
+  key: "used",
+  tag: "rect",
+  attrs: {
+    x: LEFT,
+    y: 16,
+    width: (900 * weight(state)) / state.capacity,
+    height: 14,
+    rx: 3,
+    fill: "var(--link)",
+    class: "bar",
+  },
+});
 
 export default {
   title: "Knapsack",
@@ -52,7 +66,6 @@ export default {
   }),
 
   pieces(state) {
-    const share = weight(state) / state.capacity;
     const text = (key, x, y, content, cls) => ({
       key,
       tag: "text",
@@ -81,19 +94,7 @@ export default {
           fill: "var(--line)",
         },
       },
-      {
-        key: "used",
-        tag: "rect",
-        attrs: {
-          x: LEFT,
-          y: 16,
-          width: 900 * share,
-          height: 14,
-          rx: 3,
-          fill: "var(--link)",
-          class: "bar",
-        },
-      },
+      usedBar(state),
       ...state.items.map((item, i) => {
         const at = place(item);
         const cls = state.isIn[i] ? "dot in" : "dot";
@@ -109,6 +110,13 @@ export default {
       }),
     ];
   },
+
+  remains: (state, free) => [
+    usedBar({
+      ...state,
+      isIn: state.isIn.map((x, i) => x && !free.includes(i)),
+    }),
+  ],
 
   data: ({ items, capacity, isIn }, free) => ({ items, capacity, isIn, free }),
   apply: (state, isIn) => ({ ...state, isIn }),
