@@ -126,3 +126,18 @@ const observer = new IntersectionObserver(
 document
   .querySelectorAll("[data-widget]")
   .forEach((element) => observer.observe(element));
+
+// The PDF links to single widgets. They and the widgets above them grow while
+// loading, so stay at the linked one until the reader does something.
+const linked = document.getElementById(location.hash.slice(1));
+if (linked?.matches("[data-widget]")) {
+  const stay = new ResizeObserver(() =>
+    linked.scrollIntoView({ behavior: "instant" }),
+  );
+  stay.observe(document.body);
+  for (const action of ["wheel", "touchstart", "pointerdown", "keydown"])
+    addEventListener(action, () => stay.disconnect(), {
+      once: true,
+      passive: true,
+    });
+}

@@ -24,7 +24,7 @@ from .latex_text import (
     label,
     latex_table,
 )
-from .model import Book, Chapter, is_badge, local_image, plain_text
+from .model import Book, Chapter, is_badge, local_image, plain_text, widget_anchor
 from .pdf_images import pdf_name
 from .previews import WIDGETS, preview_of
 
@@ -43,6 +43,7 @@ class LatexRenderer:
         self._in_heading = False
         self._list_ends: list[str] = []  # the same for lists
         self._callout = ""  # environment of the open callout
+        self._widget = ""  # anchor of the open widget
         self.images: dict[Path, str] = {}  # -> name in the folder `images`
 
     def render(self, tokens: Sequence[Token]) -> str:
@@ -221,6 +222,7 @@ class LatexRenderer:
 
     def _widget_open(self, token, tokens, i) -> str:
         """A picture for a widget that has no static version in the chapter."""
+        self._widget = widget_anchor(token.meta["name"])
         picture = preview_of(token.meta["name"])
         if not picture.is_file():
             return ""
@@ -229,7 +231,8 @@ class LatexRenderer:
         return f"\\widgetpreview{{images/{name}}}\n\n"
 
     def _widget_close(self, token, tokens, i) -> str:
-        return f"\\webwidget{{{self._book.live_link(self._chapter.info)}}}\n\n"
+        link = escape_url(self._book.live_link(self._chapter.info, self._widget))
+        return f"\\webwidget{{{link}}}{{{link.removeprefix('https://')}}}\n\n"
 
     # --- images and tables ------------------------------------------------------
 

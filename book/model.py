@@ -79,6 +79,11 @@ def slugify(text: str) -> str:
     return re.sub(r"\s", "-", kept)
 
 
+def widget_anchor(name: str) -> str:
+    """Where `<!-- widget: name -->` is on its page; the links in the PDF use it."""
+    return f"widget-{name.replace('/', '-')}"
+
+
 def local_image(url: str) -> Path | None:
     """The file in the repository behind an image URL, or None if external."""
     url = url.removesuffix("?raw=true")
@@ -155,6 +160,14 @@ def _check(book: Book) -> None:
                 )
             owners[anchor] = chapter.info.path
     for chapter in book.built:
+        widgets = Counter(
+            widget_anchor(token.meta["name"])
+            for token in chapter.tokens
+            if token.type == "widget_open"
+        )
+        for anchor, count in widgets.items():
+            if count > 1:
+                book.report(chapter, f"anchor #{anchor} exists {count} times")
         for token in walk(chapter.tokens):
             href = str(token.attrGet("href") or "")
             if href.startswith("#") and book.find_anchor(href[1:]) is None:

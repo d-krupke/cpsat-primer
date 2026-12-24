@@ -18,7 +18,15 @@ from pygments.formatters.html import HtmlFormatter
 from .config import ROOT
 from .full_code import FullCode
 from .highlight import MARK_END, MARK_START, highlight_code
-from .model import Book, Chapter, is_badge, local_image, plain_text, slugify
+from .model import (
+    Book,
+    Chapter,
+    is_badge,
+    local_image,
+    plain_text,
+    slugify,
+    widget_anchor,
+)
 
 MathKey = tuple[str, bool]  # TeX, display mode
 
@@ -241,7 +249,10 @@ class WebRenderer(RendererHTML):
     def widget_open(self, tokens, idx, options, env) -> str:
         name, _, argument = tokens[idx].meta["name"].partition("/")
         extra = f' data-argument="{escape(argument)}"' if argument else ""
-        return f'<div class="widget" data-widget="{escape(name)}"{extra}>\n'
+        anchor = escape(widget_anchor(tokens[idx].meta["name"]))
+        return (
+            f'<div class="widget" id="{anchor}" data-widget="{escape(name)}"{extra}>\n'
+        )
 
     def widget_close(self, tokens, idx, options, env) -> str:
         return "</div>\n"

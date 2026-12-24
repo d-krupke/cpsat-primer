@@ -68,10 +68,17 @@
 \newcommand{\foldedpart}[1]{\par\needspace{8\baselineskip}\medskip\noindent\textbf{#1}\par\nopagebreak}
 
 % An interactive element of the website; the static version stands above it.
-\newcommand{\webwidget}[1]{\par\noindent
-  \begin{minipage}{1.6cm}\qrcode[height=1.4cm]{#1}\end{minipage}%
-  \begin{minipage}{\dimexpr\linewidth-1.6cm}\small This example is interactive on
-  the web: \weblink{#1}{\nolinkurl{#1}}\end{minipage}\par\bigskip}
+% The thin box separates the hint from the text around it. It is a line and not a
+% frame because viewers drop parts of such a thin frame.
+\newtcolorbox{webhint}{enhanced, sharp corners, frame hidden, boxrule=0pt,
+  borderline={0.4pt}{0pt}{black}, colback=white, left=6pt, right=6pt, top=6pt, bottom=6pt,
+  before skip=12pt, after skip=14pt}
+% #1: link, #2: the same as text
+\newcommand{\webwidget}[2]{\begin{webhint}%
+  \begin{minipage}{1.8cm}\qrcode[height=1.4cm]{#1}\end{minipage}%
+  \begin{minipage}{\dimexpr\linewidth-1.8cm}\raggedright\small This example is
+  interactive on the web:\\[2pt]
+  {\footnotesize\weblink{#1}{\nolinkurl{#2}}}\end{minipage}\end{webhint}}
 
 % How such an element looks after some use, if it has no static version.
 \newcommand{\widgetpreview}[1]{{\par\medskip\centering

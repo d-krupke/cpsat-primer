@@ -104,16 +104,26 @@ def test_widget_keeps_its_static_version_everywhere(tmp_path: Path):
     """Only the website gets the interactive part; the PDF links to it."""
     text = "## A\n\n<!-- widget: w -->\n\nStatic\n\n<!-- /widget -->\n\nEnd"
     book = _book(tmp_path, text)
-    assert '<div class="widget" data-widget="w">\n<p>Static</p>' in _web(book)
-    assert "Static\n\n\\webwidget{https://live/a.html}" in _latex(book)
+    start = '<div class="widget" id="widget-w" data-widget="w">'
+    assert f"{start}\n<p>Static</p>" in _web(book)
+    link = r"\webwidget{https://live/a.html\#widget-w}{live/a.html\#widget-w}"
+    assert f"Static\n\n{link}" in _latex(book)
     assert convert(text) == "## A\n\nStatic\n\nEnd"
+
+
+def test_a_widget_twice_in_a_chapter_is_a_problem(tmp_path: Path):
+    """The links in the PDF could only lead to the first one."""
+    widget = "<!-- widget: w -->\n\n<!-- /widget -->\n\n"
+    book = _book(tmp_path, f"## A\n\n{widget}Text\n\n{widget}End")
+    assert book.problems == ["chapters/a.md: anchor #widget-w exists 2 times"]
 
 
 def test_widget_can_have_an_argument(tmp_path: Path):
     """It reaches the widget's code; the part may be empty in the chapter."""
     text = "## A\n\n<!-- widget: w/x -->\n\n<!-- /widget -->\n\nEnd"
     html = _web(_book(tmp_path, text))
-    assert '<div class="widget" data-widget="w" data-argument="x">' in html
+    start = '<div class="widget" id="widget-w-x" data-widget="w"'
+    assert f'{start} data-argument="x">' in html
     assert convert(text) == "## A\n\nEnd"
 
 
