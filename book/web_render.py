@@ -155,7 +155,10 @@ class WebRenderer(RendererHTML):
         if is_badge(src):
             return escape(alt)
         path = local_image(src)
-        if path and path.with_suffix(".svg").is_file():
+        # Chapters name the PNG of a plot. An SVG that they name themselves comes
+        # from elsewhere: its ids and colors only work in a file of its own.
+        is_svg = path is not None and path.suffix == ".svg"
+        if path and not is_svg and path.with_suffix(".svg").is_file():
             return inline_plot(path.with_suffix(".svg"), alt)
         url = path.relative_to(ROOT).as_posix() if path else src
         return f'<img src="{escape(url)}" alt="{escape(alt)}">'

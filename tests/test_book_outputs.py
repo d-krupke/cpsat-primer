@@ -153,6 +153,15 @@ def test_vector_version_of_an_image_is_preferred(tmp_path: Path):
     )
 
 
+def test_only_own_plots_become_part_of_the_page(tmp_path: Path):
+    """Letters of SVGs from PDFs share ids, so on one page they would mix them up."""
+    base = "https://raw.githubusercontent.com/d-krupke/cpsat-primer/main/images"
+    figure = f"{base}/search_core/fig_uipgraph.svg"
+    html = _web(_book(tmp_path, f"## A\n\n![x]({figure})\n\n![y]({base}/pwla.png)"))
+    assert 'src="images/search_core/fig_uipgraph.svg"' in html
+    assert html.count("<svg") == 1 and 'id="pwla-' in html
+
+
 def test_unsupported_content_is_reported(tmp_path: Path):
     """Text must never go missing in one output without anyone noticing."""
     book = _book(tmp_path, "## A\n\n<video></video>\n\nText")
