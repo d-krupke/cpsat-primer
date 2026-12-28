@@ -13,23 +13,19 @@
 //   solver.value(x);
 //
 // It follows Python's `cp_model` in camel case, `add_no_overlap` is
-// `addNoOverlap`. Where JavaScript needs something else, the names are those of
-// or-tools-wasm by Axel Wickman, so that code can move between the two. Statuses
-// and search strategies are texts such as "OPTIMAL".
-export { Domain } from "./domain.js";
+// `addNoOverlap`. Statuses and search strategies are texts such as "OPTIMAL".
+//
+// Everything for building models, and the solver itself, comes from or-tools-wasm
+// by Axel Wickman, see `wasm/README.md`. `model.js` and `solver.js` are thin layers.
 export {
   BoundedLinearExpr,
+  Constraint,
+  Domain,
   IntVar,
+  IntervalVar,
   LinearExpr,
   sum,
   weightedSum,
-} from "./expressions.js";
-export { Constraint, IntervalVar } from "./handles.js";
+} from "./ortools.js";
 export { CpModel } from "./model.js";
-export {
-  CpSolver,
-  CpSolverSolutionCallback,
-  hooks,
-  modelStats,
-  validateModel,
-} from "./solver.js";
+export { CpSolver, CpSolverSolutionCallback, hooks } from "./solver.js";

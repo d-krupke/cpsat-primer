@@ -1,5 +1,5 @@
 // The background part of `client.js`, created in December 2026. The website
-// build puts the files of `wasm/prebuilt/`, such as `cpsat.mjs`, next to this one.
+// build puts the files of `wasm/prebuilt/`, such as `ortools.js`, next to this one.
 import { hooks } from "./cp_model.js";
 import { findStructure } from "./structure.js";
 
@@ -17,8 +17,8 @@ onmessage = async ({ data: code }) => {
   let solved;
   const started = [];
   hooks.onStarted = (status) => started.push(status);
-  hooks.onSolved = ({ status, solution, wall_time }, model) => {
-    solved = { status, solution: solution?.map(Number), wallTime: wall_time };
+  hooks.onSolved = ({ status, solution, wallTime }, model) => {
+    solved = { status, solution: solution?.map(Number), wallTime };
     solved.structure = findStructure(model, solution);
   };
   const source = code.replace(/(\bfrom\s*)(["'])cpsat\2/g, `$1"${library}"`);

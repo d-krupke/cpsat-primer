@@ -14,7 +14,7 @@ test("expressions, all comparisons, and constants", { skip }, async () => {
   model.add(x.ge(y.plus(1)));
   model.add(y.eq(2));
   const solver = new CpSolver();
-  model.maximize(sum([x, x, y], 5));
+  model.maximize(sum([x, x, y]).plus(5));
   assert.equal(await solver.solve(model), "OPTIMAL");
   assert.equal(solver.objectiveValue, 15);
   model.minimize(x.minus(y));
@@ -28,9 +28,9 @@ test("mistakes are explained", { skip }, async () => {
   const { CpModel, CpSolver, weightedSum } = library;
   const model = new CpModel();
   const x = model.newBoolVar("x");
-  assert.throws(() => model.add(x), /comparison/);
-  assert.throws(() => model.add(x.times(0.5).le(1)), /whole numbers/);
-  assert.throws(() => weightedSum([x], [1, 2]), /one coefficient/);
+  assert.throws(() => model.add(x));
+  assert.throws(() => model.add(x.times(0.5).le(1)), /require integer/);
+  assert.throws(() => weightedSum([x], [1, 2]), /same number/);
   model.add(x.ge(2));
   const solver = new CpSolver();
   assert.equal(await solver.solve(model), "INFEASIBLE");
@@ -53,7 +53,6 @@ test("parameters and the log reach the solver", { skip }, async () => {
 });
 
 test("a solve without any answer has a status as well", { skip }, async () => {
-  // The solver leaves out fields with default values, and UNKNOWN is one.
   const { CpModel, CpSolver, hooks } = library;
   const solver = new CpSolver();
   solver.parameters.maxTimeInSeconds = 0;

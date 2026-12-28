@@ -13,9 +13,10 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after } from "node:test";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import "../../wasm/node.mjs";
 
 const wasm = fileURLToPath(new URL("../../wasm/prebuilt", import.meta.url));
-const built = existsSync(join(wasm, "cpsat.mjs"));
+const built = existsSync(join(wasm, "ortools.js"));
 export const skip = !built && "wasm/prebuilt is missing";
 export let library;
 /** Runs code like the website does; returns the structure of its last model. */

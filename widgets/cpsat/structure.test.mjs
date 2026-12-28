@@ -9,7 +9,7 @@ async function solve(build) {
   build(model);
   const solver = new library.CpSolver();
   await solver.solve(model);
-  return findStructure(model.proto, solver.responseProto.solution);
+  return findStructure(model.modelProto, solver.responseProto.solution);
 }
 
 test("a circuit has the costs of the objective", { skip }, async () => {
@@ -78,7 +78,7 @@ test("without a solution or with a huge model, there is nothing", () => {
   const many = Array(5000).fill(0);
   const circuit = { tails: many, heads: many, literals: many };
   const proto = { variables: [{ domain: [0, 1] }], constraints: [{ circuit }] };
-  assert.deepEqual(findStructure(proto, ["1"]), nothing);
+  assert.deepEqual(findStructure(proto, [1n]), nothing);
 });
 
 test("names lose what they have in common", () => {

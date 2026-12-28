@@ -18,7 +18,8 @@ xkcd 388, "Fuck Grapefruit", by Randall Munroe, https://xkcd.com/388/
   CC BY-NC 2.5, https://creativecommons.org/licenses/by-nc/2.5/
   This license does not allow commercial use.
 
-CP-SAT for the browser, built from Google OR-Tools and other libraries
+CP-SAT for the browser: or-tools-wasm by Axel Wickman, with Google OR-Tools and others
+  https://github.com/Axelwickm/or-tools-wasm, Apache License 2.0
   All licenses: widgets/cpsat/LICENSES.txt
 
 Libertinus, the typeface

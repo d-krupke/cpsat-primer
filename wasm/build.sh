@@ -5,7 +5,6 @@ set -eu
 cd "$(dirname "$0")"
 DOCKER_BUILDKIT=1 docker build --build-arg "JOBS=${1:-8}" --output prebuilt .
 # What the module was built from; the tests notice if it changes afterwards.
-sha256sum Dockerfile check_sources.sh collect.sh cpsat.cmake cpsat.mjs \
-  cpsat_wasm.cc sources.lock > prebuilt/INPUTS
+sha256sum Dockerfile collect.sh node.mjs ortools.ts test.mjs > prebuilt/INPUTS
 chmod 644 prebuilt/*
 ls -l prebuilt

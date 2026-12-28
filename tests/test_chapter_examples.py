@@ -20,7 +20,7 @@ import pytest
 from google.protobuf import json_format, text_format
 from ortools.sat import cp_model_pb2
 from ortools.sat.python import cp_model
-from test_cpsat_javascript import sort_terms
+from test_cpsat_javascript import normalize
 
 from book.config import ROOT
 from book.web_widgets import copy_widgets
@@ -91,10 +91,11 @@ RESULT = """
 import { CpSolver as Solver$ } from "cpsat";
 const used$ = typeof solver === "undefined" ? new Solver$() : solver;
 if (typeof solver === "undefined") await used$.solve(model);
+const text$ = (_, v) => (typeof v === "bigint" ? String(v) : v);
 export const result = JSON.stringify({
-  model: JSON.stringify(model.proto),
+  model: JSON.stringify(model.modelProto, text$),
   status: used$.statusName(),
-  solution: used$.responseProto.solution ?? [],
+  solution: (used$.responseProto.solution ?? []).map(String),
   objective: used$.hasSolution() ? used$.objectiveValue : null,
 });
 """
@@ -128,7 +129,8 @@ def javascript(tmp_path_factory) -> dict:
         lines.append(f'results.{name} = (await import("./{name}.js")).result;')
     lines.append("print(JSON.stringify(results));")
     (folder / "all.js").write_text("\n".join(lines))
-    command = ["node", str(folder / "all.js")]
+    command = ["node", "--import", (ROOT / "wasm/node.mjs").as_uri()]
+    command.append(str(folder / "all.js"))
     done = subprocess.run(command, capture_output=True, text=True)
     assert done.returncode == 0, done.stderr
     return {name: json.loads(text) for name, text in json.loads(done.stdout).items()}
@@ -152,7 +154,7 @@ def test_same_as_in_the_chapter(name: str, javascript):
     expected_proto = text_format.Parse(str(model.proto), cp_model_pb2.CpModelProto())
     actual_proto = json_format.Parse(actual["model"], cp_model_pb2.CpModelProto())
     for proto in (expected_proto, actual_proto):
-        sort_terms(proto)
+        normalize(proto)
     to_text = text_format.MessageToString
     assert to_text(actual_proto) == to_text(expected_proto)
 

@@ -65,7 +65,7 @@ def test_dragging_changes_the_item(browser, url):
         assert weight > 20 and value > 40
         assert f"Value {value}" in totals(page)
         assert is_packed(page, 1), "the click after dragging must not count"
-        assert not any("cpsat_core" in request for request in page.requests)
+        assert not any("cp_sat_runtime" in request for request in page.requests)
         code = code_field(page).input_value()
         assert f"const weights = [100, {weight}, 50];" in code
         # Nothing can leave the axes.
@@ -128,7 +128,7 @@ def test_invalid_numbers_are_not_solved(browser, url):
         set_number(page, "Capacity", "-1")
         page.locator(".knapsack-solve").click()
         assert page.get_by_label("Capacity", exact=True).input_value() == "-1"
-        assert not any("cpsat_core" in request for request in page.requests)
+        assert not any("cp_sat_runtime" in request for request in page.requests)
         set_number(page, "Capacity", "0")
         solve(page)
         assert "Value 0" in totals(page)

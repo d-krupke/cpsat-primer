@@ -1,11 +1,12 @@
-// Checks the finished module in Node: `node test.mjs <folder with cpsat.mjs>`.
+// Checks the finished module in Node: `node test.mjs <folder with ortools.js>`.
 // Created in December 2026; the Dockerfile runs it before it hands out a build.
 import assert from "node:assert/strict";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
+import "./node.mjs";
 
-const file = resolve(process.argv[2] ?? ".", "cpsat.mjs");
-const { describeModel, describeResponse, solve, validate } = await import(
+const file = resolve(process.argv[2] ?? ".", "ortools.js");
+const { CpModel, describeModel, solve, validate } = await import(
   pathToFileURL(file)
 );
 
@@ -35,8 +36,8 @@ const response = await solve(
   },
 );
 assert.equal(response.status, "OPTIMAL");
-assert.equal(response.objective_value, 11);
-assert.deepEqual(response.solution, ["1", "1", "0", "0"]);
+assert.equal(response.objectiveValue, 11);
+assert.deepEqual(response.solution, [1n, 1n, 0n, 0n]);
 assert.match(log.join("\n"), /Starting CP-SAT solver/);
 
 // Infeasible: three pigeons in two holes.
@@ -68,7 +69,7 @@ const jobs = {
   ],
   objective: { vars: [3], coeffs: [1] },
 };
-assert.equal((await solve(jobs)).objective_value, 9);
+assert.equal((await solve(jobs)).objectiveValue, 9);
 
 // A knapsack with ten capacities is too hard for two seconds, so this run has to
 // stop at the time limit with a solution instead of blocking.
@@ -97,8 +98,7 @@ assert.ok(seconds > 1.5 && seconds < 5, `stopped after ${seconds} s`);
 const solutions = [];
 const bounds = [];
 const events = {
-  // Messages leave out zeros, such as the value of an empty knapsack.
-  onSolution: ({ objective_value = 0 }) => solutions.push(objective_value),
+  onSolution: ({ objectiveValue }) => solutions.push(objectiveValue),
   onBound: (bound) => bounds.push(bound),
 };
 await solve(hard, { max_time_in_seconds: 1 }, events);
@@ -127,8 +127,7 @@ await solve(free, { enumerate_all_solutions: true }, every);
 assert.equal(count, 8);
 const assuming = { ...free, assumptions: [0, 1] };
 assuming.constraints = [{ bool_or: { literals: [-1] } }];
-const { sufficient_assumptions_for_infeasibility: core } =
-  await solve(assuming);
+const { sufficientAssumptionsForInfeasibility: core } = await solve(assuming);
 assert.deepEqual(core, [0]);
 
 // A mistake in a callback reaches the caller, not the solver.
@@ -144,12 +143,18 @@ await assert.rejects(
 assert.equal(await validate(knapsack), "");
 assert.match(await validate({ variables: [{ domain: [3] }] }), /domain/);
 assert.match(await describeModel(jobs), /kNoOverlap/);
-assert.match(await describeResponse(response), /status: OPTIMAL/);
+assert.match(response.statistics, /status: OPTIMAL/);
 
 // Mistakes are reported, and the module still works afterwards.
 await assert.rejects(solve({ variables: [{ domain: [3] }] }), /Model:/);
-await assert.rejects(solve(knapsack, { typo: 1 }), /Parameters:.*typo/s);
-assert.equal((await solve(knapsack)).objective_value, 11);
+await assert.rejects(solve(knapsack, { typo: 1 }), /typo/);
+assert.equal((await solve(knapsack)).objectiveValue, 11);
+
+// The modelling classes of the package belong to the same bundle.
+const model = new CpModel();
+const x = model.newIntVar(0, 10, "x");
+model.maximize(x.times(2));
+assert.equal((await solve(model.modelProto)).objectiveValue, 20);
 console.log(
   `module works; stopped after ${seconds.toFixed(1)} s at the limit of 2 s`,
 );

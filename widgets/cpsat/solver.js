@@ -1,8 +1,14 @@
-// Solving models and reading solutions, created in December 2026. The solver
-// itself is `cpsat.mjs` from `wasm/`, which works with protobuf's JSON form.
-import { LinearExpr } from "./expressions.js";
-import { add, fromJson, multiply } from "./integers.js";
-import { describeModel, describeResponse, solve, validate } from "./cpsat.mjs";
+// Solving models and reading solutions, created in December 2026.
+//
+// or-tools-wasm has a `CpSolver` as well. This one is for pages with a single
+// thread: it reports the progress during the search instead of afterwards. It also
+// returns plain numbers and explains typical mistakes. `ortools.js` is built by
+// `wasm/build.sh`.
+import { LinearExpr, solve } from "./ortools.js";
+
+/** A number, or the BigInt itself if a number could not store it exactly. */
+const plain = (integer) =>
+  Number.isSafeInteger(Number(integer)) ? Number(integer) : integer;
 
 /**
  * For `worker.js`: `onStarted` gets the promise of every solve, `onSolved` the
@@ -12,7 +18,7 @@ export const hooks = { onStarted: undefined, onSolved: undefined };
 
 /** What a solver and a solution callback both know about the last solution. */
 class Answer {
-  /** The JSON form of CpSolverResponse. */
+  /** CpSolverResponse in camel case, with BigInts for 64-bit integers. */
   responseProto;
   isSolving = false;
 
@@ -23,47 +29,49 @@ class Answer {
   value(expression) {
     const { solution = [] } = this.#solved();
     const { terms, offset } = LinearExpr.from(expression);
-    let value = offset;
-    for (const [{ index }, coeff] of terms)
-      value = add(value, multiply(fromJson(solution[index]), coeff));
-    return value;
+    const parts = [...terms].map(([index, coeff]) => [solution[index], coeff]);
+    parts.push([1n, offset]);
+    // Integers are BigInts here, only fractions are numbers.
+    return parts.some(([, coeff]) => typeof coeff === "number")
+      ? parts.reduce((sum, [x, coeff]) => sum + Number(x) * Number(coeff), 0)
+      : plain(parts.reduce((sum, [x, coeff]) => sum + x * coeff, 0n));
   }
   booleanValue(literal) {
     return typeof literal === "boolean" ? literal : this.value(literal) !== 0;
   }
   get objectiveValue() {
     // Not `??`: the solver writes -0 for the value 0 if it maximizes.
-    return this.#solved().objective_value || 0;
+    return this.#solved().objectiveValue || 0;
   }
   get bestObjectiveBound() {
-    return this.responseProto?.best_objective_bound || 0;
+    return this.responseProto?.bestObjectiveBound || 0;
   }
   get wallTime() {
-    return this.responseProto?.wall_time ?? 0;
+    return this.responseProto?.wallTime ?? 0;
   }
   get userTime() {
-    return this.responseProto?.user_time ?? 0;
+    return this.responseProto?.userTime ?? 0;
   }
   get deterministicTime() {
-    return this.responseProto?.deterministic_time ?? 0;
+    return this.responseProto?.deterministicTime ?? 0;
   }
   get numBooleans() {
-    return this.#count("num_booleans");
+    return this.#count("numBooleans");
   }
   get numConflicts() {
-    return this.#count("num_conflicts");
+    return this.#count("numConflicts");
   }
   get numBranches() {
-    return this.#count("num_branches");
+    return this.#count("numBranches");
   }
   get numBinaryPropagations() {
-    return this.#count("num_binary_propagations");
+    return this.#count("numBinaryPropagations");
   }
   get numIntegerPropagations() {
-    return this.#count("num_integer_propagations");
+    return this.#count("numIntegerPropagations");
   }
   #count(name) {
-    return fromJson(this.responseProto?.[name] ?? 0);
+    return plain(this.responseProto?.[name] ?? 0);
   }
   #solved() {
     if (this.isSolving)
@@ -92,7 +100,6 @@ export class CpSolver extends Answer {
   /** Gets every improvement of the objective's bound. */
   bestBoundCallback = undefined;
   #stop;
-  #hasObjective = false;
 
   /** Returns the status, for example "OPTIMAL". */
   solve(model, options = {}) {
@@ -120,18 +127,16 @@ export class CpSolver extends Answer {
           solutionCallback.onSolutionCallback();
         }),
     };
+    const proto = model.modelProto;
     this.responseProto = undefined;
     this.isSolving = true;
-    this.#hasObjective = model.hasObjective();
     try {
-      const response = await solve(model.proto, parameters, events);
-      // The solver leaves out fields with default values.
-      this.responseProto = { status: "UNKNOWN", ...response };
+      this.responseProto = await solve(proto, parameters, events);
     } finally {
       this.isSolving = false;
       this.#stop = undefined;
     }
-    hooks.onSolved?.(this.responseProto, model.proto);
+    hooks.onSolved?.(this.responseProto, proto);
     return this.statusName();
   }
   /**
@@ -145,21 +150,14 @@ export class CpSolver extends Answer {
     return this.responseProto?.status ?? "UNKNOWN";
   }
   get solutionInfo() {
-    return this.responseProto?.solution_info ?? "";
+    return this.responseProto?.solutionInfo ?? "";
   }
-  /** Indices of assumptions that cannot all be true, see `literalIndex`. */
+  /** Indices of assumptions that cannot all be true; `-i - 1` negates `i`. */
   sufficientAssumptionsForInfeasibility() {
-    return (
-      this.responseProto?.sufficient_assumptions_for_infeasibility ?? []
-    ).map(Number);
+    return this.responseProto?.sufficientAssumptionsForInfeasibility ?? [];
   }
-  /** The summary that Python's `response_stats` returns, but as a promise. */
-  async responseStats() {
-    return describeResponse(this.responseProto ?? {}, this.#hasObjective);
+  /** The summary that Python's `response_stats` returns. */
+  responseStats() {
+    return this.responseProto?.statistics ?? "";
   }
 }
-
-/** What is wrong with a model, or an empty text. */
-export const validateModel = (model) => validate(model.proto);
-/** The number of variables and constraints of each kind as text. */
-export const modelStats = (model) => describeModel(model.proto);

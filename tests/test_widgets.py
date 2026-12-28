@@ -23,11 +23,11 @@ def test_widgets_are_copied_with_the_solver(tmp_path: Path):
     _write(tmp_path / "widgets/w", "widget.js", "w.test.mjs")
     _write(tmp_path / "widgets/cpsat", "client.js", "testing.mjs")
     _write(tmp_path / "widgets/instances", "field.js")
-    solver = _write(tmp_path / "wasm", "cpsat.mjs", "LICENSES.txt")
+    solver = _write(tmp_path / "wasm", "ortools.js", "LICENSES.txt")
     target = tmp_path / "site"
     assert copy_widgets(["w"], tmp_path / "widgets", solver, target) == []
     copied = {str(p.relative_to(target)) for p in target.rglob("*") if p.is_file()}
-    expected = {"w/widget.js", "cpsat/client.js", "cpsat/cpsat.mjs"}
+    expected = {"w/widget.js", "cpsat/client.js", "cpsat/ortools.js"}
     expected |= {"instances/field.js"}
     assert copied == expected | {"cpsat/LICENSES.txt"}
 
@@ -48,7 +48,7 @@ def test_argument_chooses_a_file(tmp_path: Path):
     _write(tmp_path / "widgets/cpsat", "client.js")
     _write(tmp_path / "widgets/instances", "field.js")
     (code.parent / "widget.js").write_text("w", encoding="utf-8")
-    solver = _write(tmp_path / "wasm", "cpsat.mjs")
+    solver = _write(tmp_path / "wasm", "ortools.js")
     target = tmp_path / "site"
     names = ["w/a", "w/b"]
     found = copy_widgets(names, tmp_path / "widgets", solver, target)

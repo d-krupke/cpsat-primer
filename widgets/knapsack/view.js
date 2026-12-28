@@ -56,7 +56,8 @@ export const CHART = `
   </details>
   </div>
   <p class="knapsack-credit">Idea, first version, and platypus animation by
-    <a href="https://github.com/d-krupke/cpsat-primer/pull/89">Axel Wickman</a>.
-    Everything runs on your device, with a single solver thread.</p>`;
+    <a href="https://github.com/d-krupke/cpsat-primer/pull/89">Axel Wickman</a>,
+    whose <a href="https://github.com/Axelwickm/or-tools-wasm">or-tools-wasm</a>
+    also brings the solver to your browser. Everything runs on your device, with a single solver thread.</p>`;
 
 export const format = (n) => n.toLocaleString("en-US");

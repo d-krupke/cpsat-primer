@@ -12,7 +12,7 @@
 // The code imports its modelling interface from "cpsat", see `cp_model.js`, and
 // everything it prints arrives line by line. It runs in a web worker and cannot
 // touch the page. Only run code that the reader can see: never take it from a
-// link, for example. The solver (2.4 MB compressed) is downloaded with the first
+// link, for example. The solver (2.8 MB compressed) is downloaded with the first
 // `run` and stays loaded until something is stopped or fails. A page can have many
 // widgets, so only the last few keep it; the others load it again when needed.
 const LOADED = 3;

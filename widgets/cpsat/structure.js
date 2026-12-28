@@ -5,7 +5,6 @@
 // It reads the model and not the code, so charts still fit after readers have
 // changed the code. Everything is small plain data; models with more than `MANY`
 // parts are left out, because nobody could recognize anything.
-import { fromJson } from "./integers.js";
 
 const MANY = 1000;
 
@@ -14,15 +13,18 @@ export function findStructure(proto, solution) {
   const { variables = [], constraints = [] } = proto;
   if (!solution?.length) return found;
   const all = (kind) => constraints.map((c) => c[kind]).filter(Boolean);
-  const value = (variable) => Number(fromJson(solution[variable]));
+  const value = (variable) => Number(solution[variable]);
   const isTrue = (literal) =>
     literal >= 0 ? value(literal) === 1 : value(-literal - 1) === 0;
   const evaluate = ({ vars = [], coeffs = [], offset = 0 }) =>
-    vars.reduce((sum, v, i) => sum + value(v) * Number(coeffs[i]), +offset);
+    vars.reduce(
+      (sum, v, i) => sum + value(v) * Number(coeffs[i]),
+      Number(offset),
+    );
   const interval = (index) => {
-    const { interval, enforcement_literal = [] } = constraints[index];
+    const { interval, enforcementLiteral = [] } = constraints[index];
     const [start, size] = [interval.start, interval.size].map(evaluate);
-    return { start, size, isPresent: enforcement_literal.every(isTrue) };
+    return { start, size, isPresent: enforcementLiteral.every(isTrue) };
   };
 
   const costs = costsOf(proto.objective);
@@ -38,7 +40,7 @@ export function findStructure(proto, solution) {
     );
   }
 
-  const machines = all("no_overlap").map((c) => c.intervals ?? []);
+  const machines = all("noOverlap").map((c) => c.intervals ?? []);
   if (machines.length && machines.flat().length <= MANY)
     found.schedules = machines.map((intervals) => {
       const names = intervals.map((index) => constraints[index].name ?? "");
@@ -58,8 +60,8 @@ export function findStructure(proto, solution) {
       };
     });
 
-  for (const { x_intervals = [], y_intervals = [] } of all("no_overlap_2d")) {
-    if (x_intervals.length > MANY) continue;
+  for (const { xIntervals = [], yIntervals = [] } of all("noOverlap2d")) {
+    if (xIntervals.length > MANY) continue;
     const furthest = (intervals) =>
       Math.max(
         ...intervals.map((index) =>
@@ -67,10 +69,10 @@ export function findStructure(proto, solution) {
         ),
       );
     found.packings.push({
-      width: furthest(x_intervals),
-      height: furthest(y_intervals),
-      boxes: x_intervals.map((index, i) => {
-        const [x, y] = [interval(index), interval(y_intervals[i])];
+      width: furthest(xIntervals),
+      height: furthest(yIntervals),
+      boxes: xIntervals.map((index, i) => {
+        const [x, y] = [interval(index), interval(yIntervals[i])];
         return {
           x: x.start,
           y: y.start,
@@ -84,9 +86,9 @@ export function findStructure(proto, solution) {
   return found;
 }
 
-function costsOf({ vars = [], coeffs = [], scaling_factor = 1 } = {}) {
+function costsOf({ vars = [], coeffs = [], scalingFactor = 1 } = {}) {
   // Maximized objectives are stored as minimized ones with a factor of -1.
-  const factor = scaling_factor || 1;
+  const factor = scalingFactor || 1;
   return new Map(vars.map((v, i) => [v, Number(coeffs[i]) * factor]));
 }
 
@@ -94,7 +96,9 @@ function costsOf({ vars = [], coeffs = [], scaling_factor = 1 } = {}) {
 function highest({ vars = [], coeffs = [], offset = 0 }, variables) {
   return vars.reduce((sum, v, i) => {
     const { domain } = variables[v];
-    const ends = [domain[0], domain.at(-1)].map((n) => Number(n) * coeffs[i]);
+    const ends = [domain[0], domain.at(-1)].map(
+      (n) => Number(n) * Number(coeffs[i]),
+    );
     return sum + Math.max(...ends);
   }, Number(offset));
 }

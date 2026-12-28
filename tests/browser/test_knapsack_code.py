@@ -18,7 +18,7 @@ def test_shows_the_log_and_the_result(browser, url):
     """Same result as in the chapter; the solver is only loaded when needed."""
     with example(browser, url) as page:
         open_code(page)
-        assert not any("cpsat_core" in request for request in page.requests)
+        assert not any("cp_sat_runtime" in request for request in page.requests)
         output = solve(page, button=0)
         assert output.index("Starting CP-SAT") < output.index("Optimal selection: [2,")
         assert output.endswith("Total packed value: 1161\n")
@@ -200,7 +200,7 @@ def test_stopping_without_an_answer(browser, url):
 
 def test_failed_download_can_be_repeated(browser, url):
     """The reader learns what happened and may try again without a reload."""
-    for file in ("cpsat/worker.js", "cpsat/cpsat_core.wasm"):
+    for file in ("cpsat/worker.js", "cpsat/cp_sat_runtime*.wasm"):
         with example(browser, url) as page:
             pattern = f"**/widgets/{file}"
             page.context.route(pattern, lambda route: route.abort())

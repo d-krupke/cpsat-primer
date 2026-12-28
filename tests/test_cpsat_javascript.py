@@ -1,17 +1,21 @@
 """Compare the website's JavaScript interface with Python, created in December 2026.
 
-A constraint that is translated slightly wrong would not fail but give wrong
-results. So both languages build the same models, which have to be equal as
+The interface comes from or-tools-wasm. A constraint that is translated slightly
+wrong would not fail but give wrong results, for example after an update or for a
+newer Python version. So both languages build the same models, which have to be equal as
 OR-Tools' own CpModelProto; the order of the terms in a sum does not matter.
 Every scenario starts with a `model`, the integer variables x, y, z from -5 to
 20, and the Boolean variables a, b, c. Add one for every new method.
 """
 
+import atexit
 import json
 import re
 import shutil
 import subprocess
 from functools import cache
+from pathlib import Path
+from tempfile import mkdtemp
 from typing import NamedTuple
 
 import pytest
@@ -20,22 +24,20 @@ from ortools.sat import cp_model_pb2
 from ortools.sat.python import cp_model
 
 from book.config import ROOT
+from book.web_widgets import copy_widgets
 
 
-LIBRARY = ROOT / "widgets" / "cpsat"
-# Python only: pandas, files, or what `CpModel.proto` offers in JavaScript.
+# Python only: pandas, files, or what `CpModel.modelProto` offers in JavaScript.
 WITHOUT_COUNTERPART = {
     "add_reservoir_constraint_with_active": "addReservoirConstraint has actives",
     "export_to_file": "browsers have no files",
-    "get_or_make_boolean_index": "literalIndex",
+    "get_or_make_boolean_index": "the variable's index",
     "get_or_make_index_from_constant": "newConstant",
     "get_or_make_variable_index": "internal",
     "is_boolean_value": "internal",
-    "model_proto": "proto",
-    "model_stats": "modelStats(model), because it is a promise",
     "negated": "the variable's not()",
+    "proto": "modelProto",
     "rebuild_constant_map": "internal",
-    "validate": "validateModel(model), because it is a promise",
 }
 pytestmark = pytest.mark.skipif(not shutil.which("node"), reason="needs Node")
 
@@ -171,10 +173,13 @@ model.add(y.eq(4)).withName("named");
     ),
     "or": Scenario("model.add_bool_or([a, ~b])", "model.addBoolOr([a, b.not()])"),
     "at least one": same("model.add_at_least_one([a, b])"),
-    "and": same("model.add_bool_and([a, b])"),
-    "xor": same("model.add_bool_xor([a, b, c])"),
+    "and": same("model.add_bool_and(a, b)"),
+    "xor": same("model.add_bool_xor(a, b, c)"),
     "at most one": same("model.add_at_most_one(a, b, c)"),
-    "exactly one": same("model.add_exactly_one([a, b, c])"),
+    "exactly one": Scenario(
+        "model.add_exactly_one([a, b])\nmodel.add_exactly_one(b, c)",
+        "model.addExactlyOne([a, b]); model.addExactlyOne(b, c)",
+    ),
     "constants as literals": Scenario(
         "model.add_bool_or([a, False, True, False])",
         "model.addBoolOr([a, false, true, false])",
@@ -203,8 +208,11 @@ model.add(y.eq(4)).withName("named");
         "model.add_element(x + 1, [y, 4, ~a, 2 * z], z)",
         "model.addElement(x.plus(1), [y, 4, a.not(), z.times(2)], z)",
     ),
-    "element with a fixed index": same("model.add_element(1, [y, x], z)"),
-    "inverse": same("model.add_inverse([x, y, 2], [z, y, x])"),
+    # Python writes the same equation with the opposite signs.
+    "element with a fixed index": Scenario(
+        "model.add(z == x)", "model.addElement(1, [y, x], z)"
+    ),
+    "inverse": same("model.add_inverse([x, y, z], [z, y, x])"),
     "allowed assignments": same(
         "model.add_allowed_assignments([x, y], [[1, 2], [3, 4]])"
     ),
@@ -278,8 +286,22 @@ model.add(y.eq(4)).withName("named");
 }
 
 
+@cache
+def _library() -> Path:
+    """The interface next to the solver, as on the website."""
+    folder = Path(mkdtemp(prefix="cpsat-"))
+    atexit.register(shutil.rmtree, folder)
+    solver = ROOT / "wasm" / "prebuilt"
+    assert copy_widgets(["knapsack"], ROOT / "widgets", solver, folder) == []
+    (folder / "package.json").write_text('{ "type": "module" }')
+    return folder / "cpsat" / "cp_model.js"
+
+
 def _node(code: str) -> str:
-    command = ["node", "--input-type=module", "--eval", code]
+    """Run `code` with what it needs from the interface."""
+    start = f"""import "{(ROOT / "wasm" / "node.mjs").as_uri()}";
+    import {{ CpModel, Domain, sum }} from "{_library().as_uri()}";"""
+    command = ["node", "--input-type=module", "--eval", start + code]
     done = subprocess.run(command, capture_output=True, text=True, cwd=ROOT)
     assert done.returncode == 0, done.stderr
     return done.stdout
@@ -288,19 +310,16 @@ def _node(code: str) -> str:
 @cache
 def _javascript_models() -> dict[str, str]:
     """All models at once, because starting Node takes longest."""
-    imports = [
-        f'import {{ CpModel }} from "{LIBRARY.as_uri()}/model.js";',
-        f'import {{ Domain }} from "{LIBRARY.as_uri()}/domain.js";',
-        f'import {{ sum }} from "{LIBRARY.as_uri()}/expressions.js";',
-        "const models = {};",
-    ]
+    start = (
+        "const models = {}; const text = (_, v) => typeof v === 'bigint' ? `${v}` : v;"
+    )
     blocks = [
         f"{{ const model = new CpModel(); {JAVASCRIPT_START} {scenario.javascript};\n"
-        f"models[{json.dumps(name)}] = JSON.stringify(model.proto); }}"
+        f"models[{json.dumps(name)}] = JSON.stringify(model.modelProto, text); }}"
         for name, scenario in SCENARIOS.items()
     ]
     end = "console.log(JSON.stringify(models));"
-    return json.loads(_node("\n".join([*imports, *blocks, end])))
+    return json.loads(_node("\n".join([start, *blocks, end])))
 
 
 def _python_model(code: str) -> cp_model_pb2.CpModelProto:
@@ -309,9 +328,14 @@ def _python_model(code: str) -> cp_model_pb2.CpModelProto:
     return text_format.Parse(str(model.proto), cp_model_pb2.CpModelProto())
 
 
-def sort_terms(message) -> None:
-    """Order the terms of every sum by their variable, in place."""
+def normalize(message) -> None:
+    """Order the terms of every sum by their variable, in place.
+
+    A missing scaling factor means 1, which only Python writes.
+    """
     names = {field.name for field in message.DESCRIPTOR.fields}
+    if "scaling_factor" in names and message.scaling_factor == 1:
+        message.ClearField("scaling_factor")
     if {"vars", "coeffs"} <= names:
         terms = sorted(zip(message.vars, message.coeffs, strict=True))
         message.vars[:] = [var for var, _ in terms]
@@ -319,7 +343,7 @@ def sort_terms(message) -> None:
     for field, value in message.ListFields():
         if field.message_type:
             for item in value if field.is_repeated else [value]:
-                sort_terms(item)
+                normalize(item)
 
 
 @pytest.mark.parametrize("name", SCENARIOS)
@@ -327,16 +351,16 @@ def test_same_model(name: str):
     expected = _python_model(SCENARIOS[name].python)
     text = _javascript_models()[name]
     actual = json_format.Parse(text, cp_model_pb2.CpModelProto())
-    sort_terms(expected)
-    sort_terms(actual)
+    normalize(expected)
+    normalize(actual)
     assert text_format.MessageToString(actual) == text_format.MessageToString(expected)
 
 
 def test_complete():
     """Every method of Python's model exists and is compared, or has a reason."""
-    code = f"""import {{ CpModel }} from "{LIBRARY.as_uri()}/model.js";
-    console.log(JSON.stringify(Object.getOwnPropertyNames(CpModel.prototype)));"""
-    javascript = {name.lower() for name in json.loads(_node(code))} | {"proto"}
+    code = """console.log(JSON.stringify([CpModel, Object.getPrototypeOf(CpModel)]
+    .flatMap((c) => Object.getOwnPropertyNames(c.prototype))))"""
+    javascript = {name.lower() for name in json.loads(_node(code))}
     python = {
         name
         for name in dir(cp_model.CpModel)
@@ -345,6 +369,6 @@ def test_complete():
     missing = {n for n in python if n.replace("_", "") not in javascript}
     assert missing == WITHOUT_COUNTERPART.keys()
     used = set(re.findall(r"model\.(\w+)", f"{PYTHON_START} {SCENARIOS}"))
-    untested = {"clone", "has_objective", "proto"}  # see cp_model.test.mjs
+    untested = {"clone", "has_objective", "model_proto", "model_stats", "validate"}
     getters = {name for name in python if name.startswith("get_")}
     assert python - used - untested - getters - WITHOUT_COUNTERPART.keys() == set()

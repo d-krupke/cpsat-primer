@@ -28,7 +28,7 @@ class _Quiet(SimpleHTTPRequestHandler):
 
 @pytest.fixture(scope="session")
 def url() -> Iterator[str]:
-    if not (SITE / "widgets" / "cpsat" / "cpsat.mjs").is_file():
+    if not (SITE / "widgets" / "cpsat" / "ortools.js").is_file():
         pytest.skip("needs the website with the solver")
     handler = partial(_Quiet, directory=str(SITE))
     with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:

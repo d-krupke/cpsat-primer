@@ -36,7 +36,7 @@ def copy_widgets(
             problems.append(f"no widgets/{name}/widget.js")
     for name in SHARED:
         _copy(source / name, target / name)
-    if (solver / "cpsat.mjs").is_file():
+    if (solver / "ortools.js").is_file():
         _copy(solver, target / "cpsat")
     else:
         problems.append("widgets cannot solve: run wasm/build.sh to get wasm/prebuilt")

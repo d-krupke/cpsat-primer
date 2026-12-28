@@ -36,7 +36,7 @@ def test_solving_stays_on_the_site(browser, url):
         solve(page)
         requests = page.requests
         assert [r for r in requests if not r.startswith((url, "data:", "blob:"))] == []
-        assert any("cpsat_core.wasm" in r for r in requests)
+        assert any("cp_sat_runtime" in r for r in requests)
 
 
 def test_old_links_lead_to_the_section(browser, url):
