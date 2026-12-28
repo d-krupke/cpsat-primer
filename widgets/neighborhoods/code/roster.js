@@ -1,3 +1,4 @@
+// "cpsat" uses or-tools-wasm, https://github.com/Axelwickm/or-tools-wasm
 import { CpModel, CpSolver, sum } from "cpsat";
 
 // plan[p][d] is 0 (free), 1 (early), 2 (late), or 3 (night).

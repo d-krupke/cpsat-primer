@@ -3,7 +3,8 @@
 // reads them from there (`readInputs`) and writes changes back (`writeInputs`).
 import { isValid } from "./instance.js";
 
-const MODEL = `import { CpModel, CpSolver, weightedSum } from "cpsat";
+const MODEL = `// "cpsat" uses or-tools-wasm, https://github.com/Axelwickm/or-tools-wasm
+import { CpModel, CpSolver, weightedSum } from "cpsat";
 
 // Specifying the input
 const weights = [];

@@ -1,3 +1,4 @@
+// "cpsat" uses or-tools-wasm, https://github.com/Axelwickm/or-tools-wasm
 import { CpModel, CpSolver, weightedSum } from "cpsat";
 
 // `tours` are lists of places that begin with the depot 0.

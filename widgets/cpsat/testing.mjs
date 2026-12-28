@@ -40,7 +40,7 @@ if (built) {
     library.hooks.onSolved = ({ solution }, model) =>
       (structure = findStructure(model, solution));
     const file = join(folder, `code-${count++}.js`);
-    writeFileSync(file, code.replace('"cpsat"', '"./cp_model.js"'));
+    writeFileSync(file, code.replace('from "cpsat"', 'from "./cp_model.js"'));
     await import(pathToFileURL(file));
     library.hooks.onSolved = undefined;
     return structure;

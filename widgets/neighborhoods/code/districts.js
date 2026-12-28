@@ -1,3 +1,4 @@
+// "cpsat" uses or-tools-wasm, https://github.com/Axelwickm/or-tools-wasm
 import { CpModel, CpSolver, sum, weightedSum } from "cpsat";
 
 // district[c] of every area c, its neighbors beside[c], and the free ones.

@@ -1,3 +1,4 @@
+// "cpsat" uses or-tools-wasm, https://github.com/Axelwickm/or-tools-wasm
 import { CpModel, CpSolver, Domain, weightedSum } from "cpsat";
 
 const rectangles = [

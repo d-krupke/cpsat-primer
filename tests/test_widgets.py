@@ -81,3 +81,12 @@ def test_javascript():
     assert files
     done = subprocess.run(["node", "--test", *files], capture_output=True, text=True)
     assert done.returncode == 0, done.stdout + done.stderr
+
+
+def test_editable_code_names_the_package():
+    """Readers see where "cpsat" comes from, since it is no package on npm."""
+    widgets = ROOT / "widgets"
+    code = [*widgets.glob("*/code/*.js"), widgets / "lns/move.js"]
+    for file in [*code, widgets / "knapsack/code.js"]:
+        before = file.read_text("utf-8").partition("import { Cp")[0]
+        assert before.endswith("/or-tools-wasm\n"), file

@@ -1,3 +1,4 @@
+// "cpsat" uses or-tools-wasm, https://github.com/Axelwickm/or-tools-wasm
 import { CpModel, CpSolver, sum, weightedSum } from "cpsat";
 
 // `hole` are the triangles [a, b, c] to replace, corners are numbers of `points`.

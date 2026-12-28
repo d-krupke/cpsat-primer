@@ -1,3 +1,4 @@
+// "cpsat" uses or-tools-wasm, https://github.com/Axelwickm/or-tools-wasm
 import { CpModel, CpSolver, Domain } from "cpsat";
 
 const toIndex = (hour, minute) => (hour - 8) * 12 + minute / 5;
