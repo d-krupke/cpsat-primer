@@ -44,7 +44,7 @@ models about a millisecond. Pass `interleave_search: false` to only use the firs
 one; enumerating all solutions and assumptions do that by themselves, because
 they need it.
 
-## Why the result can be trusted
+## How the build is kept reproducible
 
 - The compiler image, OR-Tools, and all its dependencies are fixed by checksum
   or commit (`Dockerfile`, `sources.lock`). Anything else stops the build.
@@ -63,9 +63,8 @@ You still trust the official Emscripten image and the pinned sources themselves.
 
 Axel Wickman maintains [or-tools-wasm](https://github.com/Axelwickm/or-tools-wasm),
 which brings many OR-Tools solvers and threads to the browser, and proposed the
-primer's first interactive example. This folder does not contain code from it:
-the primer only needs CP-SAT, and must not depend on or advertise a hosted
-service.
+primer's first interactive example. This folder is a separate, smaller build
+with only what the primer needs, and contains no code from it.
 
 ## Files
 
