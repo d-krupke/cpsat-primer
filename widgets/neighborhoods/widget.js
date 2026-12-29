@@ -44,7 +44,7 @@ export async function mount(root) {
   const problem = PROBLEMS[name];
   const [original, editor] = await Promise.all([
     load(name),
-    createEditor("Code of a move", () => {}),
+    createEditor("Code of a move", () => search.retry()),
     loadStyle(new URL("widget.css", import.meta.url)),
   ]);
   const view = element("div", "neighborhoods", viewOf(problem));
@@ -283,6 +283,7 @@ export async function mount(root) {
   );
   button("reset").addEventListener("click", () => {
     editor.code = original;
+    search.retry();
   });
   slider.addEventListener("input", () => {
     search.resize(slider.valueAsNumber);

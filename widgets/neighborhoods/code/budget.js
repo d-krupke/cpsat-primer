@@ -41,7 +41,10 @@ model.maximize(weightedSum(literals, worth));
 const solver = new CpSolver();
 solver.parameters.maxTimeInSeconds = 2;
 await solver.solve(model);
-const chosen = new Map(arcs.filter(([, , x]) => solver.value(x)));
+// Keep the tour if there is nothing new in time.
+const chosen = solver.hasSolution()
+  ? new Map(arcs.filter(([, , x]) => solver.value(x)))
+  : next;
 const newTour = [0];
 while (chosen.get(newTour.at(-1))) newTour.push(chosen.get(newTour.at(-1)));
 console.log(newTour);

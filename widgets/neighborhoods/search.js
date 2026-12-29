@@ -21,7 +21,7 @@ import { nearest } from "./geometry.js";
 const EPSILON = 1e-7; // some costs are no integers
 
 export class Search {
-  #failed = new Set(); // places without an improvement around them
+  #failed = new Map(); // places without an improvement -> is that proven?
 
   constructor(problem, state, size) {
     this.problem = problem;
@@ -64,9 +64,20 @@ export class Search {
     return problem.view?.(state) ?? [problem.width, problem.height];
   }
 
+  /** If it is stuck: whether every move was solved to the end. */
+  get isProven() {
+    return [...this.#failed.values()].every(Boolean);
+  }
+
   resize(size) {
     this.size = size;
-    this.#failed.clear();
+    this.retry();
+  }
+
+  /** Another code or size may help where nothing did before. */
+  retry() {
+    // A new map, as a running move still belongs to the old one.
+    this.#failed = new Map();
   }
 
   /** What a click frees. */
@@ -97,12 +108,14 @@ export class Search {
 
   /**
    * Run the code of a move with a `CodeRunner`. Returns how much better the state
-   * is now, whether it is another one, whether that is proven to be the best way,
-   * the seconds that took, and what else the code has printed.
+   * is now, whether it is another one, whether that is proven to be the best way
+   * or the model has no solution, the seconds that took, and what else the code
+   * has printed.
    */
   async improve(runner, free, point, code) {
     const { problem, state } = this;
     const printed = [];
+    const failed = this.#failed;
     const values = Object.entries(problem.data(state, free)).map(
       ([name, value]) => `const ${name} = ${JSON.stringify(value)};`,
     );
@@ -119,12 +132,14 @@ export class Search {
     this.moves++;
     const difference = before - this.cost;
     const saved = Math.abs(difference) < EPSILON ? 0 : difference;
+    const isBest = solved?.status === "OPTIMAL";
     if (saved > 0) this.#failed.clear();
-    else this.#failed.add(String(point));
+    else failed.set(String(point), isBest);
     return {
       saved,
       isChanged: JSON.stringify(this.state) !== JSON.stringify(state),
-      isBest: solved?.status === "OPTIMAL",
+      isBest,
+      isImpossible: solved?.status === "INFEASIBLE",
       seconds: solved?.wallTime ?? 0,
       printed,
     };

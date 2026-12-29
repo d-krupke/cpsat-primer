@@ -48,6 +48,6 @@ model.minimize(sum(costs));
 const solver = new CpSolver();
 solver.parameters.maxTimeInSeconds = 2;
 await solver.solve(model);
-console.log(
-  x.map((row) => row.map((day) => day.findIndex((v) => solver.value(v)))),
-);
+// Keep the plan if there is nothing new in time.
+const shift = (day) => day.findIndex((v) => solver.value(v));
+console.log(solver.hasSolution() ? x.map((row) => row.map(shift)) : plan);

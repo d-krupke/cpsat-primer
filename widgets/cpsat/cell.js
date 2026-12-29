@@ -139,12 +139,14 @@ export async function createCell(root, options) {
     setBusy(true);
     say("Loading the solver…");
     try {
-      const solved = await runner.run(editor.code, (line) => {
-        if (!started) say("Solving…");
+      const print = (line) => {
         started = true;
         appendLog(output, `${line}\n`);
         onLine(line);
-      });
+      };
+      const solved = await runner.run(editor.code, print, () =>
+        say("Solving…"),
+      );
       if (solved) {
         say(`Finished in ${duration(solved.wallTime ?? 0)}.`);
         onSolved(solved);

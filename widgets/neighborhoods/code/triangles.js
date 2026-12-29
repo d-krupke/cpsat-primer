@@ -74,4 +74,6 @@ model.minimize(weightedSum(isUsed, lengths));
 const solver = new CpSolver();
 solver.parameters.maxTimeInSeconds = 2;
 await solver.solve(model);
-console.log(triangles.filter((_, i) => solver.value(isUsed[i])));
+// Keep the triangles if there is nothing new in time.
+const isNew = (_, i) => solver.value(isUsed[i]);
+console.log(solver.hasSolution() ? triangles.filter(isNew) : hole);

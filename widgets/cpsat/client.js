@@ -4,6 +4,7 @@
 //   import { CodeRunner } from "../cpsat/client.js";
 //   const runner = new CodeRunner();
 //   const solved = await runner.run(code, (line) => console.log(line));
+//   // An optional third function is called when the solver is loaded and begins.
 //   solved?.status; // of the last solve, `undefined` if there was none
 //   solved?.solution; // values of all variables in the order of creation
 //   solved?.structure; // what charts need, see `structure.js`
@@ -22,7 +23,7 @@ export class CodeRunner {
   #worker;
   #reject;
 
-  run(code, onLine) {
+  run(code, onLine, onLoaded = () => {}) {
     if (this.#reject) throw new Error("The code is already running.");
     return new Promise((resolve, reject) => {
       this.#reject = reject;
@@ -37,6 +38,7 @@ export class CodeRunner {
         this.#fail(new Error(event.message || offline));
       this.#worker.onmessage = ({ data }) => {
         if ("line" in data) onLine(data.line);
+        else if ("isLoaded" in data) onLoaded();
         else if ("error" in data) this.#fail(new Error(data.error));
         else {
           this.#reject = undefined;

@@ -23,13 +23,17 @@ export const viewOf = ({ title, hint }) => `
   </details>`;
 
 /** What a move has done, in words. */
-export function describe({ saved, isBest }, time, search) {
+export function describe({ saved, isBest, isImpossible }, time, search) {
   if (saved > 0)
     return isBest
       ? `Better! CP-SAT needed ${time}.`
       : `Better! CP-SAT stopped after ${time} without a proof that this is the best.`;
   if (saved < 0) return "Worse than before, because of your changes.";
+  if (isImpossible)
+    return "The model has no solution, because of your changes.";
   if (search.isStuck) {
+    if (!search.isProven)
+      return "CP-SAT found nothing better anywhere, but it did not always finish in time. Try smaller moves.";
     const more =
       search.size < search.problem.size.max ? " Larger moves may help." : "";
     return `No move of this size improves it anymore: a local optimum.${more}`;

@@ -137,6 +137,23 @@ def test_runs_automatically_until_a_local_optimum(browser, url):
         assert is_one_tour(root)
 
 
+def test_changed_code_after_a_local_optimum(browser, url):
+    """The automatic search tries again, as another move may help."""
+    with tour(browser, url, reduced_motion="reduce") as root:
+        root.get_by_label("Cities per move").fill("4")
+        root.locator(".lns-code summary").click()
+        code = root.get_by_label("Code of a move")
+        original = code.input_value()
+        code.fill("console.log(tour);")  # quick, but never helps
+        root.get_by_role("switch", name="Run automatically").click()
+        root.get_by_text("nothing shorter around any city").wait_for(timeout=60_000)
+        before = number(root, "moves")
+        code.fill(original)
+        root.get_by_role("switch", name="Run automatically").click()
+        wait_for_moves(root, before + 3)
+        assert number(root, "saved") > 0
+
+
 def test_pause_and_start_over(browser, url):
     """Starting over gives the same tour again, new cities do not."""
     with tour(browser, url) as root:

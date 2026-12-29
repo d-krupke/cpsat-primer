@@ -178,6 +178,18 @@ test("the summary and an empty model", { skip }, async () => {
   assert.match(solver.responseStats(), /status: OPTIMAL/);
 });
 
+test("parameters may have their names from Python", { skip }, async () => {
+  const { CpSolver } = library;
+  const { model } = smallModel();
+  const solver = new CpSolver();
+  const lines = [];
+  solver.logCallback = (line) => lines.push(line);
+  solver.parameters.log_search_progress = true;
+  solver.parameters.max_time_in_seconds = 5;
+  assert.equal(await solver.solve(model), "OPTIMAL");
+  assert.match(lines.join("\n"), /max_time_in_seconds: 5/);
+});
+
 test("a forgotten await is explained", { skip }, async () => {
   const { CpSolver } = library;
   const { model, x } = smallModel();

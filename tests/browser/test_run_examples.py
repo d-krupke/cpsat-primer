@@ -54,3 +54,21 @@ def test_results_without_await_stay_in_their_run(browser, url):
     page.close()
     assert results["first"]["lines"] == ["OPTIMAL"]
     assert results["second"]["lines"] == ["1"]
+
+
+def test_tells_when_the_solver_begins(browser, url):
+    """Code may solve for long without printing; it is no longer loading then."""
+    code = """import { CpModel, CpSolver } from "cpsat";
+    await new CpSolver().solve(new CpModel());
+    console.log("done");"""
+    script = """async (code) => {
+      const { CodeRunner } = await import("/widgets/cpsat/client.js");
+      const events = [];
+      const add = (line) => events.push(line);
+      await new CodeRunner().run(code, add, () => add("begins"));
+      return events;
+    }"""
+    page = browser.new_page()
+    page.goto(url)
+    assert page.evaluate(script, code) == ["begins", "done"]
+    page.close()

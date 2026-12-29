@@ -120,6 +120,7 @@ model.minimize(weightedSum(cuts, lengths).plus(sum(wrong).times(penalty)));
 const solver = new CpSolver();
 solver.parameters.maxTimeInSeconds = 2;
 await solver.solve(model);
-const answer = [...district];
-for (const c of free) answer[c] = x.get(c).findIndex((v) => solver.value(v));
+const answer = [...district]; // stays if there is nothing new in time
+if (solver.hasSolution())
+  for (const c of free) answer[c] = x.get(c).findIndex((v) => solver.value(v));
 console.log(answer);

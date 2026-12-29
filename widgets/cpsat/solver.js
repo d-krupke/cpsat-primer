@@ -4,17 +4,31 @@
 // thread: it reports the progress during the search instead of afterwards. It also
 // returns plain numbers and explains typical mistakes. `ortools.js` is built by
 // `wasm/build.sh`.
-import { LinearExpr, solve } from "./ortools.js";
+import { LinearExpr, solve, validate } from "./ortools.js";
 
 /** A number, or the BigInt itself if a number could not store it exactly. */
 const plain = (integer) =>
   Number.isSafeInteger(Number(integer)) ? Number(integer) : integer;
 
+/** SatParameters may be written as in Python, too. */
+const camelCase = (parameters) =>
+  Object.fromEntries(
+    Object.entries(parameters).map(([name, value]) => [
+      name.replace(/_([a-z0-9])/g, (_, next) => next.toUpperCase()),
+      value,
+    ]),
+  );
+
 /**
- * For `worker.js`: `onStarted` gets the promise of every solve, `onSolved` the
- * response and the model once it is finished.
+ * For `worker.js`: `onStarted` gets the promise of every solve, `onLoaded` tells
+ * that the solver is loaded and begins, `onSolved` gets the response and the model
+ * once it is finished.
  */
-export const hooks = { onStarted: undefined, onSolved: undefined };
+export const hooks = {
+  onStarted: undefined,
+  onLoaded: undefined,
+  onSolved: undefined,
+};
 
 /** What a solver and a solution callback both know about the last solution. */
 class Answer {
@@ -93,7 +107,7 @@ export class CpSolverSolutionCallback extends Answer {
 }
 
 export class CpSolver extends Answer {
-  /** SatParameters in camel case, for example `maxTimeInSeconds`. */
+  /** SatParameters, for example `maxTimeInSeconds` or `max_time_in_seconds`. */
   parameters = {};
   /** Gets the log line by line if `parameters.logSearchProgress` is set. */
   logCallback = (line) => console.log(line);
@@ -108,7 +122,7 @@ export class CpSolver extends Answer {
     return status;
   }
   async #solve(model, { solutionCallback }) {
-    const { logSearchProgress, ...parameters } = this.parameters;
+    const { logSearchProgress, ...parameters } = camelCase(this.parameters);
     // Remembers how to stop, then calls the user's function.
     const listen = (callback) => (value, stop) => {
       this.#stop = stop;
@@ -131,6 +145,10 @@ export class CpSolver extends Answer {
     this.responseProto = undefined;
     this.isSolving = true;
     try {
+      if (hooks.onLoaded) {
+        await validate({}); // the first use of the solver loads it
+        hooks.onLoaded();
+      }
       this.responseProto = await solve(proto, parameters, events);
     } finally {
       this.isSolving = false;

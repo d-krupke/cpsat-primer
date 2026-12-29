@@ -31,7 +31,7 @@ const pause = (time) => new Promise((resolve) => setTimeout(resolve, time));
 export async function mount(root) {
   const [response, editor] = await Promise.all([
     fetch(new URL("move.js", import.meta.url)),
-    createEditor("Code of a move", () => {}),
+    createEditor("Code of a move", () => search.retry()),
     loadStyle(new URL("widget.css", import.meta.url)),
   ]);
   if (!response.ok) throw new Error("move.js is missing");
@@ -133,16 +133,22 @@ export async function mount(root) {
     map.mark(city === undefined ? [] : search.neighborhood(city), city);
   }
 
-  function describe({ saved, isBest, seconds }) {
+  function describe({ saved, isBest, isImpossible, seconds }) {
     if (saved > 0) {
       const time = `CP-SAT needed ${duration(seconds)}.`;
       return `${format(saved)} shorter. ${time}`;
     }
     if (saved < 0) return `${format(-saved)} longer, because of your changes.`;
+    if (isImpossible)
+      return "The model has no solution, because of your changes.";
     if (!search.isStuck)
       return isBest
         ? "These cities are already connected in the best way. Try others."
         : "CP-SAT found nothing shorter in time. Try fewer cities per move.";
+    if (!search.isProven)
+      return `With ${search.size} cities per move, CP-SAT found nothing shorter
+        around any city, but it did not always finish in time. Try fewer cities
+        per move.`;
     const stuck = `With ${search.size} cities per move, there is nothing shorter around
       any city. The tour is a local optimum.`;
     return search.size < Math.min(SIZES.max, search.cities.length)
@@ -264,7 +270,10 @@ export async function mount(root) {
     showRandomCities(Math.floor(Math.random() * 1e9)),
   );
   button("capitals").addEventListener("click", () => field.load(CAPITALS));
-  button("reset").addEventListener("click", () => (editor.code = original));
+  button("reset").addEventListener("click", () => {
+    editor.code = original;
+    search.retry();
+  });
   slider.addEventListener("input", () => {
     search.resize(slider.valueAsNumber);
     point(pointed);

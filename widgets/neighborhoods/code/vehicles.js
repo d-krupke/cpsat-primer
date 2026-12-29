@@ -49,14 +49,17 @@ model.minimize(
 const solver = new CpSolver();
 solver.parameters.maxTimeInSeconds = 2;
 await solver.solve(model);
-const used = arcs.filter(([, , x]) => solver.value(x));
-const next = new Map(used.filter(([a]) => a));
-console.log(
-  used
+/** The tours along the arcs that the solution uses. */
+function newTours() {
+  const used = arcs.filter(([, , x]) => solver.value(x));
+  const next = new Map(used.filter(([a]) => a));
+  return used
     .filter(([a]) => !a)
     .map(([, first]) => {
       const tour = [0];
       for (let c = first; c; c = next.get(c)) tour.push(c);
       return tour;
-    }),
-);
+    });
+}
+// Keep the tours if there is nothing new in time.
+console.log(solver.hasSolution() ? newTours() : tours);

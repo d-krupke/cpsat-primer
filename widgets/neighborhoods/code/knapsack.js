@@ -23,4 +23,6 @@ model.maximize(
 const solver = new CpSolver();
 solver.parameters.maxTimeInSeconds = 2;
 await solver.solve(model);
-console.log(x.map((variable) => solver.value(variable) === 1));
+// Keep the items if there is nothing new in time.
+const isNew = (variable) => solver.value(variable) === 1;
+console.log(solver.hasSolution() ? x.map(isNew) : isIn);

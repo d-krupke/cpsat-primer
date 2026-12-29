@@ -11,6 +11,7 @@ import roster from "./problems/roster.js";
 import triangles from "./problems/triangles.js";
 import vehicles from "./problems/vehicles.js";
 import { Search } from "./search.js";
+import { describe } from "./view.js";
 
 const PROBLEMS = { roster, districts, vehicles, budget, triangles, knapsack };
 // What the code prints for the solution as it is.
@@ -69,6 +70,25 @@ for (const [name, problem] of Object.entries(PROBLEMS)) {
     }
     assert.equal(search.moves, 6);
     assert.ok(search.cost < search.start);
+  });
+
+  test(`${name}: keeps the solution without a new one`, { skip }, async () => {
+    // On a slow phone, CP-SAT may find nothing in time.
+    const file = new URL(`code/${name}.js`, import.meta.url);
+    const code = readFileSync(file, "utf8").replace(
+      "maxTimeInSeconds = 2",
+      "maxTimeInSeconds = 0",
+    );
+    const search = create(name);
+    const place = search.centers[0];
+    const free = search.pick(place);
+    const { saved, printed } = await search.improve(
+      runner,
+      free,
+      place,
+      `${code}\nif (solver.hasSolution()) throw new Error("there is one");`,
+    );
+    assert.deepEqual([saved, printed], [0, []]);
   });
 
   test(`${name}: nonsense from changed code changes nothing`, async () => {
@@ -148,6 +168,49 @@ test("a search is stuck when nothing helps anywhere, until moves grow", async ()
   assert.equal(search.moves, 80);
   search.resize(20);
   assert.ok(!search.isStuck);
+});
+
+/** A runner whose code changes nothing and ends with this status. */
+const keeps = (search, status, meanwhile = () => {}) => ({
+  async run(_, onLine) {
+    meanwhile();
+    onLine(JSON.stringify(search.state.isIn));
+    return { status };
+  },
+});
+const isOpen = (search, place) =>
+  search.suggest(() => 0).toString() === place.toString();
+
+test("changed code gets a chance where the old one failed", async () => {
+  const search = create("knapsack");
+  const place = search.suggest(() => 0);
+  await search.improve(keeps(search, "OPTIMAL"), [], place, "");
+  assert.ok(!isOpen(search, place));
+  search.retry();
+  assert.ok(isOpen(search, place));
+});
+
+test("a move of the old size says nothing about the new one", async () => {
+  // The reader uses the slider while CP-SAT is solving.
+  const search = create("knapsack");
+  const place = search.suggest(() => 0);
+  const runner = keeps(search, "OPTIMAL", () => search.resize(20));
+  await search.improve(runner, [], place, "");
+  assert.ok(isOpen(search, place));
+});
+
+test("only finished moves prove a local optimum", async () => {
+  const search = create("knapsack");
+  while (!search.isStuck) {
+    const status = search.moves ? "OPTIMAL" : "FEASIBLE"; // one ran out of time
+    await search.improve(keeps(search, status), [], search.suggest(), "");
+  }
+  assert.ok(!search.isProven);
+  assert.match(describe({ saved: 0 }, "", search), /did not always finish/);
+  search.retry();
+  while (!search.isStuck)
+    await search.improve(keeps(search, "OPTIMAL"), [], search.suggest(), "");
+  assert.match(describe({ saved: 0 }, "", search), /a local optimum/);
 });
 
 test("arrow keys go to the next place in their direction", () => {
