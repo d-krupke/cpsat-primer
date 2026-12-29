@@ -128,11 +128,11 @@ def test_many_quick_clicks(browser, url):
 def test_runs_automatically_until_a_local_optimum(browser, url):
     """It ends by itself and tells why. No animations, so this is quick."""
     with tour(browser, url, reduced_motion="reduce") as root:
-        root.get_by_role("button", name="Run automatically").click()
-        root.get_by_role("button", name="Pause").wait_for()
+        root.get_by_role("switch", checked=False).click()
+        root.get_by_role("switch", checked=True).wait_for()
         text = root.get_by_text("local optimum")
         text.wait_for(timeout=100_000)
-        root.get_by_role("button", name="Run automatically").wait_for()
+        root.get_by_role("switch", checked=False).wait_for()
         assert number(root, "saved") > 75
         assert is_one_tour(root)
 
@@ -141,7 +141,7 @@ def test_pause_and_start_over(browser, url):
     """Starting over gives the same tour again, new cities do not."""
     with tour(browser, url) as root:
         lines = root.locator("svg").evaluate(LINES)
-        root.get_by_role("button", name="Run automatically").click()
+        root.get_by_role("switch", name="Run automatically").click()
         wait_for_moves(root, 2)
         root.get_by_role("button", name="Start over").click()
         root.page.wait_for_timeout(500)  # a late move would arrive by now

@@ -1,0 +1,41 @@
+/* Look of `switch.js`, created in December 2026: green while it is on. */
+.cpsat-switch::before {
+  content: "";
+  display: inline-block;
+  width: 2em;
+  height: 1.1em;
+  margin-right: 0.6em;
+  border-radius: 1em;
+  background:
+    radial-gradient(
+        circle closest-side,
+        var(--paper) calc(100% - 1px),
+        transparent
+      )
+      var(--knob, 0.15em) 50% / 0.8em 0.8em no-repeat,
+    var(--slate);
+  vertical-align: -0.15em;
+}
+.cpsat-switch[aria-checked="true"] {
+  --knob: 1.05em;
+  border-color: var(--tip);
+  background: var(--tip);
+  color: var(--paper);
+}
+.cpsat-switch[aria-checked="true"]::before {
+  background-color: color-mix(in srgb, var(--paper) 35%, var(--tip));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cpsat-switch::before {
+    transition: background-position 0.2s;
+  }
+  .cpsat-switch.interrupted {
+    animation: cpsat-interrupted 1.2s ease-out;
+  }
+  @keyframes cpsat-interrupted {
+    from {
+      background: color-mix(in srgb, var(--warning) 45%, var(--paper));
+      box-shadow: 0 0 0 4px var(--warning);
+    }
+  }
+}

@@ -6,6 +6,7 @@ import { CodeRunner } from "../cpsat/client.js";
 import { createEditor } from "../cpsat/editor.js";
 import { duration, element } from "../cpsat/html.js";
 import { loadStyle } from "../cpsat/style.js";
+import { createSwitch } from "../cpsat/switch.js";
 import { createFieldIn } from "../instances/field.js";
 import { CAPITALS } from "./capitals.js";
 import { formatCities, randomProblem, readCities } from "./cities.js";
@@ -46,11 +47,11 @@ export async function mount(root) {
 
   const map = createMap(svg);
   const runner = new CodeRunner();
+  const automatic = createSwitch(button("auto"));
   let problem; // of `cities.js`
   let firstTour;
   let search;
   let isBusy = false;
-  let isAutomatic = false;
   let warm; // whether the solver is ready, as a promise
   let isLoaded = false;
   let pointed; // the city whose neighborhood is marked
@@ -111,11 +112,11 @@ export async function mount(root) {
     return warm;
   }
 
-  function setAutomatic(value) {
-    isAutomatic = value;
-    button("auto").textContent = value ? "Pause" : "Run automatically";
+  /** `isInterrupted` if it ends because of something else the reader does. */
+  function setAutomatic(value, isInterrupted = false) {
     // Nobody wants to hear about several moves a second.
     status.setAttribute("aria-live", value ? "off" : "polite");
+    return automatic.turn(value, { isInterrupted });
   }
 
   function showNumbers() {
@@ -157,7 +158,7 @@ export async function mount(root) {
     point(city);
     if (!isLoaded) status.textContent = "Loading the solver…";
     // Without a click, only show moves that change something.
-    const isShown = !isAutomatic;
+    const isShown = !automatic.isOn;
     if (isShown) map.destroy(free);
     svg.classList.add("solving");
     try {
@@ -204,25 +205,25 @@ export async function mount(root) {
 
   /** What a reader asks for. While a move is calculated, the last one waits. */
   function choose(city) {
-    setAutomatic(false);
+    setAutomatic(false, true);
     if (isBusy) waiting = city;
     else improve(city);
   }
 
   async function runAutomatically() {
-    setAutomatic(true);
+    const goesOn = setAutomatic(true);
     const current = search;
-    while (isAutomatic && current === search && !search.isStuck) {
+    while (goesOn() && current === search && !search.isStuck) {
       const city = search.suggest();
       if (isBusy) await pause(PAUSE);
       else {
         point(city);
         await pause(PAUSE);
-        if (!isAutomatic || current !== search) return;
+        if (!goesOn() || current !== search) return;
         if (!(await improve(city))) break;
       }
     }
-    if (current === search && isAutomatic) {
+    if (current === search && goesOn()) {
       setAutomatic(false);
       point(undefined);
     }
@@ -232,16 +233,16 @@ export async function mount(root) {
   for (const type of ["pointermove", "pointerdown", "focus"])
     svg.addEventListener(type, warmUp, { once: true });
   svg.addEventListener("pointermove", (event) => {
-    if (!isAutomatic && event.pointerType !== "touch") point(cityAt(event));
+    if (!automatic.isOn && event.pointerType !== "touch") point(cityAt(event));
   });
   svg.addEventListener("pointerleave", () => {
-    if (!isAutomatic) point(undefined);
+    if (!automatic.isOn) point(undefined);
   });
   svg.addEventListener("click", (event) => choose(cityAt(event)));
   svg.addEventListener("keydown", (event) => {
     if (event.ctrlKey || event.altKey || event.metaKey) return;
     if (event.key.startsWith("Arrow")) {
-      setAutomatic(false);
+      setAutomatic(false, true);
       const from = pointed ?? 0;
       point(cityTowards(problem.at, from, event.key));
     } else if (event.key === " " || event.key === "Enter") {
@@ -250,11 +251,11 @@ export async function mount(root) {
     event.preventDefault(); // scrolling
   });
   svg.addEventListener("blur", () => {
-    if (!isAutomatic) point(undefined);
+    if (!automatic.isOn) point(undefined);
   });
 
   button("auto").addEventListener("click", () => {
-    if (isAutomatic) setAutomatic(false);
+    if (automatic.isOn) setAutomatic(false);
     else if (search.isStuck) status.textContent = describe({ saved: 0 });
     else runAutomatically();
   });

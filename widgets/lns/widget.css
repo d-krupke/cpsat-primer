@@ -123,12 +123,6 @@
 .lns button:hover {
   border-color: var(--link);
 }
-.lns button[name="auto"] {
-  min-width: 10.5rem;
-  border-color: var(--petrol);
-  background: var(--petrol);
-  color: #fff;
-}
 .lns label {
   display: flex;
   gap: 0.6rem;

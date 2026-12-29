@@ -47,14 +47,6 @@
 .neighborhoods button:hover {
   border-color: var(--link);
 }
-.neighborhoods button[name="auto"] {
-  border-color: var(--petrol);
-  background: var(--petrol);
-  color: #fff;
-}
-.neighborhoods button[name="auto"] {
-  min-width: 10.5rem;
-}
 .nb-numbers {
   display: flex;
   flex-wrap: wrap;

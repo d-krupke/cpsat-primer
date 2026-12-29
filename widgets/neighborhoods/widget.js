@@ -9,6 +9,7 @@ import { CodeRunner } from "../cpsat/client.js";
 import { createEditor } from "../cpsat/editor.js";
 import { duration, element } from "../cpsat/html.js";
 import { loadStyle } from "../cpsat/style.js";
+import { createSwitch } from "../cpsat/switch.js";
 import { createFieldIn } from "../instances/field.js";
 import { randomNumbers, towards } from "./geometry.js";
 import budget from "./problems/budget.js";
@@ -56,10 +57,10 @@ export async function mount(root) {
 
   const stage = createStage(svg);
   const runner = new CodeRunner();
+  const automatic = createSwitch(button("auto"));
   let search;
   let first; // the state that a reader starts with
   let isBusy = false;
-  let isAutomatic = false;
   let warm; // whether the solver is ready, as a promise
   let isLoaded = false;
   let pointed; // where the next move would be
@@ -107,11 +108,11 @@ export async function mount(root) {
     return warm;
   }
 
-  function setAutomatic(value) {
-    isAutomatic = value;
-    button("auto").textContent = value ? "Pause" : "Run automatically";
+  /** `isInterrupted` if it ends because of something else the reader does. */
+  function setAutomatic(value, isInterrupted = false) {
     // Nobody wants to hear about several moves a second.
     status.setAttribute("aria-live", value ? "off" : "polite");
+    return automatic.turn(value, { isInterrupted });
   }
 
   function showNumbers() {
@@ -140,7 +141,7 @@ export async function mount(root) {
     isBusy = true;
     if (!isLoaded) status.textContent = "Loading the solver…";
     // Without a click, only show moves that change something.
-    const isShown = !isAutomatic;
+    const isShown = !automatic.isOn;
     stage.mark(isShown ? [] : free);
     if (isShown) stage.destroy(free, place, remaining);
     svg.classList.add("solving");
@@ -177,22 +178,22 @@ export async function mount(root) {
     const choice = waiting;
     waiting = undefined;
     if (choice) improve(...choice);
-    else if (!isAutomatic && !corner) point(pointed);
+    else if (!automatic.isOn && !corner) point(pointed);
   }
 
   /** What a reader asks for. While a move is calculated, the last one waits. */
   function choose(...choice) {
-    setAutomatic(false);
+    setAutomatic(false, true);
     if (isBusy) waiting = choice;
     else improve(...choice);
   }
   const chooseAt = (place) => choose(() => search.pick(place), place);
 
   async function runAutomatically() {
-    setAutomatic(true);
+    const goesOn = setAutomatic(true);
     point(undefined);
     const own = search;
-    while (isAutomatic && own === search && !search.isStuck) {
+    while (goesOn() && own === search && !search.isStuck) {
       if (isBusy) {
         await pause(PAUSE);
         continue;
@@ -200,7 +201,7 @@ export async function mount(root) {
       const place = search.suggest();
       if (!(await improve(() => search.pick(place), place))) break;
     }
-    if (own === search && isAutomatic) setAutomatic(false);
+    if (own === search && goesOn()) setAutomatic(false);
   }
 
   const boxTo = ([x, y]) => [
@@ -224,7 +225,7 @@ export async function mount(root) {
     svg.setPointerCapture(event.pointerId);
   });
   svg.addEventListener("pointermove", (event) => {
-    if (isAutomatic && !corner) return;
+    if (automatic.isOn && !corner) return;
     const place = stage.locate(event);
     const box = corner && boxTo(place);
     if (box && isBox(box)) {
@@ -252,13 +253,13 @@ export async function mount(root) {
   });
   for (const type of ["pointerleave", "blur"])
     svg.addEventListener(type, () => {
-      if (!isAutomatic && !corner) point(undefined);
+      if (!automatic.isOn && !corner) point(undefined);
     });
   svg.addEventListener("keydown", (event) => {
     if (event.ctrlKey || event.altKey || event.metaKey) return;
     const from = pointed ?? search.view.map((length) => length / 2);
     if (event.key.startsWith("Arrow")) {
-      setAutomatic(false);
+      setAutomatic(false, true);
       hasKeyboard = true;
       point(towards(search.centers, from, event.key));
     } else if (event.key === " " || event.key === "Enter") {
@@ -270,7 +271,7 @@ export async function mount(root) {
   });
 
   button("auto").addEventListener("click", () => {
-    if (isAutomatic) setAutomatic(false);
+    if (automatic.isOn) setAutomatic(false);
     else if (search.isStuck)
       status.textContent = describe({ saved: 0 }, "", search);
     else runAutomatically();

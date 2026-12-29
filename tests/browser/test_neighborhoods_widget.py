@@ -192,9 +192,35 @@ def test_without_a_pointer(browser, url):
 def test_runs_automatically_until_a_local_optimum(browser, url):
     """It ends by itself and tells why. No animations, so this is quick."""
     with widget(browser, url, "knapsack", reduced_motion="reduce") as root:
-        root.get_by_role("button", name="Run automatically").click()
+        root.get_by_role("switch", checked=False).click()
         root.get_by_text("local optimum").wait_for(timeout=60_000)
-        root.get_by_role("button", name="Run automatically").wait_for()
+        root.get_by_role("switch", checked=False).wait_for()
+
+
+@pytest.mark.parametrize("key", [None, "ArrowRight"])
+def test_own_moves_turn_the_switch_off(browser, url, key):
+    """Clicks and keys do, and the switch then calls attention to itself."""
+    with widget(browser, url, "knapsack") as root:
+        switch = root.get_by_role("switch", name="Run automatically")
+        switch.click()
+        assert switch.get_attribute("aria-checked") == "true"
+        root.get_by_text("Better!").wait_for()
+        if key:
+            root.locator("svg").focus()
+            root.page.keyboard.press(key)
+        else:
+            root.locator("svg").click()
+        root.get_by_role("switch", checked=False).wait_for()
+        assert "interrupted" in switch.get_attribute("class")
+        settle(root)
+        root.page.wait_for_timeout(500)  # the reader's move may be the last one
+        count = moves(root)
+        root.page.wait_for_timeout(800)
+        assert moves(root) == count
+        # Whoever uses the switch itself knows that it changes.
+        switch.click()
+        switch.click()
+        assert "interrupted" not in switch.get_attribute("class")
 
 
 def test_pause_and_start_over(browser, url):
@@ -204,9 +230,9 @@ def test_pause_and_start_over(browser, url):
     """
     with widget(browser, url) as root:
         before = root.locator("svg").evaluate(KEYS)
-        root.get_by_role("button", name="Run automatically").click()
+        root.get_by_role("switch", checked=False).click()
         root.get_by_text("Better!").wait_for()
-        root.get_by_role("button", name="Pause").click()
+        root.get_by_role("switch", checked=True).click()
         root.get_by_role("button", name="Start over").click()
         root.page.wait_for_timeout(500)  # a late move would arrive by now
         assert moves(root) == 0
