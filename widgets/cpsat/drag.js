@@ -1,5 +1,5 @@
-// Moving a dot of the chart with mouse, pen, or finger, created in December 2026.
-// A short movement remains a click. Fingers have to rest on the dot for a
+// Moving something in a chart with mouse, pen, or finger, created in December 2026.
+// A short movement remains a click. Fingers have to rest on it for a
 // moment first, because otherwise nobody could scroll past the chart.
 const CLICK = 4; // pixels a mouse may move during a click
 const HOLD = 250; // milliseconds

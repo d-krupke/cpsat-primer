@@ -37,9 +37,9 @@ export async function mount(root) {
     },
     toggle: () => cell.toggle(),
   };
+  const { create = createChartView } = CHARTS[name] ?? {};
   const chart =
-    structure &&
-    createChartView(root, CHARTS[name], JSON.parse(structure), access);
+    structure && create(root, CHARTS[name], JSON.parse(structure), access);
   let place = root;
   if (!root.querySelector(":scope > .listing")) {
     const title = "Run and change the complete example in JavaScript";
@@ -51,6 +51,7 @@ export async function mount(root) {
     hint: HINT,
     onChange: (isOriginal) => chart?.refresh(isOriginal),
     onBusy: (isBusy) => chart && (chart.busy = isBusy),
+    onMessage: (text) => chart?.report?.(text),
     onSolved: (solved) => chart?.show(solved.structure),
   });
 }

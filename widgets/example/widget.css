@@ -179,3 +179,99 @@
   border-radius: 0;
   vertical-align: 0.25rem;
 }
+
+/* Packing by hand */
+.packing {
+  margin-top: 1.2rem;
+  padding: 1rem 0 0.4rem;
+  border-block: 1px solid var(--line);
+}
+.packing fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.packing p {
+  margin: 0 0 0.8rem;
+}
+.packing .packing-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 0.9rem;
+  align-items: center;
+  margin-bottom: 0.8rem;
+}
+.packing :is(select, button, input[type="number"]) {
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--paper);
+  color: inherit;
+  font: inherit;
+}
+.packing input[type="number"] {
+  width: 4.2rem;
+  padding-inline: 0.4rem;
+}
+.packing input:invalid {
+  border-color: var(--warning);
+}
+.packing :is(select, button):hover:enabled {
+  border-color: var(--link);
+}
+.packing :disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.packing fieldset:disabled :disabled {
+  opacity: 1;
+}
+.packing .packing-row .packing-solve {
+  min-width: 10.5rem;
+  border-color: var(--petrol);
+  background: var(--petrol);
+  color: #fff;
+}
+.packing svg {
+  margin-bottom: 0.9rem;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.packing .piece {
+  cursor: grab;
+  outline: none;
+  touch-action: manipulation;
+  transition: transform 0.4s ease-in-out;
+}
+.packing .piece.moving {
+  cursor: grabbing;
+  opacity: 0.8;
+  transition: none;
+}
+.packing .piece:focus-visible rect {
+  stroke-width: 3;
+}
+.packing .piece.overlaps rect {
+  --color: var(--warning);
+}
+.packing.busy .piece {
+  cursor: progress;
+}
+.packing .target {
+  fill: none;
+  stroke: var(--link);
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+}
+@media (prefers-reduced-motion: reduce) {
+  .packing .piece {
+    transition: none;
+  }
+}
+@media print {
+  .packing :is(.packing-row, .packing-help) {
+    display: none;
+  }
+}

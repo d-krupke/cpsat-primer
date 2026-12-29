@@ -7,7 +7,7 @@
 //
 //   UPDATE_CHARTS=1 node --test widgets/example/
 import { circuitCaption, drawCircuit, editCircuit } from "./circuit_chart.js";
-import { drawPacking, packingCaption } from "./packing_chart.js";
+import { createPackingView, packingCaption } from "./packing_view.js";
 import { scheduleCaption, scheduleChart } from "./schedule_chart.js";
 
 // The meetings count in steps of 5 minutes from 8:00 on.
@@ -23,7 +23,8 @@ const meetings = {
 
 /**
  * `part` is the part of the structure that `draw` needs. With `edit`, readers can
- * change the code in the chart, see `chart_view.js`, and `hint` tells them how.
+ * change the code in the chart, see `chart_view.js`, and `hint` tells them how. `create` replaces
+ * `createChartView` for charts with more to do.
  */
 export const CHARTS = {
   circuit: {
@@ -37,7 +38,7 @@ export const CHARTS = {
   meetings_with_rooms: meetings,
   packing_with_rotations: {
     part: "packings",
-    draw: drawPacking,
     caption: packingCaption,
+    create: createPackingView,
   },
 };

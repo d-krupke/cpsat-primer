@@ -3,7 +3,7 @@
 // (`undefined` when leaving). See `drag.js` for moving dots, and `keys.js` for
 // using the chart without a pointer.
 import { add } from "../cpsat/svg.js";
-import { enableDragging } from "./drag.js";
+import { enableDragging } from "../cpsat/drag.js";
 import { enableKeys } from "./keys.js";
 
 const MARGIN = { top: 32, right: 10, bottom: 50, left: 52 };
