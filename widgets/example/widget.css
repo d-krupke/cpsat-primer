@@ -36,12 +36,16 @@
   color: var(--slate);
   text-align: center;
 }
+.example-chart .hint {
+  margin: 0;
+  font-size: 0.8rem;
+}
 .example-chart text {
   fill: var(--slate);
   font: 13px var(--sans);
   text-anchor: middle;
 }
-.example-chart :is(.task, .node, .inside, .cost) {
+.example-chart :is(.task, .node, .inside, .cost text) {
   dominant-baseline: central;
 }
 .example-chart .task {
@@ -102,14 +106,48 @@
   fill: var(--link);
   stroke: none;
 }
-.example-chart .cost {
+.example-chart .cost text {
   stroke: var(--paper);
   stroke-width: 5;
   paint-order: stroke;
 }
-.example-chart .cost.used {
+.example-chart .cost.used text {
   fill: var(--link);
   font-weight: 700;
+}
+.example-chart .cost rect {
+  fill: var(--paper);
+  stroke: var(--line);
+}
+.example-chart .cost[data-edge] {
+  cursor: pointer;
+  outline: none;
+}
+.example-chart .cost[data-edge]:is(:hover, :focus-visible) rect {
+  stroke: var(--link);
+  stroke-width: 2;
+}
+.example-chart.busy .cost[data-edge] {
+  cursor: progress;
+}
+.example-chart > div {
+  position: relative;
+  outline: none;
+}
+.cost-field {
+  position: absolute;
+  width: 5.5rem;
+  translate: -50% -50%;
+  padding: 0.15rem 0.3rem;
+  border: 2px solid var(--link);
+  border-radius: 3px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  text-align: center;
+}
+.cost-field:invalid {
+  border-color: var(--warning);
 }
 .example-chart circle:not(.possible) {
   fill: var(--paper);

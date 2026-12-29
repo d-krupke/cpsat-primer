@@ -27,18 +27,30 @@ export async function mount(root) {
     loadStyle(new URL("widget.css", import.meta.url)),
   ]);
   const original = code.trimEnd();
+  let cell;
+  const access = {
+    get code() {
+      return cell?.code ?? original;
+    },
+    set code(changed) {
+      cell.code = changed;
+    },
+    toggle: () => cell.toggle(),
+  };
   const chart =
-    structure && createChartView(root, CHARTS[name], JSON.parse(structure));
+    structure &&
+    createChartView(root, CHARTS[name], JSON.parse(structure), access);
   let place = root;
   if (!root.querySelector(":scope > .listing")) {
     const title = "Run and change the complete example in JavaScript";
     place = element("details", "example-folded", `<summary>${title}</summary>`);
     root.append(place);
   }
-  await createCell(place, {
+  cell = await createCell(place, {
     original,
     hint: HINT,
     onChange: (isOriginal) => chart?.refresh(isOriginal),
+    onBusy: (isBusy) => chart && (chart.busy = isBusy),
     onSolved: (solved) => chart?.show(solved.structure),
   });
 }

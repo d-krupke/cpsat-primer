@@ -160,6 +160,38 @@ def test_chart_fits_on_a_phone(browser, url, name):
         assert not root.page.evaluate(wide)
 
 
+def edit_cost(root, name: str, cost: str) -> None:
+    root.get_by_role("button", name=name).click()
+    root.get_by_role("spinbutton", name=name).fill(cost)
+    root.page.keyboard.press("Enter")
+
+
+def test_costs_are_edited_in_the_graph(browser, url):
+    """A new cost is written to the code, solved at once, and stays editable."""
+    with widget(browser, url, "advanced_modelling", "circuit") as root:
+        edit_cost(root, "Cost from 0 to 1: 13", "250")
+        root.get_by_text("Finished in").wait_for(state="attached")
+        assert root.get_by_role("button", name="Cost from 0 to 1: 250").is_visible()
+        assert not root.get_by_text(STALE).is_visible()
+        root.get_by_role("button", name="JavaScript, editable").click()
+        code = root.get_by_label("Editable JavaScript").input_value()
+        assert "{ from: 0, to: 1, cost: 250 }" in code
+        root.get_by_role("button", name="Reset").click()
+        assert root.get_by_role("button", name="Cost from 0 to 1: 13").is_visible()
+
+
+def test_escape_keeps_the_cost(browser, url):
+    """The keyboard is enough, and the focus returns to the label."""
+    with widget(browser, url, "advanced_modelling", "circuit") as root:
+        label = root.get_by_role("button", name="Cost from 0 to 1: 13")
+        label.focus()
+        root.page.keyboard.press("Enter")
+        root.page.keyboard.type("99")
+        root.page.keyboard.press("Escape")
+        assert label.evaluate("e => e === document.activeElement")
+        assert not root.get_by_text(STALE).is_visible()
+
+
 @pytest.mark.parametrize("name", ["meetings", "meetings_with_rooms"])
 def test_meetings_tell_their_times(browser, url, name):
     """Pointing at a meeting shows its name, its room if any, start and end."""
@@ -168,5 +200,5 @@ def test_meetings_tell_their_times(browser, url, name):
         tip = root.page.locator(".cpsat-tip")
         assert tip.is_visible()
         text = tip.inner_text()
-        assert "meeting" in text and ":" in text
+        assert "meeting_" in text and ":" in text
         assert ("room" in text.lower()) == (name == "meetings_with_rooms")

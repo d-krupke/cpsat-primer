@@ -1,10 +1,14 @@
-// A directed graph with the chosen round trip, created in December 2026.
+// A directed graph with the chosen round trip, created in December 2026. With
+// `code`, the costs that can be changed there look like fields, see `edit_costs.js`.
 import { add } from "../cpsat/svg.js";
+import { keyOf, readCosts, writeCost } from "./circuit_code.js";
+import { editCosts } from "./edit_costs.js";
 
 const RADIUS = 15; // of a node
 const FEW = 60; // edges that can be shown with their costs
 
-export function drawCircuit(svg, { circuits: [arcs] }, width) {
+export function drawCircuit(svg, { circuits: [arcs], code = "" }, width) {
+  const written = readCosts(code);
   const edges = arcs.filter(({ from, to }) => from !== to);
   const nodes = [...new Set(edges.flatMap(({ from, to }) => [from, to]))];
   nodes.sort((a, b) => a - b);
@@ -44,16 +48,32 @@ export function drawCircuit(svg, { circuits: [arcs] }, width) {
     add(group, "path", { d: `M${a} Q${bend} ${b}` });
     add(group, "path", { class: "tip", d: arrow(bend, shorten(end, RADIUS)) });
     if (isFew && cost !== null)
-      labels.push({ at: along(a, bend, b, 0.36), cost, isUsed });
+      labels.push({ at: along(a, bend, b, 0.36), from, to, cost, isUsed });
   }
-  for (const { at, cost, isUsed } of labels) {
-    const place = { x: at[0], y: at[1], class: isUsed ? "cost used" : "cost" };
-    add(svg, "text", place, String(cost));
+  for (const { at, from, to, cost, isUsed } of labels) {
+    const [x, y] = at;
+    const attributes = { class: isUsed ? "cost used" : "cost" };
+    const isField = written.get(keyOf({ from, to })) === cost;
+    if (isField)
+      Object.assign(attributes, {
+        "data-edge": keyOf({ from, to }),
+        "data-cost": cost,
+        tabindex: 0,
+        role: "button",
+        "aria-label": `Cost from ${from} to ${to}: ${cost}`,
+      });
+    const label = add(svg, "g", attributes);
+    const half = 6 + 4.2 * String(cost).length;
+    const box = { x: x - half, y: y - 11, width: 2 * half, height: 22, rx: 3 };
+    if (isField) add(label, "rect", box);
+    add(label, "text", { x, y }, String(cost));
   }
   for (const [node, [x, y]] of places) {
     add(svg, "circle", { cx: x, cy: y, r: RADIUS });
     add(svg, "text", { x, y, class: "node" }, String(node));
   }
+  // The parts of an image would be hidden from screen readers.
+  svg.setAttribute("role", written.size ? "group" : "img");
   svg.setAttribute("aria-label", describe(edges));
   return height;
 }
@@ -89,3 +109,15 @@ export function circuitCaption({ circuits: [arcs] }) {
   const total = costs.reduce((sum, cost) => sum + cost, 0);
   return `The thick edges are the solution. Together, they cost ${total}.`;
 }
+
+/** `page` is what `chart_view.js` offers to change the code. */
+export function editCircuit(frame, page) {
+  editCosts(frame, (key, cost) =>
+    page.change((code) => writeCost(code, key, cost), {
+      circuits: [withCost(page.shown.circuits[0], key, cost)],
+    }),
+  );
+}
+
+const withCost = (arcs, key, cost) =>
+  arcs.map((arc) => (keyOf(arc) === key ? { ...arc, cost } : arc));

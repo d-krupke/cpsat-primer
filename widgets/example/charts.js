@@ -6,7 +6,7 @@
 // at once, without loading the solver. After changing an example, update it with
 //
 //   UPDATE_CHARTS=1 node --test widgets/example/
-import { circuitCaption, drawCircuit } from "./circuit_chart.js";
+import { circuitCaption, drawCircuit, editCircuit } from "./circuit_chart.js";
 import { drawPacking, packingCaption } from "./packing_chart.js";
 import { scheduleCaption, scheduleChart } from "./schedule_chart.js";
 
@@ -21,9 +21,18 @@ const meetings = {
   caption: scheduleCaption,
 };
 
-/** `part` is the part of the structure that `draw` needs. */
+/**
+ * `part` is the part of the structure that `draw` needs. With `edit`, readers can
+ * change the code in the chart, see `chart_view.js`, and `hint` tells them how.
+ */
 export const CHARTS = {
-  circuit: { part: "circuits", draw: drawCircuit, caption: circuitCaption },
+  circuit: {
+    part: "circuits",
+    draw: drawCircuit,
+    caption: circuitCaption,
+    edit: editCircuit,
+    hint: "Click a cost to change it in the code and solve again.",
+  },
   meetings,
   meetings_with_rooms: meetings,
   packing_with_rotations: {
