@@ -87,6 +87,9 @@ def test_names_of_cp_sat_are_found():
         ("Literal[2000]", "int"),
         ("Literal[1, 2]", "int"),
         ("LinearExpr | Literal[0]", "LinearExpr"),
+        # NumPy's numbers, up to version 2.5 and since 2.6
+        ("float | signedinteger[_8Bit] | ... omitted 5 union elements", "float"),
+        ("float | int8 | uint64 | float64", "float"),
         ("int | signedinteger[_8Bit] | ... omitted 5 union elements", "int"),
         ("list[tuple[int | Unknown, IntVar]]", "list[tuple[int, IntVar]]"),
         ("dict[str, Unknown]", "dict[str, ...]"),

@@ -17,7 +17,10 @@ _FUNCTION = re.compile(
     re.DOTALL,
 )
 # NumPy's numbers work wherever Python's do; naming them all only hides the point.
+# Until NumPy 2.5 they are `signedinteger[_8Bit]`, since NumPy 2.6 `int8`.
 _NOISE = {"signedinteger", "unsignedinteger", "floating", "Unknown", "Any"}
+_NOISE |= {f"{kind}{bits}" for kind in ("int", "uint") for bits in (8, 16, 32, 64)}
+_NOISE |= {f"float{bits}" for bits in (16, 32, 64)}
 _WIDTH = 60
 
 
