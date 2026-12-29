@@ -33,7 +33,7 @@ export function scheduleChart({ unit, label }) {
     [...tasks.values()].forEach((bars, row) => {
       const y = TOP + ROW * (row + 0.5);
       add(svg, "text", { x: left - 10, y, class: "task" }, names[row]);
-      for (const { start, size, isPresent, machine } of bars) {
+      for (const { task, start, size, isPresent, machine } of bars) {
         if (!isPresent) continue;
         const bar = add(svg, "rect", {
           "data-key": names[row],
@@ -46,9 +46,9 @@ export function scheduleChart({ unit, label }) {
         });
         const { name } = schedules[machine];
         const when = `${label(start)} to ${label(start + size)}`;
-        const text = `${names[row]}: ${when}${name && ` in ${name}`}`;
-        add(bar, "title", {}, text);
-        said.push(text);
+        const title = task.replace(/^start_/, "");
+        bar.dataset.tip = [title, name, when].filter(Boolean).join("\n");
+        said.push(`${names[row]}: ${when}${name && ` in ${name}`}`);
       }
       for (const [from, to] of bars[0].starts) {
         const [a, b] = [from, to].map((time) =>

@@ -158,3 +158,15 @@ def test_chart_fits_on_a_phone(browser, url, name):
         assert box["x"] >= 0 and box["x"] + box["width"] <= size["width"]
         wide = "document.documentElement.scrollWidth > innerWidth"
         assert not root.page.evaluate(wide)
+
+
+@pytest.mark.parametrize("name", ["meetings", "meetings_with_rooms"])
+def test_meetings_tell_their_times(browser, url, name):
+    """Pointing at a meeting shows its name, its room if any, start and end."""
+    with widget(browser, url, "advanced_modelling", name) as root:
+        root.locator(".example-chart [data-tip]").first.hover()
+        tip = root.page.locator(".cpsat-tip")
+        assert tip.is_visible()
+        text = tip.inner_text()
+        assert "meeting" in text and ":" in text
+        assert ("room" in text.lower()) == (name == "meetings_with_rooms")

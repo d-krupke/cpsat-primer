@@ -1,6 +1,7 @@
 // The chart of an example with its caption, created in December 2026.
 import { element } from "../cpsat/html.js";
 import { createChart } from "../cpsat/svg.js";
+import { explain } from "../cpsat/tooltip.js";
 
 /**
  * Replaces the picture of a figure in `root`, or comes first if there is none.
@@ -9,6 +10,7 @@ import { createChart } from "../cpsat/svg.js";
 export function createChartView(root, { part, draw, caption }, original) {
   const view = element("div", "example-chart");
   const chart = createChart(draw);
+  explain(chart.element);
   const text = element("p", "example-caption");
   view.append(chart.element, text);
   const picture = root.querySelector("figure :is(img, .plot)");
