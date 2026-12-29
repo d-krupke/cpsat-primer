@@ -20,6 +20,7 @@ export function createBoard({ onMove, onTurn, onKey, isLocked }) {
   let places;
   let layout;
   let pieces;
+  let drawn; // the width in pixels
 
   const itemOf = (event) => event.target.closest?.("[data-item]")?.dataset.item;
 
@@ -64,6 +65,7 @@ export function createBoard({ onMove, onTurn, onKey, isLocked }) {
   function render() {
     const width = frame.clientWidth;
     if (!instance || !width) return;
+    drawn = width;
     layout = layoutOf(instance, places, width);
     svg.setAttribute("viewBox", `0 0 ${width} ${layout.height}`);
     svg.style.height = `${layout.height}px`;
@@ -162,7 +164,9 @@ export function createBoard({ onMove, onTurn, onKey, isLocked }) {
     if (onKey(Number(item), event.key)) event.preventDefault();
   });
   explain(svg);
-  new ResizeObserver(render).observe(frame);
+  new ResizeObserver(() => {
+    if (frame.clientWidth !== drawn) render(); // and not for another height
+  }).observe(frame);
 
   return {
     element: frame,
