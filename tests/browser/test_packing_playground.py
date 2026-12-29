@@ -156,6 +156,25 @@ def test_other_code_still_shows_its_solution(browser, url):
         assert root.locator("[name=random]").is_enabled()
 
 
+def test_log_is_shown_live(browser, url):
+    """Packing can be slow, so readers see CP-SAT working before it is done."""
+    with playground(browser, url) as root:
+        log = root.get_by_label("Log of CP-SAT")
+        assert not log.is_visible()
+        root.locator("[name=preset]").select_option("many")
+        # Nine of them nearly fill it, so proving that takes some seconds.
+        root.locator("[name=width]").fill("11")
+        root.locator("[name=width]").press("Enter")
+        root.get_by_role("button", name="Solve with CP-SAT").click()
+        log.get_by_text("Starting CP-SAT solver").wait_for()
+        assert root.get_by_role("button", name="Stop").is_visible()
+        root.get_by_role("button", name="Stop").click()
+        root.get_by_text("Stopped.").first.wait_for()
+        assert "Starting CP-SAT solver" in log.inner_text()
+        root.get_by_role("button", name="New random rectangles").click()
+        assert not log.is_visible()
+
+
 @pytest.mark.parametrize("width", [320, 390])
 def test_fits_on_a_phone(browser, url, width):
     """Unpacked rectangles are below the container instead of next to it."""

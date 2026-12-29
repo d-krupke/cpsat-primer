@@ -52,6 +52,7 @@ export async function mount(root) {
     onChange: (isOriginal) => chart?.refresh(isOriginal),
     onBusy: (isBusy) => chart && (chart.busy = isBusy),
     onMessage: (text) => chart?.report?.(text),
+    onLine: (line) => chart?.print?.(line),
     onSolved: (solved) => chart?.show(solved.structure),
   });
 }

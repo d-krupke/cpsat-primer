@@ -63,6 +63,7 @@ model.maximize(weightedSum(packed, values));
 
 // Solve the model and print where the rectangles are
 const solver = new CpSolver();
+solver.parameters.logSearchProgress = true; // show what CP-SAT is doing
 await solver.solve(model);
 rectangles.forEach((_, i) => {
   if (!solver.value(packed[i])) return console.log(`${i} is not packed`);

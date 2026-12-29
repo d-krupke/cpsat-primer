@@ -10,11 +10,12 @@
 //
 // Optional functions tell an example what happens: `onChange(isOriginal)` after
 // every change of the code, `onBusy(isBusy)`, `onMessage(text)` while loading and
-// solving or if that fails, and `onSolved(solved)`, see `CodeRunner.run`.
+// solving or if that fails, `onLine(line)` for everything that is printed, and
+// `onSolved(solved)`, see `CodeRunner.run`.
 // `canRun()` may refuse.
 import { CodeRunner } from "./client.js";
 import { createEditor } from "./editor.js";
-import { duration, element } from "./html.js";
+import { appendLog, duration, element } from "./html.js";
 import { loadStyle } from "./style.js";
 
 const HINTS = {
@@ -40,7 +41,8 @@ const nothing = () => {};
 export async function createCell(root, options) {
   const { original, hint: javascriptHint } = options;
   const { onChange = nothing, onBusy = nothing, onMessage = nothing } = options;
-  const { onSolved = nothing, canRun = () => true } = options;
+  const { onSolved = nothing, onLine = nothing } = options;
+  const { canRun = () => true } = options;
   const [editor] = await Promise.all([
     createEditor("Editable JavaScript", changed),
     loadStyle(new URL("cell.css", import.meta.url)),
@@ -113,14 +115,6 @@ export async function createCell(root, options) {
     inPlace(refresh);
   }
 
-  function print(text) {
-    // Follow the output unless the reader has scrolled back.
-    const end = output.scrollHeight - output.clientHeight;
-    const follow = end - output.scrollTop < 4;
-    output.append(text);
-    if (follow) output.scrollTop = output.scrollHeight;
-  }
-
   function setBusy(value) {
     isBusy = value;
     editor.readOnly = value;
@@ -148,7 +142,8 @@ export async function createCell(root, options) {
       const solved = await runner.run(editor.code, (line) => {
         if (!started) say("Solving…");
         started = true;
-        print(`${line}\n`);
+        appendLog(output, `${line}\n`);
+        onLine(line);
       });
       if (solved) {
         say(`Finished in ${duration(solved.wallTime ?? 0)}.`);
@@ -156,7 +151,7 @@ export async function createCell(root, options) {
       } else say("The code ran without solving a model.");
     } catch (error) {
       const stopped = error.name === "AbortError";
-      print(`${started ? "\n" : ""}${error.message}\n`);
+      appendLog(output, `${started ? "\n" : ""}${error.message}\n`);
       say(stopped ? "Stopped." : `Your code did not finish: ${error.message}`);
     } finally {
       output.style.minHeight = "";

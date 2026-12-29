@@ -1,7 +1,7 @@
 // The packing example as a playground, created in December 2026: readers pack
 // rectangles by hand and compare that with CP-SAT. The code stays the only place
 // for the rectangles and the container, so every change of them is written there.
-import { element } from "../cpsat/html.js";
+import { appendLog, element } from "../cpsat/html.js";
 import { createBoard } from "./packing_board.js";
 import { readPacking, writePacking } from "./packing_code.js";
 import { PRESETS, randomRectangles } from "./packing_instances.js";
@@ -32,7 +32,8 @@ const RESULT = `
     <button type="button" class="packing-solve">Solve with CP-SAT</button>
     <button type="button" name="swap">Back to my packing</button>
     <button type="button" name="empty">Take all out</button>
-  </div>`;
+  </div>
+  <pre class="packing-log" tabindex="0" aria-label="Log of CP-SAT" hidden></pre>`;
 const HELP = "Drag rectangles into the container.";
 const PAUSED = `This only shows CP-SAT's packing now. To pack by hand, the code
   needs plain whole numbers for at most ${MAX_RECTANGLES} rectangles.`;
@@ -86,6 +87,7 @@ export function createPackingView(root, chart, original, cell) {
   const { swap, empty } = form.elements;
   const solve = form.querySelector(".packing-solve");
   const status = form.querySelector(".packing-status");
+  const log = form.querySelector(".packing-log");
   root.append(form);
 
   function render() {
@@ -173,6 +175,7 @@ export function createPackingView(root, chart, original, cell) {
     [instance, places] = [newInstance, newPlaces];
     own = isOwn && state.packedCount(places) ? places : undefined;
     [answer, isSolved, isPaused, note] = [undefined, false, false, ""];
+    log.hidden = true; // it was about something else
     render();
   }
 
@@ -258,8 +261,13 @@ export function createPackingView(root, chart, original, cell) {
     },
     /** What the cell says about running the code. */
     report: tell,
+    print: (line) => appendLog(log, `${line}\n`),
     set busy(value) {
       isBusy = value;
+      if (isBusy) {
+        log.textContent = "";
+        log.hidden = false;
+      }
       render();
     },
   };

@@ -233,6 +233,20 @@
   background: var(--petrol);
   color: #fff;
 }
+/* Keeps its size, so that nothing moves while lines are arriving. */
+.packing .packing-log {
+  height: 14rem;
+  margin: 0 0 0.8rem;
+  padding: 0.8rem 1rem;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--code);
+  font: 0.75rem/1.45 var(--mono);
+}
+.packing .packing-log[hidden] {
+  display: none;
+}
 .packing svg {
   margin-bottom: 0.9rem;
   user-select: none;
@@ -271,7 +285,7 @@
   }
 }
 @media print {
-  .packing :is(.packing-row, .packing-help) {
+  .packing :is(.packing-row, .packing-help, .packing-log) {
     display: none;
   }
 }
