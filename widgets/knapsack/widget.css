@@ -95,7 +95,12 @@
 }
 .knapsack svg text {
   fill: var(--slate);
-  font: 13px var(--sans);
+  font: 15px var(--sans);
+}
+.knapsack svg .axis {
+  fill: var(--ink);
+  font-size: 17px;
+  font-weight: 700;
 }
 .knapsack .grid {
   stroke: var(--line);
@@ -237,6 +242,10 @@
   .knapsack-result {
     grid-template-columns: 6.5rem minmax(0, 1fr);
     gap: 0.9rem;
+  }
+  /* How many lines the totals need would depend on the packing. */
+  .knapsack-totals {
+    flex-direction: column;
   }
 }
 @media (prefers-reduced-motion: no-preference) {

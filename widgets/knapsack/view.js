@@ -39,8 +39,9 @@ export const CHART = `
       <div class="knapsack-bar"><div></div></div>
       <p class="knapsack-status" role="status"></p>
       <div class="knapsack-row">
-        <button class="knapsack-solve" data-label="Solve with CP-SAT"
-          >Solve with CP-SAT</button>
+        <button type="button" class="knapsack-solve"
+          data-label="Solve with CP-SAT">Solve with CP-SAT</button>
+        <button type="button" name="swap" disabled>Back to my packing</button>
         <button type="button" name="empty">Empty the knapsack</button>
       </div>
     </div>

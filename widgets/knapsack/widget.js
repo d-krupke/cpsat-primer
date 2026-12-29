@@ -30,8 +30,11 @@ export async function mount(root) {
   const solveButton = form.querySelector(".knapsack-solve");
   let cell;
   let shown; // the inputs in the chart, to notice changes of them
-  const chart = createChart(form, (instance) => {
-    cell.code = writeInputs(cell.code, instance);
+  const chart = createChart(form, {
+    onChange(instance) {
+      cell.code = writeInputs(cell.code, instance);
+    },
+    onSolve: () => cell.toggle(),
   });
 
   function showInputs() {
@@ -70,9 +73,5 @@ export async function mount(root) {
     canRun: () => form.reportValidity(),
   });
   root.append(form);
-  // The browser only submits when all numbers in the chart are valid.
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    cell.toggle();
-  });
+  solveButton.addEventListener("click", () => cell.toggle());
 }

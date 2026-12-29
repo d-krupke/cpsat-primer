@@ -113,7 +113,7 @@
 .cpsat-output.expanded {
   max-height: min(75vh, 50rem);
 }
-.cpsat-output:empty {
+.cpsat-output:empty:not([style*="min-height"]) {
   display: none;
 }
 .cpsat-console:has(.cpsat-output:empty) + .cpsat-hint {

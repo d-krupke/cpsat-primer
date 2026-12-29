@@ -40,6 +40,64 @@ def test_packing_by_hand(browser, url):
         assert page.errors == []
 
 
+def test_the_own_packing_is_not_lost(browser, url):
+    """After solving, a button switches between CP-SAT's packing and one's own."""
+    with example(browser, url) as page:
+        swap = page.locator(".knapsack button[name=swap]")
+        assert swap.is_disabled()
+        dot(page, 98).click()
+        solve(page)
+        best = totals(page)
+        assert "Value 1,161" in best
+        swap.click()
+        assert "Value 76" in totals(page)
+        assert "1,085 below the best possible value" in status(page)
+        assert swap.inner_text() == "Show CP-SAT's packing"
+        swap.click()
+        assert totals(page) == best
+        assert "best possible value" in status(page)
+        # Other items have another best packing.
+        page.get_by_role("button", name="New random items").click()
+        assert swap.is_disabled()
+
+
+def test_enter_only_applies_a_number(browser, url):
+    """Readers often want to change another number before solving."""
+    with example(browser, url) as page:
+        for label, number in (("Capacity", "500"), ("Items", "30")):
+            field = page.get_by_label(label, exact=True)
+            field.fill(number)
+            field.press("Enter")
+        code = code_field(page).input_value()
+        assert "const capacity = 600;" in code  # random items come with their own
+        field.blur()
+        assert code_field(page).input_value() == code  # not random once more
+        assert not any("cp_sat_runtime" in request for request in page.requests)
+
+
+@pytest.mark.parametrize("width", [1280, 390])
+def test_nothing_moves_while_solving(browser, url, width):
+    """The log is cleared and written again above the chart."""
+    watch = """() => {
+      window.tops = new Set();
+      const places = [".knapsack", ".knapsack-solve", ".knapsack-credit"];
+      const look = () => {
+        const top = (s) => document.querySelector(s).getBoundingClientRect().top;
+        tops.add(places.map((s) => Math.round(top(s) + scrollY)).join());
+        requestAnimationFrame(look);
+      };
+      look();
+    }"""
+    size = {"width": width, "height": 900}
+    with example(browser, url, viewport=size) as page:
+        solve(page)
+        page.evaluate(watch)
+        page.wait_for_timeout(200)
+        solve(page)
+        page.wait_for_timeout(200)
+        assert page.evaluate("tops.size") == 1
+
+
 def test_keyboard_reaches_every_item(browser, url):
     """Arrows go through the items in the order of the axes."""
     with example(browser, url) as page:

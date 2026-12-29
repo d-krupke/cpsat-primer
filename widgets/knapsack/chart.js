@@ -1,16 +1,17 @@
 // The part of the example below the code, created in December 2026: dots,
 // platypus, and the items as text.
 //
-// `onChange(instance)` reports changed items; packing by hand stays in here.
+// `onChange(instance)` reports changed items and `onSolve()` asks for a solution;
+// packing by hand stays in here.
 import { animateCoins } from "./coins.js";
 import { randomInstance, totals } from "./instance.js";
 import { createItems } from "./items.js";
 import { createPlot } from "./plot.js";
 import { format } from "./view.js";
 
-export function createChart(form, onChange) {
+export function createChart(form, { onChange, onSolve }) {
   const find = (selector) => form.querySelector(selector);
-  const { size, capacity, random, empty } = form.elements;
+  const { size, capacity, random, empty, swap } = form.elements;
   const status = find(".knapsack-status");
   let instance;
   let packing = new Set();
@@ -18,6 +19,8 @@ export function createChart(form, onChange) {
   let note = ""; // what else there is to say about the last solve
   let busy = false;
   let solved = false; // whether the packing is CP-SAT's
+  let own; // the last packing by hand
+  let answer; // CP-SAT's packing with its `note`, to compare both
 
   const plot = createPlot(find("svg"), {
     onToggle: toggle,
@@ -55,6 +58,20 @@ export function createChart(form, onChange) {
     ];
     find(".knapsack-totals").innerHTML = parts.join(" ");
     status.textContent = verdict(value, excess);
+    showSwap();
+  }
+
+  function showSwap() {
+    swap.textContent = solved ? "Back to my packing" : "Show CP-SAT's packing";
+    if (!answer) swap.textContent = "Back to my packing";
+    swap.disabled = busy || !(solved ? own?.size : answer);
+  }
+
+  /** What the reader has packed without CP-SAT. */
+  function showOwn(newPacking) {
+    solved = false;
+    own = newPacking;
+    show(own);
   }
 
   function verdict(value, excess) {
@@ -72,8 +89,7 @@ export function createChart(form, onChange) {
     const changed = new Set(packing);
     if (!changed.delete(item)) changed.add(item);
     if (best === undefined) note = "";
-    solved = false;
-    show(changed);
+    showOwn(changed);
   }
 
   /** A solution is kept up to date, but a packing by hand is the reader's. */
@@ -82,7 +98,7 @@ export function createChart(form, onChange) {
     const weights = instance.weights.with(item, weight);
     const values = instance.values.with(item, value);
     onChange({ ...instance, weights, values });
-    if (again && form.checkValidity()) form.requestSubmit();
+    if (again && form.checkValidity()) onSolve();
   }
 
   /** `moved` are the numbers of a dot that is just being moved. */
@@ -98,19 +114,38 @@ export function createChart(form, onChange) {
       `Item ${item}: weight ${weight}, value ${value}${packed}`;
   }
 
-  size.addEventListener("change", () => {
-    if (size.reportValidity()) onChange(randomInstance(size.valueAsNumber));
-  });
-  capacity.addEventListener("change", () => {
-    if (capacity.reportValidity())
-      onChange({ ...instance, capacity: capacity.valueAsNumber });
-  });
+  /** After Enter, leaving the field reports the same number once more. */
+  function onNumber(field, current, use) {
+    const apply = () => {
+      if (field.valueAsNumber !== current() && field.reportValidity())
+        use(field.valueAsNumber);
+    };
+    field.addEventListener("change", apply);
+    field.addEventListener("keydown", (event) => {
+      if (event.key !== "Enter") return;
+      event.preventDefault();
+      apply();
+    });
+  }
+  onNumber(
+    size,
+    () => instance.weights.length,
+    (count) => onChange(randomInstance(count)),
+  );
+  onNumber(
+    capacity,
+    () => instance.capacity,
+    (number) => onChange({ ...instance, capacity: number }),
+  );
   random.addEventListener("click", () =>
     onChange(randomInstance(instance.weights.length)),
   );
-  empty.addEventListener("click", () => {
-    solved = false;
-    show(new Set());
+  empty.addEventListener("click", () => showOwn(new Set()));
+  swap.addEventListener("click", () => {
+    if (solved) return showOwn(own);
+    solved = true;
+    note = answer.note;
+    show(answer.packing);
   });
 
   return {
@@ -118,6 +153,7 @@ export function createChart(form, onChange) {
     set instance(changed) {
       form.classList.toggle("paused", !changed);
       best = undefined;
+      answer = undefined;
       solved = false;
       note = "";
       if (!changed) return;
@@ -134,7 +170,9 @@ export function createChart(form, onChange) {
       }
       items.showInstance(instance);
       // A packing only makes sense for (nearly) the same items.
-      show(sameItems || edited ? packing : new Set(), false);
+      const isKept = sameItems || edited;
+      if (!isKept) own = undefined;
+      show(isKept ? packing : new Set(), false);
     },
     /** `optimum` is only known if the model is the original one. */
     showSolution(solution, message, optimum = false) {
@@ -142,6 +180,7 @@ export function createChart(form, onChange) {
       note = message;
       const packed = new Set(chosen);
       best = optimum ? totals(instance, packed).value : undefined;
+      answer = { packing: packed, note };
       solved = true;
       show(packed);
     },
@@ -154,6 +193,7 @@ export function createChart(form, onChange) {
       for (const fieldset of form.querySelectorAll("fieldset"))
         fieldset.disabled = value;
       empty.disabled = value;
+      showSwap();
     },
   };
 }

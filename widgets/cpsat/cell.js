@@ -139,6 +139,8 @@ export async function createCell(root, options) {
     let started = false;
     if (!isOriginal()) show("javascript");
     inPlace(() => output.classList.add("used"));
+    // Without its old text, the output would shrink and grow again at once.
+    output.style.minHeight = `${output.offsetHeight}px`;
     output.textContent = "";
     setBusy(true);
     say("Loading the solver…");
@@ -157,6 +159,7 @@ export async function createCell(root, options) {
       print(`${started ? "\n" : ""}${error.message}\n`);
       say(stopped ? "Stopped." : `Your code did not finish: ${error.message}`);
     } finally {
+      output.style.minHeight = "";
       setBusy(false);
       showExpand();
     }

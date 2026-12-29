@@ -6,7 +6,7 @@ import { add } from "../cpsat/svg.js";
 import { enableDragging } from "./drag.js";
 import { enableKeys } from "./keys.js";
 
-const MARGIN = { top: 26, right: 10, bottom: 42, left: 44 };
+const MARGIN = { top: 32, right: 10, bottom: 50, left: 52 };
 const REACH = 24; // how far from a dot a click may be, in pixels
 
 /** About four round numbers from 0 to at least `max`. */
@@ -54,17 +54,22 @@ export function createPlot(svg, { onToggle, onPoint, onMove, isLocked }) {
         y1: at,
         y2: at,
       });
-      const place = { x: MARGIN.left - 8, y: at + 4, "text-anchor": "end" };
+      const place = { x: MARGIN.left - 8, y: at + 5, "text-anchor": "end" };
       add(svg, "text", place, short(tick));
     }
     for (const tick of xTicks) {
       const anchor = tick === xTicks.at(-1) ? "end" : "middle";
-      const place = { x: x(tick), y: bottom + 18, "text-anchor": anchor };
+      const place = { x: x(tick), y: bottom + 20, "text-anchor": anchor };
       add(svg, "text", place, short(tick));
     }
-    add(svg, "text", { x: 0, y: 12 }, "Value");
+    add(svg, "text", { x: 0, y: 14, class: "axis" }, "Value");
     const middle = (MARGIN.left + right) / 2;
-    const title = { x: middle, y: height - 6, "text-anchor": "middle" };
+    const title = {
+      x: middle,
+      y: height - 6,
+      class: "axis",
+      "text-anchor": "middle",
+    };
     add(svg, "text", title, "Weight");
     scales = {
       place: (weight, value) => ({ cx: x(weight), cy: y(value) }),
