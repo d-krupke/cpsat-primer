@@ -5,7 +5,8 @@ import { test } from "node:test";
 import { runCode, skip } from "../cpsat/testing.mjs";
 import { CHARTS } from "./charts.js";
 
-for (const [name, { part, caption }] of Object.entries(CHARTS))
+const stored = Object.entries(CHARTS).filter(([, { draw }]) => draw);
+for (const [name, { part, caption }] of stored)
   test(`the chart of ${name} is up to date`, { skip }, async () => {
     const file = (type) => new URL(`code/${name}.${type}`, import.meta.url);
     const print = console.log;

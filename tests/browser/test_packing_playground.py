@@ -4,6 +4,7 @@
 """
 
 import re
+from contextlib import contextmanager
 
 import pytest
 from test_example_widget import widget
@@ -12,8 +13,12 @@ NAME = "packing_with_rotations"
 STATUS = ".packing-status"
 
 
-def playground(browser, url, **options):
-    return widget(browser, url, "advanced_modelling", NAME, **options)
+@contextmanager
+def playground(browser, url, preset=None, **options):
+    with widget(browser, url, "advanced_modelling", NAME, **options) as root:
+        if preset:
+            root.locator("[name=preset]").select_option(preset)
+        yield root
 
 
 def piece(root, i: int):
@@ -54,17 +59,19 @@ def solve(root) -> None:
     root.get_by_text("This is CP-SAT's packing.").wait_for()
 
 
-def test_solution_of_the_text_is_there_at_once(browser, url):
-    """As before, the chart shows the stored solution without the solver."""
+def test_starts_with_a_puzzle(browser, url):
+    """There is something to do at once, and the code has the same rectangles."""
     with playground(browser, url) as root:
-        assert root.locator(STATUS).inner_text() == "2 of 2 rectangles are packed."
-        assert root.locator("[name=preset]").input_value() == "text"
+        assert root.locator(STATUS).inner_text() == "0 of 12 rectangles are packed."
+        assert root.locator("[name=preset]").input_value() == "cut"
+        assert code_of(root).count("value: 1 }") == 12
+        solve(root)
+        assert "12 of 12" in root.locator(STATUS).inner_text()
 
 
 def test_packing_by_hand_and_back(browser, url):
     """Dragging snaps to whole numbers; CP-SAT's packing can be left again."""
-    with playground(browser, url) as root:
-        root.get_by_role("button", name="Take all out").click()
+    with playground(browser, url, "text") as root:
         assert "not packed" in label(root, 1)
         drag(root, 1, 5, 4)
         assert label(root, 1) == "Rectangle 1, 4 by 5, at (5, 4)"
@@ -79,7 +86,7 @@ def test_packing_by_hand_and_back(browser, url):
 
 def test_click_rotates_and_dragging_out_unpacks(browser, url):
     """The click after dragging must not rotate as well."""
-    with playground(browser, url) as root:
+    with playground(browser, url, "text") as root:
         piece(root, 1).click()
         assert "5 by 4" in label(root, 1)
         drag(root, 1, 16, 5)
@@ -92,7 +99,7 @@ def test_click_rotates_and_dragging_out_unpacks(browser, url):
 
 def test_overlaps_are_shown(browser, url):
     """Overlapping rectangles are named, not only colored."""
-    with playground(browser, url) as root:
+    with playground(browser, url, "text") as root:
         drag(root, 0, 0, 0)
         drag(root, 1, 0, 0)
         assert "Some overlap: 0, 1." in root.locator(STATUS).inner_text()
@@ -101,8 +108,7 @@ def test_overlaps_are_shown(browser, url):
 
 def test_keyboard_is_enough(browser, url):
     """Arrows pack and move, space rotates, Delete unpacks; the focus stays."""
-    with playground(browser, url) as root:
-        root.get_by_role("button", name="Take all out").click()
+    with playground(browser, url, "text") as root:
         piece(root, 0).focus()
         press = root.page.keyboard.press
         press("ArrowUp")
@@ -129,8 +135,7 @@ def test_changes_are_written_to_the_code(browser, url):
         solve(root)
         assert "8 of 9" in root.locator(STATUS).inner_text()
         root.get_by_role("button", name="Reset").click()
-        assert root.locator("[name=preset]").input_value() == "text"
-        assert root.locator(STATUS).inner_text() == "2 of 2 rectangles are packed."
+        assert root.locator("[name=preset]").input_value() == "cut"
 
 
 def test_random_rectangles(browser, url):
@@ -145,7 +150,7 @@ def test_random_rectangles(browser, url):
 
 def test_other_code_still_shows_its_solution(browser, url):
     """Without readable rectangles, there is nothing to pack but a result."""
-    with playground(browser, url) as root:
+    with playground(browser, url, "text") as root:
         code = code_of(root).replace("width: 2,", "width: 1 + 1,")
         root.get_by_label("Editable JavaScript").fill(code)
         assert "Run the changed code" in root.locator(STATUS).inner_text()

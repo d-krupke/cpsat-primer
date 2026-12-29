@@ -195,6 +195,10 @@
 .packing p {
   margin: 0 0 0.8rem;
 }
+.packing .packing-title {
+  margin-bottom: 0.5rem;
+  font: 700 1.1rem var(--serif);
+}
 .packing .packing-row {
   display: flex;
   flex-wrap: wrap;

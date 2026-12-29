@@ -11,6 +11,7 @@ const { MAX_RECTANGLES, MAX_SIDE } = state;
 const side = (name, label) => `<input type="number" name="${name}" required
   min="1" max="${MAX_SIDE}" step="1" aria-label="${label} of the container">`;
 const CONTROLS = `
+  <p class="packing-title">Pack it yourself</p>
   <fieldset class="packing-row" aria-label="Problem">
     <select name="preset" aria-label="Example">
       <option value="" disabled>Your own rectangles</option>
@@ -34,7 +35,8 @@ const RESULT = `
     <button type="button" name="empty">Take all out</button>
   </div>
   <pre class="packing-log" tabindex="0" aria-label="Log of CP-SAT" hidden></pre>`;
-const HELP = "Drag rectangles into the container.";
+const HELP = `Drag as many rectangles as you can into the container, then compare your
+  packing with CP-SAT's.`;
 const PAUSED = `This only shows CP-SAT's packing now. To pack by hand, the code
   needs plain whole numbers for at most ${MAX_RECTANGLES} rectangles.`;
 const ARROWS = {
@@ -43,12 +45,6 @@ const ARROWS = {
   ArrowUp: [0, 1],
   ArrowDown: [0, -1],
 };
-
-export const packingCaption = ({ packings: [{ boxes }] }) =>
-  count(
-    boxes.map(() => ({ value: 1 })),
-    boxes.map(({ isPacked }) => (isPacked ? { x: 0 } : {})),
-  );
 
 function count(rectangles, places) {
   const packed = state.packedCount(places);
@@ -60,8 +56,8 @@ function count(rectangles, places) {
   )}.`;
 }
 
-/** Used like `createChartView`, with the same parameters and functions. */
-export function createPackingView(root, chart, original, cell) {
+/** Used like `createChartView`, but it takes everything from the code. */
+export function createPackingView(root, chart, unused, cell) {
   const form = element("form", "example-chart packing", CONTROLS);
   form.addEventListener("submit", (event) => event.preventDefault());
   const { preset, random, width, height, rotate } = form.elements;
@@ -241,10 +237,7 @@ export function createPackingView(root, chart, original, cell) {
       note = "Run the changed code to update the chart.";
       return render();
     }
-    if (isOriginal) {
-      adopt(found, state.emptyPlaces(found));
-      showAnswer(state.placesOf(found, original.packings[0].boxes), "");
-    } else if (JSON.stringify(found) !== JSON.stringify(instance))
+    if (isOriginal || JSON.stringify(found) !== JSON.stringify(instance))
       adopt(found, state.emptyPlaces(found));
     else adopt(found, places, { isOwn: !isSolved });
   }

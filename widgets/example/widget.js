@@ -21,12 +21,14 @@ const HINT = `Change anything and run it again. Names are like in Python:
 
 export async function mount(root) {
   const name = root.dataset.argument;
+  const chosen = CHARTS[name];
   const [code, structure] = await Promise.all([
     load(`${name}.js`),
-    CHARTS[name] && load(`${name}.json`),
+    chosen?.draw && load(`${name}.json`),
     loadStyle(new URL("widget.css", import.meta.url)),
   ]);
-  const original = code.trimEnd();
+  const { create = createChartView, start = (code) => code } = chosen ?? {};
+  const original = start(code.trimEnd());
   let cell;
   const access = {
     get code() {
@@ -37,9 +39,8 @@ export async function mount(root) {
     },
     toggle: () => cell.toggle(),
   };
-  const { create = createChartView } = CHARTS[name] ?? {};
-  const chart =
-    structure && create(root, CHARTS[name], JSON.parse(structure), access);
+  const solved = structure && JSON.parse(structure);
+  const chart = chosen && create(root, chosen, solved, access);
   let place = root;
   if (!root.querySelector(":scope > .listing")) {
     const title = "Run and change the complete example in JavaScript";
@@ -53,7 +54,7 @@ export async function mount(root) {
     onBusy: (isBusy) => chart && (chart.busy = isBusy),
     onMessage: (text) => chart?.report?.(text),
     onLine: (line) => chart?.print?.(line),
-    onSolved: (solved) => chart?.show(solved.structure),
+    onSolved: ({ structure }) => chart?.show(structure),
   });
 }
 
