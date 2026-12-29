@@ -1,0 +1,295 @@
+/* Examples without Python code are folded, created in December 2026. */
+.example-folded {
+  margin-bottom: 1.8rem;
+}
+.example-folded summary {
+  color: var(--link);
+  cursor: pointer;
+}
+.example-folded[open] summary {
+  margin-bottom: 0.8rem;
+}
+/* What follows in the text does not belong to the code. */
+.example-folded[open] {
+  margin-bottom: 4rem;
+}
+@media print {
+  .example-folded {
+    display: none;
+  }
+}
+
+/* Charts: lines and texts in the colors of the page, one color per resource. */
+.example-chart {
+  margin-bottom: 1.2rem;
+  font: 0.88rem/1.45 var(--sans);
+}
+.example-chart svg {
+  display: block;
+  overflow: visible;
+}
+.example-chart.stale svg {
+  opacity: 0.35;
+}
+.example-chart .example-caption {
+  margin: 0.5rem 0 0;
+  color: var(--slate);
+  text-align: center;
+}
+.example-chart .hint {
+  margin: 0;
+  font-size: 0.8rem;
+}
+.example-chart text {
+  fill: var(--slate);
+  font: 13px var(--sans);
+  text-anchor: middle;
+}
+.example-chart :is(.task, .node, .inside, .cost text) {
+  dominant-baseline: central;
+}
+.example-chart .task {
+  fill: var(--ink);
+  text-anchor: end;
+}
+.example-chart .grid {
+  stroke: var(--line);
+}
+.example-chart .machine-0 {
+  --color: var(--link);
+}
+.example-chart .machine-1 {
+  --color: var(--tip);
+}
+.example-chart .machine-2 {
+  --color: var(--book);
+}
+.example-chart .machine-3 {
+  --color: var(--tune);
+}
+.example-chart .bar {
+  fill: color-mix(in srgb, var(--color) 40%, var(--paper));
+  stroke: var(--color);
+}
+.example-chart .possible {
+  pointer-events: none; /* the bar below has more to tell */
+}
+.example-chart line.possible {
+  stroke: var(--warning);
+  stroke-width: 2;
+}
+.example-chart circle.possible {
+  fill: var(--warning);
+}
+.example-chart .container {
+  fill: none;
+  stroke: var(--slate);
+}
+.example-chart .inside {
+  fill: var(--ink);
+}
+
+.example-chart .edge path {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1.5;
+}
+.example-chart .edge .tip {
+  fill: var(--line);
+  stroke: none;
+}
+.example-chart .edge.used path {
+  stroke: var(--link);
+  stroke-width: 3.5;
+}
+.example-chart .edge.used .tip {
+  fill: var(--link);
+  stroke: none;
+}
+.example-chart .cost text {
+  stroke: var(--paper);
+  stroke-width: 5;
+  paint-order: stroke;
+}
+.example-chart .cost.used text {
+  fill: var(--link);
+  font-weight: 700;
+}
+.example-chart .cost rect {
+  fill: var(--paper);
+  stroke: var(--line);
+}
+.example-chart .cost[data-edge] {
+  cursor: pointer;
+  outline: none;
+}
+.example-chart .cost[data-edge]:is(:hover, :focus-visible) rect {
+  stroke: var(--link);
+  stroke-width: 2;
+}
+.example-chart.busy .cost[data-edge] {
+  cursor: progress;
+}
+.example-chart > div {
+  position: relative;
+  outline: none;
+}
+.cost-field {
+  position: absolute;
+  width: 5.5rem;
+  translate: -50% -50%;
+  padding: 0.15rem 0.3rem;
+  border: 2px solid var(--link);
+  border-radius: 3px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  text-align: center;
+}
+.cost-field:invalid {
+  border-color: var(--warning);
+}
+.example-chart circle:not(.possible) {
+  fill: var(--paper);
+  stroke: var(--slate);
+  stroke-width: 1.5;
+}
+.example-chart .node {
+  fill: var(--ink);
+}
+
+.example-chart .entry {
+  display: inline-block;
+  margin-inline: 0.7rem;
+}
+.example-chart .key {
+  display: inline-block;
+  width: 0.8rem;
+  height: 0.8rem;
+  border: 1px solid var(--color);
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--color) 40%, var(--paper));
+  vertical-align: -0.08rem;
+}
+.example-chart .key.possible {
+  width: 1.4rem;
+  height: 0;
+  border: 0;
+  border-top: 2px solid var(--warning);
+  border-radius: 0;
+  vertical-align: 0.25rem;
+}
+
+/* Packing by hand */
+.packing {
+  margin-top: 1.2rem;
+  padding: 1rem 0 0.4rem;
+  border-block: 1px solid var(--line);
+}
+.packing fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.packing p {
+  margin: 0 0 0.8rem;
+}
+.packing .packing-title {
+  margin-bottom: 0.5rem;
+  font: 700 1.1rem var(--serif);
+}
+.packing .packing-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 0.9rem;
+  align-items: center;
+  margin-bottom: 0.8rem;
+}
+.packing :is(select, button, input[type="number"]) {
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--paper);
+  color: inherit;
+  font: inherit;
+}
+.packing input[type="number"] {
+  width: 4.2rem;
+  padding-inline: 0.4rem;
+}
+.packing input:invalid {
+  border-color: var(--warning);
+}
+.packing :is(select, button):hover:enabled {
+  border-color: var(--link);
+}
+.packing :disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.packing fieldset:disabled :disabled {
+  opacity: 1;
+}
+.packing .packing-row .packing-solve {
+  min-width: 10.5rem;
+  border-color: var(--petrol);
+  background: var(--petrol);
+  color: #fff;
+}
+/* Keeps its size, so that nothing moves while lines are arriving. */
+.packing .packing-log {
+  height: 14rem;
+  margin: 0 0 0.8rem;
+  padding: 0.8rem 1rem;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--code);
+  font: 0.75rem/1.45 var(--mono);
+}
+.packing .packing-log[hidden] {
+  display: none;
+}
+.packing svg {
+  margin-bottom: 0.9rem;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.packing .piece {
+  cursor: grab;
+  outline: none;
+  touch-action: manipulation;
+  transition: transform 0.4s ease-in-out;
+}
+.packing .piece.moving {
+  cursor: grabbing;
+  opacity: 0.8;
+  transition: none;
+}
+.packing .piece:focus-visible rect {
+  stroke-width: 3;
+}
+.packing .piece.overlaps rect {
+  --color: var(--warning);
+}
+.packing.busy .piece {
+  cursor: progress;
+}
+.packing .target {
+  fill: none;
+  stroke: var(--link);
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+}
+@media (prefers-reduced-motion: reduce) {
+  .packing .piece {
+    transition: none;
+  }
+}
+@media print {
+  .packing :is(.packing-row, .packing-help, .packing-log) {
+    display: none;
+  }
+}

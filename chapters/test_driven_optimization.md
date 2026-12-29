@@ -216,7 +216,13 @@ implementation similar to the following:
 
 ```python
 class FacilityLocationModel:
-    def __init__(self, F, C, f, c):
+    def __init__(
+        self,
+        F: list[int],
+        C: list[int],
+        f: dict[int, int],
+        c: dict[int, dict[int, int]],
+    ):
         self.F, self.C, self.f, self.c = F, C, f, c
         self.model = cp_model.CpModel()
 
@@ -702,6 +708,8 @@ df = pd.DataFrame(
 model = cp_model.CpModel()
 
 # Create a Boolean variable for each item (indexed by DataFrame index)
+#: One yes-or-no decision per item. The variables carry the labels of the table,
+#: so `x["A"]` belongs to item A.
 x = model.new_bool_var_series("x", df.index)
 
 # Use Pandas vectorized operations to build constraints and objectives
@@ -829,7 +837,12 @@ have a clean specification of what a valid and good solution looks like.
 """
 
 from collections import defaultdict
-from .data_schema import NurseRosteringInstance, NurseRosteringSolution
+from .data_schema import (
+    NurseRosteringInstance,
+    NurseRosteringSolution,
+    NurseUid,
+    Shift,
+)
 
 
 def assert_consistent_uids(
@@ -875,6 +888,7 @@ def assert_demand_satisfaction(
     """
     for shift in instance.shifts:
         assigned = solution.nurses_at_shifts.get(shift.uid, [])
+        #: More nurses than needed are fine.
         if len(assigned) < shift.demand:
             raise AssertionError(
                 f"Shift {shift.uid} demand not met: {len(assigned)}/{shift.demand} assigned."
@@ -888,12 +902,14 @@ def assert_min_time_between_shifts(
     Assert that nurses are not assigned to shifts too close together.
     """
     shifts_by_uid = {s.uid: s for s in instance.shifts}
-    nurse_to_shifts = defaultdict(list)
+    nurse_to_shifts: defaultdict[NurseUid, list[Shift]] = defaultdict(list)
     for shift_uid, nurse_uids in solution.nurses_at_shifts.items():
         for nurse_uid in nurse_uids:
             nurse_to_shifts[nurse_uid].append(shifts_by_uid[shift_uid])
     for nurse in instance.nurses:
         assigned = sorted(nurse_to_shifts[nurse.uid], key=lambda s: s.start_time)
+        #: Goes through the shifts in pairs of neighbors: first and second,
+        #: second and third, and so on.
         for a, b in zip(assigned, assigned[1:]):
             if b.start_time < a.end_time + nurse.min_time_between_shifts:
                 raise AssertionError(
@@ -1144,6 +1160,7 @@ class ShiftAssignmentModule(abc.ABC):
         Apply the constraints and return an optional sub-objective expression.
         Subclasses must implement this method to define their specific constraints and objectives.
         """
+        #: 0 means that the module adds nothing to the objective.
         return 0
 ```
 
@@ -1347,6 +1364,8 @@ def test_no_blocked_shifts_infeasible():
     with AssertModelInfeasible() as model:
         nurse_vars = NurseDecisionVars(nurse, shifts, model)
         NoBlockedShiftsModule().build(instance, model, [nurse_vars])
+        #: It's fine to do this after `build`. The model is only solved at the
+        #: end of the `with` block.
         nurse_vars.fix(shifts[0].uid, True)  # Force assignment to a blocked shift
 ```
 
@@ -1431,6 +1450,7 @@ parameters:
 
 ```python
 def run_min_rest_test(
+    #: One entry per shift. `None` leaves the decision to the solver.
     assignments: list[bool|None],
     expected_feasible: bool,
     shift_length: int = 8,
@@ -1513,12 +1533,19 @@ class MinTimeBetweenShifts(ShiftAssignmentModule):
                 # if there are shifts that are too close to shift_i,
                 # prevent their assignment if shift_i is assigned
                 shift_i_selected = nurse_x.is_assigned_to(shift_i.uid)
+                #: This is a constraint and not a truth value. It's only added
+                #: to the model in the next line.
                 no_colliding_selected = (
                     sum(nurse_x.is_assigned_to(s.uid) for s in colliding) == 0
                 )
                 model.add(no_colliding_selected).only_enforce_if(shift_i_selected)
 
-    def build(self, instance, model, nurse_shift_vars):
+    def build(
+        self,
+        instance: NurseRosteringInstance,
+        model: cp_model.CpModel,
+        nurse_shift_vars: list[NurseDecisionVars],
+    ) -> cp_model.LinearExprT:
         """
         Enforce minimum rest time between any two shifts for a nurse.
         """
@@ -1592,6 +1619,8 @@ class DemandSatisfactionModule(ShiftAssignmentModule):
             assigned_nurses = [
                 nurse.is_assigned_to(shift_uid=shift.uid)
                 for nurse in nurse_shift_vars
+                #: Skips nurses who have no variable for this shift. This way, a
+                #: container could leave out impossible shifts.
                 if shift.uid in nurse._x
             ]
             model.add(sum(assigned_nurses) >= shift.demand)
@@ -1638,8 +1667,12 @@ def test_prefer_staff_module():
     staff_mod = PreferStaffModule()
 
     DemandSatisfactionModule().build(instance, model, [vars_staff, vars_contractor])
+    #: `build` adds the constraints of the module and returns the part that
+    #: should be minimized.
     model.minimize(staff_mod.build(instance, model, [vars_staff, vars_contractor]))
 
+    #: This solves the model with the given `solver`, so you can read the values
+    #: from it afterwards.
     assert_objective(model=model, solver=solver, expected=0.0)
     assert solver.value(vars_staff.is_assigned_to(shifts[0].uid)) == 1
     assert solver.value(vars_contractor.is_assigned_to(shifts[0].uid)) == 0
@@ -1755,7 +1788,12 @@ extracting the solution.
 ```python
 from ortools.sat.python import cp_model
 from .nurse_vars import NurseDecisionVars
-from .data_schema import NurseRosteringInstance, NurseRosteringSolution
+from .data_schema import (
+    NurseRosteringInstance,
+    NurseRosteringSolution,
+    NurseUid,
+    ShiftUid,
+)
 from .modules import (
     ShiftAssignmentModule,
     NoBlockedShiftsModule,
@@ -1789,6 +1827,8 @@ class NurseRosteringModel:
             PreferStaffModule(),
         ]
 
+        #: The sum of all parts of the objective. Each call of `build` also adds
+        #: the constraints of its module to the model.
         objective = sum(
             module.build(instance, self.model, self.nurse_vars)  # type: ignore
             for module in self.modules
@@ -1813,13 +1853,15 @@ class NurseRosteringModel:
         elif status not in (cp_model.OPTIMAL, cp_model.FEASIBLE):
             raise ValueError("Solver failed to find a feasible solution.")
 
-        nurses_at_shifts = {}
+        nurses_at_shifts: dict[ShiftUid, list[NurseUid]] = {}
         for nurse_model in self.nurse_vars:
             for shift_uid in nurse_model.extract(solver):
                 nurses_at_shifts.setdefault(shift_uid, []).append(nurse_model.nurse.uid)
 
         return NurseRosteringSolution(
             nurses_at_shifts=nurses_at_shifts,
+            #: The solver returns a `float`, but the schema expects a whole
+            #: number.
             objective_value=round(solver.objective_value),
         )
 ```
@@ -1852,12 +1894,13 @@ def test_fixed_instance():
                 )
             )
 
-    # Total demand: 7*2 (day) + 7*1 (morning) + 7*1 (night) = 28 + 7 + 7 = 42 shifts needed
+    # Total demand: 7*2 (day) + 7*1 (morning) + 7*1 (night) = 14 + 7 + 7 = 28 shifts needed
 
     nurses = [
         Nurse(
             name="Alice (prefers mornings, no Sundays)",
             preferred_shifts={s.uid for s in shifts if s.start_time.hour == 0},
+            #: `weekday()` starts with 0 for Monday, so 6 is Sunday.
             blocked_shifts={s.uid for s in shifts if s.start_time.weekday() == 6},
             staff=True,
             min_time_between_shifts=timedelta(hours=10),
@@ -1993,6 +2036,8 @@ def test_load_instance_and_solution():
     new_solution = model.solve(max_time_in_seconds=10.0)
     assert new_solution is not None, "New solution should not be None"
     assert_solution_is_feasible(instance, new_solution)
+    #: This only holds reliably if both runs reached the optimum. If the time
+    #: runs out before, the values can differ.
     assert new_solution.objective_value == solution.objective_value, "Objective value should match"
 ```
 
@@ -2087,7 +2132,7 @@ from collections import Counter
 from hypothesis import given, strategies as st
 
 @given(st.lists(st.integers()))
-def test_sort_properties(xs):
+def test_sort_properties(xs: list[int]):
     sorted_xs = sorted(xs)
 
     # Property 1: Sorting does not change the length
@@ -2109,6 +2154,8 @@ to the smallest counterexample.
 
 <details>
 <summary>Here would be the inputs that hypothesis tested automatically:</summary>
+
+<!-- pdf: size=tiny, columns=2 -->
 
 - `[]`
 - `[0]`
@@ -2225,8 +2272,8 @@ false infeasibilities but suffices for this illustrative example.
 ```python
 from datetime import datetime, timedelta
 from hypothesis import given, strategies as st
-from hypothesis.strategies import composite
-from nurserostering.data_schema import NurseRosteringInstance, Shift, Nurse
+from hypothesis.strategies import DrawFn, SearchStrategy, composite
+from nurserostering.data_schema import NurseRosteringInstance, Nurse, Shift, ShiftUid
 from nurserostering.solver import NurseRosteringModel
 from nurserostering.validation import assert_solution_is_feasible
 
@@ -2240,10 +2287,12 @@ _dt_jan_2025 = st.datetimes(
 )
 
 @composite
-def shift_strategy(draw):
+def shift_strategy(draw: DrawFn) -> Shift:
     """
     Build a Shift with end_time > start_time.
     """
+    #: `draw` lets Hypothesis pick a value from the given strategy. If a test
+    #: fails, Hypothesis looks for simpler values that still make it fail.
     name = draw(st.text(min_size=1, max_size=10))
     start = draw(_dt_jan_2025)
 
@@ -2262,7 +2311,9 @@ def shift_strategy(draw):
         demand=demand,
     )
 
-def _subset_of_uids(shift_uids, max_size=5):
+def _subset_of_uids(
+    shift_uids: list[ShiftUid], max_size: int = 5
+) -> SearchStrategy[set[ShiftUid]]:
     """
     Produce a strategy for a set subset of the given shift_uids.
     """
@@ -2273,7 +2324,7 @@ def _subset_of_uids(shift_uids, max_size=5):
     )
 
 @composite
-def nurse_strategy(draw, shift_uids):
+def nurse_strategy(draw: DrawFn, shift_uids: list[ShiftUid]) -> Nurse:
     """
     Build a Nurse whose preferred/blocked sets are subsets of the provided shift_uids.
     """
@@ -2297,7 +2348,7 @@ def nurse_strategy(draw, shift_uids):
     )
 
 @composite
-def instance_strategy(draw):
+def instance_strategy(draw: DrawFn) -> NurseRosteringInstance:
     """
     Build a NurseRosteringInstance that passes all schema validators:
     - Unique nurse/shift UIDs (handled by defaults).
@@ -2306,14 +2357,16 @@ def instance_strategy(draw):
     """
     # Make and sort shifts by start_time
     num_shifts = draw(st.integers(min_value=10, max_value=20))
-    shifts = [draw(shift_strategy()) for _ in range(num_shifts)]
+    shifts: list[Shift] = [draw(shift_strategy()) for _ in range(num_shifts)]
     shifts.sort(key=lambda s: s.start_time)
 
     shift_uids = [s.uid for s in shifts]
 
     # Build nurses referencing these shift_uids
     num_nurses = draw(st.integers(min_value=5, max_value=10))
-    nurses = [draw(nurse_strategy(shift_uids)) for _ in range(num_nurses)]
+    nurses: list[Nurse] = [
+        draw(nurse_strategy(shift_uids)) for _ in range(num_nurses)
+    ]
 
     staff_weight = draw(st.integers(min_value=0, max_value=5))
 
@@ -2327,7 +2380,7 @@ def instance_strategy(draw):
 # --- Property test ---
 
 @given(instance=instance_strategy())
-def test_solver_finds_feasible_solution(instance):
+def test_solver_finds_feasible_solution(instance: NurseRosteringInstance):
     model = NurseRosteringModel(instance)
     try:
         solution = model.solve(max_time_in_seconds=10.0)

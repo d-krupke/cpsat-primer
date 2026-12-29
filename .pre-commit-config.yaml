@@ -2,6 +2,9 @@ ci:
   autoupdate_commit_msg: "chore(deps): update pre-commit hooks"
   autofix_commit_msg: "style: pre-commit fixes"
 
+# Built by wasm/build.sh; any change would break its checksums.
+exclude: "^wasm/prebuilt/"
+
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0

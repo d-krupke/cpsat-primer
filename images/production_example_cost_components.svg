@@ -1,0 +1,494 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 259.2 201.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <g id="production_example_cost_components-figure_1">
+  <g id="production_example_cost_components-patch_1">
+   <path d="M 0 201.6
+L 259.2 201.6
+L 259.2 0
+L 0 0
+L 0 201.6
+z
+" style="fill: none"/>
+  </g>
+  <g id="production_example_cost_components-axes_1">
+   <g id="production_example_cost_components-patch_2">
+    <path d="M 42.70024 164.79976
+L 194.677885 164.79976
+L 194.677885 27.40024
+L 42.70024 27.40024
+L 42.70024 164.79976
+z
+" style="fill: none"/>
+   </g>
+   <g id="production_example_cost_components-matplotlib.axis_1">
+    <g id="production_example_cost_components-xtick_1">
+     <g id="production_example_cost_components-line2d_1">
+      <path d="M 42.70024 164.79976
+L 42.70024 27.40024
+" clip-path="url(#production_example_cost_components-pa4f16b01c9)" style="fill: none; stroke: var(--line, #ccd7de); stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="production_example_cost_components-line2d_2">
+      <defs>
+       <path id="production_example_cost_components-mef5dff0e7e" d="M 0 0
+L 0 3.5
+" style="stroke: var(--line, #ccd7de); stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#production_example_cost_components-mef5dff0e7e" x="42.70024" y="164.79976" style="fill: var(--line, #ccd7de); stroke: var(--line, #ccd7de); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="production_example_cost_components-text_1">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--slate, #3f4a52)" x="42.70024" y="180.73976" transform="rotate(-0 42.70024 180.73976)">0</text>
+     </g>
+    </g>
+    <g id="production_example_cost_components-xtick_2">
+     <g id="production_example_cost_components-line2d_3">
+      <path d="M 68.029848 164.79976
+L 68.029848 27.40024
+" clip-path="url(#production_example_cost_components-pa4f16b01c9)" style="fill: none; stroke: var(--line, #ccd7de); stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="production_example_cost_components-line2d_4">
+      <g>
+       <use xlink:href="#production_example_cost_components-mef5dff0e7e" x="68.029848" y="164.79976" style="fill: var(--line, #ccd7de); stroke: var(--line, #ccd7de); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="production_example_cost_components-text_2">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--slate, #3f4a52)" x="68.029848" y="180.73976" transform="rotate(-0 68.029848 180.73976)">250</text>
+     </g>
+    </g>
+    <g id="production_example_cost_components-xtick_3">
+     <g id="production_example_cost_components-line2d_5">
+      <path d="M 93.359455 164.79976
+L 93.359455 27.40024
+" clip-path="url(#production_example_cost_components-pa4f16b01c9)" style="fill: none; stroke: var(--line, #ccd7de); stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="production_example_cost_components-line2d_6">
+      <g>
+       <use xlink:href="#production_example_cost_components-mef5dff0e7e" x="93.359455" y="164.79976" style="fill: var(--line, #ccd7de); stroke: var(--line, #ccd7de); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="production_example_cost_components-text_3">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--slate, #3f4a52)" x="93.359455" y="180.73976" transform="rotate(-0 93.359455 180.73976)">500</text>
+     </g>
+    </g>
+    <g id="production_example_cost_components-xtick_4">
+     <g id="production_example_cost_components-line2d_7">
+      <path d="M 118.689062 164.79976
+L 118.689062 27.40024
+" clip-path="url(#production_example_cost_components-pa4f16b01c9)" style="fill: none; stroke: var(--line, #ccd7de); stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="production_example_cost_components-line2d_8">
+      <g>
+       <use xlink:href="#production_example_cost_components-mef5dff0e7e" x="118.689062" y="164.79976" style="fill: var(--line, #ccd7de); stroke: var(--line, #ccd7de); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="production_example_cost_components-text_4">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--slate, #3f4a52)" x="118.689062" y="180.73976" transform="rotate(-0 118.689062 180.73976)">750</text>
+     </g>
+    </g>
+    <g id="production_example_cost_components-xtick_5">
+     <g id="production_example_cost_components-line2d_9">
+      <path d="M 144.01867 164.79976
+L 144.01867 27.40024
+" clip-path="url(#production_example_cost_components-pa4f16b01c9)" style="fill: none; stroke: var(--line, #ccd7de); stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="production_example_cost_components-line2d_10">
+      <g>
+       <use xlink:href="#production_example_cost_components-mef5dff0e7e" x="144.01867" y="164.79976" style="fill: var(--line, #ccd7de); stroke: var(--line, #ccd7de); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="production_example_cost_components-text_5">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--slate, #3f4a52)" x="144.01867" y="180.73976" transform="rotate(-0 144.01867 180.73976)">1,000</text>
+     </g>
+    </g>
+    <g id="production_example_cost_components-xtick_6">
+     <g id="production_example_cost_components-line2d_11">
+      <path d="M 169.348277 164.79976
+L 169.348277 27.40024
+" clip-path="url(#production_example_cost_components-pa4f16b01c9)" style="fill: none; stroke: var(--line, #ccd7de); stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="production_example_cost_components-line2d_12">
+      <g>
+       <use xlink:href="#production_example_cost_components-mef5dff0e7e" x="169.348277" y="164.79976" style="fill: var(--line, #ccd7de); stroke: var(--line, #ccd7de); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="production_example_cost_components-text_6">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--slate, #3f4a52)" x="169.348277" y="180.73976" transform="rotate(-0 169.348277 180.73976)">1,250</text>
+     </g>
+    </g>
+    <g id="production_example_cost_components-xtick_7">
+     <g id="production_example_cost_components-line2d_13">
+      <path d="M 194.677885 164.79976
+L 194.677885 27.40024
+" clip-path="url(#production_example_cost_components-pa4f16b01c9)" style="fill: none; stroke: var(--line, #ccd7de); stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="production_example_cost_components-line2d_14">
+      <g>
+       <use xlink:href="#production_example_cost_components-mef5dff0e7e" x="194.677885" y="164.79976" style="fill: var(--line, #ccd7de); stroke: var(--line, #ccd7de); stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="production_example_cost_components-text_7">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--slate, #3f4a52)" x="194.677885" y="180.73976" transform="rotate(-0 194.677885 180.73976)">1,500</text>
+     </g>
+    </g>
+    <g id="production_example_cost_components-text_8">
+     <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--slate, #3f4a52)" x="118.689063" y="196.13976" transform="rotate(-0 118.689063 196.13976)">units bought</text>
+    </g>
+   </g>
+   <g id="production_example_cost_components-matplotlib.axis_2">
+    <g id="production_example_cost_components-ytick_1">
+     <g id="production_example_cost_components-line2d_15">
+      <path d="M 42.70024 164.79976
+L 194.677885 164.79976
+" clip-path="url(#production_example_cost_components-pa4f16b01c9)" style="fill: none; stroke: var(--line, #ccd7de); stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="production_example_cost_components-line2d_16"/>
+     <g id="production_example_cost_components-text_9">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: end; fill: var(--slate, #3f4a52)" x="39.20024" y="169.26976" transform="rotate(-0 39.20024 169.26976)">0</text>
+     </g>
+    </g>
+    <g id="production_example_cost_components-ytick_2">
+     <g id="production_example_cost_components-line2d_17">
+      <path d="M 42.70024 121.180865
+L 194.677885 121.180865
+" clip-path="url(#production_example_cost_components-pa4f16b01c9)" style="fill: none; stroke: var(--line, #ccd7de); stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="production_example_cost_components-line2d_18"/>
+     <g id="production_example_cost_components-text_10">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: end; fill: var(--slate, #3f4a52)" x="39.20024" y="125.650865" transform="rotate(-0 39.20024 125.650865)">500</text>
+     </g>
+    </g>
+    <g id="production_example_cost_components-ytick_3">
+     <g id="production_example_cost_components-line2d_19">
+      <path d="M 42.70024 77.56197
+L 194.677885 77.56197
+" clip-path="url(#production_example_cost_components-pa4f16b01c9)" style="fill: none; stroke: var(--line, #ccd7de); stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="production_example_cost_components-line2d_20"/>
+     <g id="production_example_cost_components-text_11">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: end; fill: var(--slate, #3f4a52)" x="39.20024" y="82.03197" transform="rotate(-0 39.20024 82.03197)">1,000</text>
+     </g>
+    </g>
+    <g id="production_example_cost_components-ytick_4">
+     <g id="production_example_cost_components-line2d_21">
+      <path d="M 42.70024 33.943074
+L 194.677885 33.943074
+" clip-path="url(#production_example_cost_components-pa4f16b01c9)" style="fill: none; stroke: var(--line, #ccd7de); stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="production_example_cost_components-line2d_22"/>
+     <g id="production_example_cost_components-text_12">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: end; fill: var(--slate, #3f4a52)" x="39.20024" y="38.413074" transform="rotate(-0 39.20024 38.413074)">1,500</text>
+     </g>
+    </g>
+    <g id="production_example_cost_components-text_13">
+     <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--slate, #3f4a52)" x="11.94024" y="96.1" transform="rotate(-90 11.94024 96.1)">total cost</text>
+    </g>
+   </g>
+   <g id="production_example_cost_components-patch_3">
+    <path d="M 42.70024 164.79976
+L 194.677885 164.79976
+" style="fill: none; stroke: var(--line, #ccd7de); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="production_example_cost_components-line2d_23">
+    <path d="M 42.70024 164.79976
+L 49.995167 164.424638
+L 56.479546 163.979725
+L 62.457334 163.456298
+L 67.928529 162.863081
+L 72.994451 162.19135
+L 77.756417 161.458553
+L 82.315746 160.629794
+L 86.57112 159.748692
+L 90.623857 158.789076
+L 94.575276 157.733499
+L 98.324058 156.616855
+L 101.971522 155.421698
+L 105.517667 154.130578
+L 108.962493 152.752221
+L 112.306001 151.29535
+L 115.548191 149.759965
+L 118.689062 148.15479
+L 121.829934 146.418758
+L 124.869487 144.604212
+L 127.807721 142.737323
+L 130.745956 140.730854
+L 133.68419 138.593528
+L 136.521106 136.395135
+L 139.358022 134.057163
+L 142.09362 131.666847
+L 144.829217 129.136951
+L 147.564815 126.467475
+L 150.300413 123.64097
+L 153.03601 120.657438
+L 155.670289 117.630287
+L 158.304569 114.454831
+L 160.938848 111.1049
+L 163.573127 107.597941
+L 166.207406 103.916506
+L 168.841685 100.051872
+L 171.475965 96.004038
+L 174.110244 91.764282
+L 176.744523 87.323878
+L 179.378802 82.691552
+L 182.013081 77.84113
+L 184.64736 72.772615
+L 187.28164 67.486005
+L 189.915919 61.963853
+L 192.550198 56.214882
+L 194.576567 51.626174
+L 194.576567 51.626174
+L 194.677885 51.390632
+" style="fill: none; stroke: var(--link, #24597a); stroke-opacity: 0.45; stroke-width: 1.4; stroke-linecap: square"/>
+   </g>
+   <g id="production_example_cost_components-line2d_24">
+    <path d="M 42.70024 164.79976
+L 144.01867 129.904644
+L 194.677885 51.390632
+" style="fill: none; stroke: var(--link, #24597a); stroke-width: 1.4; stroke-linecap: square"/>
+    <defs>
+     <path id="production_example_cost_components-me2f0976334" d="M 0 2
+C 0.530406 2 1.03916 1.789267 1.414214 1.414214
+C 1.789267 1.03916 2 0.530406 2 0
+C 2 -0.530406 1.789267 -1.03916 1.414214 -1.414214
+C 1.03916 -1.789267 0.530406 -2 0 -2
+C -0.530406 -2 -1.03916 -1.789267 -1.414214 -1.414214
+C -1.789267 -1.03916 -2 -0.530406 -2 0
+C -2 0.530406 -1.789267 1.03916 -1.414214 1.414214
+C -1.03916 1.789267 -0.530406 2 0 2
+z
+" style="stroke: var(--link, #24597a)"/>
+    </defs>
+    <g>
+     <use xlink:href="#production_example_cost_components-me2f0976334" x="42.70024" y="164.79976" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+     <use xlink:href="#production_example_cost_components-me2f0976334" x="144.01867" y="129.904644" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+     <use xlink:href="#production_example_cost_components-me2f0976334" x="194.677885" y="51.390632" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="production_example_cost_components-text_14">
+    <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: start; fill: var(--ink, #1b1b1d)" x="202.677885" y="54.630632" transform="rotate(-0 202.677885 54.630632)">component 1</text>
+   </g>
+   <g id="production_example_cost_components-line2d_25">
+    <path d="M 42.70024 164.79976
+L 48.374072 159.687625
+L 58.404597 150.64979
+L 62.862608 146.776432
+L 66.712708 143.574806
+L 70.258853 140.765749
+L 73.602361 138.2533
+L 76.743232 136.03746
+L 79.782785 134.013544
+L 82.72102 132.198998
+L 85.557936 130.567651
+L 88.394852 129.067161
+L 91.231768 127.697528
+L 93.967366 126.50237
+L 96.702963 125.420621
+L 99.438561 124.452282
+L 102.275477 123.579904
+L 105.112393 122.820935
+L 108.050627 122.149204
+L 111.09018 121.573435
+L 114.33237 121.084903
+L 117.777197 120.683609
+L 121.627297 120.352106
+L 126.287945 120.072945
+L 141.080436 119.296528
+L 144.423944 118.947577
+L 147.362178 118.528836
+L 149.996457 118.031581
+L 152.4281 117.455811
+L 154.657105 116.818975
+L 156.784792 116.086178
+L 158.811161 115.28359
+L 160.837529 114.350146
+L 162.76258 113.346911
+L 164.586311 112.265163
+L 166.410043 111.061281
+L 168.233775 109.726543
+L 169.956188 108.322014
+L 171.678601 106.786629
+L 173.401015 105.10294
+L 175.123428 103.270946
+L 176.845841 101.273201
+L 178.466936 99.231837
+L 180.088031 97.033444
+L 181.709126 94.6693
+L 183.330221 92.139404
+L 184.951316 89.417585
+L 186.572411 86.512567
+L 188.193505 83.406901
+L 189.8146 80.091865
+L 191.537014 76.34064
+L 193.259427 72.336426
+L 194.576567 69.09118
+L 194.576567 69.09118
+L 194.677885 68.83819
+" style="fill: none; stroke: var(--warning, #b05a00); stroke-opacity: 0.45; stroke-width: 1.4; stroke-linecap: square"/>
+   </g>
+   <g id="production_example_cost_components-line2d_26">
+    <path d="M 42.70024 164.79976
+L 73.095769 138.628423
+L 113.623141 121.180865
+L 164.282356 112.457086
+L 194.677885 68.83819
+" style="fill: none; stroke: var(--warning, #b05a00); stroke-width: 1.4; stroke-linecap: square"/>
+    <defs>
+     <path id="production_example_cost_components-mf305fabe14" d="M 0 2
+C 0.530406 2 1.03916 1.789267 1.414214 1.414214
+C 1.789267 1.03916 2 0.530406 2 0
+C 2 -0.530406 1.789267 -1.03916 1.414214 -1.414214
+C 1.03916 -1.789267 0.530406 -2 0 -2
+C -0.530406 -2 -1.03916 -1.789267 -1.414214 -1.414214
+C -1.789267 -1.03916 -2 -0.530406 -2 0
+C -2 0.530406 -1.789267 1.03916 -1.414214 1.414214
+C -1.03916 1.789267 -0.530406 2 0 2
+z
+" style="stroke: var(--warning, #b05a00)"/>
+    </defs>
+    <g>
+     <use xlink:href="#production_example_cost_components-mf305fabe14" x="42.70024" y="164.79976" style="fill: var(--warning, #b05a00); stroke: var(--warning, #b05a00)"/>
+     <use xlink:href="#production_example_cost_components-mf305fabe14" x="73.095769" y="138.628423" style="fill: var(--warning, #b05a00); stroke: var(--warning, #b05a00)"/>
+     <use xlink:href="#production_example_cost_components-mf305fabe14" x="113.623141" y="121.180865" style="fill: var(--warning, #b05a00); stroke: var(--warning, #b05a00)"/>
+     <use xlink:href="#production_example_cost_components-mf305fabe14" x="164.282356" y="112.457086" style="fill: var(--warning, #b05a00); stroke: var(--warning, #b05a00)"/>
+     <use xlink:href="#production_example_cost_components-mf305fabe14" x="194.677885" y="68.83819" style="fill: var(--warning, #b05a00); stroke: var(--warning, #b05a00)"/>
+    </g>
+   </g>
+   <g id="production_example_cost_components-text_15">
+    <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: start; fill: var(--ink, #1b1b1d)" x="202.677885" y="72.07819" transform="rotate(-0 202.677885 72.07819)">component 2</text>
+   </g>
+   <g id="production_example_cost_components-line2d_27">
+    <path d="M 42.70024 164.79976
+L 44.929245 160.071472
+L 47.158251 155.570002
+L 49.387256 151.312798
+L 51.514943 147.448163
+L 53.64263 143.784176
+L 55.770317 140.312112
+L 57.898004 137.023248
+L 60.025692 133.917582
+L 62.153379 130.977669
+L 64.281066 128.212231
+L 66.510071 125.472964
+L 68.739077 122.908173
+L 70.968082 120.509134
+L 73.197087 118.258399
+L 75.426093 116.155968
+L 77.756417 114.114604
+L 80.086741 112.204096
+L 82.417065 110.441893
+L 84.848707 108.732032
+L 87.280349 107.161752
+L 89.81331 105.643814
+L 92.447589 104.204391
+L 95.183187 102.834757
+L 98.020103 101.534914
+L 101.059656 100.269966
+L 104.301845 99.039914
+L 107.949309 97.783689
+L 112.103365 96.483846
+L 117.473241 94.92229
+L 130.745956 91.127446
+L 134.900011 89.792708
+L 138.547475 88.492865
+L 141.789665 87.227917
+L 144.829217 85.928074
+L 147.666133 84.593335
+L 150.401731 83.180083
+L 153.03601 81.697041
+L 155.568971 80.152932
+L 158.101932 78.469243
+L 160.533574 76.724487
+L 162.965216 74.84015
+L 165.29554 72.903472
+L 167.625864 70.818488
+L 169.956188 68.593925
+L 172.185194 66.308295
+L 174.414199 63.883084
+L 176.643204 61.300845
+L 178.87221 58.552855
+L 181.101215 55.647837
+L 183.330221 52.559619
+L 185.559226 49.296925
+L 187.788232 45.842309
+L 190.017237 42.204493
+L 192.246243 38.36603
+L 194.475248 34.318197
+L 194.576567 34.134997
+L 194.576567 34.134997
+L 194.677885 33.943074
+" style="fill: none; stroke: var(--book, #7a3fa0); stroke-opacity: 0.45; stroke-width: 1.4; stroke-linecap: square"/>
+   </g>
+   <g id="production_example_cost_components-line2d_28">
+    <path d="M 42.70024 164.79976
+L 62.963926 129.904644
+L 93.359455 103.733307
+L 144.01867 86.285749
+L 194.677885 33.943074
+" style="fill: none; stroke: var(--book, #7a3fa0); stroke-width: 1.4; stroke-linecap: square"/>
+    <defs>
+     <path id="production_example_cost_components-m61ee2e8ad0" d="M 0 2
+C 0.530406 2 1.03916 1.789267 1.414214 1.414214
+C 1.789267 1.03916 2 0.530406 2 0
+C 2 -0.530406 1.789267 -1.03916 1.414214 -1.414214
+C 1.03916 -1.789267 0.530406 -2 0 -2
+C -0.530406 -2 -1.03916 -1.789267 -1.414214 -1.414214
+C -1.789267 -1.03916 -2 -0.530406 -2 0
+C -2 0.530406 -1.789267 1.03916 -1.414214 1.414214
+C -1.03916 1.789267 -0.530406 2 0 2
+z
+" style="stroke: var(--book, #7a3fa0)"/>
+    </defs>
+    <g>
+     <use xlink:href="#production_example_cost_components-m61ee2e8ad0" x="42.70024" y="164.79976" style="fill: var(--book, #7a3fa0); stroke: var(--book, #7a3fa0)"/>
+     <use xlink:href="#production_example_cost_components-m61ee2e8ad0" x="62.963926" y="129.904644" style="fill: var(--book, #7a3fa0); stroke: var(--book, #7a3fa0)"/>
+     <use xlink:href="#production_example_cost_components-m61ee2e8ad0" x="93.359455" y="103.733307" style="fill: var(--book, #7a3fa0); stroke: var(--book, #7a3fa0)"/>
+     <use xlink:href="#production_example_cost_components-m61ee2e8ad0" x="144.01867" y="86.285749" style="fill: var(--book, #7a3fa0); stroke: var(--book, #7a3fa0)"/>
+     <use xlink:href="#production_example_cost_components-m61ee2e8ad0" x="194.677885" y="33.943074" style="fill: var(--book, #7a3fa0); stroke: var(--book, #7a3fa0)"/>
+    </g>
+   </g>
+   <g id="production_example_cost_components-text_16">
+    <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: start; fill: var(--ink, #1b1b1d)" x="202.677885" y="37.183074" transform="rotate(-0 202.677885 37.183074)">component 3</text>
+   </g>
+   <g id="production_example_cost_components-legend_1">
+    <g id="production_example_cost_components-line2d_29">
+     <path d="M 37.59375 12.44024
+L 47.59375 12.44024
+L 57.59375 12.44024
+" style="fill: none; stroke: var(--slate, #3f4a52); stroke-opacity: 0.45; stroke-width: 1.4; stroke-linecap: square"/>
+    </g>
+    <g id="production_example_cost_components-text_17">
+     <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: start; fill: var(--ink, #1b1b1d)" x="63.59375" y="15.94024" transform="rotate(-0 63.59375 15.94024)">original</text>
+    </g>
+    <g id="production_example_cost_components-line2d_30">
+     <path d="M 109.054688 12.44024
+L 119.054688 12.44024
+L 129.054688 12.44024
+" style="fill: none; stroke: var(--slate, #3f4a52); stroke-width: 1.4; stroke-linecap: square"/>
+     <defs>
+      <path id="production_example_cost_components-mcc76a3229b" d="M 0 2
+C 0.530406 2 1.03916 1.789267 1.414214 1.414214
+C 1.789267 1.03916 2 0.530406 2 0
+C 2 -0.530406 1.789267 -1.03916 1.414214 -1.414214
+C 1.03916 -1.789267 0.530406 -2 0 -2
+C -0.530406 -2 -1.03916 -1.789267 -1.414214 -1.414214
+C -1.789267 -1.03916 -2 -0.530406 -2 0
+C -2 0.530406 -1.789267 1.03916 -1.414214 1.414214
+C -1.03916 1.789267 -0.530406 2 0 2
+z
+" style="stroke: var(--slate, #3f4a52)"/>
+     </defs>
+     <g>
+      <use xlink:href="#production_example_cost_components-mcc76a3229b" x="119.054688" y="12.44024" style="fill: var(--slate, #3f4a52); stroke: var(--slate, #3f4a52)"/>
+     </g>
+    </g>
+    <g id="production_example_cost_components-text_18">
+     <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: start; fill: var(--ink, #1b1b1d)" x="135.054688" y="15.94024" transform="rotate(-0 135.054688 15.94024)">linear segments</text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="production_example_cost_components-pa4f16b01c9">
+   <rect x="42.70024" y="27.40024" width="151.977645" height="137.39952"/>
+  </clipPath>
+ </defs>
+</svg>

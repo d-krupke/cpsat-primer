@@ -1,0 +1,49 @@
+{% extends "base.html.j2" %}
+{% block title %}{{ info.title }} | {{ config.title }}{% endblock %}
+{% block kind %}reading{% endblock %}
+{% block body %}
+<header class="spine">
+  <a class="book-title" href="index.html">{{ config.title }}</a>
+  <button class="menu-toggle" aria-expanded="false" aria-controls="chapters">Chapters</button>
+  <div class="spine-tools">
+    <button data-open-search>Search <kbd>/</kbd></button>
+    <button data-toggle-theme>Dark mode</button>
+  </div>
+  <nav id="chapters" aria-label="Chapters">
+    {% for part, chapters in config.parts() %}
+    {% if part %}<h2>{{ part }}</h2>{% endif %}
+    <ul>
+      {% for chapter in chapters %}
+      <li>
+        {% if chapter.in_build %}
+        <a href="{{ chapter.page }}"{% if chapter == info %} aria-current="page"{% endif %}>{{ chapter.title }}</a>
+        {% else %}
+        <a class="elsewhere" href="{{ live_link(chapter) }}" title="Not part of the trial; opens the live book">{{ chapter.title }}</a>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+    {% endfor %}
+  </nav>
+</header>
+<main id="main">
+  <article data-pagefind-body>
+    <p class="edit" data-pagefind-ignore><a href="{{ edit_url }}">
+      {{- "Edit the LaTeX source" if info.manuscript else "Edit this chapter" }} on GitHub</a></p>
+    {{ page.body | safe }}
+  </article>
+  <nav class="neighbours" aria-label="Previous and next chapter">
+    {% if previous %}<a rel="prev" href="{{ previous.page }}"><span>Previous</span> {{ previous.title }}</a>{% endif %}
+    {% if next %}<a rel="next" href="{{ next.page }}"><span>Next</span> {{ next.title }}</a>{% endif %}
+  </nav>
+  {% include "footer.html.j2" %}
+</main>
+<nav class="on-page" aria-label="In this chapter">
+  <h2>In this chapter</h2>
+  <ul>
+    {% for heading in page.headings %}
+    <li class="level-{{ heading.level }}"><a href="#{{ heading.id }}">{{ heading.html | safe }}</a></li>
+    {% endfor %}
+  </ul>
+</nav>
+{% endblock %}

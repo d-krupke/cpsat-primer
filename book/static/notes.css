@@ -1,0 +1,97 @@
+/* Explanations of code: cards for names, and an (i) for what the author says about
+   a line, see `notes.js`. Created in December 2026, see `base.css`. */
+.main[tabindex] {
+  --tint: 7%;
+}
+.explained .name {
+  padding-block: 0.12em;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--link) var(--tint, 0%), transparent);
+}
+/* No lines below the code, because editors mark mistakes with them. Like there,
+   the highlight gets clearer when the pointer comes closer. Variables stay plain
+   until then, or nearly everything would be coloured. */
+.listing:hover .main[tabindex] {
+  --tint: 13%;
+}
+.explained .name[data-note]:is(:hover, .open) {
+  --tint: 28%;
+}
+
+.line-note {
+  position: sticky; /* stays in sight next to lines that are too long */
+  right: 0.4em;
+  width: 1.25em;
+  height: 1.25em;
+  margin: 0 0 0 0.8em;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--link) 16%, var(--code));
+  color: var(--link);
+  font:
+    700 0.95em/1.25 Georgia,
+    serif;
+  vertical-align: baseline;
+  cursor: pointer;
+}
+.line-note[hidden] {
+  display: none;
+}
+.line-note::before {
+  content: "i"; /* not in the document, so nobody copies it with the code */
+}
+/* Larger than it looks, for fingers */
+.line-note::after {
+  position: absolute;
+  inset: -0.45em -0.8em;
+  content: "";
+}
+.line-note:is(:hover, .open) {
+  background: var(--link);
+  color: var(--code);
+}
+
+.note-popup {
+  position: fixed;
+  z-index: 10;
+  width: max-content;
+  max-width: min(27rem, calc(100vw - 1.5rem));
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 3px 12px rgb(0 0 0 / 0.18);
+  font: 0.86rem/1.45 var(--sans);
+}
+.note-popup[hidden] {
+  display: none;
+}
+/* Like in an editor: type or arguments on top, the description below. */
+.note-popup > * {
+  padding: 0.5rem 0.85rem;
+}
+.note-popup > .code {
+  border-radius: 5px;
+  background: var(--code);
+  font: 0.75rem/1.5 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.note-popup > .code:not(:last-child) {
+  border-bottom: 1px solid var(--line);
+  border-radius: 5px 5px 0 0;
+}
+.note-popup code {
+  font-size: 0.85em;
+}
+
+@media print {
+  .explained .name {
+    background: none;
+  }
+  .line-note,
+  .note-popup {
+    display: none;
+  }
+}

@@ -1,0 +1,323 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 432 146.88" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <g id="scheduling_example-figure_1">
+  <g id="scheduling_example-patch_1">
+   <path d="M 0 146.88
+L 432 146.88
+L 432 0
+L 0 0
+L 0 146.88
+z
+" style="fill: none"/>
+  </g>
+  <g id="scheduling_example-axes_1">
+   <g id="scheduling_example-patch_2">
+    <path d="M 50.240865 128.97976
+L 421.9792 128.97976
+L 421.9792 27.40024
+L 50.240865 27.40024
+L 50.240865 128.97976
+z
+" style="fill: none"/>
+   </g>
+   <g id="scheduling_example-matplotlib.axis_1">
+    <g id="scheduling_example-xtick_1">
+     <g id="scheduling_example-line2d_1">
+      <path d="M 53.620304 128.97976
+L 53.620304 27.40024
+" clip-path="url(#scheduling_example-p3c2d592259)" style="fill: none; stroke: var(--line, #ccd7de); stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="scheduling_example-line2d_2"/>
+     <g id="scheduling_example-text_1">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--slate, #3f4a52)" x="53.620304" y="141.41976" transform="rotate(-0 53.620304 141.41976)">8:00</text>
+     </g>
+    </g>
+    <g id="scheduling_example-xtick_2">
+     <g id="scheduling_example-line2d_3">
+      <path d="M 94.173577 128.97976
+L 94.173577 27.40024
+" clip-path="url(#scheduling_example-p3c2d592259)" style="fill: none; stroke: var(--line, #ccd7de); stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="scheduling_example-line2d_4"/>
+     <g id="scheduling_example-text_2">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--slate, #3f4a52)" x="94.173577" y="141.41976" transform="rotate(-0 94.173577 141.41976)">9:00</text>
+     </g>
+    </g>
+    <g id="scheduling_example-xtick_3">
+     <g id="scheduling_example-line2d_5">
+      <path d="M 134.72685 128.97976
+L 134.72685 27.40024
+" clip-path="url(#scheduling_example-p3c2d592259)" style="fill: none; stroke: var(--line, #ccd7de); stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="scheduling_example-line2d_6"/>
+     <g id="scheduling_example-text_3">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--slate, #3f4a52)" x="134.72685" y="141.41976" transform="rotate(-0 134.72685 141.41976)">10:00</text>
+     </g>
+    </g>
+    <g id="scheduling_example-xtick_4">
+     <g id="scheduling_example-line2d_7">
+      <path d="M 175.280123 128.97976
+L 175.280123 27.40024
+" clip-path="url(#scheduling_example-p3c2d592259)" style="fill: none; stroke: var(--line, #ccd7de); stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="scheduling_example-line2d_8"/>
+     <g id="scheduling_example-text_4">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--slate, #3f4a52)" x="175.280123" y="141.41976" transform="rotate(-0 175.280123 141.41976)">11:00</text>
+     </g>
+    </g>
+    <g id="scheduling_example-xtick_5">
+     <g id="scheduling_example-line2d_9">
+      <path d="M 215.833396 128.97976
+L 215.833396 27.40024
+" clip-path="url(#scheduling_example-p3c2d592259)" style="fill: none; stroke: var(--line, #ccd7de); stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="scheduling_example-line2d_10"/>
+     <g id="scheduling_example-text_5">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--slate, #3f4a52)" x="215.833396" y="141.41976" transform="rotate(-0 215.833396 141.41976)">12:00</text>
+     </g>
+    </g>
+    <g id="scheduling_example-xtick_6">
+     <g id="scheduling_example-line2d_11">
+      <path d="M 256.386669 128.97976
+L 256.386669 27.40024
+" clip-path="url(#scheduling_example-p3c2d592259)" style="fill: none; stroke: var(--line, #ccd7de); stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="scheduling_example-line2d_12"/>
+     <g id="scheduling_example-text_6">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--slate, #3f4a52)" x="256.386669" y="141.41976" transform="rotate(-0 256.386669 141.41976)">13:00</text>
+     </g>
+    </g>
+    <g id="scheduling_example-xtick_7">
+     <g id="scheduling_example-line2d_13">
+      <path d="M 296.939942 128.97976
+L 296.939942 27.40024
+" clip-path="url(#scheduling_example-p3c2d592259)" style="fill: none; stroke: var(--line, #ccd7de); stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="scheduling_example-line2d_14"/>
+     <g id="scheduling_example-text_7">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--slate, #3f4a52)" x="296.939942" y="141.41976" transform="rotate(-0 296.939942 141.41976)">14:00</text>
+     </g>
+    </g>
+    <g id="scheduling_example-xtick_8">
+     <g id="scheduling_example-line2d_15">
+      <path d="M 337.493215 128.97976
+L 337.493215 27.40024
+" clip-path="url(#scheduling_example-p3c2d592259)" style="fill: none; stroke: var(--line, #ccd7de); stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="scheduling_example-line2d_16"/>
+     <g id="scheduling_example-text_8">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--slate, #3f4a52)" x="337.493215" y="141.41976" transform="rotate(-0 337.493215 141.41976)">15:00</text>
+     </g>
+    </g>
+    <g id="scheduling_example-xtick_9">
+     <g id="scheduling_example-line2d_17">
+      <path d="M 378.046488 128.97976
+L 378.046488 27.40024
+" clip-path="url(#scheduling_example-p3c2d592259)" style="fill: none; stroke: var(--line, #ccd7de); stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="scheduling_example-line2d_18"/>
+     <g id="scheduling_example-text_9">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--slate, #3f4a52)" x="378.046488" y="141.41976" transform="rotate(-0 378.046488 141.41976)">16:00</text>
+     </g>
+    </g>
+    <g id="scheduling_example-xtick_10">
+     <g id="scheduling_example-line2d_19">
+      <path d="M 418.599761 128.97976
+L 418.599761 27.40024
+" clip-path="url(#scheduling_example-p3c2d592259)" style="fill: none; stroke: var(--line, #ccd7de); stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="scheduling_example-line2d_20"/>
+     <g id="scheduling_example-text_10">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--slate, #3f4a52)" x="418.599761" y="141.41976" transform="rotate(-0 418.599761 141.41976)">17:00</text>
+     </g>
+    </g>
+   </g>
+   <g id="scheduling_example-matplotlib.axis_2">
+    <g id="scheduling_example-ytick_1">
+     <g id="scheduling_example-line2d_21"/>
+     <g id="scheduling_example-text_11">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: end; fill: var(--ink, #1b1b1d)" x="46.740865" y="44.56768" transform="rotate(-0 46.740865 44.56768)">meeting_a</text>
+     </g>
+    </g>
+    <g id="scheduling_example-ytick_2">
+     <g id="scheduling_example-line2d_22"/>
+     <g id="scheduling_example-text_12">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: end; fill: var(--ink, #1b1b1d)" x="46.740865" y="69.96256" transform="rotate(-0 46.740865 69.96256)">meeting_b</text>
+     </g>
+    </g>
+    <g id="scheduling_example-ytick_3">
+     <g id="scheduling_example-line2d_23"/>
+     <g id="scheduling_example-text_13">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: end; fill: var(--ink, #1b1b1d)" x="46.740865" y="95.35744" transform="rotate(-0 46.740865 95.35744)">meeting_c</text>
+     </g>
+    </g>
+    <g id="scheduling_example-ytick_4">
+     <g id="scheduling_example-line2d_24"/>
+     <g id="scheduling_example-text_14">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: end; fill: var(--ink, #1b1b1d)" x="46.740865" y="120.75232" transform="rotate(-0 46.740865 120.75232)">meeting_d</text>
+     </g>
+    </g>
+   </g>
+   <g id="scheduling_example-patch_3">
+    <path d="M 175.280123 32.733165
+L 256.386669 32.733165
+L 256.386669 47.462195
+L 175.280123 47.462195
+z
+" clip-path="url(#scheduling_example-p3c2d592259)" style="fill: var(--paper, #fdfdfd)"/>
+   </g>
+   <g id="scheduling_example-patch_4">
+    <path d="M 175.280123 32.733165
+L 256.386669 32.733165
+L 256.386669 47.462195
+L 175.280123 47.462195
+z
+" clip-path="url(#scheduling_example-p3c2d592259)" style="fill: var(--link, #24597a); fill-opacity: 0.4; stroke: var(--link, #24597a); stroke-linejoin: miter"/>
+   </g>
+   <g id="scheduling_example-patch_5">
+    <path d="M 134.72685 58.128045
+L 155.003487 58.128045
+L 155.003487 72.857075
+L 134.72685 72.857075
+z
+" clip-path="url(#scheduling_example-p3c2d592259)" style="fill: var(--paper, #fdfdfd)"/>
+   </g>
+   <g id="scheduling_example-patch_6">
+    <path d="M 134.72685 58.128045
+L 155.003487 58.128045
+L 155.003487 72.857075
+L 134.72685 72.857075
+z
+" clip-path="url(#scheduling_example-p3c2d592259)" style="fill: var(--link, #24597a); fill-opacity: 0.4; stroke: var(--link, #24597a); stroke-linejoin: miter"/>
+   </g>
+   <g id="scheduling_example-patch_7">
+    <path d="M 378.046488 83.522925
+L 388.184806 83.522925
+L 388.184806 98.251955
+L 378.046488 98.251955
+z
+" clip-path="url(#scheduling_example-p3c2d592259)" style="fill: var(--paper, #fdfdfd)"/>
+   </g>
+   <g id="scheduling_example-patch_8">
+    <path d="M 378.046488 83.522925
+L 388.184806 83.522925
+L 388.184806 98.251955
+L 378.046488 98.251955
+z
+" clip-path="url(#scheduling_example-p3c2d592259)" style="fill: var(--link, #24597a); fill-opacity: 0.4; stroke: var(--link, #24597a); stroke-linejoin: miter"/>
+   </g>
+   <g id="scheduling_example-patch_9">
+    <path d="M 53.620304 108.917805
+L 94.173577 108.917805
+L 94.173577 123.646835
+L 53.620304 123.646835
+z
+" clip-path="url(#scheduling_example-p3c2d592259)" style="fill: var(--paper, #fdfdfd)"/>
+   </g>
+   <g id="scheduling_example-patch_10">
+    <path d="M 53.620304 108.917805
+L 94.173577 108.917805
+L 94.173577 123.646835
+L 53.620304 123.646835
+z
+" clip-path="url(#scheduling_example-p3c2d592259)" style="fill: var(--link, #24597a); fill-opacity: 0.4; stroke: var(--link, #24597a); stroke-linejoin: miter"/>
+   </g>
+   <g id="scheduling_example-line2d_25">
+    <path d="M 53.620304 40.09768
+L 215.833396 40.09768
+" clip-path="url(#scheduling_example-p3c2d592259)" style="fill: none; stroke: var(--warning, #b05a00); stroke-width: 1.6; stroke-linecap: square"/>
+    <defs>
+     <path id="scheduling_example-mc84effed8b" d="M 0 2.25
+C 0.596707 2.25 1.169055 2.012926 1.59099 1.59099
+C 2.012926 1.169055 2.25 0.596707 2.25 0
+C 2.25 -0.596707 2.012926 -1.169055 1.59099 -1.59099
+C 1.169055 -2.012926 0.596707 -2.25 0 -2.25
+C -0.596707 -2.25 -1.169055 -2.012926 -1.59099 -1.59099
+C -2.012926 -1.169055 -2.25 -0.596707 -2.25 0
+C -2.25 0.596707 -2.012926 1.169055 -1.59099 1.59099
+C -1.169055 2.012926 -0.596707 2.25 0 2.25
+z
+" style="stroke: var(--warning, #b05a00)"/>
+    </defs>
+    <g clip-path="url(#scheduling_example-p3c2d592259)">
+     <use xlink:href="#scheduling_example-mc84effed8b" x="53.620304" y="40.09768" style="fill: var(--warning, #b05a00); stroke: var(--warning, #b05a00)"/>
+     <use xlink:href="#scheduling_example-mc84effed8b" x="215.833396" y="40.09768" style="fill: var(--warning, #b05a00); stroke: var(--warning, #b05a00)"/>
+    </g>
+   </g>
+   <g id="scheduling_example-line2d_26">
+    <path d="M 378.046488 40.09768
+L 418.599761 40.09768
+" clip-path="url(#scheduling_example-p3c2d592259)" style="fill: none; stroke: var(--warning, #b05a00); stroke-width: 1.6; stroke-linecap: square"/>
+    <g clip-path="url(#scheduling_example-p3c2d592259)">
+     <use xlink:href="#scheduling_example-mc84effed8b" x="378.046488" y="40.09768" style="fill: var(--warning, #b05a00); stroke: var(--warning, #b05a00)"/>
+     <use xlink:href="#scheduling_example-mc84effed8b" x="418.599761" y="40.09768" style="fill: var(--warning, #b05a00); stroke: var(--warning, #b05a00)"/>
+    </g>
+   </g>
+   <g id="scheduling_example-line2d_27">
+    <path d="M 134.72685 65.49256
+L 215.833396 65.49256
+" clip-path="url(#scheduling_example-p3c2d592259)" style="fill: none; stroke: var(--warning, #b05a00); stroke-width: 1.6; stroke-linecap: square"/>
+    <g clip-path="url(#scheduling_example-p3c2d592259)">
+     <use xlink:href="#scheduling_example-mc84effed8b" x="134.72685" y="65.49256" style="fill: var(--warning, #b05a00); stroke: var(--warning, #b05a00)"/>
+     <use xlink:href="#scheduling_example-mc84effed8b" x="215.833396" y="65.49256" style="fill: var(--warning, #b05a00); stroke: var(--warning, #b05a00)"/>
+    </g>
+   </g>
+   <g id="scheduling_example-line2d_28">
+    <path d="M 378.046488 90.88744
+L 418.599761 90.88744
+" clip-path="url(#scheduling_example-p3c2d592259)" style="fill: none; stroke: var(--warning, #b05a00); stroke-width: 1.6; stroke-linecap: square"/>
+    <g clip-path="url(#scheduling_example-p3c2d592259)">
+     <use xlink:href="#scheduling_example-mc84effed8b" x="378.046488" y="90.88744" style="fill: var(--warning, #b05a00); stroke: var(--warning, #b05a00)"/>
+     <use xlink:href="#scheduling_example-mc84effed8b" x="418.599761" y="90.88744" style="fill: var(--warning, #b05a00); stroke: var(--warning, #b05a00)"/>
+    </g>
+   </g>
+   <g id="scheduling_example-line2d_29">
+    <path d="M 53.620304 116.28232
+L 134.72685 116.28232
+" clip-path="url(#scheduling_example-p3c2d592259)" style="fill: none; stroke: var(--warning, #b05a00); stroke-width: 1.6; stroke-linecap: square"/>
+    <g clip-path="url(#scheduling_example-p3c2d592259)">
+     <use xlink:href="#scheduling_example-mc84effed8b" x="53.620304" y="116.28232" style="fill: var(--warning, #b05a00); stroke: var(--warning, #b05a00)"/>
+     <use xlink:href="#scheduling_example-mc84effed8b" x="134.72685" y="116.28232" style="fill: var(--warning, #b05a00); stroke: var(--warning, #b05a00)"/>
+    </g>
+   </g>
+   <g id="scheduling_example-line2d_30">
+    <path d="M 215.833396 116.28232
+L 296.939942 116.28232
+" clip-path="url(#scheduling_example-p3c2d592259)" style="fill: none; stroke: var(--warning, #b05a00); stroke-width: 1.6; stroke-linecap: square"/>
+    <g clip-path="url(#scheduling_example-p3c2d592259)">
+     <use xlink:href="#scheduling_example-mc84effed8b" x="215.833396" y="116.28232" style="fill: var(--warning, #b05a00); stroke: var(--warning, #b05a00)"/>
+     <use xlink:href="#scheduling_example-mc84effed8b" x="296.939942" y="116.28232" style="fill: var(--warning, #b05a00); stroke: var(--warning, #b05a00)"/>
+    </g>
+   </g>
+   <g id="scheduling_example-legend_1">
+    <g id="scheduling_example-patch_11">
+     <path d="M 155.130345 15.94024
+L 175.130345 15.94024
+L 175.130345 8.94024
+L 155.130345 8.94024
+z
+" style="fill: var(--link, #24597a); fill-opacity: 0.4; stroke: var(--link, #24597a); stroke-linejoin: miter"/>
+    </g>
+    <g id="scheduling_example-text_15">
+     <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: start; fill: var(--ink, #1b1b1d)" x="181.130345" y="15.94024" transform="rotate(-0 181.130345 15.94024)">scheduled</text>
+    </g>
+    <g id="scheduling_example-line2d_31">
+     <path d="M 236.561595 12.44024
+L 246.561595 12.44024
+L 256.561595 12.44024
+" style="fill: none; stroke: var(--warning, #b05a00); stroke-width: 1.8; stroke-linecap: square"/>
+     <g>
+      <use xlink:href="#scheduling_example-mc84effed8b" x="246.561595" y="12.44024" style="fill: var(--warning, #b05a00); stroke: var(--warning, #b05a00)"/>
+     </g>
+    </g>
+    <g id="scheduling_example-text_16">
+     <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: start; fill: var(--ink, #1b1b1d)" x="262.561595" y="15.94024" transform="rotate(-0 262.561595 15.94024)">possible start</text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="scheduling_example-p3c2d592259">
+   <rect x="50.240865" y="27.40024" width="371.738335" height="101.57952"/>
+  </clipPath>
+ </defs>
+</svg>

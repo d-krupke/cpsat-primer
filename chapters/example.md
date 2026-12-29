@@ -61,11 +61,15 @@ y = model.new_int_var(0, 100, "y")
 model.add(x + y <= 30)
 
 # Objective
+#: One unit of `y` earns more than one unit of `x`, so the best solution spends
+#: all 30 units on `y`.
 model.maximize(30 * x + 50 * y)
 
 # Solve
 solver = cp_model.CpSolver()
 status_code = solver.solve(model)
+#: The status in words. `status_code` itself is only a number, for example 4 for
+#: `OPTIMAL`.
 status_name = solver.status_name(status_code)
 
 # Print the solver status and the optimal solution.

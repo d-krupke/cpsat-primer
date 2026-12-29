@@ -1,0 +1,45 @@
+{
+  "circuits": [],
+  "schedules": [
+    {
+      "name": "",
+      "bars": [
+        {
+          "start": 36,
+          "size": 24,
+          "isPresent": true,
+          "task": "start_meeting_a",
+          "starts": [
+            [0, 48],
+            [96, 108]
+          ]
+        },
+        {
+          "start": 24,
+          "size": 6,
+          "isPresent": true,
+          "task": "start_meeting_b",
+          "starts": [[24, 48]]
+        },
+        {
+          "start": 96,
+          "size": 3,
+          "isPresent": true,
+          "task": "start_meeting_c",
+          "starts": [[96, 108]]
+        },
+        {
+          "start": 0,
+          "size": 12,
+          "isPresent": true,
+          "task": "start_meeting_d",
+          "starts": [
+            [0, 24],
+            [48, 72]
+          ]
+        }
+      ]
+    }
+  ],
+  "packings": []
+}

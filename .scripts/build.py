@@ -211,7 +211,7 @@ def replace_param_boxes(content: str) -> str:
 def convert_for_mdbook(content):
     footer = """
 ---
-*The **CP-SAT Primer** is maintained by [Dominik Krupke](https://github.com/d-krupke) at the [Algorithms Division, TU Braunschweig](https://www.ibr.cs.tu-bs.de/alg/index.html), and is licensed under the [CC BY 4.0 license](https://creativecommons.org/licenses/by/4.0/). [Contributions are welcome](https://github.com/d-krupke/cpsat-primer/pulls).*
+*The **CP-SAT Primer** is maintained by [Dominik Krupke](https://github.com/d-krupke) and is licensed under the [CC BY 4.0 license](https://creativecommons.org/licenses/by/4.0/), its code under the [MIT license](https://github.com/d-krupke/cpsat-primer/blob/main/LICENSE-CODE). [Contributions are welcome](https://github.com/d-krupke/cpsat-primer/pulls).*
 
 *If you find the primer helpful, consider leaving a ⭐ on [GitHub (750⭐)](https://github.com/d-krupke/cpsat-primer) or [sharing your feedback/experience](https://www.linkedin.com/in/dominik-krupke-9869b2241/). Your support helps improve and sustain this free resource.*
     """
@@ -345,7 +345,8 @@ class MarkdownFile:
         self.url = target.replace(".md", ".html")
         self.content = ""
         with open(REPO_ROOT / path, "r") as f:
-            self.content = f.read()
+            # `#:` comments in code are tooltips of the new website (`book/notes.py`).
+            self.content = re.sub(r"(?m)^[ \t]*#:.*\n?", "", f.read())
         self.anchors = collect_anchors(self.content)
         self.anchor_links = collect_anchor_links(self.content)
 
@@ -464,6 +465,7 @@ if __name__ == "__main__":
             ),
             MarkdownFile("./chapters/search_core.md", "search_core.md"),
             MarkdownFile("./chapters/big_picture.md", "big_picture.md"),
+            MarkdownFile("./chapters/lns.md", "lns.md"),
             MarkdownFile("./chapters/coding_patterns.md", "coding_patterns.md"),
             MarkdownFile(
                 "./chapters/test_driven_optimization.md", "test_driven_optimization.md"
@@ -474,7 +476,6 @@ if __name__ == "__main__":
             ),
             MarkdownFile("chapters/machine_learning.md", "machine_learning.md"),
             MarkdownFile("./chapters/benchmarking.md", "benchmarking.md"),
-            MarkdownFile("./chapters/lns.md", "lns.md"),
             MarkdownFile("./chapters/mathopt.md", "mathopt.md"),
             MarkdownFile(
                 "./chapters/declarative_modeling.md", "declarative_modeling.md"

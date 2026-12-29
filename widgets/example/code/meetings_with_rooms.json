@@ -1,0 +1,126 @@
+{
+  "circuits": [],
+  "schedules": [
+    {
+      "name": "room_a",
+      "bars": [
+        {
+          "start": 0,
+          "size": 24,
+          "isPresent": false,
+          "task": "start_meeting_a",
+          "starts": [
+            [0, 48],
+            [96, 96]
+          ]
+        },
+        {
+          "start": 24,
+          "size": 48,
+          "isPresent": true,
+          "task": "start_meeting_b",
+          "starts": [[24, 48]]
+        },
+        {
+          "start": 96,
+          "size": 6,
+          "isPresent": false,
+          "task": "start_meeting_c",
+          "starts": [[96, 108]]
+        },
+        {
+          "start": 0,
+          "size": 12,
+          "isPresent": true,
+          "task": "start_meeting_d",
+          "starts": [
+            [0, 24],
+            [48, 72]
+          ]
+        },
+        {
+          "start": 24,
+          "size": 24,
+          "isPresent": false,
+          "task": "start_meeting_e",
+          "starts": [[24, 48]]
+        },
+        {
+          "start": 72,
+          "size": 48,
+          "isPresent": true,
+          "task": "start_meeting_f",
+          "starts": [[72, 72]]
+        },
+        {
+          "start": 72,
+          "size": 24,
+          "isPresent": false,
+          "task": "start_meeting_g",
+          "starts": [[72, 96]]
+        }
+      ]
+    },
+    {
+      "name": "room_b",
+      "bars": [
+        {
+          "start": 0,
+          "size": 24,
+          "isPresent": true,
+          "task": "start_meeting_a",
+          "starts": [
+            [0, 48],
+            [96, 96]
+          ]
+        },
+        {
+          "start": 24,
+          "size": 48,
+          "isPresent": false,
+          "task": "start_meeting_b",
+          "starts": [[24, 48]]
+        },
+        {
+          "start": 96,
+          "size": 6,
+          "isPresent": true,
+          "task": "start_meeting_c",
+          "starts": [[96, 108]]
+        },
+        {
+          "start": 0,
+          "size": 12,
+          "isPresent": false,
+          "task": "start_meeting_d",
+          "starts": [
+            [0, 24],
+            [48, 72]
+          ]
+        },
+        {
+          "start": 24,
+          "size": 24,
+          "isPresent": true,
+          "task": "start_meeting_e",
+          "starts": [[24, 48]]
+        },
+        {
+          "start": 72,
+          "size": 48,
+          "isPresent": false,
+          "task": "start_meeting_f",
+          "starts": [[72, 72]]
+        },
+        {
+          "start": 72,
+          "size": 24,
+          "isPresent": true,
+          "task": "start_meeting_g",
+          "starts": [[72, 96]]
+        }
+      ]
+    }
+  ],
+  "packings": []
+}

@@ -1,0 +1,1386 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 496.8 352.8" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <g id="scatter_performance_zones-figure_1">
+  <g id="scatter_performance_zones-patch_1">
+   <path d="M 0 352.8
+L 496.8 352.8
+L 496.8 0
+L 0 0
+L 0 352.8
+z
+" style="fill: none"/>
+  </g>
+  <g id="scatter_performance_zones-axes_1">
+   <g id="scatter_performance_zones-patch_2">
+    <path d="M 39.20799 162.49976
+L 154.92003 162.49976
+L 154.92003 46.78772
+L 39.20799 46.78772
+L 39.20799 162.49976
+z
+" style="fill: none"/>
+   </g>
+   <g id="scatter_performance_zones-patch_3">
+    <path d="M 39.20799 162.49976
+L 39.20799 46.78772
+L 154.92003 46.78772
+z
+" clip-path="url(#scatter_performance_zones-p8ae1e02a71)" style="fill: var(--warning, #b05a00); opacity: 0.13"/>
+   </g>
+   <g id="scatter_performance_zones-patch_4">
+    <path d="M 39.20799 162.49976
+L 154.92003 162.49976
+L 154.92003 46.78772
+z
+" clip-path="url(#scatter_performance_zones-p8ae1e02a71)" style="fill: var(--tip, #33803a); opacity: 0.13"/>
+   </g>
+   <g id="scatter_performance_zones-matplotlib.axis_1">
+    <g id="scatter_performance_zones-xtick_1">
+     <g id="scatter_performance_zones-line2d_1"/>
+     <g id="scatter_performance_zones-text_1">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--slate, #3f4a52)" x="60.49084" y="174.93976" transform="rotate(-0 60.49084 174.93976)">50</text>
+     </g>
+    </g>
+    <g id="scatter_performance_zones-xtick_2">
+     <g id="scatter_performance_zones-line2d_2"/>
+     <g id="scatter_performance_zones-text_2">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--slate, #3f4a52)" x="103.430136" y="174.93976" transform="rotate(-0 103.430136 174.93976)">100</text>
+     </g>
+    </g>
+    <g id="scatter_performance_zones-xtick_3">
+     <g id="scatter_performance_zones-line2d_3"/>
+     <g id="scatter_performance_zones-text_3">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--slate, #3f4a52)" x="146.369432" y="174.93976" transform="rotate(-0 146.369432 174.93976)">150</text>
+     </g>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-matplotlib.axis_2">
+    <g id="scatter_performance_zones-ytick_1">
+     <g id="scatter_performance_zones-line2d_4"/>
+     <g id="scatter_performance_zones-text_4">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: end; fill: var(--slate, #3f4a52)" x="35.70799" y="145.68691" transform="rotate(-0 35.70799 145.68691)">50</text>
+     </g>
+    </g>
+    <g id="scatter_performance_zones-ytick_2">
+     <g id="scatter_performance_zones-line2d_5"/>
+     <g id="scatter_performance_zones-text_5">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: end; fill: var(--slate, #3f4a52)" x="35.70799" y="102.747615" transform="rotate(-0 35.70799 102.747615)">100</text>
+     </g>
+    </g>
+    <g id="scatter_performance_zones-ytick_3">
+     <g id="scatter_performance_zones-line2d_6"/>
+     <g id="scatter_performance_zones-text_6">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: end; fill: var(--slate, #3f4a52)" x="35.70799" y="59.808319" transform="rotate(-0 35.70799 59.808319)">150</text>
+     </g>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_7">
+    <path d="M 39.20799 162.49976
+L 154.92003 46.78772
+" clip-path="url(#scatter_performance_zones-p8ae1e02a71)" style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: var(--slate, #3f4a52)"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_8">
+    <path d="M 51.347873 150.359878
+L 51.347873 150.890574
+" clip-path="url(#scatter_performance_zones-p8ae1e02a71)" style="fill: none; stroke: var(--tip, #33803a); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_9">
+    <path d="M 66.159633 135.548118
+L 66.159633 136.57682
+" clip-path="url(#scatter_performance_zones-p8ae1e02a71)" style="fill: none; stroke: var(--tip, #33803a); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_10">
+    <path d="M 74.677751 127.03
+L 74.677751 132.220279
+" clip-path="url(#scatter_performance_zones-p8ae1e02a71)" style="fill: none; stroke: var(--tip, #33803a); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_11">
+    <path d="M 59.484674 142.223077
+L 59.484674 139.206668
+" clip-path="url(#scatter_performance_zones-p8ae1e02a71)" style="fill: none; stroke: var(--warning, #b05a00); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_12">
+    <path d="M 40.347803 161.359947
+L 40.347803 156.242355
+" clip-path="url(#scatter_performance_zones-p8ae1e02a71)" style="fill: none; stroke: var(--warning, #b05a00); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_13">
+    <path d="M 52.120274 149.587476
+L 52.120274 151.476876
+" clip-path="url(#scatter_performance_zones-p8ae1e02a71)" style="fill: none; stroke: var(--tip, #33803a); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_14">
+    <path d="M 98.092048 103.615702
+L 98.092048 102.989491
+" clip-path="url(#scatter_performance_zones-p8ae1e02a71)" style="fill: none; stroke: var(--warning, #b05a00); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_15">
+    <path d="M 65.665066 136.042685
+L 65.665066 129.905723
+" clip-path="url(#scatter_performance_zones-p8ae1e02a71)" style="fill: none; stroke: var(--warning, #b05a00); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_16">
+    <path d="M 51.605733 150.102018
+L 51.605733 150.227494
+" clip-path="url(#scatter_performance_zones-p8ae1e02a71)" style="fill: none; stroke: var(--tip, #33803a); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_17">
+    <path d="M 62.600436 139.107315
+L 62.600436 137.465275
+" clip-path="url(#scatter_performance_zones-p8ae1e02a71)" style="fill: none; stroke: var(--warning, #b05a00); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_18">
+    <path d="M 73.622558 128.085193
+L 73.622558 128.205966
+" clip-path="url(#scatter_performance_zones-p8ae1e02a71)" style="fill: none; stroke: var(--tip, #33803a); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_19">
+    <path d="M 121.492397 80.215353
+L 121.492397 91.67769
+" clip-path="url(#scatter_performance_zones-p8ae1e02a71)" style="fill: none; stroke: var(--tip, #33803a); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_20">
+    <path d="M 141.768806 59.938945
+L 141.768806 53.329076
+" clip-path="url(#scatter_performance_zones-p8ae1e02a71)" style="fill: none; stroke: var(--warning, #b05a00); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_21">
+    <path d="M 77.942807 123.764944
+L 77.942807 118.210201
+" clip-path="url(#scatter_performance_zones-p8ae1e02a71)" style="fill: none; stroke: var(--warning, #b05a00); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_22">
+    <defs>
+     <path id="scatter_performance_zones-mc842e565a9" d="M 0 1.8
+C 0.477366 1.8 0.935244 1.610341 1.272792 1.272792
+C 1.610341 0.935244 1.8 0.477366 1.8 0
+C 1.8 -0.477366 1.610341 -0.935244 1.272792 -1.272792
+C 0.935244 -1.610341 0.477366 -1.8 0 -1.8
+C -0.477366 -1.8 -0.935244 -1.610341 -1.272792 -1.272792
+C -1.610341 -0.935244 -1.8 -0.477366 -1.8 0
+C -1.8 0.477366 -1.610341 0.935244 -1.272792 1.272792
+C -0.935244 1.610341 -0.477366 1.8 0 1.8
+z
+" style="stroke: var(--link, #24597a)"/>
+    </defs>
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="51.347873" y="150.890574" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_23">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="66.159633" y="136.57682" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_24">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="74.677751" y="132.220279" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_25">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="59.484674" y="139.206668" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_26">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="40.347803" y="156.242355" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_27">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="52.120274" y="151.476876" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_28">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="98.092048" y="102.989491" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_29">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="65.665066" y="129.905723" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_30">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="51.605733" y="150.227494" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_31">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="62.600436" y="137.465275" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_32">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="73.622558" y="128.205966" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_33">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="121.492397" y="91.67769" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_34">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="141.768806" y="53.329076" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_35">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="77.942807" y="118.210201" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-text_7">
+    <text style="font-size: 10.5px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--ink, #1b1b1d)" x="97.06401" y="37.78772" transform="rotate(-0 97.06401 37.78772)">mean delivery time to customer</text>
+   </g>
+   <g id="scatter_performance_zones-text_8">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: start; fill: var(--warning, #b05a00)" x="57.721917" y="62.670442" transform="rotate(-0 57.721917 62.670442)">worse</text>
+   </g>
+   <g id="scatter_performance_zones-text_9">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: end; fill: var(--tip, #33803a)" x="149.134428" y="154.254158" transform="rotate(-0 149.134428 154.254158)">better</text>
+   </g>
+  </g>
+  <g id="scatter_performance_zones-axes_2">
+   <g id="scatter_performance_zones-patch_5">
+    <path d="M 199.953389 162.49976
+L 315.665429 162.49976
+L 315.665429 46.78772
+L 199.953389 46.78772
+L 199.953389 162.49976
+z
+" style="fill: none"/>
+   </g>
+   <g id="scatter_performance_zones-patch_6">
+    <path d="M 199.953389 162.49976
+L 199.953389 46.78772
+L 315.665429 46.78772
+z
+" clip-path="url(#scatter_performance_zones-p6b97f5e440)" style="fill: var(--warning, #b05a00); opacity: 0.13"/>
+   </g>
+   <g id="scatter_performance_zones-patch_7">
+    <path d="M 199.953389 162.49976
+L 315.665429 162.49976
+L 315.665429 46.78772
+z
+" clip-path="url(#scatter_performance_zones-p6b97f5e440)" style="fill: var(--tip, #33803a); opacity: 0.13"/>
+   </g>
+   <g id="scatter_performance_zones-matplotlib.axis_3">
+    <g id="scatter_performance_zones-xtick_4">
+     <g id="scatter_performance_zones-line2d_36"/>
+     <g id="scatter_performance_zones-text_10">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--slate, #3f4a52)" x="222.408342" y="174.93976" transform="rotate(-0 222.408342 174.93976)">50</text>
+     </g>
+    </g>
+    <g id="scatter_performance_zones-xtick_5">
+     <g id="scatter_performance_zones-line2d_37"/>
+     <g id="scatter_performance_zones-text_11">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--slate, #3f4a52)" x="270.111201" y="174.93976" transform="rotate(-0 270.111201 174.93976)">100</text>
+     </g>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-matplotlib.axis_4">
+    <g id="scatter_performance_zones-ytick_4">
+     <g id="scatter_performance_zones-line2d_38"/>
+     <g id="scatter_performance_zones-text_12">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: end; fill: var(--slate, #3f4a52)" x="196.453389" y="144.514806" transform="rotate(-0 196.453389 144.514806)">50</text>
+     </g>
+    </g>
+    <g id="scatter_performance_zones-ytick_5">
+     <g id="scatter_performance_zones-line2d_39"/>
+     <g id="scatter_performance_zones-text_13">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: end; fill: var(--slate, #3f4a52)" x="196.453389" y="96.811947" transform="rotate(-0 196.453389 96.811947)">100</text>
+     </g>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_40">
+    <path d="M 199.953389 162.49976
+L 315.665429 46.78772
+" clip-path="url(#scatter_performance_zones-p6b97f5e440)" style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: var(--slate, #3f4a52)"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_41">
+    <path d="M 213.900074 148.553075
+L 213.900074 152.932797
+" clip-path="url(#scatter_performance_zones-p6b97f5e440)" style="fill: none; stroke: var(--tip, #33803a); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_42">
+    <path d="M 218.111724 144.341425
+L 218.111724 139.053632
+" clip-path="url(#scatter_performance_zones-p6b97f5e440)" style="fill: none; stroke: var(--warning, #b05a00); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_43">
+    <path d="M 228.805176 133.647972
+L 228.805176 140.595119
+" clip-path="url(#scatter_performance_zones-p6b97f5e440)" style="fill: none; stroke: var(--tip, #33803a); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_44">
+    <path d="M 222.78384 139.669308
+L 222.78384 138.23146
+" clip-path="url(#scatter_performance_zones-p6b97f5e440)" style="fill: none; stroke: var(--warning, #b05a00); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_45">
+    <path d="M 202.664676 159.788473
+L 202.664676 161.170923
+" clip-path="url(#scatter_performance_zones-p6b97f5e440)" style="fill: none; stroke: var(--tip, #33803a); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_46">
+    <path d="M 215.32864 147.124509
+L 215.32864 146.855095
+" clip-path="url(#scatter_performance_zones-p6b97f5e440)" style="fill: none; stroke: var(--warning, #b05a00); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_47">
+    <path d="M 269.563093 92.890056
+L 269.563093 105.887903
+" clip-path="url(#scatter_performance_zones-p6b97f5e440)" style="fill: none; stroke: var(--tip, #33803a); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_48">
+    <path d="M 231.468936 130.984213
+L 231.468936 129.702894
+" clip-path="url(#scatter_performance_zones-p6b97f5e440)" style="fill: none; stroke: var(--warning, #b05a00); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_49">
+    <path d="M 210.59608 151.857068
+L 210.59608 148.794089
+" clip-path="url(#scatter_performance_zones-p6b97f5e440)" style="fill: none; stroke: var(--warning, #b05a00); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_50">
+    <path d="M 221.482245 140.970904
+L 221.482245 145.106824
+" clip-path="url(#scatter_performance_zones-p6b97f5e440)" style="fill: none; stroke: var(--tip, #33803a); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_51">
+    <path d="M 228.359135 134.094014
+L 228.359135 132.924767
+" clip-path="url(#scatter_performance_zones-p6b97f5e440)" style="fill: none; stroke: var(--warning, #b05a00); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_52">
+    <path d="M 282.324181 80.128968
+L 282.324181 86.814753
+" clip-path="url(#scatter_performance_zones-p6b97f5e440)" style="fill: none; stroke: var(--tip, #33803a); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_53">
+    <path d="M 299.061558 63.391591
+L 299.061558 53.500098
+" clip-path="url(#scatter_performance_zones-p6b97f5e440)" style="fill: none; stroke: var(--warning, #b05a00); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_54">
+    <path d="M 245.434096 117.019052
+L 245.434096 125.174353
+" clip-path="url(#scatter_performance_zones-p6b97f5e440)" style="fill: none; stroke: var(--tip, #33803a); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_55">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="213.900074" y="152.932797" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_56">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="218.111724" y="139.053632" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_57">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="228.805176" y="140.595119" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_58">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="222.78384" y="138.23146" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_59">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="202.664676" y="161.170923" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_60">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="215.32864" y="146.855095" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_61">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="269.563093" y="105.887903" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_62">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="231.468936" y="129.702894" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_63">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="210.59608" y="148.794089" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_64">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="221.482245" y="145.106824" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_65">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="228.359135" y="132.924767" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_66">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="282.324181" y="86.814753" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_67">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="299.061558" y="53.500098" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_68">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="245.434096" y="125.174353" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-text_14">
+    <text style="font-size: 10.5px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--ink, #1b1b1d)" x="257.809409" y="37.78772" transform="rotate(-0 257.809409 37.78772)">max delivery time to customer</text>
+   </g>
+   <g id="scatter_performance_zones-text_15">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: start; fill: var(--warning, #b05a00)" x="218.467315" y="62.670442" transform="rotate(-0 218.467315 62.670442)">worse</text>
+   </g>
+   <g id="scatter_performance_zones-text_16">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: end; fill: var(--tip, #33803a)" x="309.879827" y="154.254158" transform="rotate(-0 309.879827 154.254158)">better</text>
+   </g>
+  </g>
+  <g id="scatter_performance_zones-axes_3">
+   <g id="scatter_performance_zones-patch_8">
+    <path d="M 359.28045 162.49976
+L 474.99249 162.49976
+L 474.99249 46.78772
+L 359.28045 46.78772
+L 359.28045 162.49976
+z
+" style="fill: none"/>
+   </g>
+   <g id="scatter_performance_zones-patch_9">
+    <path d="M 359.28045 162.49976
+L 359.28045 46.78772
+L 474.99249 46.78772
+z
+" clip-path="url(#scatter_performance_zones-p226e879d34)" style="fill: var(--warning, #b05a00); opacity: 0.13"/>
+   </g>
+   <g id="scatter_performance_zones-patch_10">
+    <path d="M 359.28045 162.49976
+L 474.99249 162.49976
+L 474.99249 46.78772
+z
+" clip-path="url(#scatter_performance_zones-p226e879d34)" style="fill: var(--tip, #33803a); opacity: 0.13"/>
+   </g>
+   <g id="scatter_performance_zones-matplotlib.axis_5">
+    <g id="scatter_performance_zones-xtick_6">
+     <g id="scatter_performance_zones-line2d_69"/>
+     <g id="scatter_performance_zones-text_17">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--slate, #3f4a52)" x="368.487767" y="174.93976" transform="rotate(-0 368.487767 174.93976)">20</text>
+     </g>
+    </g>
+    <g id="scatter_performance_zones-xtick_7">
+     <g id="scatter_performance_zones-line2d_70"/>
+     <g id="scatter_performance_zones-text_18">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--slate, #3f4a52)" x="408.824188" y="174.93976" transform="rotate(-0 408.824188 174.93976)">40</text>
+     </g>
+    </g>
+    <g id="scatter_performance_zones-xtick_8">
+     <g id="scatter_performance_zones-line2d_71"/>
+     <g id="scatter_performance_zones-text_19">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--slate, #3f4a52)" x="449.160608" y="174.93976" transform="rotate(-0 449.160608 174.93976)">60</text>
+     </g>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-matplotlib.axis_6">
+    <g id="scatter_performance_zones-ytick_6">
+     <g id="scatter_performance_zones-line2d_72"/>
+     <g id="scatter_performance_zones-text_20">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: end; fill: var(--slate, #3f4a52)" x="355.78045" y="157.762442" transform="rotate(-0 355.78045 157.762442)">20</text>
+     </g>
+    </g>
+    <g id="scatter_performance_zones-ytick_7">
+     <g id="scatter_performance_zones-line2d_73"/>
+     <g id="scatter_performance_zones-text_21">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: end; fill: var(--slate, #3f4a52)" x="355.78045" y="117.426022" transform="rotate(-0 355.78045 117.426022)">40</text>
+     </g>
+    </g>
+    <g id="scatter_performance_zones-ytick_8">
+     <g id="scatter_performance_zones-line2d_74"/>
+     <g id="scatter_performance_zones-text_22">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: end; fill: var(--slate, #3f4a52)" x="355.78045" y="77.089601" transform="rotate(-0 355.78045 77.089601)">60</text>
+     </g>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_75">
+    <path d="M 359.28045 162.49976
+L 474.99249 46.78772
+" clip-path="url(#scatter_performance_zones-p226e879d34)" style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: var(--slate, #3f4a52)"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_76">
+    <path d="M 369.366042 152.414167
+L 369.366042 149.190156
+" clip-path="url(#scatter_performance_zones-p226e879d34)" style="fill: none; stroke: var(--warning, #b05a00); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_77">
+    <path d="M 377.582898 144.197312
+L 377.582898 143.930065
+" clip-path="url(#scatter_performance_zones-p226e879d34)" style="fill: none; stroke: var(--warning, #b05a00); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_78">
+    <path d="M 388.009487 133.770722
+L 388.009487 130.663158
+" clip-path="url(#scatter_performance_zones-p226e879d34)" style="fill: none; stroke: var(--warning, #b05a00); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_79">
+    <path d="M 379.278419 142.50179
+L 379.278419 136.501439
+" clip-path="url(#scatter_performance_zones-p226e879d34)" style="fill: none; stroke: var(--warning, #b05a00); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_80">
+    <path d="M 360.918823 160.861386
+L 360.918823 160.123429
+" clip-path="url(#scatter_performance_zones-p226e879d34)" style="fill: none; stroke: var(--warning, #b05a00); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_81">
+    <path d="M 362.561911 159.218298
+L 362.561911 153.445463
+" clip-path="url(#scatter_performance_zones-p226e879d34)" style="fill: none; stroke: var(--warning, #b05a00); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_82">
+    <path d="M 416.812334 104.967876
+L 416.812334 94.669298
+" clip-path="url(#scatter_performance_zones-p226e879d34)" style="fill: none; stroke: var(--warning, #b05a00); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_83">
+    <path d="M 389.280496 132.499713
+L 389.280496 130.575914
+" clip-path="url(#scatter_performance_zones-p226e879d34)" style="fill: none; stroke: var(--warning, #b05a00); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_84">
+    <path d="M 367.571158 154.209051
+L 367.571158 149.044475
+" clip-path="url(#scatter_performance_zones-p226e879d34)" style="fill: none; stroke: var(--warning, #b05a00); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_85">
+    <path d="M 375.708672 146.071537
+L 375.708672 139.713225
+" clip-path="url(#scatter_performance_zones-p226e879d34)" style="fill: none; stroke: var(--warning, #b05a00); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_86">
+    <path d="M 382.163655 139.616554
+L 382.163655 130.349774
+" clip-path="url(#scatter_performance_zones-p226e879d34)" style="fill: none; stroke: var(--warning, #b05a00); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_87">
+    <path d="M 442.101773 79.678437
+L 442.101773 84.94068
+" clip-path="url(#scatter_performance_zones-p226e879d34)" style="fill: none; stroke: var(--tip, #33803a); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_88">
+    <path d="M 468.000054 53.780155
+L 468.000054 58.816323
+" clip-path="url(#scatter_performance_zones-p226e879d34)" style="fill: none; stroke: var(--tip, #33803a); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_89">
+    <path d="M 393.512795 128.267414
+L 393.512795 119.823783
+" clip-path="url(#scatter_performance_zones-p226e879d34)" style="fill: none; stroke: var(--warning, #b05a00); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_90">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="369.366042" y="149.190156" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_91">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="377.582898" y="143.930065" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_92">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="388.009487" y="130.663158" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_93">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="379.278419" y="136.501439" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_94">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="360.918823" y="160.123429" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_95">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="362.561911" y="153.445463" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_96">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="416.812334" y="94.669298" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_97">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="389.280496" y="130.575914" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_98">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="367.571158" y="149.044475" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_99">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="375.708672" y="139.713225" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_100">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="382.163655" y="130.349774" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_101">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="442.101773" y="84.94068" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_102">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="468.000054" y="58.816323" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_103">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="393.512795" y="119.823783" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-text_23">
+    <text style="font-size: 10.5px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--ink, #1b1b1d)" x="417.13647" y="37.78772" transform="rotate(-0 417.13647 37.78772)">mean tour length for drivers</text>
+   </g>
+   <g id="scatter_performance_zones-text_24">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: start; fill: var(--warning, #b05a00)" x="377.794376" y="62.670442" transform="rotate(-0 377.794376 62.670442)">worse</text>
+   </g>
+   <g id="scatter_performance_zones-text_25">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: end; fill: var(--tip, #33803a)" x="469.206888" y="154.254158" transform="rotate(-0 469.206888 154.254158)">better</text>
+   </g>
+  </g>
+  <g id="scatter_performance_zones-axes_4">
+   <g id="scatter_performance_zones-patch_11">
+    <path d="M 39.20799 317.49928
+L 154.92003 317.49928
+L 154.92003 201.78724
+L 39.20799 201.78724
+L 39.20799 317.49928
+z
+" style="fill: none"/>
+   </g>
+   <g id="scatter_performance_zones-patch_12">
+    <path d="M 39.20799 317.49928
+L 39.20799 201.78724
+L 154.92003 201.78724
+z
+" clip-path="url(#scatter_performance_zones-pbc31f31ec7)" style="fill: var(--warning, #b05a00); opacity: 0.13"/>
+   </g>
+   <g id="scatter_performance_zones-patch_13">
+    <path d="M 39.20799 317.49928
+L 154.92003 317.49928
+L 154.92003 201.78724
+z
+" clip-path="url(#scatter_performance_zones-pbc31f31ec7)" style="fill: var(--tip, #33803a); opacity: 0.13"/>
+   </g>
+   <g id="scatter_performance_zones-matplotlib.axis_7">
+    <g id="scatter_performance_zones-xtick_9">
+     <g id="scatter_performance_zones-line2d_104"/>
+     <g id="scatter_performance_zones-text_26">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--slate, #3f4a52)" x="52.0682" y="329.93928" transform="rotate(-0 52.0682 329.93928)">20</text>
+     </g>
+    </g>
+    <g id="scatter_performance_zones-xtick_10">
+     <g id="scatter_performance_zones-line2d_105"/>
+     <g id="scatter_performance_zones-text_27">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--slate, #3f4a52)" x="88.565653" y="329.93928" transform="rotate(-0 88.565653 329.93928)">40</text>
+     </g>
+    </g>
+    <g id="scatter_performance_zones-xtick_11">
+     <g id="scatter_performance_zones-line2d_106"/>
+     <g id="scatter_performance_zones-text_28">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--slate, #3f4a52)" x="125.063105" y="329.93928" transform="rotate(-0 125.063105 329.93928)">60</text>
+     </g>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-matplotlib.axis_8">
+    <g id="scatter_performance_zones-ytick_9">
+     <g id="scatter_performance_zones-line2d_107"/>
+     <g id="scatter_performance_zones-text_29">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: end; fill: var(--slate, #3f4a52)" x="35.70799" y="309.10907" transform="rotate(-0 35.70799 309.10907)">20</text>
+     </g>
+    </g>
+    <g id="scatter_performance_zones-ytick_10">
+     <g id="scatter_performance_zones-line2d_108"/>
+     <g id="scatter_performance_zones-text_30">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: end; fill: var(--slate, #3f4a52)" x="35.70799" y="272.611618" transform="rotate(-0 35.70799 272.611618)">40</text>
+     </g>
+    </g>
+    <g id="scatter_performance_zones-ytick_11">
+     <g id="scatter_performance_zones-line2d_109"/>
+     <g id="scatter_performance_zones-text_31">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: end; fill: var(--slate, #3f4a52)" x="35.70799" y="236.114165" transform="rotate(-0 35.70799 236.114165)">60</text>
+     </g>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_110">
+    <path d="M 39.20799 317.49928
+L 154.92003 201.78724
+" clip-path="url(#scatter_performance_zones-pbc31f31ec7)" style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: var(--slate, #3f4a52)"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_111">
+    <path d="M 52.89464 303.812631
+L 52.89464 308.730086
+" clip-path="url(#scatter_performance_zones-pbc31f31ec7)" style="fill: none; stroke: var(--tip, #33803a); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_112">
+    <path d="M 62.712805 293.994466
+L 62.712805 306.590751
+" clip-path="url(#scatter_performance_zones-pbc31f31ec7)" style="fill: none; stroke: var(--tip, #33803a); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_113">
+    <path d="M 73.782765 282.924506
+L 73.782765 292.838705
+" clip-path="url(#scatter_performance_zones-pbc31f31ec7)" style="fill: none; stroke: var(--tip, #33803a); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_114">
+    <path d="M 59.186222 297.521049
+L 59.186222 301.436263
+" clip-path="url(#scatter_performance_zones-pbc31f31ec7)" style="fill: none; stroke: var(--tip, #33803a); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_115">
+    <path d="M 42.30667 314.4006
+L 42.30667 316.255215
+" clip-path="url(#scatter_performance_zones-pbc31f31ec7)" style="fill: none; stroke: var(--tip, #33803a); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_116">
+    <path d="M 51.844754 304.862517
+L 51.844754 310.098191
+" clip-path="url(#scatter_performance_zones-pbc31f31ec7)" style="fill: none; stroke: var(--tip, #33803a); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_117">
+    <path d="M 96.87451 259.832761
+L 96.87451 259.506725
+" clip-path="url(#scatter_performance_zones-pbc31f31ec7)" style="fill: none; stroke: var(--warning, #b05a00); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_118">
+    <path d="M 68.663063 288.044208
+L 68.663063 294.735255
+" clip-path="url(#scatter_performance_zones-pbc31f31ec7)" style="fill: none; stroke: var(--tip, #33803a); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_119">
+    <path d="M 51.302708 305.404562
+L 51.302708 308.347689
+" clip-path="url(#scatter_performance_zones-pbc31f31ec7)" style="fill: none; stroke: var(--tip, #33803a); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_120">
+    <path d="M 63.370784 293.336486
+L 63.370784 303.666475
+" clip-path="url(#scatter_performance_zones-pbc31f31ec7)" style="fill: none; stroke: var(--tip, #33803a); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_121">
+    <path d="M 74.482768 282.224503
+L 74.482768 291.662726
+" clip-path="url(#scatter_performance_zones-pbc31f31ec7)" style="fill: none; stroke: var(--tip, #33803a); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_122">
+    <path d="M 116.018836 240.688435
+L 116.018836 254.175628
+" clip-path="url(#scatter_performance_zones-pbc31f31ec7)" style="fill: none; stroke: var(--tip, #33803a); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_123">
+    <path d="M 148.28435 208.42292
+L 148.28435 228.339348
+" clip-path="url(#scatter_performance_zones-pbc31f31ec7)" style="fill: none; stroke: var(--tip, #33803a); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_124">
+    <path d="M 76.937672 279.769598
+L 76.937672 281.76598
+" clip-path="url(#scatter_performance_zones-pbc31f31ec7)" style="fill: none; stroke: var(--tip, #33803a); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_125">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="52.89464" y="308.730086" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_126">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="62.712805" y="306.590751" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_127">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="73.782765" y="292.838705" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_128">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="59.186222" y="301.436263" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_129">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="42.30667" y="316.255215" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_130">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="51.844754" y="310.098191" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_131">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="96.87451" y="259.506725" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_132">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="68.663063" y="294.735255" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_133">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="51.302708" y="308.347689" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_134">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="63.370784" y="303.666475" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_135">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="74.482768" y="291.662726" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_136">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="116.018836" y="254.175628" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_137">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="148.28435" y="228.339348" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_138">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="76.937672" y="281.76598" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-text_32">
+    <text style="font-size: 10.5px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--ink, #1b1b1d)" x="97.06401" y="192.78724" transform="rotate(-0 97.06401 192.78724)">max tour length for drivers</text>
+   </g>
+   <g id="scatter_performance_zones-text_33">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: start; fill: var(--warning, #b05a00)" x="57.721917" y="217.669962" transform="rotate(-0 57.721917 217.669962)">worse</text>
+   </g>
+   <g id="scatter_performance_zones-text_34">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: end; fill: var(--tip, #33803a)" x="149.134428" y="309.253678" transform="rotate(-0 149.134428 309.253678)">better</text>
+   </g>
+  </g>
+  <g id="scatter_performance_zones-axes_5">
+   <g id="scatter_performance_zones-patch_14">
+    <path d="M 199.953389 317.49928
+L 315.665429 317.49928
+L 315.665429 201.78724
+L 199.953389 201.78724
+L 199.953389 317.49928
+z
+" style="fill: none"/>
+   </g>
+   <g id="scatter_performance_zones-patch_15">
+    <path d="M 199.953389 317.49928
+L 199.953389 201.78724
+L 315.665429 201.78724
+z
+" clip-path="url(#scatter_performance_zones-pb8430e2dd1)" style="fill: var(--tip, #33803a); opacity: 0.13"/>
+   </g>
+   <g id="scatter_performance_zones-patch_16">
+    <path d="M 199.953389 317.49928
+L 315.665429 317.49928
+L 315.665429 201.78724
+z
+" clip-path="url(#scatter_performance_zones-pb8430e2dd1)" style="fill: var(--warning, #b05a00); opacity: 0.13"/>
+   </g>
+   <g id="scatter_performance_zones-matplotlib.axis_9">
+    <g id="scatter_performance_zones-xtick_12">
+     <g id="scatter_performance_zones-line2d_139"/>
+     <g id="scatter_performance_zones-text_35">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--slate, #3f4a52)" x="221.149223" y="329.93928" transform="rotate(-0 221.149223 329.93928)">500</text>
+     </g>
+    </g>
+    <g id="scatter_performance_zones-xtick_13">
+     <g id="scatter_performance_zones-line2d_140"/>
+     <g id="scatter_performance_zones-text_36">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--slate, #3f4a52)" x="268.218637" y="329.93928" transform="rotate(-0 268.218637 329.93928)">1k</text>
+     </g>
+    </g>
+    <g id="scatter_performance_zones-xtick_14">
+     <g id="scatter_performance_zones-line2d_141"/>
+     <g id="scatter_performance_zones-text_37">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--slate, #3f4a52)" x="315.288052" y="329.93928" transform="rotate(-0 315.288052 329.93928)">1.5k</text>
+     </g>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-matplotlib.axis_10">
+    <g id="scatter_performance_zones-ytick_12">
+     <g id="scatter_performance_zones-line2d_142"/>
+     <g id="scatter_performance_zones-text_38">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: end; fill: var(--slate, #3f4a52)" x="196.453389" y="300.773446" transform="rotate(-0 196.453389 300.773446)">500</text>
+     </g>
+    </g>
+    <g id="scatter_performance_zones-ytick_13">
+     <g id="scatter_performance_zones-line2d_143"/>
+     <g id="scatter_performance_zones-text_39">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: end; fill: var(--slate, #3f4a52)" x="196.453389" y="253.704031" transform="rotate(-0 196.453389 253.704031)">1k</text>
+     </g>
+    </g>
+    <g id="scatter_performance_zones-ytick_14">
+     <g id="scatter_performance_zones-line2d_144"/>
+     <g id="scatter_performance_zones-text_40">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: end; fill: var(--slate, #3f4a52)" x="196.453389" y="206.634617" transform="rotate(-0 196.453389 206.634617)">1.5k</text>
+     </g>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_145">
+    <path d="M 199.953389 317.49928
+L 315.665429 201.78724
+" clip-path="url(#scatter_performance_zones-pb8430e2dd1)" style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: var(--slate, #3f4a52)"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_146">
+    <path d="M 208.967697 308.484972
+L 208.967697 304.881268
+" clip-path="url(#scatter_performance_zones-pb8430e2dd1)" style="fill: none; stroke: var(--tip, #33803a); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_147">
+    <path d="M 219.609656 297.843013
+L 219.609656 297.708532
+" clip-path="url(#scatter_performance_zones-pb8430e2dd1)" style="fill: none; stroke: var(--tip, #33803a); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_148">
+    <path d="M 232.644741 284.807928
+L 232.644741 287.170387
+" clip-path="url(#scatter_performance_zones-pb8430e2dd1)" style="fill: none; stroke: var(--warning, #b05a00); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_149">
+    <path d="M 222.012394 295.440274
+L 222.012394 296.956984
+" clip-path="url(#scatter_performance_zones-pb8430e2dd1)" style="fill: none; stroke: var(--warning, #b05a00); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_150">
+    <path d="M 201.315156 316.137513
+L 201.315156 314.038911
+" clip-path="url(#scatter_performance_zones-pb8430e2dd1)" style="fill: none; stroke: var(--tip, #33803a); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_151">
+    <path d="M 211.562308 305.89036
+L 211.562308 308.105238
+" clip-path="url(#scatter_performance_zones-pb8430e2dd1)" style="fill: none; stroke: var(--warning, #b05a00); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_152">
+    <path d="M 260.538206 256.914463
+L 260.538206 257.457142
+" clip-path="url(#scatter_performance_zones-pb8430e2dd1)" style="fill: none; stroke: var(--warning, #b05a00); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_153">
+    <path d="M 230.347017 287.105652
+L 230.347017 291.042687
+" clip-path="url(#scatter_performance_zones-pb8430e2dd1)" style="fill: none; stroke: var(--warning, #b05a00); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_154">
+    <path d="M 211.662658 305.790011
+L 211.662658 305.281728
+" clip-path="url(#scatter_performance_zones-pb8430e2dd1)" style="fill: none; stroke: var(--tip, #33803a); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_155">
+    <path d="M 225.297042 292.155626
+L 225.297042 294.875993
+" clip-path="url(#scatter_performance_zones-pb8430e2dd1)" style="fill: none; stroke: var(--warning, #b05a00); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_156">
+    <path d="M 228.728233 288.724436
+L 228.728233 288.878623
+" clip-path="url(#scatter_performance_zones-pb8430e2dd1)" style="fill: none; stroke: var(--warning, #b05a00); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_157">
+    <path d="M 271.307918 246.144751
+L 271.307918 241.376691
+" clip-path="url(#scatter_performance_zones-pb8430e2dd1)" style="fill: none; stroke: var(--tip, #33803a); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_158">
+    <path d="M 302.379763 215.072906
+L 302.379763 208.529412
+" clip-path="url(#scatter_performance_zones-pb8430e2dd1)" style="fill: none; stroke: var(--tip, #33803a); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_159">
+    <path d="M 237.637641 279.815027
+L 237.637641 272.580087
+" clip-path="url(#scatter_performance_zones-pb8430e2dd1)" style="fill: none; stroke: var(--tip, #33803a); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_160">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="208.967697" y="304.881268" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_161">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="219.609656" y="297.708532" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_162">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="232.644741" y="287.170387" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_163">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="222.012394" y="296.956984" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_164">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="201.315156" y="314.038911" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_165">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="211.562308" y="308.105238" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_166">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="260.538206" y="257.457142" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_167">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="230.347017" y="291.042687" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_168">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="211.662658" y="305.281728" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_169">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="225.297042" y="294.875993" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_170">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="228.728233" y="288.878623" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_171">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="271.307918" y="241.376691" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_172">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="302.379763" y="208.529412" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_173">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="237.637641" y="272.580087" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-text_41">
+    <text style="font-size: 10.5px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--ink, #1b1b1d)" x="257.809409" y="192.78724" transform="rotate(-0 257.809409 192.78724)">revenue</text>
+   </g>
+   <g id="scatter_performance_zones-text_42">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: start; fill: var(--tip, #33803a)" x="218.467315" y="217.669962" transform="rotate(-0 218.467315 217.669962)">better</text>
+   </g>
+   <g id="scatter_performance_zones-text_43">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: end; fill: var(--warning, #b05a00)" x="309.879827" y="309.253678" transform="rotate(-0 309.879827 309.253678)">worse</text>
+   </g>
+  </g>
+  <g id="scatter_performance_zones-axes_6">
+   <g id="scatter_performance_zones-patch_17">
+    <path d="M 359.28045 317.49928
+L 474.99249 317.49928
+L 474.99249 201.78724
+L 359.28045 201.78724
+L 359.28045 317.49928
+z
+" style="fill: none"/>
+   </g>
+   <g id="scatter_performance_zones-patch_18">
+    <path d="M 359.28045 317.49928
+L 359.28045 201.78724
+L 474.99249 201.78724
+z
+" clip-path="url(#scatter_performance_zones-p16cc7b97d1)" style="fill: var(--tip, #33803a); opacity: 0.13"/>
+   </g>
+   <g id="scatter_performance_zones-patch_19">
+    <path d="M 359.28045 317.49928
+L 474.99249 317.49928
+L 474.99249 201.78724
+z
+" clip-path="url(#scatter_performance_zones-p16cc7b97d1)" style="fill: var(--warning, #b05a00); opacity: 0.13"/>
+   </g>
+   <g id="scatter_performance_zones-matplotlib.axis_11">
+    <g id="scatter_performance_zones-xtick_15">
+     <g id="scatter_performance_zones-line2d_174"/>
+     <g id="scatter_performance_zones-text_44">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--slate, #3f4a52)" x="379.231313" y="329.93928" transform="rotate(-0 379.231313 329.93928)">100</text>
+     </g>
+    </g>
+    <g id="scatter_performance_zones-xtick_16">
+     <g id="scatter_performance_zones-line2d_175"/>
+     <g id="scatter_performance_zones-text_45">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--slate, #3f4a52)" x="424.977432" y="329.93928" transform="rotate(-0 424.977432 329.93928)">200</text>
+     </g>
+    </g>
+    <g id="scatter_performance_zones-xtick_17">
+     <g id="scatter_performance_zones-line2d_176"/>
+     <g id="scatter_performance_zones-text_46">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--slate, #3f4a52)" x="470.72355" y="329.93928" transform="rotate(-0 470.72355 329.93928)">300</text>
+     </g>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-matplotlib.axis_12">
+    <g id="scatter_performance_zones-ytick_15">
+     <g id="scatter_performance_zones-line2d_177"/>
+     <g id="scatter_performance_zones-text_47">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: end; fill: var(--slate, #3f4a52)" x="355.78045" y="302.018416" transform="rotate(-0 355.78045 302.018416)">100</text>
+     </g>
+    </g>
+    <g id="scatter_performance_zones-ytick_16">
+     <g id="scatter_performance_zones-line2d_178"/>
+     <g id="scatter_performance_zones-text_48">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: end; fill: var(--slate, #3f4a52)" x="355.78045" y="256.272298" transform="rotate(-0 355.78045 256.272298)">200</text>
+     </g>
+    </g>
+    <g id="scatter_performance_zones-ytick_17">
+     <g id="scatter_performance_zones-line2d_179"/>
+     <g id="scatter_performance_zones-text_49">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: end; fill: var(--slate, #3f4a52)" x="355.78045" y="210.526179" transform="rotate(-0 355.78045 210.526179)">300</text>
+     </g>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_180">
+    <path d="M 359.28045 317.49928
+L 474.99249 201.78724
+" clip-path="url(#scatter_performance_zones-p16cc7b97d1)" style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: var(--slate, #3f4a52)"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_181">
+    <path d="M 369.069774 307.709955
+L 369.069774 304.665859
+" clip-path="url(#scatter_performance_zones-p16cc7b97d1)" style="fill: none; stroke: var(--tip, #33803a); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_182">
+    <path d="M 380.797401 295.982329
+L 380.797401 298.01403
+" clip-path="url(#scatter_performance_zones-p16cc7b97d1)" style="fill: none; stroke: var(--warning, #b05a00); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_183">
+    <path d="M 389.100969 287.678761
+L 389.100969 291.324097
+" clip-path="url(#scatter_performance_zones-p16cc7b97d1)" style="fill: none; stroke: var(--warning, #b05a00); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_184">
+    <path d="M 377.773551 299.006178
+L 377.773551 300.991133
+" clip-path="url(#scatter_performance_zones-p16cc7b97d1)" style="fill: none; stroke: var(--warning, #b05a00); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_185">
+    <path d="M 361.871372 314.908357
+L 361.871372 316.141635
+" clip-path="url(#scatter_performance_zones-p16cc7b97d1)" style="fill: none; stroke: var(--warning, #b05a00); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_186">
+    <path d="M 371.140604 305.639125
+L 371.140604 307.461442
+" clip-path="url(#scatter_performance_zones-p16cc7b97d1)" style="fill: none; stroke: var(--warning, #b05a00); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_187">
+    <path d="M 416.23921 260.54052
+L 416.23921 255.358853
+" clip-path="url(#scatter_performance_zones-p16cc7b97d1)" style="fill: none; stroke: var(--tip, #33803a); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_188">
+    <path d="M 395.679825 281.099905
+L 395.679825 287.161733
+" clip-path="url(#scatter_performance_zones-p16cc7b97d1)" style="fill: none; stroke: var(--warning, #b05a00); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_189">
+    <path d="M 370.162847 306.616883
+L 370.162847 303.150409
+" clip-path="url(#scatter_performance_zones-p16cc7b97d1)" style="fill: none; stroke: var(--tip, #33803a); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_190">
+    <path d="M 379.027282 297.752448
+L 379.027282 298.720364
+" clip-path="url(#scatter_performance_zones-p16cc7b97d1)" style="fill: none; stroke: var(--warning, #b05a00); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_191">
+    <path d="M 387.079872 289.699858
+L 387.079872 289.291025
+" clip-path="url(#scatter_performance_zones-p16cc7b97d1)" style="fill: none; stroke: var(--tip, #33803a); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_192">
+    <path d="M 445.423838 231.355892
+L 445.423838 246.335257
+" clip-path="url(#scatter_performance_zones-p16cc7b97d1)" style="fill: none; stroke: var(--warning, #b05a00); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_193">
+    <path d="M 468.254047 208.525683
+L 468.254047 214.29586
+" clip-path="url(#scatter_performance_zones-p16cc7b97d1)" style="fill: none; stroke: var(--warning, #b05a00); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_194">
+    <path d="M 400.159079 276.62065
+L 400.159079 274.126132
+" clip-path="url(#scatter_performance_zones-p16cc7b97d1)" style="fill: none; stroke: var(--tip, #33803a); stroke-linecap: square"/>
+   </g>
+   <g id="scatter_performance_zones-line2d_195">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="369.069774" y="304.665859" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_196">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="380.797401" y="298.01403" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_197">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="389.100969" y="291.324097" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_198">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="377.773551" y="300.991133" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_199">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="361.871372" y="316.141635" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_200">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="371.140604" y="307.461442" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_201">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="416.23921" y="255.358853" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_202">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="395.679825" y="287.161733" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_203">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="370.162847" y="303.150409" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_204">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="379.027282" y="298.720364" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_205">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="387.079872" y="289.291025" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_206">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="445.423838" y="246.335257" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_207">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="468.254047" y="214.29586" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-line2d_208">
+    <g>
+     <use xlink:href="#scatter_performance_zones-mc842e565a9" x="400.159079" y="274.126132" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-text_50">
+    <text style="font-size: 10.5px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--ink, #1b1b1d)" x="417.13647" y="192.78724" transform="rotate(-0 417.13647 192.78724)">satisfaction score</text>
+   </g>
+   <g id="scatter_performance_zones-text_51">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: start; fill: var(--tip, #33803a)" x="377.794376" y="217.669962" transform="rotate(-0 377.794376 217.669962)">better</text>
+   </g>
+   <g id="scatter_performance_zones-text_52">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: end; fill: var(--warning, #b05a00)" x="469.206888" y="309.253678" transform="rotate(-0 469.206888 309.253678)">worse</text>
+   </g>
+  </g>
+  <g id="scatter_performance_zones-text_53">
+   <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--slate, #3f4a52)" x="248.4" y="347.33976" transform="rotate(-0 248.4 347.33976)">baseline</text>
+  </g>
+  <g id="scatter_performance_zones-text_54">
+   <text style="font-size: 10px; font-family: 'Libertinus Sans'; fill: var(--slate, #3f4a52)" transform="translate(11.94024 196.594531) rotate(-90)">prototype</text>
+  </g>
+  <g id="scatter_performance_zones-legend_1">
+   <g id="scatter_performance_zones-line2d_209">
+    <defs>
+     <path id="scatter_performance_zones-me0c4b1aa4c" d="M 0 2.25
+C 0.596707 2.25 1.169055 2.012926 1.59099 1.59099
+C 2.012926 1.169055 2.25 0.596707 2.25 0
+C 2.25 -0.596707 2.012926 -1.169055 1.59099 -1.59099
+C 1.169055 -2.012926 0.596707 -2.25 0 -2.25
+C -0.596707 -2.25 -1.169055 -2.012926 -1.59099 -1.59099
+C -2.012926 -1.169055 -2.25 -0.596707 -2.25 0
+C -2.25 0.596707 -2.012926 1.169055 -1.59099 1.59099
+C -1.169055 2.012926 -0.596707 2.25 0 2.25
+z
+" style="stroke: var(--link, #24597a)"/>
+    </defs>
+    <g>
+     <use xlink:href="#scatter_performance_zones-me0c4b1aa4c" x="182.01875" y="14.44" style="fill: var(--link, #24597a); stroke: var(--link, #24597a)"/>
+    </g>
+   </g>
+   <g id="scatter_performance_zones-text_55">
+    <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: start; fill: var(--ink, #1b1b1d)" x="200.01875" y="17.94" transform="rotate(-0 200.01875 17.94)">instance</text>
+   </g>
+   <g id="scatter_performance_zones-line2d_210">
+    <path d="M 254.389062 14.44
+L 264.389062 14.44
+L 274.389062 14.44
+" style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: var(--slate, #3f4a52)"/>
+   </g>
+   <g id="scatter_performance_zones-text_56">
+    <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: start; fill: var(--ink, #1b1b1d)" x="282.389062" y="17.94" transform="rotate(-0 282.389062 17.94)">no change</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="scatter_performance_zones-p8ae1e02a71">
+   <rect x="39.20799" y="46.78772" width="115.71204" height="115.71204"/>
+  </clipPath>
+  <clipPath id="scatter_performance_zones-p6b97f5e440">
+   <rect x="199.953389" y="46.78772" width="115.71204" height="115.71204"/>
+  </clipPath>
+  <clipPath id="scatter_performance_zones-p226e879d34">
+   <rect x="359.28045" y="46.78772" width="115.71204" height="115.71204"/>
+  </clipPath>
+  <clipPath id="scatter_performance_zones-pbc31f31ec7">
+   <rect x="39.20799" y="201.78724" width="115.71204" height="115.71204"/>
+  </clipPath>
+  <clipPath id="scatter_performance_zones-pb8430e2dd1">
+   <rect x="199.953389" y="201.78724" width="115.71204" height="115.71204"/>
+  </clipPath>
+  <clipPath id="scatter_performance_zones-p16cc7b97d1">
+   <rect x="359.28045" y="201.78724" width="115.71204" height="115.71204"/>
+  </clipPath>
+ </defs>
+</svg>

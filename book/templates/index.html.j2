@@ -1,0 +1,42 @@
+{% extends "base.html.j2" %}
+{% block kind %}home{% endblock %}
+{% block body %}
+<main id="main">
+  <section class="hero">
+    <div>
+      <h1>{{ config.title | replace("CP-SAT", "CP‑SAT") }}</h1>
+      <p class="subtitle">{{ config.subtitle }}</p>
+      <p class="byline">By {{ config.author }}, with contributions from Leon Lan, Michael Perk, and
+        <a href="{{ config.repository }}/graphs/contributors">others</a></p>
+      <p class="actions">
+        <a class="primary" href="{{ first.page }}">Start reading</a>
+        <button data-open-search>Search</button>
+        {% if has_pdf %}<a href="cpsat_primer.pdf">PDF</a>{% endif %}
+        <a href="{{ config.repository }}">GitHub</a>
+        <button data-toggle-theme>Dark mode</button>
+      </p>
+    </div>
+    <img src="static/covers/book.webp" alt="Book cover: a platypus taking off with a jetpack">
+  </section>
+  <div class="contents">
+    {% for part, chapters in config.parts() %}
+    <section>
+      {% if part %}<h2>{{ part }}</h2>{% endif %}
+      <ul>
+        {% for chapter in chapters %}
+        <li{% if chapter.id not in covers %} class="plain"{% endif %}>
+          <div>
+            <h3><a href="{{ chapter.page if chapter.in_build else live_link(chapter) }}">{{ chapter.title }}</a></h3>
+            <p>{{ chapter.summary }}</p>
+            {% if not chapter.in_build %}<p class="elsewhere-note">Opens the live book</p>{% endif %}
+          </div>
+          {% if chapter.id in covers %}<img src="{{ covers[chapter.id] }}" alt="" loading="lazy">{% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endfor %}
+  </div>
+  {% include "footer.html.j2" %}
+</main>
+{% endblock %}

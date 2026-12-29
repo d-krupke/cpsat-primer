@@ -1,0 +1,563 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 432 180" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <g id="packing_plot_solved-figure_1">
+  <g id="packing_plot_solved-patch_1">
+   <path d="M 0 180
+L 432 180
+L 432 0
+L 0 0
+L 0 180
+z
+" style="fill: none"/>
+  </g>
+  <g id="packing_plot_solved-axes_1">
+   <g id="packing_plot_solved-patch_2">
+    <path d="M 45.15024 146.69976
+L 428.99976 146.69976
+L 428.99976 27.40024
+L 45.15024 27.40024
+L 45.15024 146.69976
+z
+" style="fill: none"/>
+   </g>
+   <g id="packing_plot_solved-matplotlib.axis_1">
+    <g id="packing_plot_solved-xtick_1">
+     <g id="packing_plot_solved-line2d_1"/>
+     <g id="packing_plot_solved-text_1">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--slate, #3f4a52)" x="75.853902" y="159.13976" transform="rotate(-0 75.853902 159.13976)">16</text>
+     </g>
+    </g>
+    <g id="packing_plot_solved-xtick_2">
+     <g id="packing_plot_solved-line2d_2"/>
+     <g id="packing_plot_solved-text_2">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--slate, #3f4a52)" x="111.680813" y="159.13976" transform="rotate(-0 111.680813 159.13976)">17</text>
+     </g>
+    </g>
+    <g id="packing_plot_solved-xtick_3">
+     <g id="packing_plot_solved-line2d_3"/>
+     <g id="packing_plot_solved-text_3">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--slate, #3f4a52)" x="147.507724" y="159.13976" transform="rotate(-0 147.507724 159.13976)">25</text>
+     </g>
+    </g>
+    <g id="packing_plot_solved-xtick_4">
+     <g id="packing_plot_solved-line2d_4"/>
+     <g id="packing_plot_solved-text_4">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--slate, #3f4a52)" x="183.334634" y="159.13976" transform="rotate(-0 183.334634 159.13976)">28</text>
+     </g>
+    </g>
+    <g id="packing_plot_solved-xtick_5">
+     <g id="packing_plot_solved-line2d_5"/>
+     <g id="packing_plot_solved-text_5">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--slate, #3f4a52)" x="219.161545" y="159.13976" transform="rotate(-0 219.161545 159.13976)">29</text>
+     </g>
+    </g>
+    <g id="packing_plot_solved-xtick_6">
+     <g id="packing_plot_solved-line2d_6"/>
+     <g id="packing_plot_solved-text_6">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--slate, #3f4a52)" x="254.988455" y="159.13976" transform="rotate(-0 254.988455 159.13976)">49</text>
+     </g>
+    </g>
+    <g id="packing_plot_solved-xtick_7">
+     <g id="packing_plot_solved-line2d_7"/>
+     <g id="packing_plot_solved-text_7">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--slate, #3f4a52)" x="290.815366" y="159.13976" transform="rotate(-0 290.815366 159.13976)">73</text>
+     </g>
+    </g>
+    <g id="packing_plot_solved-xtick_8">
+     <g id="packing_plot_solved-line2d_8"/>
+     <g id="packing_plot_solved-text_8">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--slate, #3f4a52)" x="326.642276" y="159.13976" transform="rotate(-0 326.642276 159.13976)">97</text>
+     </g>
+    </g>
+    <g id="packing_plot_solved-xtick_9">
+     <g id="packing_plot_solved-line2d_9"/>
+     <g id="packing_plot_solved-text_9">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--slate, #3f4a52)" x="362.469187" y="159.13976" transform="rotate(-0 362.469187 159.13976)">196</text>
+     </g>
+    </g>
+    <g id="packing_plot_solved-xtick_10">
+     <g id="packing_plot_solved-line2d_10"/>
+     <g id="packing_plot_solved-text_10">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--slate, #3f4a52)" x="398.296098" y="159.13976" transform="rotate(-0 398.296098 159.13976)">197</text>
+     </g>
+    </g>
+    <g id="packing_plot_solved-text_11">
+     <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--slate, #3f4a52)" x="237.075" y="174.53976" transform="rotate(-0 237.075 174.53976)">number of rectangles in the instance</text>
+    </g>
+   </g>
+   <g id="packing_plot_solved-matplotlib.axis_2">
+    <g id="packing_plot_solved-ytick_1">
+     <g id="packing_plot_solved-line2d_11">
+      <path d="M 45.15024 146.69976
+L 428.99976 146.69976
+" clip-path="url(#packing_plot_solved-p1a4c1f5219)" style="fill: none; stroke: var(--line, #ccd7de); stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="packing_plot_solved-line2d_12"/>
+     <g id="packing_plot_solved-text_12">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: end; fill: var(--slate, #3f4a52)" x="41.65024" y="151.16976" transform="rotate(-0 41.65024 151.16976)">0 %</text>
+     </g>
+    </g>
+    <g id="packing_plot_solved-ytick_2">
+     <g id="packing_plot_solved-line2d_13">
+      <path d="M 45.15024 118.021991
+L 428.99976 118.021991
+" clip-path="url(#packing_plot_solved-p1a4c1f5219)" style="fill: none; stroke: var(--line, #ccd7de); stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="packing_plot_solved-line2d_14"/>
+     <g id="packing_plot_solved-text_13">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: end; fill: var(--slate, #3f4a52)" x="41.65024" y="122.491991" transform="rotate(-0 41.65024 122.491991)">25 %</text>
+     </g>
+    </g>
+    <g id="packing_plot_solved-ytick_3">
+     <g id="packing_plot_solved-line2d_15">
+      <path d="M 45.15024 89.344222
+L 428.99976 89.344222
+" clip-path="url(#packing_plot_solved-p1a4c1f5219)" style="fill: none; stroke: var(--line, #ccd7de); stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="packing_plot_solved-line2d_16"/>
+     <g id="packing_plot_solved-text_14">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: end; fill: var(--slate, #3f4a52)" x="41.65024" y="93.814222" transform="rotate(-0 41.65024 93.814222)">50 %</text>
+     </g>
+    </g>
+    <g id="packing_plot_solved-ytick_4">
+     <g id="packing_plot_solved-line2d_17">
+      <path d="M 45.15024 60.666452
+L 428.99976 60.666452
+" clip-path="url(#packing_plot_solved-p1a4c1f5219)" style="fill: none; stroke: var(--line, #ccd7de); stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="packing_plot_solved-line2d_18"/>
+     <g id="packing_plot_solved-text_15">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: end; fill: var(--slate, #3f4a52)" x="41.65024" y="65.136452" transform="rotate(-0 41.65024 65.136452)">75 %</text>
+     </g>
+    </g>
+    <g id="packing_plot_solved-ytick_5">
+     <g id="packing_plot_solved-line2d_19">
+      <path d="M 45.15024 31.988683
+L 428.99976 31.988683
+" clip-path="url(#packing_plot_solved-p1a4c1f5219)" style="fill: none; stroke: var(--line, #ccd7de); stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="packing_plot_solved-line2d_20"/>
+     <g id="packing_plot_solved-text_16">
+      <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: end; fill: var(--slate, #3f4a52)" x="41.65024" y="36.458683" transform="rotate(-0 41.65024 36.458683)">100 %</text>
+     </g>
+    </g>
+    <g id="packing_plot_solved-text_17">
+     <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--slate, #3f4a52)" x="11.94024" y="87.05" transform="rotate(-90 11.94024 87.05)">instances solved</text>
+    </g>
+   </g>
+   <g id="packing_plot_solved-patch_3">
+    <path d="M 62.597945 146.69976
+L 74.779095 146.69976
+L 74.779095 31.988683
+L 62.597945 31.988683
+z
+" clip-path="url(#packing_plot_solved-p1a4c1f5219)" style="fill: var(--paper, #fdfdfd)"/>
+   </g>
+   <g id="packing_plot_solved-patch_4">
+    <path d="M 98.424856 146.69976
+L 110.606006 146.69976
+L 110.606006 31.988683
+L 98.424856 31.988683
+z
+" clip-path="url(#packing_plot_solved-p1a4c1f5219)" style="fill: var(--paper, #fdfdfd)"/>
+   </g>
+   <g id="packing_plot_solved-patch_5">
+    <path d="M 134.251767 146.69976
+L 146.432916 146.69976
+L 146.432916 53.49701
+L 134.251767 53.49701
+z
+" clip-path="url(#packing_plot_solved-p1a4c1f5219)" style="fill: var(--paper, #fdfdfd)"/>
+   </g>
+   <g id="packing_plot_solved-patch_6">
+    <path d="M 170.078677 146.69976
+L 182.259827 146.69976
+L 182.259827 31.988683
+L 170.078677 31.988683
+z
+" clip-path="url(#packing_plot_solved-p1a4c1f5219)" style="fill: var(--paper, #fdfdfd)"/>
+   </g>
+   <g id="packing_plot_solved-patch_7">
+    <path d="M 205.905588 146.69976
+L 218.086737 146.69976
+L 218.086737 70.225709
+L 205.905588 70.225709
+z
+" clip-path="url(#packing_plot_solved-p1a4c1f5219)" style="fill: var(--paper, #fdfdfd)"/>
+   </g>
+   <g id="packing_plot_solved-patch_8">
+    <path d="M 241.732498 146.69976
+L 253.913648 146.69976
+L 253.913648 89.344222
+L 241.732498 89.344222
+z
+" clip-path="url(#packing_plot_solved-p1a4c1f5219)" style="fill: var(--paper, #fdfdfd)"/>
+   </g>
+   <g id="packing_plot_solved-patch_9">
+    <path d="M 277.559409 146.69976
+L 289.740559 146.69976
+L 289.740559 89.344222
+L 277.559409 89.344222
+z
+" clip-path="url(#packing_plot_solved-p1a4c1f5219)" style="fill: var(--paper, #fdfdfd)"/>
+   </g>
+   <g id="packing_plot_solved-patch_10">
+    <path d="M 313.38632 146.69976
+L 325.567469 146.69976
+L 325.567469 89.344222
+L 313.38632 89.344222
+z
+" clip-path="url(#packing_plot_solved-p1a4c1f5219)" style="fill: var(--paper, #fdfdfd)"/>
+   </g>
+   <g id="packing_plot_solved-patch_11">
+    <path d="M 349.21323 146.69976
+L 361.39438 146.69976
+L 361.39438 89.344222
+L 349.21323 89.344222
+z
+" clip-path="url(#packing_plot_solved-p1a4c1f5219)" style="fill: var(--paper, #fdfdfd)"/>
+   </g>
+   <g id="packing_plot_solved-patch_12">
+    <path d="M 385.040141 146.69976
+L 397.22129 146.69976
+L 397.22129 89.344222
+L 385.040141 89.344222
+z
+" clip-path="url(#packing_plot_solved-p1a4c1f5219)" style="fill: var(--paper, #fdfdfd)"/>
+   </g>
+   <g id="packing_plot_solved-patch_13">
+    <path d="M 62.597945 146.69976
+L 74.779095 146.69976
+L 74.779095 31.988683
+L 62.597945 31.988683
+z
+" clip-path="url(#packing_plot_solved-p1a4c1f5219)" style="fill: var(--link, #24597a); fill-opacity: 0.4; stroke: var(--link, #24597a); stroke-linejoin: miter"/>
+   </g>
+   <g id="packing_plot_solved-patch_14">
+    <path d="M 98.424856 146.69976
+L 110.606006 146.69976
+L 110.606006 31.988683
+L 98.424856 31.988683
+z
+" clip-path="url(#packing_plot_solved-p1a4c1f5219)" style="fill: var(--link, #24597a); fill-opacity: 0.4; stroke: var(--link, #24597a); stroke-linejoin: miter"/>
+   </g>
+   <g id="packing_plot_solved-patch_15">
+    <path d="M 134.251767 146.69976
+L 146.432916 146.69976
+L 146.432916 53.49701
+L 134.251767 53.49701
+z
+" clip-path="url(#packing_plot_solved-p1a4c1f5219)" style="fill: var(--link, #24597a); fill-opacity: 0.4; stroke: var(--link, #24597a); stroke-linejoin: miter"/>
+   </g>
+   <g id="packing_plot_solved-patch_16">
+    <path d="M 170.078677 146.69976
+L 182.259827 146.69976
+L 182.259827 31.988683
+L 170.078677 31.988683
+z
+" clip-path="url(#packing_plot_solved-p1a4c1f5219)" style="fill: var(--link, #24597a); fill-opacity: 0.4; stroke: var(--link, #24597a); stroke-linejoin: miter"/>
+   </g>
+   <g id="packing_plot_solved-patch_17">
+    <path d="M 205.905588 146.69976
+L 218.086737 146.69976
+L 218.086737 70.225709
+L 205.905588 70.225709
+z
+" clip-path="url(#packing_plot_solved-p1a4c1f5219)" style="fill: var(--link, #24597a); fill-opacity: 0.4; stroke: var(--link, #24597a); stroke-linejoin: miter"/>
+   </g>
+   <g id="packing_plot_solved-patch_18">
+    <path d="M 241.732498 146.69976
+L 253.913648 146.69976
+L 253.913648 89.344222
+L 241.732498 89.344222
+z
+" clip-path="url(#packing_plot_solved-p1a4c1f5219)" style="fill: var(--link, #24597a); fill-opacity: 0.4; stroke: var(--link, #24597a); stroke-linejoin: miter"/>
+   </g>
+   <g id="packing_plot_solved-patch_19">
+    <path d="M 277.559409 146.69976
+L 289.740559 146.69976
+L 289.740559 89.344222
+L 277.559409 89.344222
+z
+" clip-path="url(#packing_plot_solved-p1a4c1f5219)" style="fill: var(--link, #24597a); fill-opacity: 0.4; stroke: var(--link, #24597a); stroke-linejoin: miter"/>
+   </g>
+   <g id="packing_plot_solved-patch_20">
+    <path d="M 313.38632 146.69976
+L 325.567469 146.69976
+L 325.567469 89.344222
+L 313.38632 89.344222
+z
+" clip-path="url(#packing_plot_solved-p1a4c1f5219)" style="fill: var(--link, #24597a); fill-opacity: 0.4; stroke: var(--link, #24597a); stroke-linejoin: miter"/>
+   </g>
+   <g id="packing_plot_solved-patch_21">
+    <path d="M 349.21323 146.69976
+L 361.39438 146.69976
+L 361.39438 89.344222
+L 349.21323 89.344222
+z
+" clip-path="url(#packing_plot_solved-p1a4c1f5219)" style="fill: var(--link, #24597a); fill-opacity: 0.4; stroke: var(--link, #24597a); stroke-linejoin: miter"/>
+   </g>
+   <g id="packing_plot_solved-patch_22">
+    <path d="M 385.040141 146.69976
+L 397.22129 146.69976
+L 397.22129 89.344222
+L 385.040141 89.344222
+z
+" clip-path="url(#packing_plot_solved-p1a4c1f5219)" style="fill: var(--link, #24597a); fill-opacity: 0.4; stroke: var(--link, #24597a); stroke-linejoin: miter"/>
+   </g>
+   <g id="packing_plot_solved-patch_23">
+    <path d="M 76.92871 146.69976
+L 89.109859 146.69976
+L 89.109859 31.988683
+L 76.92871 31.988683
+z
+" clip-path="url(#packing_plot_solved-p1a4c1f5219)" style="fill: var(--paper, #fdfdfd)"/>
+   </g>
+   <g id="packing_plot_solved-patch_24">
+    <path d="M 112.75562 146.69976
+L 124.93677 146.69976
+L 124.93677 31.988683
+L 112.75562 31.988683
+z
+" clip-path="url(#packing_plot_solved-p1a4c1f5219)" style="fill: var(--paper, #fdfdfd)"/>
+   </g>
+   <g id="packing_plot_solved-patch_25">
+    <path d="M 148.582531 146.69976
+L 160.76368 146.69976
+L 160.76368 60.666452
+L 148.582531 60.666452
+z
+" clip-path="url(#packing_plot_solved-p1a4c1f5219)" style="fill: var(--paper, #fdfdfd)"/>
+   </g>
+   <g id="packing_plot_solved-patch_26">
+    <path d="M 184.409441 146.69976
+L 196.590591 146.69976
+L 196.590591 60.666452
+L 184.409441 60.666452
+z
+" clip-path="url(#packing_plot_solved-p1a4c1f5219)" style="fill: var(--paper, #fdfdfd)"/>
+   </g>
+   <g id="packing_plot_solved-patch_27">
+    <path d="M 220.236352 146.69976
+L 232.417502 146.69976
+L 232.417502 79.784965
+L 220.236352 79.784965
+z
+" clip-path="url(#packing_plot_solved-p1a4c1f5219)" style="fill: var(--paper, #fdfdfd)"/>
+   </g>
+   <g id="packing_plot_solved-patch_28">
+    <path d="M 256.063263 146.69976
+L 268.244412 146.69976
+L 268.244412 96.513664
+L 256.063263 96.513664
+z
+" clip-path="url(#packing_plot_solved-p1a4c1f5219)" style="fill: var(--paper, #fdfdfd)"/>
+   </g>
+   <g id="packing_plot_solved-patch_29">
+    <path d="M 291.890173 146.69976
+L 304.071323 146.69976
+L 304.071323 89.344222
+L 291.890173 89.344222
+z
+" clip-path="url(#packing_plot_solved-p1a4c1f5219)" style="fill: var(--paper, #fdfdfd)"/>
+   </g>
+   <g id="packing_plot_solved-patch_30">
+    <path d="M 327.717084 146.69976
+L 339.898233 146.69976
+L 339.898233 110.852548
+L 327.717084 110.852548
+z
+" clip-path="url(#packing_plot_solved-p1a4c1f5219)" style="fill: var(--paper, #fdfdfd)"/>
+   </g>
+   <g id="packing_plot_solved-patch_31">
+    <path d="M 363.543994 146.69976
+L 375.725144 146.69976
+L 375.725144 146.69976
+L 363.543994 146.69976
+z
+" clip-path="url(#packing_plot_solved-p1a4c1f5219)" style="fill: var(--paper, #fdfdfd)"/>
+   </g>
+   <g id="packing_plot_solved-patch_32">
+    <path d="M 399.370905 146.69976
+L 411.552055 146.69976
+L 411.552055 146.69976
+L 399.370905 146.69976
+z
+" clip-path="url(#packing_plot_solved-p1a4c1f5219)" style="fill: var(--paper, #fdfdfd)"/>
+   </g>
+   <g id="packing_plot_solved-patch_33">
+    <path d="M 76.92871 146.69976
+L 89.109859 146.69976
+L 89.109859 31.988683
+L 76.92871 31.988683
+z
+" clip-path="url(#packing_plot_solved-p1a4c1f5219)" style="fill: var(--warning, #b05a00); fill-opacity: 0.4; stroke: var(--warning, #b05a00); stroke-linejoin: miter"/>
+   </g>
+   <g id="packing_plot_solved-patch_34">
+    <path d="M 112.75562 146.69976
+L 124.93677 146.69976
+L 124.93677 31.988683
+L 112.75562 31.988683
+z
+" clip-path="url(#packing_plot_solved-p1a4c1f5219)" style="fill: var(--warning, #b05a00); fill-opacity: 0.4; stroke: var(--warning, #b05a00); stroke-linejoin: miter"/>
+   </g>
+   <g id="packing_plot_solved-patch_35">
+    <path d="M 148.582531 146.69976
+L 160.76368 146.69976
+L 160.76368 60.666452
+L 148.582531 60.666452
+z
+" clip-path="url(#packing_plot_solved-p1a4c1f5219)" style="fill: var(--warning, #b05a00); fill-opacity: 0.4; stroke: var(--warning, #b05a00); stroke-linejoin: miter"/>
+   </g>
+   <g id="packing_plot_solved-patch_36">
+    <path d="M 184.409441 146.69976
+L 196.590591 146.69976
+L 196.590591 60.666452
+L 184.409441 60.666452
+z
+" clip-path="url(#packing_plot_solved-p1a4c1f5219)" style="fill: var(--warning, #b05a00); fill-opacity: 0.4; stroke: var(--warning, #b05a00); stroke-linejoin: miter"/>
+   </g>
+   <g id="packing_plot_solved-patch_37">
+    <path d="M 220.236352 146.69976
+L 232.417502 146.69976
+L 232.417502 79.784965
+L 220.236352 79.784965
+z
+" clip-path="url(#packing_plot_solved-p1a4c1f5219)" style="fill: var(--warning, #b05a00); fill-opacity: 0.4; stroke: var(--warning, #b05a00); stroke-linejoin: miter"/>
+   </g>
+   <g id="packing_plot_solved-patch_38">
+    <path d="M 256.063263 146.69976
+L 268.244412 146.69976
+L 268.244412 96.513664
+L 256.063263 96.513664
+z
+" clip-path="url(#packing_plot_solved-p1a4c1f5219)" style="fill: var(--warning, #b05a00); fill-opacity: 0.4; stroke: var(--warning, #b05a00); stroke-linejoin: miter"/>
+   </g>
+   <g id="packing_plot_solved-patch_39">
+    <path d="M 291.890173 146.69976
+L 304.071323 146.69976
+L 304.071323 89.344222
+L 291.890173 89.344222
+z
+" clip-path="url(#packing_plot_solved-p1a4c1f5219)" style="fill: var(--warning, #b05a00); fill-opacity: 0.4; stroke: var(--warning, #b05a00); stroke-linejoin: miter"/>
+   </g>
+   <g id="packing_plot_solved-patch_40">
+    <path d="M 327.717084 146.69976
+L 339.898233 146.69976
+L 339.898233 110.852548
+L 327.717084 110.852548
+z
+" clip-path="url(#packing_plot_solved-p1a4c1f5219)" style="fill: var(--warning, #b05a00); fill-opacity: 0.4; stroke: var(--warning, #b05a00); stroke-linejoin: miter"/>
+   </g>
+   <g id="packing_plot_solved-patch_41">
+    <path d="M 363.543994 146.69976
+L 375.725144 146.69976
+L 375.725144 146.69976
+L 363.543994 146.69976
+z
+" clip-path="url(#packing_plot_solved-p1a4c1f5219)" style="fill: var(--warning, #b05a00); fill-opacity: 0.4; stroke: var(--warning, #b05a00); stroke-linejoin: miter"/>
+   </g>
+   <g id="packing_plot_solved-patch_42">
+    <path d="M 399.370905 146.69976
+L 411.552055 146.69976
+L 411.552055 146.69976
+L 399.370905 146.69976
+z
+" clip-path="url(#packing_plot_solved-p1a4c1f5219)" style="fill: var(--warning, #b05a00); fill-opacity: 0.4; stroke: var(--warning, #b05a00); stroke-linejoin: miter"/>
+   </g>
+   <g id="packing_plot_solved-patch_43">
+    <path d="M 45.15024 146.69976
+L 428.99976 146.69976
+" style="fill: none; stroke: var(--line, #ccd7de); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="packing_plot_solved-text_18">
+    <text style="font-size: 8px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--ink, #1b1b1d)" x="68.68852" y="30.268017" transform="rotate(-0 68.68852 30.268017)">100</text>
+   </g>
+   <g id="packing_plot_solved-text_19">
+    <text style="font-size: 8px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--ink, #1b1b1d)" x="104.515431" y="30.268017" transform="rotate(-0 104.515431 30.268017)">100</text>
+   </g>
+   <g id="packing_plot_solved-text_20">
+    <text style="font-size: 8px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--ink, #1b1b1d)" x="140.342341" y="51.776344" transform="rotate(-0 140.342341 51.776344)">81</text>
+   </g>
+   <g id="packing_plot_solved-text_21">
+    <text style="font-size: 8px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--ink, #1b1b1d)" x="176.169252" y="30.268017" transform="rotate(-0 176.169252 30.268017)">100</text>
+   </g>
+   <g id="packing_plot_solved-text_22">
+    <text style="font-size: 8px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--ink, #1b1b1d)" x="211.996163" y="68.505043" transform="rotate(-0 211.996163 68.505043)">67</text>
+   </g>
+   <g id="packing_plot_solved-text_23">
+    <text style="font-size: 8px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--ink, #1b1b1d)" x="247.823073" y="87.623555" transform="rotate(-0 247.823073 87.623555)">50</text>
+   </g>
+   <g id="packing_plot_solved-text_24">
+    <text style="font-size: 8px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--ink, #1b1b1d)" x="283.649984" y="87.623555" transform="rotate(-0 283.649984 87.623555)">50</text>
+   </g>
+   <g id="packing_plot_solved-text_25">
+    <text style="font-size: 8px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--ink, #1b1b1d)" x="319.476894" y="87.623555" transform="rotate(-0 319.476894 87.623555)">50</text>
+   </g>
+   <g id="packing_plot_solved-text_26">
+    <text style="font-size: 8px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--ink, #1b1b1d)" x="355.303805" y="87.623555" transform="rotate(-0 355.303805 87.623555)">50</text>
+   </g>
+   <g id="packing_plot_solved-text_27">
+    <text style="font-size: 8px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--ink, #1b1b1d)" x="391.130716" y="87.623555" transform="rotate(-0 391.130716 87.623555)">50</text>
+   </g>
+   <g id="packing_plot_solved-text_28">
+    <text style="font-size: 8px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--ink, #1b1b1d)" x="83.019284" y="30.268017" transform="rotate(-0 83.019284 30.268017)">100</text>
+   </g>
+   <g id="packing_plot_solved-text_29">
+    <text style="font-size: 8px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--ink, #1b1b1d)" x="118.846195" y="30.268017" transform="rotate(-0 118.846195 30.268017)">100</text>
+   </g>
+   <g id="packing_plot_solved-text_30">
+    <text style="font-size: 8px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--ink, #1b1b1d)" x="154.673106" y="58.945786" transform="rotate(-0 154.673106 58.945786)">75</text>
+   </g>
+   <g id="packing_plot_solved-text_31">
+    <text style="font-size: 8px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--ink, #1b1b1d)" x="190.500016" y="58.945786" transform="rotate(-0 190.500016 58.945786)">75</text>
+   </g>
+   <g id="packing_plot_solved-text_32">
+    <text style="font-size: 8px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--ink, #1b1b1d)" x="226.326927" y="78.064299" transform="rotate(-0 226.326927 78.064299)">58</text>
+   </g>
+   <g id="packing_plot_solved-text_33">
+    <text style="font-size: 8px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--ink, #1b1b1d)" x="262.153837" y="94.792998" transform="rotate(-0 262.153837 94.792998)">44</text>
+   </g>
+   <g id="packing_plot_solved-text_34">
+    <text style="font-size: 8px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--ink, #1b1b1d)" x="297.980748" y="87.623555" transform="rotate(-0 297.980748 87.623555)">50</text>
+   </g>
+   <g id="packing_plot_solved-text_35">
+    <text style="font-size: 8px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--ink, #1b1b1d)" x="333.807659" y="109.131882" transform="rotate(-0 333.807659 109.131882)">31</text>
+   </g>
+   <g id="packing_plot_solved-text_36">
+    <text style="font-size: 8px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--ink, #1b1b1d)" x="369.634569" y="144.979094" transform="rotate(-0 369.634569 144.979094)">0</text>
+   </g>
+   <g id="packing_plot_solved-text_37">
+    <text style="font-size: 8px; font-family: 'Libertinus Sans'; text-anchor: middle; fill: var(--ink, #1b1b1d)" x="405.46148" y="144.979094" transform="rotate(-0 405.46148 144.979094)">0</text>
+   </g>
+   <g id="packing_plot_solved-legend_1">
+    <g id="packing_plot_solved-patch_44">
+     <path d="M 138.949219 15.94024
+L 158.949219 15.94024
+L 158.949219 8.94024
+L 138.949219 8.94024
+z
+" style="fill: var(--link, #24597a); fill-opacity: 0.4; stroke: var(--link, #24597a); stroke-linejoin: miter"/>
+    </g>
+    <g id="packing_plot_solved-text_38">
+     <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: start; fill: var(--ink, #1b1b1d)" x="164.949219" y="15.94024" transform="rotate(-0 164.949219 15.94024)">without rotations</text>
+    </g>
+    <g id="packing_plot_solved-patch_45">
+     <path d="M 250.960156 15.94024
+L 270.960156 15.94024
+L 270.960156 8.94024
+L 250.960156 8.94024
+z
+" style="fill: var(--warning, #b05a00); fill-opacity: 0.4; stroke: var(--warning, #b05a00); stroke-linejoin: miter"/>
+    </g>
+    <g id="packing_plot_solved-text_39">
+     <text style="font-size: 10px; font-family: 'Libertinus Sans'; text-anchor: start; fill: var(--ink, #1b1b1d)" x="276.960156" y="15.94024" transform="rotate(-0 276.960156 15.94024)">with rotations</text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="packing_plot_solved-p1a4c1f5219">
+   <rect x="45.15024" y="27.40024" width="383.84952" height="119.29952"/>
+  </clipPath>
+ </defs>
+</svg>

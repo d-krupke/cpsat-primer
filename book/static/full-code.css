@@ -1,0 +1,48 @@
+/* The complete program behind a code block, see `full-code.js`. Created in
+   December 2026, see `base.css`. */
+.unfold {
+  display: block;
+  width: 100%;
+  padding: 0.3rem 1rem;
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  border-radius: 3px 3px 0 0;
+  background: color-mix(in srgb, var(--line) 35%, var(--code));
+  color: var(--link);
+  font: 0.78rem var(--sans);
+  text-align: start;
+  cursor: pointer;
+}
+.unfold[hidden] {
+  display: none;
+}
+.unfold:hover {
+  background: color-mix(in srgb, var(--line) 65%, var(--code));
+}
+.unfold span {
+  margin-left: 0.8em;
+  color: var(--slate);
+}
+.unfold:not([hidden]) ~ .code {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+.listing .earlier {
+  max-height: 24rem;
+  border-bottom: 0;
+  border-radius: 0;
+  overflow-y: auto;
+  background: color-mix(in srgb, var(--line) 18%, var(--code));
+}
+/* The part that the text is about stands out. */
+.unfolded > .code:not(.earlier) {
+  box-shadow: inset 3px 0 var(--link);
+}
+.unfolded .dropped {
+  display: none;
+}
+@media print {
+  .unfold[aria-expanded]:not([hidden]) {
+    display: none;
+  }
+}

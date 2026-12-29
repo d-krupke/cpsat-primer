@@ -1,0 +1,60 @@
+# Explanations of CP-SAT names, shown when a reader of the website points at one
+# in a Python snippet. Created in December 2026.
+#
+# To explain another name, add it to the section of its class. Write one to three
+# short sentences of inline Markdown that are true wherever the name is used;
+# `(#anchor)` links to a section of the primer. A single snippet can say
+# something more specific with a `#:` comment, see `notes.py`. The tests check
+# that all names exist in OR-Tools.
+
+[cp_model]
+CpModel = "The container for a problem: its variables, constraints, and objective. It only describes the problem; a `CpSolver` solves it."
+CpSolver = "Solves a model, and holds the parameters of the search and the solution afterwards."
+OPTIMAL = "The solver found a solution and proved that there is no better one. Without an objective, any solution counts."
+FEASIBLE = "The solver found a solution, but stopped before it could prove that there is no better one."
+INFEASIBLE = "The solver proved that no solution satisfies all constraints."
+UNKNOWN = "The solver stopped before it found a solution or could prove that there is none."
+
+[CpModel]
+new_bool_var = "Creates a variable that is either 0 or 1, and returns it. The name only helps you to read logs and exported models."
+new_int_var = "Creates a whole-number variable, and returns it. The first two arguments are the smallest and the largest value it may take, both included."
+new_int_var_from_domain = "Creates a whole-number variable that may only take the values of the given `Domain`, which can have gaps."
+add = "Adds a linear constraint that every solution has to satisfy, for example `x + 2 * y <= 5`."
+maximize = "Asks for a solution with the largest possible value of this expression. A model has just one objective; setting another one replaces it."
+minimize = "Asks for a solution with the smallest possible value of this expression. A model has just one objective; setting another one replaces it."
+add_hint = "Suggests a value for a variable as a starting point. The solver may ignore it, so a bad hint does not change what is optimal."
+add_bool_or = "At least one of these Boolean variables has to be true."
+add_exactly_one = "Exactly one of these Boolean variables has to be true."
+add_at_most_one = "No more than one of these Boolean variables may be true."
+add_implication = "If the first Boolean variable is true, the second one has to be true as well."
+add_circuit = "The selected arcs have to form a single tour. Every arc is given as start, end, and a Boolean variable that tells whether it is used."
+add_no_overlap = "The given intervals must not overlap in time, like jobs on a single machine."
+
+[CpSolver]
+solve = "Starts the search and waits until it is done. Returns a status, for example `cp_model.OPTIMAL`."
+value = "The value of a variable or an expression in the solution that was found. Only call it if there is one."
+objective_value = "The objective value of the solution that was found."
+best_objective_bound = "The best objective value that could still be possible, as far as the solver has proved. If it equals the objective value, the solution is optimal."
+
+[SatParameters]
+max_time_in_seconds = "Stops the search after this time and returns the best solution so far, if there is one."
+relative_gap_limit = "Stops as soon as the solution is proved to be this close to the best possible one. For example, 0.05 allows a gap of 5 %."
+log_search_progress = "Prints what the solver is doing. It is the best way to find out why a model is slow."
+
+[Constraint]
+only_enforce_if = "The constraint only has to hold if the given Boolean variable is true, or all of them for a list. Otherwise, it may be violated."
+
+# For variables without a description of their own, by the first of these names in
+# their type, so `list[IntVar]` gets the text of `IntVar`
+[types]
+IntVar = "`IntVar` is an integer variable: the solver chooses its value. Boolean variables are integer variables that can only be 0 or 1."
+IntervalVar = "`IntervalVar` is an interval with a start, a size, and an end, for example the time in which a task runs."
+LinearExpr = "`LinearExpr` is a sum of variables, each multiplied by a number. It has no value until the model is solved."
+BoundedLinearExpression = "`BoundedLinearExpression` is a comparison such as `x + y <= 5`. It only has an effect once it is added to a model."
+Literal = "`Literal` is a Boolean variable or its negation."
+Constraint = "`Constraint` is a constraint that already belongs to a model."
+Domain = "`Domain` is a set of whole numbers that a variable may take. It can have gaps."
+CpModel = "`CpModel` contains the variables, constraints, and objective of the problem."
+CpSolver = "`CpSolver` solves models, and holds the parameters of the search and the solution afterwards."
+CpSolverStatus = "`CpSolverStatus` tells how the search ended, for example `OPTIMAL` or `INFEASIBLE`."
+SatParameters = "`SatParameters` are the settings of the solver, such as time limits and logging."

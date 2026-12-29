@@ -2,6 +2,12 @@
 
 # Building an Optimization API (DRAFT)
 
+<!-- START_SKIP_FOR_README -->
+
+![Cover Image Optimization API](https://raw.githubusercontent.com/d-krupke/cpsat-primer/main/images/logo_optimization_api.webp)
+
+<!-- STOP_SKIP_FOR_README -->
+
 In this chapter, we will create a basic optimization service that performs
 computations on a cluster rather than on the client side. This service can be
 extended with a straightforward frontend, allowing non-technical users to access
@@ -348,6 +354,8 @@ class TspSolver:
                 for edge in tsp_instance.edges
             )
         )
+        #: There are no loops (arcs from a node to itself) for skipping a node,
+        #: so the tour has to visit all of them.
         self.model.add_circuit(
             [(source, target, var) for (source, target), var in self.edge_vars.items()]
         )
@@ -360,6 +368,8 @@ class TspSolver:
             solver.log_callback = log_callback
         status = solver.Solve(self.model)
         if status in (cp_model.OPTIMAL, cp_model.FEASIBLE):
+            #: The next node for each node. This works because a tour leaves
+            #: every node exactly once.
             successor = {
                 source: target
                 for (source, target), var in self.edge_vars.items()
@@ -383,6 +393,8 @@ class TspSolver:
         return TspSolution(
             node_order=None,
             cost=float("inf"),
+            #: Even without a solution, the solver may already have proven a
+            #: bound.
             lower_bound=solver.best_objective_bound,
         )
 ```
@@ -469,6 +481,8 @@ class TspJobStatus(BaseModel):
     A response model for the status of a TSP job.
     """
 
+    #: `default_factory` is called for every new job. With `default=uuid4()`,
+    #: all jobs would share the same ID.
     task_id: UUID = Field(default_factory=uuid4, description="The ID of the task.")
     status: str = Field(default="Submitted", description="The status of the task.")
     submitted_at: datetime = Field(
@@ -571,6 +585,7 @@ def set_solution(self, task_id: UUID, solution: TspSolution) -> None:
     """Set a TSP solution in Redis with an expiration time."""
     try:
         self._redis.set(
+            #: Redis deletes the entry on its own after this many seconds.
             f"solution:{task_id}", solution.model_dump_json(), ex=self._expire_time
         )
     except redis.RedisError as e:
@@ -581,6 +596,8 @@ def register_job(self, request: TspJobRequest) -> TspJobStatus:
     """Register a new TSP job request and status in Redis."""
     job_status = TspJobStatus()
     try:
+        #: Collects the commands and sends them together, so there is never a
+        #: status without its request.
         pipeline = self._redis.pipeline()
         pipeline.set(
             f"status:{job_status.task_id}",
@@ -618,6 +635,8 @@ def update_job_status(self, job_status: TspJobStatus) -> None:
 def list_jobs(self) -> List[TspJobStatus]:
     """List all TSP job statuses."""
     try:
+        #: The keys of all jobs. `KEYS` searches the whole database, which is
+        #: fine here but slow for a large one.
         status_keys = self._redis.keys("status:*")
         data = self._redis.mget(status_keys)
         return [TspJobStatus(**json.loads(status)) for status in data if status]
@@ -682,6 +701,8 @@ def get_db_connection() -> TspJobDbConnection:
 
 def get_task_queue() -> Queue:
     """Provides a Redis Queue instance."""
+    #: The queue uses its own database, so its entries don't mix with the jobs
+    #: in database 0.
     redis_client = redis.Redis(host="optimization_api_redis", port=6379, db=1)
     return Queue(connection=redis_client)
 ```
@@ -725,7 +746,8 @@ def send_webhook(job_request: TspJobRequest, job_status: TspJobStatus) -> None:
         try:
             # Send a POST request to the webhook URL
             response = httpx.post(
-                url=f"{job_request.webhook_url}", json=job_status.model_dump_json()
+                url=f"{job_request.webhook_url}",
+                json=job_status.model_dump(mode="json"),
             )
             response.raise_for_status()  # Raise an error for bad responses
         except httpx.HTTPStatusError as e:
@@ -788,7 +810,9 @@ For a larger project, we would move the routes to separate files, but for this e
 
 from uuid import UUID
 from fastapi import FastAPI, APIRouter, HTTPException, Depends
+from rq import Queue
 
+from db import TspJobDbConnection
 from models import TspJobRequest, TspJobStatus
 from solver import TspSolution
 from config import get_db_connection, get_task_queue
@@ -815,8 +839,8 @@ queue for asynchronous processing.
 @tsp_solver_v1_router.post("/jobs", response_model=TspJobStatus)
 def post_job(
     job_request: TspJobRequest,
-    db_connection=Depends(get_db_connection),
-    task_queue=Depends(get_task_queue),
+    db_connection: TspJobDbConnection = Depends(get_db_connection),
+    task_queue: Queue = Depends(get_task_queue),
 ):
     """
     Submit a new job to solve a TSP instance.
@@ -838,7 +862,10 @@ task ID.
 
 ```python
 @tsp_solver_v1_router.get("/jobs/{task_id}", response_model=TspJobStatus)
-def get_job(task_id: UUID, db_connection=Depends(get_db_connection)):
+def get_job(
+    task_id: UUID,
+    db_connection: TspJobDbConnection = Depends(get_db_connection),
+):
     """
     Return the status of a job.
     """
@@ -853,7 +880,10 @@ available.
 
 ```python
 @tsp_solver_v1_router.get("/jobs/{task_id}/solution", response_model=TspSolution)
-def get_solution(task_id: UUID, db_connection=Depends(get_db_connection)):
+def get_solution(
+    task_id: UUID,
+    db_connection: TspJobDbConnection = Depends(get_db_connection),
+):
     """
     Return the solution of a job, if available.
     """
@@ -868,7 +898,10 @@ the job if it is already running.
 
 ```python
 @tsp_solver_v1_router.delete("/jobs/{task_id}")
-def cancel_job(task_id: UUID, db_connection=Depends(get_db_connection)):
+def cancel_job(
+    task_id: UUID,
+    db_connection: TspJobDbConnection = Depends(get_db_connection),
+):
     """
     Deletes/cancels a job. This will *not* immediately stop the job if it is running.
     """
@@ -879,7 +912,7 @@ The `list_jobs` endpoint returns a list of all jobs and their statuses.
 
 ```python
 @tsp_solver_v1_router.get("/jobs", response_model=list[TspJobStatus])
-def list_jobs(db_connection=Depends(get_db_connection)):
+def list_jobs(db_connection: TspJobDbConnection = Depends(get_db_connection)):
     """
     List all jobs.
     """
