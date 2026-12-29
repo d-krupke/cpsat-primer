@@ -686,15 +686,34 @@ For this simple project, it only sets up the database connection and the task qu
 The other parts of the API should not be aware of the specific connection details.
 """
 
-from db import TspJobDbConnection
+import os
+
 import redis
+from db import TspJobDbConnection
 from rq import Queue
+
+
+def get_redis_settings() -> dict[str, str | int | bool | None]:
+    """Read Redis connection settings from environment variables with Docker defaults."""
+    return {
+        "host": os.getenv("REDIS_HOST", "optimization_api_redis"),
+        "port": int(os.getenv("REDIS_PORT", "6379")),
+        "password": os.getenv("REDIS_PASSWORD") or None,
+        "ssl": os.getenv("REDIS_SSL", "").lower() in {"1", "true", "yes"},
+    }
 
 
 def get_db_connection() -> TspJobDbConnection:
     """Provides a TspJobDbConnection instance."""
+    settings = get_redis_settings()
+    password = settings["password"] if isinstance(settings["password"], str) else None
     redis_client = redis.Redis(
-        host="optimization_api_redis", port=6379, decode_responses=True, db=0
+        host=str(settings["host"]),
+        port=int(settings["port"] or 6379),
+        password=password,
+        ssl=bool(settings["ssl"]),
+        decode_responses=True,
+        db=int(os.getenv("REDIS_DB", "0")),
     )
     return TspJobDbConnection(redis_client=redis_client)
 
@@ -703,7 +722,15 @@ def get_task_queue() -> Queue:
     """Provides a Redis Queue instance."""
     #: The queue uses its own database, so its entries don't mix with the jobs
     #: in database 0.
-    redis_client = redis.Redis(host="optimization_api_redis", port=6379, db=1)
+    settings = get_redis_settings()
+    password = settings["password"] if isinstance(settings["password"], str) else None
+    redis_client = redis.Redis(
+        host=str(settings["host"]),
+        port=int(settings["port"] or 6379),
+        password=password,
+        ssl=bool(settings["ssl"]),
+        db=int(os.getenv("REDIS_QUEUE_DB", "1")),
+    )
     return Queue(connection=redis_client)
 ```
 
@@ -781,12 +808,22 @@ def run_optimization_job(
     job_status.status = "Running"
     job_status.started_at = datetime.now()
     db_connection.update_job_status(job_status)
-    solver = TspSolver(job_request.tsp_instance, job_request.optimization_parameters)
-    solution = solver.solve(log_callback=print)
-    db_connection.set_solution(job_id, solution)
-    job_status.status = "Completed"
-    job_status.completed_at = datetime.now()
-    db_connection.update_job_status(job_status)
+    try:
+        solver = TspSolver(
+            job_request.tsp_instance, job_request.optimization_parameters
+        )
+        solution = solver.solve(log_callback=print)
+        db_connection.set_solution(job_id, solution)
+        job_status.status = "Completed"
+        job_status.completed_at = datetime.now()
+        db_connection.update_job_status(job_status)
+    except Exception as exc:
+        job_status.status = "Failed"
+        job_status.error = str(exc)
+        job_status.completed_at = datetime.now()
+        db_connection.update_job_status(job_status)
+        send_webhook(job_request, job_status)
+        raise
     send_webhook(job_request, job_status)
 ```
 
@@ -1170,3 +1207,301 @@ Here is an instance to try it out: (click to expand)
 ```
 
 </details>
+
+<a name="deploying-to-the-cloud"></a>
+
+## Deploying to the Cloud
+
+The Docker Compose setup above is convenient for local development or an
+always-on internal server, but it becomes wasteful when you move a low-to-medium
+frequency optimization service to the cloud. CP-SAT scales well with CPU cores
+and memory: an 8-core or 16-core worker can dramatically reduce solve times, yet
+keeping that machine rented 24/7 for a service that only runs a few dozen
+optimizations per week means paying mostly for idle hardware.
+
+In a cloud deployment, the central design goal is to **separate the lightweight
+API and state layer from the heavy solver containers** so that:
+
+- the **solver containers** rent high-CPU, high-memory machines **only for the
+  seconds they are actually solving** and scale back to zero immediately
+  afterward, and
+- the **web API and job storage** also scale to zero (or carry near-zero idle
+  cost) instead of anchoring your monthly bill with an always-on database node.
+
+Because OR-Tools is developed by Google, we walk through a concrete deployment
+on **Google Cloud** first, and then summarize the equivalent building blocks on
+**AWS** (including EC2 Spot Instances for discounted batch optimization).
+
+### Google Cloud: Cloud Run Services + Cloud Run Jobs
+
+Google Cloud Run offers two complementary execution models that fit our
+architecture directly and reuse the **same Docker image** we already built:
+
+1. **Cloud Run Service (FastAPI web server)**: Handles the short-lived HTTP
+   requests (`POST /jobs`, `GET /jobs/{task_id}`,
+   `GET /jobs/{task_id}/solution`). With default **request-based billing** and
+   `--min-instances=0`, Cloud Run scales the web container down to zero when
+   idle and charges only while an HTTP request is being served. Because FastAPI
+   never runs CP-SAT itself, a minimal `1 vCPU / 512 MiB` allocation is usually
+   plenty.
+2. **Cloud Run Job (`tasks.py` solver worker)**: Runs a container to completion
+   and exits. Each execution can request up to **8 vCPUs** and **32 GiB RAM**
+   with a per-task timeout of up to **168 hours (7 days)**, billed per second
+   only while the container runs.
+
+```text
+Client
+  │  POST /tsp_solver/v1/jobs
+  v
+Cloud Run Service (FastAPI, 1 vCPU / 512 MiB, min-instances=0)
+  ├── 1. Write request + status ──> Cloud Firestore (+ Cloud Storage if >1 MiB)
+  └── 2. Trigger execution      ──> Cloud Run Jobs API v2 (TASK_ID + timeout)
+                                         │
+                                         v
+                                    Cloud Run Job (python3 tasks.py, 8 vCPU / 16 GiB)
+                                      ├── Read request from Firestore / GCS
+                                      ├── Run CP-SAT solver
+                                      ├── Write solution + Completed/Failed status
+                                      └── POST webhook (optional)
+```
+
+#### Solving the "Cheap Web and Redis" Problem
+
+Running the FastAPI server cheaply on Cloud Run is straightforward because it
+scales to zero. The hidden cost trap when moving the Docker Compose example to
+Google Cloud is **Redis**: Google Cloud's managed Redis service (**Memorystore
+for Redis**) has no free tier and bills continuously by provisioned capacity,
+starting at a 1 GiB Basic node (roughly $35/month even if zero jobs run) and
+requiring VPC networking from Cloud Run.
+
+Because we already isolated all database operations behind `TspJobDbConnection`
+in `./app/db.py`, you can choose the storage tier that matches your traffic
+without changing the solver or API routes:
+
+| Storage / Queue Option                   | Idle Cost Floor | Code Changes Needed                              | Best Fit                                                                 |
+| ---------------------------------------- | --------------- | ------------------------------------------------ | ------------------------------------------------------------------------ |
+| **Cloud Firestore + Cloud Run Jobs**     | **$0**          | Swap `db.py` & `post_job` dispatcher             | Low-to-medium frequency APIs; stays within Firestore's Always Free tier  |
+| **Memorystore for Redis + RQ / Jobs**    | ~$35+/month     | None (set `REDIS_HOST` / `REDIS_PORT` env vars)  | High-frequency, steady workloads that already need a VPC and low latency |
+| **Single `e2-micro` VM or hosted Redis** | $0–$10/month    | None (set `REDIS_HOST`, `REDIS_PASSWORD`, `SSL`) | Quick prototypes where you prefer keeping Redis/RQ unchanged             |
+
+For most low-frequency optimization APIs, **Cloud Firestore** is the cleanest
+replacement for Redis:
+
+- **Zero idle bill**: Firestore offers an Always Free tier (1 GiB stored data,
+  50,000 reads/day, 20,000 writes/day, and 20,000 deletes/day) and charges only
+  per operation beyond that, with no VPC connector required.
+- **Automatic expiration (TTL)**: Store an `expire_at` timestamp on each job
+  document and enable a Firestore TTL policy on that field. Because Firestore
+  deletes expired documents asynchronously (typically within 24 hours), reads
+  should also check `expire_at` against the current UTC time so expired jobs are
+  hidden immediately.
+- **Large instances and solutions (>1 MiB)**: A single Firestore document is
+  capped at **1 MiB**. For large routing or scheduling models, offload payloads
+  above a conservative threshold (for example, 750 KiB) to **Google Cloud
+  Storage** and store only the object key in Firestore.
+
+You can find a complete, tested drop-in implementation of `FirestoreJobStore`
+(including TTL filtering and automatic object-store offloading) in
+[./examples/optimization_api/cloud_run/storage.py](https://github.com/d-krupke/cpsat-primer/blob/main/examples/optimization_api/cloud_run/storage.py).
+
+#### Triggering Cloud Run Jobs from FastAPI
+
+Instead of pushing a Python callable onto an RQ queue, `POST /jobs` starts a
+one-off Cloud Run Job execution via the **Cloud Run Admin API v2**
+(`POST /v2/projects/{project}/locations/{region}/jobs/{job}:run`), passing the
+`TASK_ID` as a container environment variable override and propagating
+`optimization_parameters.timeout + 60` as the per-execution task timeout.
+
+Inside Cloud Run, the API container fetches a short-lived OAuth 2.0 access token
+for its attached service account from the local instance metadata server
+(`Metadata-Flavor: Google`), so you do not even need a heavy gRPC client library
+in the web container:
+
+```python
+# ./cloud_run/dispatcher.py (excerpt)
+from collections.abc import Mapping
+from dataclasses import dataclass
+import json
+from typing import Any
+from urllib import request as urllib_request
+from uuid import UUID
+
+CLOUD_RUN_API_BASE = "https://run.googleapis.com/v2"
+METADATA_TOKEN_URL = (
+    "http://metadata.google.internal/computeMetadata/v1/"
+    "instance/service-accounts/default/token"
+)
+MAX_CLOUD_RUN_TASK_TIMEOUT_SECONDS = 168 * 60 * 60
+
+
+@dataclass(frozen=True)
+class CloudRunJobConfig:
+    project_id: str
+    region: str
+    job_name: str
+    timeout_buffer_seconds: int = 60
+
+
+def build_run_job_request(
+    task_id: UUID,
+    solver_timeout_seconds: int,
+    config: CloudRunJobConfig,
+) -> tuple[str, dict[str, Any]]:
+    task_timeout = min(
+        solver_timeout_seconds + config.timeout_buffer_seconds,
+        MAX_CLOUD_RUN_TASK_TIMEOUT_SECONDS,
+    )
+    url = (
+        f"{CLOUD_RUN_API_BASE}/projects/{config.project_id}"
+        f"/locations/{config.region}/jobs/{config.job_name}:run"
+    )
+    payload: dict[str, Any] = {
+        "overrides": {
+            "taskCount": 1,
+            "timeout": f"{task_timeout}s",
+            "containerOverrides": [
+                {"env": [{"name": "TASK_ID", "value": str(task_id)}]}
+            ],
+        }
+    }
+    return url, payload
+
+
+def fetch_metadata_access_token(
+    metadata_url: str = METADATA_TOKEN_URL,
+) -> str:
+    req = urllib_request.Request(
+        metadata_url,
+        headers={"Metadata-Flavor": "Google"},
+        method="GET",
+    )
+    with urllib_request.urlopen(req, timeout=5.0) as response:
+        data: Mapping[str, Any] = json.loads(response.read().decode("utf-8"))
+    return str(data["access_token"])
+```
+
+The `:run` endpoint returns a long-running operation immediately without waiting
+for CP-SAT to finish, preserving our non-blocking `POST /jobs` behavior. On the
+worker side, `app/tasks.py` reads `TASK_ID` (from the environment variable or
+the last CLI argument), runs `TspSolver`, and catches exceptions to persist
+`status = "Failed"` along with `error` before re-raising so Cloud Run marks the
+execution as failed.
+
+> [!TIP]
+>
+> **Set `--max-retries=0` on optimization jobs and control bursts with Cloud
+> Tasks.** Cloud Run Jobs defaults to 3 automatic retries per failed task. For a
+> 15-minute optimization run that crashes on malformed input or hits an
+> out-of-memory limit, 3 silent retries would quadruple your compute bill
+> without helping. Set `--max-retries=0` unless your solver is specifically
+> designed to recover from transient interruptions. Likewise, if users might
+> submit dozens of large solves at once, put a **Cloud Tasks** queue (configured
+> with `max-concurrent-dispatches`) in front of the Cloud Run Jobs `:run`
+> endpoint to cap parallel solver containers and protect your budget.
+
+#### Deploying with `gcloud`
+
+A full, idempotent deployment script is available in
+[./examples/optimization_api/cloud_run/deploy.sh](https://github.com/d-krupke/cpsat-primer/blob/main/examples/optimization_api/cloud_run/deploy.sh).
+The core steps deploy both the high-CPU solver job and the lightweight FastAPI
+service from the same container image:
+
+```bash
+# Build and push the shared Docker image to Artifact Registry
+gcloud builds submit ./examples/optimization_api \
+  --tag="${REGION}-docker.pkg.dev/${PROJECT_ID}/optimization-api/tsp-api:latest"
+
+# 1. Create the on-demand CP-SAT worker job (billed per second while solving)
+gcloud run jobs deploy tsp-solver-worker \
+  --image="${REGION}-docker.pkg.dev/${PROJECT_ID}/optimization-api/tsp-api:latest" \
+  --region="${REGION}" \
+  --service-account="tsp-worker-sa@${PROJECT_ID}.iam.gserviceaccount.com" \
+  --command="python3" \
+  --args="tasks.py" \
+  --cpu=8 \
+  --memory=16Gi \
+  --task-timeout=1h \
+  --max-retries=0
+
+# 2. Allow only the API service account to trigger this worker job with overrides
+gcloud run jobs add-iam-policy-binding tsp-solver-worker \
+  --region="${REGION}" \
+  --member="serviceAccount:tsp-api-sa@${PROJECT_ID}.iam.gserviceaccount.com" \
+  --role="roles/run.developer"
+
+# 3. Deploy the scale-to-zero FastAPI service (1 vCPU / 512 MiB)
+gcloud run deploy tsp-solver-api \
+  --image="${REGION}-docker.pkg.dev/${PROJECT_ID}/optimization-api/tsp-api:latest" \
+  --region="${REGION}" \
+  --service-account="tsp-api-sa@${PROJECT_ID}.iam.gserviceaccount.com" \
+  --command="python3" \
+  --args="-m,uvicorn,main:app,--host,0.0.0.0,--port,8080" \
+  --port=8080 \
+  --cpu=1 \
+  --memory=512Mi \
+  --min-instances=0 \
+  --max-instances=5 \
+  --set-env-vars="CLOUD_RUN_PROJECT=${PROJECT_ID},CLOUD_RUN_REGION=${REGION},CLOUD_RUN_JOB=tsp-solver-worker" \
+  --no-allow-unauthenticated
+```
+
+> [!WARNING]
+>
+> **Cloud security essentials before exposing the API.**
+>
+> - Keep `--no-allow-unauthenticated` on the Cloud Run Service so callers must
+>   present a valid IAM/OIDC token (or place the service behind API Gateway /
+>   Identity-Aware Proxy).
+> - Use separate least-privilege service accounts for the API and the worker:
+>   only the API service account needs permission to run the worker job
+>   (`run.jobs.runWithOverrides`), and neither needs project-wide owner roles.
+> - **Validate `webhook_url` against SSRF**: Never allow arbitrary user-supplied
+>   webhook URLs to reach internal cloud addresses such as `169.254.169.254` or
+>   `metadata.google.internal`. Restrict webhooks to HTTPS and an explicit
+>   allowlist of trusted callback hosts before calling `httpx.post`.
+
+#### Scaling Past 8 vCPUs: Google Cloud Batch and Spot VMs
+
+Cloud Run Jobs is ideal up to **8 vCPUs and 32 GiB RAM**, which covers most
+small-to-medium CP-SAT deployments with minimal operational overhead. If your
+models benefit from 16, 32, or 64 parallel CP-SAT workers (`num_workers >= 16`)
+or larger RAM footprints, switch the worker backend to **Google Cloud Batch**:
+
+- Cloud Batch charges **no additional orchestration fee**—you pay only for the
+  underlying Compute Engine VMs while the job runs.
+- You can pick arbitrary Compute Engine machine families (for example,
+  compute-optimized `c3` or high-core `n2`/`e2` machines) and run the exact same
+  `tasks.py` container.
+- For batch optimizations that can tolerate occasional restarts (such as
+  overnight planning), setting `provisioningModel: "SPOT"` uses **Spot VMs** at
+  discounts of up to ~91% off on-demand prices. Google Cloud provides a
+  30-second preemption notice before reclaiming a Spot VM, and Cloud Batch can
+  automatically retry preempted tasks up to `maxRetryCount`.
+
+### Equivalent Setup on AWS (Fargate and EC2 Spot Instances)
+
+If your organization standardizes on AWS, the exact same scale-to-zero split
+maps directly onto AWS managed services:
+
+| Role                    | Google Cloud                             | AWS Equivalent                                                   |
+| ----------------------- | ---------------------------------------- | ---------------------------------------------------------------- |
+| **API Web Server**      | Cloud Run Service (`min-instances=0`)    | **AWS App Runner** or **API Gateway + AWS Lambda**               |
+| **Job State Store**     | Cloud Firestore + Cloud Storage (>1 MiB) | **Amazon DynamoDB** (on-demand + TTL) + **Amazon S3**            |
+| **On-Demand Workers**   | Cloud Run Jobs (up to 8 vCPU / 32 GiB)   | **Amazon ECS `RunTask` on AWS Fargate** (up to 16 vCPU / 120 GB) |
+| **Large / Cheap Batch** | Google Cloud Batch + Spot VMs            | **AWS Batch** on **Amazon EC2 Spot** / **Fargate Spot**          |
+
+Two AWS-specific details are worth keeping in mind:
+
+- **DynamoDB item size limit**: DynamoDB caps individual items at **400 KB**.
+  Store job metadata (`status`, timestamps, error) in DynamoDB with TTL enabled,
+  and store the serialized problem instance and solution JSON in **Amazon S3**
+  whenever payloads may grow beyond a few hundred kilobytes.
+- **EC2 Spot and Fargate Spot interruptions**: Just as with Google Cloud Spot
+  VMs, **Amazon EC2 Spot Instances** (managed automatically via **AWS Batch** or
+  **ECS Fargate Spot**) offer steep discounts for optimization workloads that do
+  not require immediate guaranteed completion. AWS delivers a **two-minute
+  interruption notice** (`SIGTERM` in ECS/Fargate) before reclaiming capacity;
+  for long solves, pair Spot capacity with reasonable `max_time_in_seconds`
+  budgets, explicit retry limits, and—if you need partial progress saved—a
+  CP-SAT `CpSolverSolutionCallback` that checkpoints the best incumbent solution
+  to S3 or Cloud Storage.
