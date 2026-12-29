@@ -25,8 +25,22 @@ const TOLERANCE = 0.05;
 const PENALTY = 30; // for everybody too many or too few, in units of border
 const BARS = 848; // where they begin
 /** The distance between two bars. */
-const barOf = (count) => Math.min(74, 520 / count);
+const barOf = (count) => Math.min(70, 470 / count);
+const TOP = 92; // of the first bar, below the target
 const show = (n) => n.toLocaleString("en-US");
+/** Large numbers of people have to fit above the bars. */
+const short = (n) =>
+  n < 1e5
+    ? show(n)
+    : n.toLocaleString("en-US", {
+        notation: "compact",
+        maximumSignificantDigits: 3,
+      });
+const rangeOf = ({ people, count }) => {
+  const [low, high] = limits({ people, count });
+  return `${show(low)} to ${show(high)}`;
+};
+const targetOf = ({ people, count }) => Math.round(total(people) / count);
 const keyOf = (a, b) => `${Math.min(a, b)}-${Math.max(a, b)}`;
 const sizes = ({ people, district, count }) =>
   range(count).map((d) =>
@@ -56,11 +70,13 @@ const bars = (state, counts) =>
     tag: "rect",
     attrs: {
       x: BARS,
-      y: 40 + d * barOf(state.count),
+      y: TOP + d * barOf(state.count),
       width: Math.min(n * widthOfOne(state), 144),
       height: 22,
       rx: 3,
       class: "bar",
+      "data-tip": `${show(n)} people in this district
+        Target ${show(targetOf(state))}, allowed ${rangeOf(state)}`,
       fill: `var(--c${d})`,
     },
   }));
@@ -89,7 +105,8 @@ function isConnected({ beside }, district, d) {
 export default {
   title: "Districts",
   text: `Click or draw a box, and CP-SAT decides again which district the areas there
-    belong to. The bars on the right show the number of people in each district.`,
+    belong to. The bars on the right show the number of people in each district, which
+    should be within the gray range.`,
   task: `Click in the middle of a district, and then where three districts meet.`,
   width: 1000,
   height: 560,
@@ -197,6 +214,7 @@ export default {
   numbers: (state) => ({
     "Length of borders": show(border(state)),
     "People too many or few": show(unfair(state)),
+    "Target per district": `${show(targetOf(state))} (${rangeOf(state)})`,
   }),
 
   pieces(state) {
@@ -204,7 +222,34 @@ export default {
     const [low, high] = limits(state);
     const least = shrink(places.length, CELLS);
     const scale = widthOfOne(state);
+    const counts = sizes(state);
+    const label = (key, x, y, text, cls = "left quiet") => ({
+      key,
+      tag: "text",
+      attrs: { x, y, class: cls },
+      text,
+    });
     return [
+      label(
+        "target",
+        BARS,
+        12,
+        `Target ${short(targetOf(state))}`,
+        "left target",
+      ),
+      {
+        key: "range",
+        tag: "rect",
+        attrs: {
+          x: BARS,
+          y: 29,
+          width: 12,
+          height: 18,
+          fill: "var(--ink)",
+          "fill-opacity": 0.25,
+        },
+      },
+      label("limits", BARS + 20, 38, `${short(low)} to ${short(high)}`),
       ...cells.map(({ corners }, c) => ({
         key: `area-${c}-${district[c]}`,
         tag: "polygon",
@@ -212,6 +257,10 @@ export default {
           points: corners.map((p) => p.map((v) => v.toFixed(1))).join(" "),
           class: "area",
           style: `--shade: var(--c${district[c]})`,
+          "data-tip": `${show(people[c])} people in this area
+            ${show(counts[district[c]])} in its district, target ${show(
+              targetOf(state),
+            )}`,
         },
         items: [c],
         at: places[c],
@@ -238,21 +287,18 @@ export default {
         attrs: { cx, cy, r: least + people[c] * unit, class: "people" },
         z: 2,
       })),
-      ...bars(state, sizes(state)),
-      ...sizes(state).flatMap((n, d) => {
-        const y = 40 + d * barOf(state.count);
+      ...bars(state, counts),
+      ...counts.flatMap((n, d) => {
+        const y = TOP + d * barOf(state.count);
         const isFair = n >= low && n <= high;
         return [
-          {
-            key: `count-${d}`,
-            tag: "text",
-            attrs: {
-              x: BARS,
-              y: y - 13,
-              class: isFair ? "left quiet" : "left wrong",
-            },
-            text: `${show(n)} people`,
-          },
+          label(
+            `count-${d}`,
+            BARS,
+            y - 13,
+            `${show(n)} people`,
+            isFair ? "left quiet" : "left wrong",
+          ),
           {
             key: `fair-${d}`,
             tag: "rect",
@@ -263,6 +309,7 @@ export default {
               height: 28,
               fill: "var(--ink)",
               "fill-opacity": 0.25,
+              "pointer-events": "none",
             },
             z: 2,
           },

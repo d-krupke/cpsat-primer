@@ -1,0 +1,27 @@
+/* Look of `tooltip.js`, created in December 2026, like the notes on code. */
+.cpsat-tip {
+  position: fixed;
+  z-index: 10;
+  width: max-content;
+  max-width: min(18rem, calc(100vw - 1rem));
+  padding: 0.4rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 3px 12px rgb(0 0 0 / 0.18);
+  font: 0.82rem/1.45 var(--sans);
+  white-space: pre-line;
+  pointer-events: none;
+}
+.cpsat-tip::first-line {
+  font-weight: 700;
+}
+.cpsat-tip[hidden] {
+  display: none;
+}
+@media print {
+  .cpsat-tip {
+    display: none;
+  }
+}

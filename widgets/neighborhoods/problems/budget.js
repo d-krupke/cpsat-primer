@@ -22,17 +22,16 @@ import { edge, edgesOf } from "./routes.js";
 const HOME = 0;
 const BUDGET = 2400;
 const BOX = [30, 30, 970, 530];
-const lengthOf = ({ places }, edges) =>
-  total(edges, ([a, b]) => distance(places[a], places[b]));
-const length = (state, tour) => lengthOf(state, edgesOf(tour));
-/** How much of the budget these connections use. */
-const usedBar = (state, edges) => ({
+const length = ({ places }, tour) =>
+  total(edgesOf(tour), ([a, b]) => distance(places[a], places[b]));
+/** How much of the budget the tour uses; it goes directly to its next length. */
+const usedBar = (state) => ({
   key: "used",
   tag: "rect",
   attrs: {
     x: 30,
     y: 564,
-    width: (940 * lengthOf(state, edges)) / (state.budget || 1),
+    width: (940 * length(state, state.tour)) / (state.budget || 1),
     height: 12,
     rx: 3,
     fill: "var(--link)",
@@ -148,7 +147,7 @@ export default {
           fill: "var(--line)",
         },
       },
-      usedBar(state, edgesOf(tour)),
+      usedBar(state),
       // There and back again is the same line.
       ...edgesOf(tour)
         .slice(0, tour.length === 2 ? 1 : undefined)
@@ -178,13 +177,6 @@ export default {
       }),
     ];
   },
-
-  remains: (state, free) => [
-    usedBar(
-      state,
-      edgesOf(state.tour).filter((ends) => !ends.some((c) => free.includes(c))),
-    ),
-  ],
 
   data: ({ places, prizes, tour, budget }, free) => ({
     places,

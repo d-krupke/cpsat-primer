@@ -26,9 +26,9 @@ const usedBar = (state) => ({
   tag: "rect",
   attrs: {
     x: LEFT,
-    y: 16,
+    y: 28,
     width: (900 * weight(state)) / (state.capacity || 1),
-    height: 14,
+    height: 12,
     rx: 3,
     fill: "var(--link)",
     class: "bar",
@@ -39,7 +39,8 @@ export default {
   title: "Knapsack",
   text: `Every dot is an item, further right it is heavier and further up more
     valuable. Filled ones are packed. Click or draw a box, and CP-SAT decides again
-    about the items in it, while the others stay where they are.`,
+    about the items in it, while the others stay where they are. The value never
+    gets worse: at worst, the old packing is still the best one.`,
   task: `Improve it with a few moves of your own, then let it run automatically. How far away were you?`,
   width: 1000,
   height: 560,
@@ -123,15 +124,16 @@ export default {
       line("x", 960, BOTTOM),
       line("y", LEFT, 70),
       text("weight", 930, BOTTOM + 20, "Weight", "quiet"),
-      text("value", LEFT, 56, "Value", "quiet"),
+      text("value", LEFT, 58, "Value", "quiet"),
+      text("capacity", LEFT, 13, "Capacity used", "left quiet"),
       {
         key: "room",
         tag: "rect",
         attrs: {
           x: LEFT,
-          y: 16,
+          y: 28,
           width: 900,
-          height: 14,
+          height: 12,
           rx: 3,
           fill: "var(--line)",
         },
@@ -139,17 +141,19 @@ export default {
       usedBar(state),
       ...state.items.map((item, i) => {
         const at = place(item, state.scale);
-        const cls = state.isIn[i] ? "dot in" : "dot";
-        const attrs = { cx: at[0], cy: at[1], r: radius, class: cls };
-        return {
-          key: `${i}-${state.isIn[i]}`,
-          tag: "circle",
-          attrs,
-          items: [i],
-          at,
-          z: 2,
-        };
+        const attrs = { cx: at[0], cy: at[1], r: radius, class: "dot" };
+        attrs["data-tip"] = `${state.isIn[i] ? "Packed" : "Not packed"}
+          Weight ${show(item.weight)}, value ${show(item.value)}`;
+        // The item itself is always there, only the packing breaks.
+        return { key: i, tag: "circle", attrs, items: [i], stays: true, at };
       }),
+      ...range(state.items.length)
+        .filter((i) => state.isIn[i])
+        .map((i) => {
+          const at = place(state.items[i], state.scale);
+          const attrs = { cx: at[0], cy: at[1], r: radius, class: "dot in" };
+          return { key: `in-${i}`, tag: "circle", attrs, items: [i], at, z: 2 };
+        }),
     ];
   },
 

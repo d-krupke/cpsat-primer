@@ -3,8 +3,10 @@
 // A problem lists its pieces, `{ key, tag, attrs, items, at, z }`. A piece breaks
 // when one of its `items` is free (with `all`, when all of them are). Pieces with
 // the same key are the same thing before and after a move and only change their
-// attributes. `mark: false` keeps a piece out of all this. The nearer to the
-// click, the earlier something happens. `widget.js` decides when.
+// attributes. `stays: true` is for a piece that is only marked as free, but never
+// breaks. An attribute `data-tip` explains a piece to the pointer. The nearer to
+// the click, the earlier something happens. `widget.js` decides when.
+import { explain } from "../cpsat/tooltip.js";
 import { exact } from "./geometry.js";
 
 const SVG = "http://www.w3.org/2000/svg";
@@ -30,6 +32,7 @@ export function createStage(svg) {
   let broken = Promise.resolve();
   let lost = new Set(); // keys that the current move has destroyed
   let origin = [0, 0];
+  explain(svg);
 
   const breaks = ({ items = [], all }, free) =>
     items.length > 0 &&
@@ -65,6 +68,10 @@ export function createStage(svg) {
     const ends = [];
     for (const [key, { piece, element }] of shown) {
       if (!breaks(piece, free)) continue;
+      if (piece.stays) {
+        element.classList.add("free");
+        continue;
+      }
       shown.delete(key);
       lost.add(key);
       element.classList.remove("free");

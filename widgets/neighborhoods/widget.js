@@ -166,6 +166,7 @@ export async function mount(root) {
         isBusy = false;
         svg.classList.remove("solving");
         status.textContent = `The move did not work: ${error.message}`;
+        stage.mark([]);
         stage.build(problem, own.state);
       }
       return false;

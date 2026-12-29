@@ -4,6 +4,7 @@
 page.
 """
 
+import re
 from contextlib import contextmanager
 
 import pytest
@@ -62,7 +63,7 @@ def test_a_click_improves_every_problem(browser, url, name):
         settle(root)
 
 
-@pytest.mark.parametrize("name", ["knapsack", "budget", "districts"])
+@pytest.mark.parametrize("name", ["knapsack", "districts"])
 def test_bars_shrink_and_grow_again(browser, url, name):
     """Destroyed parts use nothing until the solver, late here, rebuilds them."""
     # Drawn widths, not attributes: the change has to be animated by the browser.
@@ -83,6 +84,60 @@ def test_bars_shrink_and_grow_again(browser, url, name):
         root.page.wait_for_timeout(700)
         assert svg.evaluate(width) > destroyed
         assert root.locator(".less").count() == 0
+
+
+def test_the_length_of_a_tour_changes_directly(browser, url):
+    """Its bar only shows real tours, so readers see what a move has changed."""
+    late = []
+    width = "e => e.querySelector('.bar').getBBox().width"
+    with widget(browser, url, "budget") as root:
+        svg = root.locator("svg")
+        before = svg.evaluate(width)
+        root.page.route("**/*.wasm", late.append)
+        svg.click()
+        root.page.wait_for_timeout(600)
+        assert svg.evaluate(width) == before
+        late[0].continue_()
+        wait_for_moves(root, 1)
+        settle(root)
+        root.page.wait_for_timeout(700)
+        assert svg.evaluate(width) != before
+
+
+def test_items_stay_where_they_are(browser, url):
+    """Only the packing breaks. New dots would look like other items."""
+    late = []
+    with widget(browser, url, "knapsack") as root:
+        items = root.locator("circle.dot:not(.in, .old)")
+        packed = root.locator("circle.dot.in")
+        assert items.count() == 80
+        before = packed.count()
+        root.page.route("**/*.wasm", late.append)
+        root.locator("svg").click()
+        root.page.wait_for_timeout(600)
+        assert items.count() == 80
+        assert packed.count() < before
+        late[0].continue_()
+        wait_for_moves(root, 1)
+        settle(root)
+        assert items.count() == 80
+        numbers = root.locator(".nb-numbers").inner_text()
+        assert re.search(r"Better than at the start\s+\+\d+\.\d %", numbers)
+
+
+def test_the_target_of_districts_is_explained(browser, url):
+    """Above the bars, and again where the pointer is."""
+    with widget(browser, url, "districts") as root:
+        assert root.get_by_text(re.compile(r"^Target \d+$")).count() == 1
+        assert root.get_by_text(re.compile(r"^\d+ to \d+$")).count() == 1
+        tip = root.page.locator(".cpsat-tip")
+        root.locator(".bar").first.hover()
+        text = r"\d+ people in this district\s+Target \d+, allowed \d+ to \d+"
+        assert re.fullmatch(text, tip.inner_text())
+        root.locator("svg").hover(position=middle(root))
+        assert re.match(r"\d people in this area", tip.inner_text())
+        root.locator(".nb-title").hover()
+        assert tip.is_hidden()
 
 
 def test_a_box_chooses_what_is_in_it(browser, url):
@@ -243,7 +298,7 @@ def test_pause_and_start_over(browser, url):
 
 # A file for every problem, a shape in its picture, and how many of them there are
 OWN = {
-    "knapsack": ("capacity: 9\n3,4\n5,6\n4,1\n2,2", "circle.dot", 4),
+    "knapsack": ("capacity: 9\n3,4\n5,6\n4,1\n2,2", "circle.dot:not(.in)", 4),
     "vehicles": ("capacity: 9\n0,0,0\n300,0,4\n0,300,5\n300,300,6", "circle.dot", 3),
     "budget": ("length: 900\n0,0\n300,0\n0,300\n300,300", "circle.dot", 3),
     "triangles": ("0,0\n300,0\n0,300\n300,310\n100,120", "circle.dot", 5),
@@ -292,7 +347,7 @@ def test_mistakes_in_own_data(browser, url):
         text.fill("3,4\n5,six")
         assert root.get_by_text("Line 2").is_visible()
         assert root.locator("svg").evaluate(KEYS) == before
-        places = """e => [...e.querySelectorAll("circle")]
+        places = """e => [...e.querySelectorAll("circle.dot:not(.in)")]
           .map(c => [c.getAttribute("cx"), c.getAttribute("cy")].join()).sort()"""
         items = root.locator("svg").evaluate(places)
         text.fill(original)

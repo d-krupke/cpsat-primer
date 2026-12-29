@@ -9,7 +9,8 @@
 //   `read(text)` as `{ instance, notes }`, and `start(instance, random)`: a bad state
 // - `items(state)`: what a move can free, as `{ id, at }`; a click takes the
 //   nearest ones unless there is an own `pick(state, point, size)`
-// - `cost(state)`: to be minimized, `numbers(state)`: to be shown
+// - `cost(state)`: to be minimized (below zero if it is something to collect),
+//   `numbers(state)`: to be shown
 // - `data(state, free)`: the constants for its code in `code/`, `answer`: what this
 //   code has to print, `isValid(state, answer, free)`, `apply(state, answer, free)`
 // - optional `allow(state, ids)`: which of them may be free together, `centers()`:
@@ -42,8 +43,12 @@ export class Search {
   get numbers() {
     const numbers = { ...this.problem.numbers(this.state), Moves: this.moves };
     // Costs below zero are something to collect.
-    const better = Math.round(100 * (1 - this.cost / this.start));
-    if (this.start > 0) numbers["Better than at the start"] = `${better} %`;
+    const better = Math.abs(100 * (1 - this.cost / this.start));
+    // Single moves collect little.
+    const more = better ? `+${better.toFixed(1)} %` : "0 %";
+    if (this.start)
+      numbers["Better than at the start"] =
+        this.start < 0 ? more : `${Math.round(better)} %`;
     return numbers;
   }
 

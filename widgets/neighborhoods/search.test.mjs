@@ -104,7 +104,7 @@ test("answers that break a rule are refused", () => {
   assert.ok(!triangles.isValid(state, [], ids)); // leaves a hole
 });
 
-for (const name of ["knapsack", "budget", "districts"])
+for (const name of ["knapsack", "districts"])
   test(`${name}: bars shrink with what is destroyed`, () => {
     // They are the same pieces, so that the picture can change them.
     const search = create(name);

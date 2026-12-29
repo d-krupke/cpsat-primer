@@ -131,6 +131,10 @@
 .neighborhoods svg text.left {
   text-anchor: start;
 }
+.neighborhoods svg text.target {
+  font-size: 19px;
+  font-weight: 700;
+}
 .neighborhoods svg text.quiet {
   fill: var(--slate);
 }
@@ -298,7 +302,8 @@
 }
 /* The picture is much smaller on a phone, but not what has to be read. */
 @media (max-width: 30rem) {
-  .neighborhoods svg text {
+  .neighborhoods svg text,
+  .neighborhoods svg text.target {
     font-size: 22px;
   }
 }
