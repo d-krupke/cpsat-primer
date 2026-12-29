@@ -431,5 +431,5 @@ solution_fingerprint: 0x438ad21c0b83f3a7  # Useful to check if two runs result i
 ```
 
 Do not be surprised by the zeros: with multiple workers, the numbers from
-`conflicts` to `lp_iterations` only describe the first subsolver and not the
+`integers` to `lp_iterations` only describe one of the subsolvers and not the
 whole search. You find the numbers of the other subsolvers in the tables above.

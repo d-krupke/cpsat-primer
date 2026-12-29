@@ -6,6 +6,8 @@
 <base href="{{ config.live_url }}">
 {% endblock %}
 {% block kind %}home{% endblock %}
+{# It would lead to the home page, and there is nothing to skip. #}
+{% block skip %}{% endblock %}
 {% block body %}
 <main id="main">
   <section class="missing">

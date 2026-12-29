@@ -1,7 +1,7 @@
 # Structure of the primer: chapter order, parts, titles, and summaries.
 #
-# Created in December 2026 for the new book generator (`book/`), which turns the chapters into the README, the website, and a PDF. The live
-# book is still built by `.scripts/build.py` and does not read this file.
+# Created in December 2026 for the book generator (`book/`), which turns the
+# chapters into the website and the PDF. Changes here change the live website.
 #
 # To add a chapter: create `chapters/<id>.md` and add a `[[chapters]]` entry at
 # the position where it should appear. `source = "latex"` marks a chapter whose

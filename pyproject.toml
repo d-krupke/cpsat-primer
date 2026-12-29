@@ -19,7 +19,7 @@ dev = [
     "matplotlib",
     { include-group = "book" }, # for tests/test_book_*.py and the type checks
 ]
-# The book generator (book/__init__.py), a trial since December 2026.
+# The book generator (book/__init__.py) for the website and the PDF.
 book = [
     "jinja2==3.1.6",
     "markdown-it-py==4.4.0",

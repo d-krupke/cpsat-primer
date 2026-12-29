@@ -11,7 +11,7 @@ import pytest
 LISTED = [
     ("example", "first_model", "x=0,  y=30"),
     ("advanced_modelling", "circuit", "Tour"),
-    ("parameters", "assumptions", "Minimal unsat core"),
+    ("parameters", "assumptions", "Unsat core"),
 ]
 FOLDED = [
     ("advanced_modelling", "meetings", "meeting_a starts"),

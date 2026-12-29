@@ -30,6 +30,8 @@ to use CP-SAT, you can stick with it to solve big problems without adding
 unnecessary complications. Even better? This technique, called Large
 Neighborhood Search, often outperforms all other approaches.
 
+<a name="example-1-knapsack"></a>
+
 ### A Familiar Example: Knapsack
 
 Let us start with a problem that we already know from the introduction, so that
@@ -176,6 +178,9 @@ Iteration 2: 31431317
 Iteration 19: 45257649
 ```
 
+Your numbers may differ slightly after some iterations, as CP-SAT can find
+another selection of the same value, from which the search then goes on.
+
 The structure stays the same for every other problem: choose a part, solve it
 again while the rest is fixed, and keep the result if it is not worse. The hint
 gives CP-SAT the current solution to start with, so it usually has at least this
@@ -227,6 +232,8 @@ improvement. The free parts have to be able to interact with each other, for
 example, by exchanging their places or by competing for the same resource. In
 other words, simply removing a portion of the solution and then trying to fix it
 is not the most effective approach. We have to remove the right portion.
+
+<a name="example-2-different-neighborhoods-for-the-traveling-salesman-problem"></a>
 
 #### Near in Space: The Traveling Salesman Problem
 
@@ -325,28 +332,28 @@ model, and the subproblem has to connect them again. The total number of people
 in the fixed part of each district is also needed, but this is just a constant.
 When you design a neighborhood, always ask which constraints reach beyond the
 free part. If you forget one, the subproblem returns a solution that does not
-fit to the rest.
+fit the rest.
 
 ### How Large Should a Move Be?
 
 Now we know what to free, but not how much. The following table shows this for
 the instances of the interactive examples on the website: a knapsack problem
-with 80 items and the triangulation from above. For each size, we ran the LNS
-four times until no move of this size improved the solution anymore.
+with 80 items and the triangulation from above. For each size, we ran the LNS 20
+times until no move of this size improved the solution anymore.
 
 | Free items or triangles | Value of the knapsack (higher is better) | Length of the triangulation (lower is better) |
 | ----------------------: | ---------------------------------------: | --------------------------------------------: |
-|                       2 |                              1348 – 1351 |                               39,876 – 40,054 |
-|                       4 |                              1435 – 1465 |                               25,470 – 28,922 |
-|                       8 |                              1489 – 1493 |                                        22,462 |
-|                      30 |                              1500 – 1502 |                                        22,462 |
+|                       2 |                              1347 – 1351 |                               39,876 – 40,055 |
+|                       4 |                              1427 – 1470 |                               24,579 – 30,969 |
+|                       8 |                              1476 – 1497 |                                        22,462 |
+|                      30 |                              1501 – 1504 |                                        22,462 |
 
 With only two triangles, a move can at most flip the edge between them. This is
 a small neighborhood as in the traditional methods, and it gets stuck early in a
 bad local optimum. With eight triangles, we always reach the same solution, no
 matter which moves we choose. Larger moves also need fewer iterations, but each
-of them takes longer. In our routing example, a move with twelve customers often
-already reaches the time limit of two seconds.
+of them takes longer. In our routing example, a move with twelve customers
+sometimes already reaches the time limit of two seconds.
 
 You have two main options to determine the appropriate size: conduct preliminary
 experiments or adjust the size adaptively during the search. Simply allocate a
@@ -392,9 +399,9 @@ being chosen again.
 
 <a name="fig-lns-coverage"></a>
 
-|                                                                   ![Large Neighborhood Search Geometry Example](https://github.com/d-krupke/cpsat-primer/blob/main/images/lns_pcpp.png)                                                                   |
-| :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
-| Large Neighbordhood Search for Coverage Path Planning by repeatedly selecting a geometric region (red) and optimizing the tour within it. The red parts of the tour highlight the changes in the iteration. Read from left to right, and from up to down. |
+|                                                                  ![Large Neighborhood Search Geometry Example](https://github.com/d-krupke/cpsat-primer/blob/main/images/lns_pcpp.png)                                                                   |
+| :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
+| Large Neighborhood Search for Coverage Path Planning by repeatedly selecting a geometric region (red) and optimizing the tour within it. The red parts of the tour highlight the changes in the iteration. Read from left to right, and from up to down. |
 
 Second, we can use different kinds of neighborhoods. For the Euclidean TSP,
 geometric regions are not the only option. Multiple effective strategies exist,

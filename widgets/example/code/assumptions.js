@@ -23,6 +23,6 @@ model.addAssumptions([indicator1, indicator2, indicator3]);
 const solver = new CpSolver();
 console.log(await solver.solve(model));
 
-console.log("Minimal unsat core:");
+console.log("Unsat core:");
 for (const index of solver.sufficientAssumptionsForInfeasibility())
   console.log(`${index}: '${model.getIntVarFromProtoIndex(index).name}'`);

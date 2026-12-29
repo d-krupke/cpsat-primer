@@ -121,7 +121,7 @@ possibilities in the upcoming section on "Model Building with GenAI/LLMs".
 To dig a little deeper into the limitations of LLMs for optimization, consider
 the following articles:
 
-- [LLM-ify me - Optimization edition](https://oberdieck.dk/2024/11/27/llm-in-optimization/):
+- [LLM-ify me - Optimization edition](https://web.archive.org/web/20250813230515/https://oberdieck.dk/2024/11/27/llm-in-optimization/):
   A blog post exploring the potential of LLMs for optimization.
 - [Mind Evolution and the frontier of LLM-based optimization solvers](https://open.substack.com/pub/feasible/p/64-mind-evolution-and-the-frontier?r=49480z&utm_campaign=post&utm_medium=email):
   An article from the Feasible newsletter discussing the potential of LLMs for
@@ -269,7 +269,7 @@ on an AI-based approach at this stage. That said, several research projects and
 commercial products are already exploring this idea:
 
 1. [A Research Project at Stanford](https://web.stanford.edu/~udell/project-modeling.html)
-2. [Gurobi AI Modeling](https://gurobi-ai-modeling.readthedocs.io/en/latest/index.html)
+2. [Gurobi AI Modeling](https://web.archive.org/web/20260221115733/https://gurobi-ai-modeling.readthedocs.io/en/latest/index.html)
    ([Quick Overview](https://www.youtube.com/watch?v=8hr_23zdRV4))
 3. [Quantagonia](https://www.quantagonia.com/decisionai) provides a solver you
    can interact with via chat

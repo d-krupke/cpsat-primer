@@ -718,8 +718,9 @@ Hints can be cleared afterwards by calling `model.clear_hints()`, allowing you
 to test other hints without duplicating the model. While you cannot add complex
 expressions directly, fixing variables enables you to experiment with more
 intricate constraints without model duplication. For temporary complex
-constraints, model copying using `model.CopyFrom` may still be necessary, along
-with variable copying.
+constraints, copying the model with `model.clone()` may still be necessary. In
+the copy, you get the variable that belongs to `x` with
+`model_copy.get_int_var_from_proto_index(x.index)`.
 
 You can also use this function to complete hints for auxiliary variables, which
 are often tedious and error-prone to set manually. To do so, invoke the function
@@ -859,7 +860,7 @@ feature: the extraction of unsatisfiable cores from infeasible models. This
 capability is particularly useful for model debugging. By enabling constraints
 conditionally using `only_enforce_if(b)` and adding `b` as an assumption, one
 can isolate sources of infeasibility. If the model proves infeasible, CP-SAT can
-return a minimal subset of the assumptions, and thus the corresponding
+return a (usually small) subset of the assumptions, and thus the corresponding
 constraints, that lead to the conflict.
 
 Consider the following example. Suppose we have a model with three integer
@@ -906,7 +907,7 @@ status = solver.solve(model)
 
 assert status == cp_model.INFEASIBLE
 
-print("Minimal unsat core:")
+print("Unsat core:")
 #: Returns the numbers of the variables, so their names have to be looked up in
 #: the model. CP-SAT doesn't guarantee that the set is as small as possible.
 for var_index in solver.sufficient_assumptions_for_infeasibility():
@@ -916,7 +917,7 @@ for var_index in solver.sufficient_assumptions_for_infeasibility():
 This produces the following output:
 
 ```
-Minimal unsat core:
+Unsat core:
 4: 'Indicator 2: x + z <= 2'
 5: 'Indicator 3: z >= 4'
 ```
@@ -1075,7 +1076,7 @@ We have the following options for variable selection:
   value.
 - `CHOOSE_MIN_DOMAIN_SIZE`: the variable that has the fewest feasible
   assignments.
-- `CHOOSE_MAX_DOMAIN_SIZE`: the variable the has the most feasible assignments.
+- `CHOOSE_MAX_DOMAIN_SIZE`: the variable that has the most feasible assignments.
 
 For the value/domain strategy, we have the options:
 
@@ -1088,7 +1089,7 @@ For the value/domain strategy, we have the options:
 ```python
 model.add_decision_strategy([x], cp_model.CHOOSE_FIRST, cp_model.SELECT_MIN_VALUE)
 
-# your can force CP-SAT to follow this strategy exactly
+# you can force CP-SAT to follow this strategy exactly
 solver.parameters.search_branching = cp_model.FIXED_SEARCH
 ```
 

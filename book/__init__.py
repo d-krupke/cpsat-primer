@@ -1,6 +1,6 @@
 """Generator that turns the chapters into the README, the website, and a PDF.
 
-Created in December 2026 as a trial next to `.scripts/build.py`. Run it from
+Created in December 2026 next to `.scripts/build.py`. Run it from
 the repository root; everything is written to the git-ignored `dist/`:
 
     (cd book && npm ci) && uv venv && uv pip install --group book    # once

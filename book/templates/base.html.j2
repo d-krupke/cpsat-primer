@@ -23,7 +23,7 @@
 <script type="module" src="static/notes.js"></script>
 </head>
 <body class="{% block kind %}{% endblock %}">
-<a class="skip" href="#main">Skip to content</a>
+{% block skip %}<a class="skip" href="#main">Skip to content</a>{% endblock %}
 {% block body %}{% endblock %}
 <dialog id="search" aria-label="Search the primer">
   <form method="dialog"><button>Close</button></form>
